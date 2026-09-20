@@ -1,0 +1,62 @@
+name: FEMÓNOE · corrida diaria
+
+on:
+  workflow_dispatch:
+    inputs:
+      relleno:
+        description: "Traer la historia larga (400 días) para el ensayo"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "10 9 * * *"   # 6:10 en la Argentina; SIWA corre entre las 5:40 y las 7:50 UTC
+
+permissions:
+  contents: write
+
+concurrency:
+  group: femonoe
+  cancel-in-progress: false
+
+jobs:
+  correr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      RELLENO: ${{ inputs.relleno && '1' || '0' }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: OONI · bloqueos
+        run: python colectores/ooni.py
+        continue-on-error: true
+      - name: IODA · cortes de conectividad
+        run: python colectores/ioda.py
+        continue-on-error: true
+      - name: ACLED · protestas y violencia
+        run: python colectores/acled.py
+        continue-on-error: true
+        env:
+          ACLED_USUARIO: ${{ secrets.ACLED_USUARIO }}
+          ACLED_CLAVE: ${{ secrets.ACLED_CLAVE }}
+      - name: GDELT · cobertura de prensa
+        run: python colectores/gdelt.py
+        continue-on-error: true
+      - name: Contexto · desastres naturales
+        run: python colectores/contexto.py
+        continue-on-error: true
+
+      - name: Detector
+        run: python detector.py
+
+      - name: Guardar
+        run: |
+          git config user.name "robot-femonoe"
+          git config user.email "robot-femonoe@users.noreply.github.com"
+          git add datos senales
+          git commit -m "FEMÓNOE $(date +%F)" || echo "Sin novedades"
+          git pull --rebase -X theirs
+          git push
