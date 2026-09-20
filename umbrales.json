@@ -1,0 +1,32 @@
+{
+ "version": "0.2",
+ "fecha": "2026-09-20", "cambios": "0.2: I-2b, bloqueo contra lo habitual del país (ensayo OONI 20/9)",
+ "estado": "PROPUESTA de la Oficina (direccion/ideas/I-08-umbrales.md). No se mueve durante la prueba salvo una corrección declarada.",
+ "comun": {
+  "dias_base": 28,
+  "semanas_base": 52,
+  "horas_corroboracion": 72,
+  "persistencia_corridas": 2,
+  "poisson_p": 0.001,
+  "multiplicador_calendario_dias": 21
+ },
+ "diarias": {
+  "gdelt_crisis":   {"eje": "gobernabilidad", "codigo": "G-2", "familia": "gdelt", "veces_mediana": 3, "z_robusto": 3, "piso": 15, "abre": false},
+  "gdelt_violencia": {"eje": "seguridad",     "codigo": "S-4", "familia": "gdelt", "veces_mediana": 3, "z_robusto": 3, "piso": 15, "abre": false},
+  "gdelt_desinfo":  {"eje": "entorno informativo", "codigo": "I-4", "familia": "gdelt", "veces_mediana": 3, "z_robusto": 3, "piso": 10, "abre": false},
+  "ooni_confirmados": {"eje": "entorno informativo", "codigo": "I-2b", "familia": "ooni", "veces_mediana": 3, "z_robusto": 3, "piso": 5, "nota": "Agregado el 20/9 tras el ensayo: en Venezuela, Colombia y México hay bloqueos confirmados casi todos los días; el bloqueo se mide contra lo habitual del país"}
+ },
+ "calendario": {"veces_mediana": 2, "z_robusto": 2.5},
+ "semanales": {
+  "acled_protesta":  {"eje": "gobernabilidad", "codigo": "G-1", "familia": "acled", "percentil": 90, "veces_mediana": 2, "piso": 5},
+  "acled_violencia": {"eje": "seguridad",      "codigo": "S-1", "familia": "acled", "percentil": 90, "veces_mediana": 2, "piso": 5},
+  "acled_muertes":   {"eje": "seguridad",      "codigo": "S-2", "familia": "acled", "semanas_base": 12, "veces_mediana": 2, "piso": 10}
+ },
+ "hechos_duros": {
+  "acled_hecho_grave": {"eje": "seguridad", "codigo": "S-3", "familia": "acled", "muertes_minimas": 10},
+  "ioda_corte":        {"eje": "entorno informativo", "codigo": "I-1", "familia": "ioda", "nivel": "critical"},
+  "ooni_bloqueo":      {"eje": "entorno informativo", "codigo": "I-2", "familia": "ooni", "confirmados_minimos": 1, "dias_sin_previo": 28}
+ },
+ "prioridad": ["hecho_duro", "dos_ejes", "familias", "tamano_desvio"],
+ "tope_semanal": 5
+}

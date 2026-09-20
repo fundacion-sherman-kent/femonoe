@@ -1,0 +1,215 @@
+# -*- coding: utf-8 -*-
+"""Detector de FEMÓNOE: aplica umbrales.json a las series y decide qué señales
+le llegan a una persona. **No emite alertas**: la alerta la escribe una persona.
+
+Salida:
+  senales/AAAA-MM-DD.json   todo lo que pasó el umbral, con su motivo (registro)
+  senales/ultimo.md         el resumen para leer
+Uso: python detector.py [AAAA-MM-DD]   (sin fecha, evalúa ayer)
+     python detector.py --ensayo 90    (corre el detector sobre los últimos 90 días)
+"""
+import hashlib
+import json
+import math
+import statistics
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / "colectores"))
+from comun import EVENTOS, RAIZ, leer_serie, padron  # noqa: E402
+
+CONF_TXT = (RAIZ / "umbrales.json").read_text(encoding="utf-8")
+CONF = json.loads(CONF_TXT)
+HUELLA = hashlib.sha256(CONF_TXT.encode()).hexdigest()[:12]
+C = CONF["comun"]
+NOMBRE = {p["iso3"]: p["nombre"] for p in padron()}
+
+
+def _mediana_mad(valores):
+    med = statistics.median(valores)
+    mad = statistics.median([abs(v - med) for v in valores])
+    return med, mad
+
+
+def _poisson_cola(k, lam):
+    """P(X >= k) con media lam."""
+    lam = max(lam, 0.1)
+    termino, acumulado = math.exp(-lam), 0.0
+    for i in range(int(k)):
+        acumulado += termino
+        termino *= lam / (i + 1)
+        if acumulado >= 1:
+            break
+    return max(0.0, 1 - acumulado)
+
+
+def _sensibles(dia: date) -> set:
+    """Países con calendario institucional o desastre natural grave en la ventana."""
+    salida = set()
+    for archivo in ("calendario.json", "datos/contexto.json"):
+        f = RAIZ / archivo
+        if not f.exists():
+            continue
+        for e in json.loads(f.read_text(encoding="utf-8")):
+            try:
+                d = date.fromisoformat(str(e.get("fecha"))[:10])
+            except ValueError:
+                continue
+            if abs((d - dia).days) <= C["multiplicador_calendario_dias"]:
+                salida.add(e["iso3"])
+    return salida
+
+
+def _desvio_diario(senal, reglas, dia, sensibles):
+    serie = leer_serie(senal)
+    salida = []
+    for iso, s in serie.items():
+        def cruza(d):
+            v = s.get(d.isoformat())
+            base = [s[(d - timedelta(days=k)).isoformat()] for k in range(1, C["dias_base"] + 1)
+                    if (d - timedelta(days=k)).isoformat() in s]
+            if v is None or len(base) < C["dias_base"] // 2 or v < reglas["piso"]:
+                return None
+            med, mad = _mediana_mad(base)
+            veces, zmin = reglas["veces_mediana"], reglas.get("z_robusto", 3)
+            if iso in sensibles:
+                veces, zmin = CONF["calendario"]["veces_mediana"], CONF["calendario"]["z_robusto"]
+            if med == 0:
+                p = _poisson_cola(v, statistics.mean(base))
+                return {"valor": v, "mediana": med, "p_poisson": round(p, 6)} if p < C["poisson_p"] else None
+            z = (v - med) / (1.4826 * mad) if mad else float("inf")
+            if v >= veces * med and z >= zmin:
+                return {"valor": v, "mediana": med, "veces": round(v / med, 1)}
+            return None
+        hoy, ayer = cruza(dia), cruza(dia - timedelta(days=1))
+        if hoy and ayer:  # persistencia: dos corridas seguidas
+            salida.append({"iso3": iso, "senal": senal, "clase": "desvio", **reglas, **hoy,
+                           "sensible": iso in sensibles})
+    return salida
+
+
+def _desvio_semanal(senal, reglas, dia):
+    serie = leer_serie(senal)
+    lunes = dia - timedelta(days=dia.weekday()) - timedelta(days=7)  # última semana completa
+    salida = []
+    n_base = reglas.get("semanas_base", C["semanas_base"])
+    for iso, s in serie.items():
+        v = s.get(lunes.isoformat())
+        base = [s[(lunes - timedelta(weeks=k)).isoformat()] for k in range(1, n_base + 1)
+                if (lunes - timedelta(weeks=k)).isoformat() in s]
+        if v is None or len(base) < n_base // 2 or v < reglas["piso"]:
+            continue
+        med = statistics.median(base)
+        ok = v >= reglas["veces_mediana"] * max(med, 1)
+        if "percentil" in reglas:
+            ok = ok and v >= sorted(base)[int(len(base) * reglas["percentil"] / 100) - 1]
+        if ok:
+            salida.append({"iso3": iso, "senal": senal, "clase": "desvio", **reglas,
+                           "semana": lunes.isoformat(), "valor": v, "mediana": med,
+                           "veces": round(v / max(med, 1), 1)})
+    return salida
+
+
+def _hechos_duros(dia):
+    salida = []
+    reglas = CONF["hechos_duros"]
+    desde = dia - timedelta(days=7)
+    for nombre in ("acled_hecho_grave", "ioda_corte"):
+        f = EVENTOS / f"{nombre}.json"
+        if not f.exists():
+            continue
+        for e in json.loads(f.read_text(encoding="utf-8")):
+            d = date.fromisoformat(e["fecha"])
+            if (nombre == "ioda_corte" and d == dia) or (nombre != "ioda_corte" and desde < d <= dia):
+                salida.append({**reglas[nombre], **e, "clase": "hecho_duro"})
+    # bloqueo nuevo: confirmado hoy en un país sin bloqueos en los 28 días previos
+    r = reglas["ooni_bloqueo"]
+    for iso, s in leer_serie("ooni_confirmados").items():
+        v = s.get(dia.isoformat(), 0)
+        previos = [s.get((dia - timedelta(days=k)).isoformat(), 0) for k in range(1, r["dias_sin_previo"] + 1)]
+        if v >= r["confirmados_minimos"] and not any(previos):
+            salida.append({**r, "iso3": iso, "senal": "ooni_bloqueo", "clase": "hecho_duro",
+                           "fecha": dia.isoformat(), "valor": v,
+                           "detalle": f"{int(v)} bloqueos confirmados, ninguno en los 28 días previos"})
+    return salida
+
+
+def evaluar(dia: date) -> list:
+    sensibles = _sensibles(dia)
+    crudas = _hechos_duros(dia)
+    for senal, reglas in CONF["diarias"].items():
+        crudas += _desvio_diario(senal, reglas, dia, sensibles)
+    for senal, reglas in CONF["semanales"].items():
+        crudas += _desvio_semanal(senal, reglas, dia)
+
+    # corroboración: familias distintas por país y eje
+    por_pais = {}
+    for s in crudas:
+        por_pais.setdefault(s["iso3"], []).append(s)
+    salida = []
+    for iso, lista in por_pais.items():
+        ejes = {s["eje"] for s in lista}
+        for eje in ejes:
+            del_eje = [s for s in lista if s["eje"] == eje]
+            familias = sorted({s["familia"] for s in del_eje})
+            abre = [s for s in del_eje if s.get("abre", True)]
+            if not abre:  # sólo GDELT: corrobora pero no abre
+                continue
+            salida.append({
+                "iso3": iso, "pais": NOMBRE.get(iso, iso), "eje": eje,
+                "hecho_duro": any(s["clase"] == "hecho_duro" for s in del_eje),
+                "dos_ejes": len(ejes) > 1,
+                "familias": familias,
+                "fuente_unica": len(familias) < 2,
+                "tamano": max((s.get("veces") or 0) for s in del_eje),
+                "senales": del_eje,
+            })
+    salida.sort(key=lambda x: (not x["hecho_duro"], not x["dos_ejes"], -len(x["familias"]), -x["tamano"]))
+    return salida
+
+
+def escribir(dia: date, senales: list):
+    carpeta = RAIZ / "senales"
+    carpeta.mkdir(exist_ok=True)
+    registro = {"fecha": dia.isoformat(), "umbrales_version": CONF["version"],
+                "umbrales_huella": HUELLA, "cantidad": len(senales), "senales": senales}
+    (carpeta / f"{dia}.json").write_text(json.dumps(registro, ensure_ascii=False, indent=1), encoding="utf-8")
+    lineas = [f"# FEMÓNOE · señales del {dia}", "",
+              f"Umbrales versión {CONF['version']} (huella {HUELLA}). "
+              f"**{len(senales)} señales** pasaron el umbral. Ninguna es una alerta todavía: "
+              "la alerta la escribe una persona.", ""]
+    if not senales:
+        lineas.append("Sin señales. Ningún país de los 33 se salió de lo habitual.")
+    for i, s in enumerate(senales, 1):
+        marca = "HECHO DURO · " if s["hecho_duro"] else ""
+        unica = " · **fuente única**" if s["fuente_unica"] else ""
+        lineas.append(f"{i}. **{s['pais']}** · {s['eje']} · {marca}familias: {', '.join(s['familias'])}{unica}")
+        for x in s["senales"]:
+            det = x.get("detalle") or f"valor {x.get('valor')} contra mediana {x.get('mediana')}"
+            lineas.append(f"   - {x.get('codigo')} `{x['senal']}`: {det}")
+    (carpeta / "ultimo.md").write_text("\n".join(lineas) + "\n", encoding="utf-8")
+
+
+def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--ensayo":
+        dias = int(sys.argv[2])
+        cuenta = {}
+        for k in range(dias, 0, -1):
+            d = date.today() - timedelta(days=k)
+            for s in evaluar(d):
+                clave = (s["eje"], "duro" if s["hecho_duro"] else "desvío")
+                cuenta[clave] = cuenta.get(clave, 0) + 1
+        total = sum(cuenta.values())
+        print(f"Ensayo de {dias} días: {total} señales, {total / dias * 7:.1f} por semana")
+        for (eje, clase), n in sorted(cuenta.items()):
+            print(f"  {eje:22s} {clase:7s} {n:5d}  ({n / dias * 7:.1f}/semana)")
+        return
+    dia = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date.today() - timedelta(days=1)
+    senales = evaluar(dia)
+    escribir(dia, senales)
+    print(f"{dia}: {len(senales)} señales")
+
+
+if __name__ == "__main__":
+    main()

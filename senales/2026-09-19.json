@@ -1,0 +1,38 @@
+{
+ "fecha": "2026-09-19",
+ "umbrales_version": "0.1",
+ "umbrales_huella": "ca4caf4ab5ec",
+ "cantidad": 1,
+ "senales": [
+  {
+   "iso3": "CUB",
+   "pais": "Cuba",
+   "eje": "entorno informativo",
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "ooni"
+   ],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "iso3": "CUB",
+     "senal": "ooni_confirmados",
+     "clase": "desvio",
+     "eje": "entorno informativo",
+     "codigo": "I-2b",
+     "familia": "ooni",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "nota": "Agregado el 20/9 tras el ensayo: en Venezuela, Colombia y México hay bloqueos confirmados casi todos los días; el bloqueo se mide contra lo habitual del país",
+     "valor": 226.0,
+     "mediana": 0.0,
+     "p_poisson": 0.0,
+     "sensible": false
+    }
+   ]
+  }
+ ]
+}
