@@ -1390,5 +1390,1631 @@
    "activo": true
   }
  ],
- "bluesky": []
+ "bluesky": [],
+ "rss": [
+  {
+   "nombre": "Infobae",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://www.infobae.com/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Digital de mayor alcance; línea generalista"
+  },
+  {
+   "nombre": "La Nación",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Diario tradicional, centroderecha liberal"
+  },
+  {
+   "nombre": "Clarín",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://clarin.com/rss",
+   "activo": true,
+   "nota": "Grupo Clarín, centro"
+  },
+  {
+   "nombre": "Página/12",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://pagina12.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Centroizquierda, afín al peronismo kirchnerista"
+  },
+  {
+   "nombre": "Perfil",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://www.perfil.com/feed",
+   "activo": true,
+   "nota": "Editorial Perfil, independiente de los grandes grupos"
+  },
+  {
+   "nombre": "elDiarioAR",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://www.eldiarioar.com/rss/",
+   "activo": true,
+   "nota": "Nativo digital, progresista"
+  },
+  {
+   "nombre": "Casa Rosada discursos",
+   "iso3": "ARG",
+   "tipo": "oficial",
+   "url_rss": "https://www.casarosada.gob.ar/informacion/discursos?format=feed&type=rss",
+   "activo": true,
+   "nota": "Presidencia de la Nación, discursos (Joomla)"
+  },
+  {
+   "nombre": "Argentina.gob.ar noticias",
+   "iso3": "ARG",
+   "tipo": "oficial",
+   "url_rss": "https://www.argentina.gob.ar/rss.xml",
+   "activo": true,
+   "nota": "Portal del Estado nacional; la ruta /noticias/rss redirige a /rss.xml"
+  },
+  {
+   "nombre": "Ministerio de Seguridad AR",
+   "iso3": "ARG",
+   "tipo": "oficial",
+   "url_rss": "https://www.argentina.gob.ar/seguridad/noticias/rss",
+   "activo": true,
+   "nota": "Noticias del Ministerio de Seguridad Nacional"
+  },
+  {
+   "nombre": "Folha de S.Paulo",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
+   "activo": true,
+   "nota": "Diario de referencia, centro"
+  },
+  {
+   "nombre": "G1 Globo",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://g1.globo.com/rss/g1/",
+   "activo": true,
+   "nota": "Grupo Globo, generalista"
+  },
+  {
+   "nombre": "Estadão",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/politica/",
+   "activo": true,
+   "nota": "O Estado de S. Paulo, centroderecha; canal de política"
+  },
+  {
+   "nombre": "Agência Brasil últimas",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+   "activo": true,
+   "nota": "Agencia pública (EBC); la semilla rss.xml está vencida desde 2020, se usa la nueva ruta"
+  },
+  {
+   "nombre": "Agência Pública",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://apublica.org/feed/",
+   "activo": true,
+   "nota": "Periodismo de investigación independiente"
+  },
+  {
+   "nombre": "Intercept Brasil",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://www.intercept.com.br/feed/",
+   "activo": true,
+   "nota": "Investigación, izquierda independiente"
+  },
+  {
+   "nombre": "Planalto notícias",
+   "iso3": "BRA",
+   "tipo": "oficial",
+   "url_rss": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/RSS",
+   "activo": true,
+   "nota": "Presidencia de la República (gov.br/planalto)"
+  },
+  {
+   "nombre": "Ministério da Defesa",
+   "iso3": "BRA",
+   "tipo": "oficial",
+   "url_rss": "https://www.gov.br/defesa/pt-br/centrais-de-conteudo/noticias/RSS",
+   "activo": true,
+   "nota": "Ministerio de Defensa (gov.br)"
+  },
+  {
+   "nombre": "Agência Senado",
+   "iso3": "BRA",
+   "tipo": "oficial",
+   "url_rss": "https://www12.senado.leg.br/noticias/feed/todasnoticias/RSS",
+   "activo": true,
+   "nota": "Senado Federal, agencia de noticias legislativa"
+  },
+  {
+   "nombre": "La Tercera",
+   "iso3": "CHL",
+   "tipo": "prensa",
+   "url_rss": "https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Grupo Copesa, centroderecha"
+  },
+  {
+   "nombre": "BioBioChile",
+   "iso3": "CHL",
+   "tipo": "prensa",
+   "url_rss": "https://feeds.feedburner.com/radiobiobio/NNeJ",
+   "activo": true,
+   "nota": "Radio Bío-Bío, independiente regional"
+  },
+  {
+   "nombre": "CIPER",
+   "iso3": "CHL",
+   "tipo": "prensa",
+   "url_rss": "https://www.ciperchile.cl/feed/",
+   "activo": true,
+   "nota": "Periodismo de investigación"
+  },
+  {
+   "nombre": "Interferencia",
+   "iso3": "CHL",
+   "tipo": "prensa",
+   "url_rss": "https://interferencia.cl/rss.xml",
+   "activo": true,
+   "nota": "Investigación, izquierda independiente"
+  },
+  {
+   "nombre": "El Ciudadano",
+   "iso3": "CHL",
+   "tipo": "prensa",
+   "url_rss": "https://www.elciudadano.com/feed/",
+   "activo": true,
+   "nota": "Alternativo, izquierda"
+  },
+  {
+   "nombre": "Ministerio de Defensa CL",
+   "iso3": "CHL",
+   "tipo": "oficial",
+   "url_rss": "https://www.defensa.cl/feed/",
+   "activo": true,
+   "nota": "Ministerio de Defensa Nacional"
+  },
+  {
+   "nombre": "Fiscalía CL",
+   "iso3": "CHL",
+   "tipo": "oficial",
+   "url_rss": "https://www.fiscaliadechile.cl/rss.xml",
+   "activo": true,
+   "nota": "Fiscalía Nacional (Ministerio Público, órgano autónomo)"
+  },
+  {
+   "nombre": "Subdere",
+   "iso3": "CHL",
+   "tipo": "oficial",
+   "url_rss": "https://www.subdere.gov.cl/rss.xml",
+   "activo": true,
+   "nota": "Subsecretaría de Desarrollo Regional (Interior)"
+  },
+  {
+   "nombre": "ABC Color",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "url_rss": "https://www.abc.com.py/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Diario de mayor circulación, crítico del oficialismo"
+  },
+  {
+   "nombre": "La Nación PY",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "url_rss": "https://www.lanacion.com.py/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Grupo Nación, cercano al oficialismo colorado"
+  },
+  {
+   "nombre": "El Nacional PY",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "url_rss": "https://elnacional.com.py/feed/",
+   "activo": true,
+   "nota": "Digital independiente"
+  },
+  {
+   "nombre": "NPY",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "url_rss": "https://www.npy.com.py/index.rss",
+   "activo": true,
+   "nota": "Noticias Paraguay, grupo Nación Media"
+  },
+  {
+   "nombre": "Unicanal",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "url_rss": "https://www.unicanal.com.py/feed/",
+   "activo": true,
+   "nota": "Televisión, generalista"
+  },
+  {
+   "nombre": "Megacadena",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "url_rss": "https://www.megacadena.com.py/feed/",
+   "activo": true,
+   "nota": "Radio y TV, generalista"
+  },
+  {
+   "nombre": "Ministerio del Interior PY",
+   "iso3": "PRY",
+   "tipo": "oficial",
+   "url_rss": "https://www.mdi.gov.py/feed/",
+   "activo": true,
+   "nota": "Ministerio del Interior"
+  },
+  {
+   "nombre": "MITIC",
+   "iso3": "PRY",
+   "tipo": "oficial",
+   "url_rss": "https://www.mitic.gov.py/feed/",
+   "activo": true,
+   "nota": "Ministerio de Tecnologías de la Información y Comunicación (comunicación del Gobierno)"
+  },
+  {
+   "nombre": "SEN Paraguay",
+   "iso3": "PRY",
+   "tipo": "oficial",
+   "url_rss": "https://www.sen.gov.py/feed/",
+   "activo": true,
+   "nota": "Secretaría de Emergencia Nacional (protección civil)"
+  },
+  {
+   "nombre": "La Diaria",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "url_rss": "https://ladiaria.com.uy/feeds/articulos/",
+   "activo": true,
+   "nota": "Cooperativa, centroizquierda"
+  },
+  {
+   "nombre": "El Observador",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "url_rss": "https://www.elobservador.com.uy/rss/pages/home.xml",
+   "activo": true,
+   "nota": "Centroderecha, economía"
+  },
+  {
+   "nombre": "Búsqueda",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "url_rss": "https://www.busqueda.com.uy/rss/pages/home.xml",
+   "activo": true,
+   "nota": "Semanario, liberal"
+  },
+  {
+   "nombre": "Brecha",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "url_rss": "https://brecha.com.uy/feed/",
+   "activo": true,
+   "nota": "Semanario, izquierda independiente"
+  },
+  {
+   "nombre": "Subrayado",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "url_rss": "https://www.subrayado.com.uy/rss/pages/home.xml",
+   "activo": true,
+   "nota": "Canal 10, informativo televisivo"
+  },
+  {
+   "nombre": "IMPO",
+   "iso3": "URY",
+   "tipo": "oficial",
+   "url_rss": "https://www.impo.com.uy/feed/",
+   "activo": true,
+   "nota": "Dirección Nacional de Impresiones y Publicaciones Oficiales (Diario Oficial)"
+  },
+  {
+   "nombre": "Parlamento UY",
+   "iso3": "URY",
+   "tipo": "oficial",
+   "url_rss": "https://parlamento.gub.uy/rss.xml",
+   "activo": true,
+   "nota": "Parlamento del Uruguay"
+  },
+  {
+   "nombre": "El Deber",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "url_rss": "https://eldeber.com.bo/feed",
+   "activo": true,
+   "nota": "Santa Cruz, centroderecha; la semilla rss/portada.xml está vencida desde 2024, se usa /feed"
+  },
+  {
+   "nombre": "La Razón",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "url_rss": "https://www.la-razon.com/feed/",
+   "activo": true,
+   "nota": "La Paz, generalista"
+  },
+  {
+   "nombre": "Opinión",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "url_rss": "https://www.opinion.com.bo/rss/",
+   "activo": true,
+   "nota": "Cochabamba, generalista"
+  },
+  {
+   "nombre": "Brújula Digital",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "url_rss": "https://www.brujuladigital.net/rss.xml",
+   "activo": true,
+   "nota": "Digital independiente, crítico"
+  },
+  {
+   "nombre": "El Diario",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "url_rss": "https://www.eldiario.net/portal/feed/",
+   "activo": true,
+   "nota": "Decano de la prensa, La Paz"
+  },
+  {
+   "nombre": "ABI",
+   "iso3": "BOL",
+   "tipo": "oficial",
+   "url_rss": "https://abi.bo/feed/",
+   "activo": true,
+   "nota": "Agencia Boliviana de Información (estatal)"
+  },
+  {
+   "nombre": "Presidencia BO",
+   "iso3": "BOL",
+   "tipo": "oficial",
+   "url_rss": "https://www.presidencia.gob.bo/index.php/feed",
+   "activo": true,
+   "nota": "Presidencia del Estado Plurinacional"
+  },
+  {
+   "nombre": "El Tiempo",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "url_rss": "https://www.eltiempo.com/rss/colombia.xml",
+   "activo": true,
+   "nota": "Casa Editorial El Tiempo, centro; canal Colombia"
+  },
+  {
+   "nombre": "El Espectador",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "url_rss": "https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml",
+   "activo": true,
+   "nota": "Centroizquierda liberal"
+  },
+  {
+   "nombre": "Semana",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "url_rss": "https://www.semana.com/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Derecha, crítica del gobierno Petro"
+  },
+  {
+   "nombre": "La Silla Vacía",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "url_rss": "https://www.lasillavacia.com/feed/",
+   "activo": true,
+   "nota": "Nativo digital, política"
+  },
+  {
+   "nombre": "Vorágine",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "url_rss": "https://voragine.co/feed/",
+   "activo": true,
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "Policía Nacional CO",
+   "iso3": "COL",
+   "tipo": "oficial",
+   "url_rss": "https://www.policia.gov.co/rss.xml",
+   "activo": true,
+   "nota": "Policía Nacional de Colombia"
+  },
+  {
+   "nombre": "Ejército CO",
+   "iso3": "COL",
+   "tipo": "oficial",
+   "url_rss": "https://www.ejercito.mil.co/rss.xml",
+   "activo": true,
+   "nota": "Ejército Nacional"
+  },
+  {
+   "nombre": "Cancillería CO",
+   "iso3": "COL",
+   "tipo": "oficial",
+   "url_rss": "https://www.cancilleria.gov.co/rss.xml",
+   "activo": true,
+   "nota": "Ministerio de Relaciones Exteriores"
+  },
+  {
+   "nombre": "El Universo",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "url_rss": "https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Guayaquil, diario de referencia"
+  },
+  {
+   "nombre": "El Comercio EC",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "url_rss": "https://www.elcomercio.com/feed/",
+   "activo": true,
+   "nota": "Quito, generalista"
+  },
+  {
+   "nombre": "Expreso",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "url_rss": "https://www.expreso.ec/rss",
+   "activo": true,
+   "nota": "Guayaquil, centroderecha"
+  },
+  {
+   "nombre": "Plan V",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "url_rss": "https://planv.com.ec/feed/",
+   "activo": true,
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "Presidencia EC",
+   "iso3": "ECU",
+   "tipo": "oficial",
+   "url_rss": "https://www.presidencia.gob.ec/rss/",
+   "activo": true,
+   "nota": "Presidencia de la República"
+  },
+  {
+   "nombre": "Ministerio del Interior EC",
+   "iso3": "ECU",
+   "tipo": "oficial",
+   "url_rss": "https://www.ministeriodelinterior.gob.ec/feed/",
+   "activo": true,
+   "nota": "Ministerio del Interior (seguridad)"
+  },
+  {
+   "nombre": "Gestión de Riesgos EC",
+   "iso3": "ECU",
+   "tipo": "oficial",
+   "url_rss": "https://www.gestionderiesgos.gob.ec/feed/",
+   "activo": true,
+   "nota": "Secretaría de Gestión de Riesgos (protección civil); respondió al segundo intento"
+  },
+  {
+   "nombre": "El Comercio",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://elcomercio.pe/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Grupo El Comercio, centroderecha"
+  },
+  {
+   "nombre": "La República",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://larepublica.pe/rss/politica",
+   "activo": true,
+   "nota": "Centroizquierda; canal de política"
+  },
+  {
+   "nombre": "RPP",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://rpp.pe/feed",
+   "activo": true,
+   "nota": "Radio, generalista"
+  },
+  {
+   "nombre": "Gestión",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://gestion.pe/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Economía y negocios (grupo El Comercio)"
+  },
+  {
+   "nombre": "IDL-Reporteros",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://www.idl-reporteros.pe/feed/",
+   "activo": true,
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "La Encerrona",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://laencerrona.pe/feed",
+   "activo": true,
+   "nota": "Boletín independiente de actualidad política"
+  },
+  {
+   "nombre": "Andina",
+   "iso3": "PER",
+   "tipo": "oficial",
+   "url_rss": "https://andina.pe/agencia/rss.aspx",
+   "activo": true,
+   "nota": "Agencia Peruana de Noticias (estatal, Editora Perú)"
+  },
+  {
+   "nombre": "El Nacional VE",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://www.elnacional.com/feed/",
+   "activo": true,
+   "nota": "Opositor; edición digital editada desde el exterior tras la confiscación de su sede"
+  },
+  {
+   "nombre": "TalCual",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://talcualdigital.com/feed/",
+   "activo": true,
+   "nota": "Independiente, crítico"
+  },
+  {
+   "nombre": "Runrunes",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://runrun.es/feed/",
+   "activo": true,
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "Armando.info",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://armando.info/feed",
+   "activo": true,
+   "nota": "Investigación; equipo en el exilio"
+  },
+  {
+   "nombre": "Crónica Uno",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://cronica.uno/feed/",
+   "activo": true,
+   "nota": "Independiente, derechos humanos y servicios"
+  },
+  {
+   "nombre": "El Pitazo",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://elpitazo.net/feed/",
+   "activo": true,
+   "nota": "Independiente, cobertura regional"
+  },
+  {
+   "nombre": "Radio Mundial",
+   "iso3": "VEN",
+   "tipo": "oficial",
+   "url_rss": "https://www.radiomundial.com.ve/feed",
+   "activo": true,
+   "nota": "Emisora del Estado venezolano (RNV). Sustituto: ningún portal .gob.ve respondió (VTV, MinCI, Cancillería, Mindefensa, Ministerio Público)"
+  },
+  {
+   "nombre": "Kaieteur News",
+   "iso3": "GUY",
+   "tipo": "prensa",
+   "url_rss": "https://www.kaieteurnewsonline.com/feed/",
+   "activo": true,
+   "nota": "Privado, crítico"
+  },
+  {
+   "nombre": "Demerara Waves",
+   "iso3": "GUY",
+   "tipo": "prensa",
+   "url_rss": "https://demerarawaves.com/feed/",
+   "activo": true,
+   "nota": "Digital independiente"
+  },
+  {
+   "nombre": "iNews Guyana",
+   "iso3": "GUY",
+   "tipo": "prensa",
+   "url_rss": "https://inewsguyana.com/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Guyana Chronicle",
+   "iso3": "GUY",
+   "tipo": "prensa",
+   "url_rss": "https://guyanachronicle.com/feed/",
+   "activo": true,
+   "nota": "Diario estatal"
+  },
+  {
+   "nombre": "DPI Guyana",
+   "iso3": "GUY",
+   "tipo": "oficial",
+   "url_rss": "https://dpi.gov.gy/feed/",
+   "activo": true,
+   "nota": "Department of Public Information"
+  },
+  {
+   "nombre": "Ministry of Home Affairs GY",
+   "iso3": "GUY",
+   "tipo": "oficial",
+   "url_rss": "https://moha.gov.gy/feed/",
+   "activo": true,
+   "nota": "Ministerio del Interior (seguridad)"
+  },
+  {
+   "nombre": "Starnieuws",
+   "iso3": "SUR",
+   "tipo": "prensa",
+   "url_rss": "https://www.starnieuws.com/rss/starnieuws.rss",
+   "activo": true,
+   "nota": "Digital de referencia"
+  },
+  {
+   "nombre": "Suriname Herald",
+   "iso3": "SUR",
+   "tipo": "prensa",
+   "url_rss": "https://srherald.com/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Waterkant",
+   "iso3": "SUR",
+   "tipo": "prensa",
+   "url_rss": "https://www.waterkant.net/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "GFC Nieuws",
+   "iso3": "SUR",
+   "tipo": "prensa",
+   "url_rss": "https://www.gfcnieuws.com/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Dagblad Suriname",
+   "iso3": "SUR",
+   "tipo": "prensa",
+   "url_rss": "https://www.dbsuriname.com/feed/",
+   "activo": true,
+   "nota": "Diario impreso"
+  },
+  {
+   "nombre": "Gov.sr",
+   "iso3": "SUR",
+   "tipo": "oficial",
+   "url_rss": "https://gov.sr/feed/",
+   "activo": true,
+   "nota": "Portal del Gobierno de Surinam"
+  },
+  {
+   "nombre": "Politie Suriname",
+   "iso3": "SUR",
+   "tipo": "oficial",
+   "url_rss": "https://www.politie.sr/feed/",
+   "activo": true,
+   "nota": "Cuerpo de Policía de Surinam"
+  },
+  {
+   "nombre": "La Jornada",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://www.jornada.com.mx/rss/edicion.xml",
+   "activo": true,
+   "nota": "Izquierda, cercana al oficialismo"
+  },
+  {
+   "nombre": "Reforma",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://www.reforma.com/rss/portada.xml",
+   "activo": true,
+   "nota": "Grupo Reforma, centroderecha, crítico"
+  },
+  {
+   "nombre": "El Universal",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://www.eluniversal.com.mx/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Generalista, centro"
+  },
+  {
+   "nombre": "El Financiero",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://www.elfinanciero.com.mx/rss",
+   "activo": true,
+   "nota": "Economía, centro"
+  },
+  {
+   "nombre": "Zeta Tijuana",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://zetatijuana.com/feed/",
+   "activo": true,
+   "nota": "Semanario de Baja California, crimen organizado"
+  },
+  {
+   "nombre": "Pie de Página",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://piedepagina.mx/feed/",
+   "activo": true,
+   "nota": "Periodismo independiente, derechos humanos"
+  },
+  {
+   "nombre": "DOF sumario",
+   "iso3": "MEX",
+   "tipo": "oficial",
+   "url_rss": "https://dof.gob.mx/sumario.xml",
+   "activo": true,
+   "nota": "Diario Oficial de la Federación. El canal no trae pubDate: la fecha va en <valueDate> (21/09/2026); el lector debe tomarla de ahí"
+  },
+  {
+   "nombre": "Amandala",
+   "iso3": "BLZ",
+   "tipo": "prensa",
+   "url_rss": "https://amandala.com.bz/news/feed/",
+   "activo": true,
+   "nota": "Semanario, independiente"
+  },
+  {
+   "nombre": "Breaking Belize News",
+   "iso3": "BLZ",
+   "tipo": "prensa",
+   "url_rss": "https://www.breakingbelizenews.com/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Channel 5 Belize",
+   "iso3": "BLZ",
+   "tipo": "prensa",
+   "url_rss": "https://edition.channel5belize.com/feed/",
+   "activo": true,
+   "nota": "Televisión, generalista"
+  },
+  {
+   "nombre": "Belize Press Office",
+   "iso3": "BLZ",
+   "tipo": "oficial",
+   "url_rss": "https://www.pressoffice.gov.bz/feed/",
+   "activo": true,
+   "nota": "Oficina de Prensa del Gobierno"
+  },
+  {
+   "nombre": "La Nacion CR",
+   "iso3": "CRI",
+   "tipo": "prensa",
+   "url_rss": "https://www.nacion.com/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Diario de referencia, centroderecha"
+  },
+  {
+   "nombre": "Semanario Universidad",
+   "iso3": "CRI",
+   "tipo": "prensa",
+   "url_rss": "https://www.semanariouniversidad.com/feed",
+   "activo": true,
+   "nota": "Universidad de Costa Rica, independiente"
+  },
+  {
+   "nombre": "Delfino",
+   "iso3": "CRI",
+   "tipo": "prensa",
+   "url_rss": "https://delfino.cr/feed",
+   "activo": true,
+   "nota": "Digital, política"
+  },
+  {
+   "nombre": "El Mundo CR",
+   "iso3": "CRI",
+   "tipo": "prensa",
+   "url_rss": "https://elmundo.cr/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Presidencia CR",
+   "iso3": "CRI",
+   "tipo": "oficial",
+   "url_rss": "https://www.presidencia.go.cr/rss.xml",
+   "activo": true,
+   "nota": "Presidencia de la República"
+  },
+  {
+   "nombre": "elsalvador.com",
+   "iso3": "SLV",
+   "tipo": "prensa",
+   "url_rss": "https://www.elsalvador.com/rss.xml",
+   "activo": true,
+   "nota": "El Diario de Hoy, centroderecha"
+  },
+  {
+   "nombre": "Diario El Salvador",
+   "iso3": "SLV",
+   "tipo": "prensa",
+   "url_rss": "https://diarioelsalvador.com/rss.xml",
+   "activo": true,
+   "nota": "Oficialista, cercano al gobierno Bukele"
+  },
+  {
+   "nombre": "Diario Co Latino",
+   "iso3": "SLV",
+   "tipo": "prensa",
+   "url_rss": "https://www.diariocolatino.com/feed/",
+   "activo": true,
+   "nota": "Izquierda"
+  },
+  {
+   "nombre": "Revista Factum",
+   "iso3": "SLV",
+   "tipo": "prensa",
+   "url_rss": "https://www.revistafactum.com/feed/",
+   "activo": true,
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "Gato Encerrado",
+   "iso3": "SLV",
+   "tipo": "prensa",
+   "url_rss": "https://gatoencerrado.news/feed/",
+   "activo": true,
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "Presidencia SV",
+   "iso3": "SLV",
+   "tipo": "oficial",
+   "url_rss": "https://www.presidencia.gob.sv/feed/",
+   "activo": true,
+   "nota": "Presidencia de la República"
+  },
+  {
+   "nombre": "Protección Civil SV",
+   "iso3": "SLV",
+   "tipo": "oficial",
+   "url_rss": "https://www.proteccioncivil.gob.sv/feed/",
+   "activo": true,
+   "nota": "Dirección General de Protección Civil"
+  },
+  {
+   "nombre": "Prensa Libre",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "url_rss": "https://www.prensalibre.com/feed/",
+   "activo": true,
+   "nota": "Diario de referencia"
+  },
+  {
+   "nombre": "La Hora",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "url_rss": "https://lahora.gt/feed/",
+   "activo": true,
+   "nota": "Diario vespertino, independiente"
+  },
+  {
+   "nombre": "República",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "url_rss": "https://www.republica.gt/feed",
+   "activo": true,
+   "nota": "Digital, derecha"
+  },
+  {
+   "nombre": "Plaza Pública",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "url_rss": "https://plazapublica.com.gt/feed/",
+   "activo": true,
+   "nota": "Universidad Rafael Landívar, investigación"
+  },
+  {
+   "nombre": "Agencia Ocote",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "url_rss": "https://www.agenciaocote.com/feed/",
+   "activo": true,
+   "nota": "Periodismo independiente"
+  },
+  {
+   "nombre": "Diario de Centro América",
+   "iso3": "GTM",
+   "tipo": "oficial",
+   "url_rss": "https://dca.gob.gt/feed/",
+   "activo": true,
+   "nota": "Diario oficial de la República"
+  },
+  {
+   "nombre": "CONRED",
+   "iso3": "GTM",
+   "tipo": "oficial",
+   "url_rss": "https://conred.gob.gt/feed/",
+   "activo": true,
+   "nota": "Coordinadora Nacional para la Reducción de Desastres (el canal trae un solo ítem)"
+  },
+  {
+   "nombre": "La Prensa",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "url_rss": "https://laprensa.hn/rss/portada.xml",
+   "activo": true,
+   "nota": "Grupo Opsa, San Pedro Sula"
+  },
+  {
+   "nombre": "El Heraldo",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "url_rss": "https://elheraldo.hn/rss/portada.xml",
+   "activo": true,
+   "nota": "Grupo Opsa, Tegucigalpa"
+  },
+  {
+   "nombre": "Proceso Digital",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "url_rss": "https://proceso.hn/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Criterio",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "url_rss": "https://criterio.hn/feed/",
+   "activo": true,
+   "nota": "Independiente, crítico"
+  },
+  {
+   "nombre": "Contracorriente",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "url_rss": "https://contracorriente.red/feed/",
+   "activo": true,
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "Secretaría de Seguridad HN",
+   "iso3": "HND",
+   "tipo": "oficial",
+   "url_rss": "https://www.seguridad.gob.hn/feed/",
+   "activo": true,
+   "nota": "Secretaría de Seguridad"
+  },
+  {
+   "nombre": "Policía HN",
+   "iso3": "HND",
+   "tipo": "oficial",
+   "url_rss": "https://www.policianacional.gob.hn/feed",
+   "activo": true,
+   "nota": "Policía Nacional"
+  },
+  {
+   "nombre": "Confidencial",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "url_rss": "https://confidencial.digital/feed/",
+   "activo": true,
+   "nota": "Independiente, en el exilio (Costa Rica)"
+  },
+  {
+   "nombre": "Divergentes",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "url_rss": "https://www.divergentes.com/feed/",
+   "activo": true,
+   "nota": "Independiente, en el exilio"
+  },
+  {
+   "nombre": "Despacho 505",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "url_rss": "https://despacho505.com/feed/",
+   "activo": true,
+   "nota": "Independiente, en el exilio"
+  },
+  {
+   "nombre": "Nicaragua Investiga",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "url_rss": "https://nicaraguainvestiga.com/feed/",
+   "activo": true,
+   "nota": "Independiente, en el exilio"
+  },
+  {
+   "nombre": "TN8",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "url_rss": "https://www.tn8.tv/feed/",
+   "activo": true,
+   "nota": "Oficialista (grupo afín a la familia presidencial)"
+  },
+  {
+   "nombre": "Viva Nicaragua",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "url_rss": "https://www.vivanicaragua.com.ni/rss.xml",
+   "activo": true,
+   "nota": "Canal 13, oficialista"
+  },
+  {
+   "nombre": "Canal 6",
+   "iso3": "NIC",
+   "tipo": "oficial",
+   "url_rss": "https://canal6.com.ni/feed/",
+   "activo": true,
+   "nota": "Canal 6, televisión estatal. Sustituto: El 19 Digital (portal de la Presidencia) responde 403 y ningún sitio .gob.ni entregó canal"
+  },
+  {
+   "nombre": "La Prensa PA",
+   "iso3": "PAN",
+   "tipo": "prensa",
+   "url_rss": "https://www.prensa.com/arc/outboundfeeds/rss/?outputType=xml",
+   "activo": true,
+   "nota": "Diario de referencia, crítico"
+  },
+  {
+   "nombre": "TVN Noticias",
+   "iso3": "PAN",
+   "tipo": "prensa",
+   "url_rss": "https://www.tvn-2.com/rss/",
+   "activo": true,
+   "nota": "Televisión, generalista"
+  },
+  {
+   "nombre": "Telemetro",
+   "iso3": "PAN",
+   "tipo": "prensa",
+   "url_rss": "https://www.telemetro.com/rss/pages/home.xml",
+   "activo": true,
+   "nota": "Televisión (Medcom), generalista"
+  },
+  {
+   "nombre": "Crítica",
+   "iso3": "PAN",
+   "tipo": "prensa",
+   "url_rss": "https://www.critica.com.pa/rss.xml",
+   "activo": true,
+   "nota": "Popular, grupo Epasa"
+  },
+  {
+   "nombre": "Ministerio de Seguridad PA",
+   "iso3": "PAN",
+   "tipo": "oficial",
+   "url_rss": "https://www.minseg.gob.pa/feed/",
+   "activo": true,
+   "nota": "Ministerio de Seguridad Pública"
+  },
+  {
+   "nombre": "SINAPROC",
+   "iso3": "PAN",
+   "tipo": "oficial",
+   "url_rss": "https://www.sinaproc.gob.pa/feed/",
+   "activo": true,
+   "nota": "Sistema Nacional de Protección Civil"
+  },
+  {
+   "nombre": "Granma",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "http://www.granma.cu/feed/",
+   "activo": true,
+   "nota": "Órgano oficial del Partido Comunista de Cuba"
+  },
+  {
+   "nombre": "14ymedio",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "https://www.14ymedio.com/rss/",
+   "activo": true,
+   "nota": "Independiente, crítico"
+  },
+  {
+   "nombre": "Diario de Cuba",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "https://diariodecuba.com/rss.xml",
+   "activo": true,
+   "nota": "Independiente, editado desde el exterior"
+  },
+  {
+   "nombre": "CiberCuba",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "https://www.cibercuba.com/rss.xml",
+   "activo": true,
+   "nota": "Digital del exilio"
+  },
+  {
+   "nombre": "OnCuba",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "https://oncubanews.com/feed/",
+   "activo": true,
+   "nota": "Independiente, línea moderada"
+  },
+  {
+   "nombre": "Periodismo de Barrio",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "https://periodismodebarrio.org/feed/",
+   "activo": true,
+   "nota": "Independiente, comunidades y ambiente"
+  },
+  {
+   "nombre": "Presidencia CU",
+   "iso3": "CUB",
+   "tipo": "oficial",
+   "url_rss": "https://www.presidencia.gob.cu/es/feed/",
+   "activo": true,
+   "nota": "Presidencia de la República"
+  },
+  {
+   "nombre": "ACN",
+   "iso3": "CUB",
+   "tipo": "oficial",
+   "url_rss": "https://www.acn.cu/?format=feed&type=rss",
+   "activo": true,
+   "nota": "Agencia Cubana de Noticias (estatal)"
+  },
+  {
+   "nombre": "Cubadebate",
+   "iso3": "CUB",
+   "tipo": "oficial",
+   "url_rss": "http://www.cubadebate.cu/feed/",
+   "activo": true,
+   "nota": "Portal estatal de la Unión de Periodistas / ICRT; portavoz oficioso"
+  },
+  {
+   "nombre": "Diario Libre",
+   "iso3": "DOM",
+   "tipo": "prensa",
+   "url_rss": "https://www.diariolibre.com/rss/portada.xml",
+   "activo": true,
+   "nota": "Diario de referencia"
+  },
+  {
+   "nombre": "Hoy RD",
+   "iso3": "DOM",
+   "tipo": "prensa",
+   "url_rss": "https://hoy.com.do/rss/home.xml",
+   "activo": true,
+   "nota": "Diario generalista"
+  },
+  {
+   "nombre": "Dominican Today",
+   "iso3": "DOM",
+   "tipo": "prensa",
+   "url_rss": "https://dominicantoday.com/feed/",
+   "activo": true,
+   "nota": "Digital en inglés"
+  },
+  {
+   "nombre": "Presidencia RD",
+   "iso3": "DOM",
+   "tipo": "oficial",
+   "url_rss": "https://presidencia.gob.do/rss.xml",
+   "activo": true,
+   "nota": "Presidencia de la República"
+  },
+  {
+   "nombre": "Interior y Policía RD",
+   "iso3": "DOM",
+   "tipo": "oficial",
+   "url_rss": "https://mip.gob.do/feed/",
+   "activo": true,
+   "nota": "Ministerio de Interior y Policía"
+  },
+  {
+   "nombre": "Cancillería RD",
+   "iso3": "DOM",
+   "tipo": "oficial",
+   "url_rss": "https://mirex.gob.do/feed/",
+   "activo": true,
+   "nota": "Ministerio de Relaciones Exteriores"
+  },
+  {
+   "nombre": "Le Nouvelliste",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "url_rss": "https://lenouvelliste.com/feed",
+   "activo": true,
+   "nota": "Diario de referencia"
+  },
+  {
+   "nombre": "Le National",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "url_rss": "https://www.lenational.org/rss.xml",
+   "activo": true,
+   "nota": "Diario, generalista"
+  },
+  {
+   "nombre": "HaitiLibre",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "url_rss": "https://www.haitilibre.com/rss-flash.xml",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Juno7",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "url_rss": "https://www.juno7.ht/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Rezo Nodwes",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "url_rss": "https://rezonodwes.com/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Radio Télévision Caraïbes",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "url_rss": "https://www.radiotelevisioncaraibes.com/feed/",
+   "activo": true,
+   "nota": "Radio y TV"
+  },
+  {
+   "nombre": "Protection Civile HT",
+   "iso3": "HTI",
+   "tipo": "oficial",
+   "url_rss": "https://www.protectioncivile.gouv.ht/blog-feed.xml",
+   "activo": true,
+   "nota": "Direction générale de la Protection civile (canal de blog en Wix)"
+  },
+  {
+   "nombre": "The Gleaner",
+   "iso3": "JAM",
+   "tipo": "prensa",
+   "url_rss": "https://jamaica-gleaner.com/feed/rss.xml",
+   "activo": true,
+   "nota": "Diario de referencia"
+  },
+  {
+   "nombre": "Jamaica Observer",
+   "iso3": "JAM",
+   "tipo": "prensa",
+   "url_rss": "https://www.jamaicaobserver.com/feed/",
+   "activo": true,
+   "nota": "Diario, competencia del Gleaner"
+  },
+  {
+   "nombre": "The Star JM",
+   "iso3": "JAM",
+   "tipo": "prensa",
+   "url_rss": "https://jamaica-star.com/rss.xml",
+   "activo": true,
+   "nota": "Popular, mismo grupo que The Gleaner"
+  },
+  {
+   "nombre": "JIS",
+   "iso3": "JAM",
+   "tipo": "oficial",
+   "url_rss": "https://jis.gov.jm/feed/",
+   "activo": true,
+   "nota": "Jamaica Information Service"
+  },
+  {
+   "nombre": "OPM Jamaica",
+   "iso3": "JAM",
+   "tipo": "oficial",
+   "url_rss": "https://opm.gov.jm/feed/",
+   "activo": true,
+   "nota": "Office of the Prime Minister"
+  },
+  {
+   "nombre": "JCF",
+   "iso3": "JAM",
+   "tipo": "oficial",
+   "url_rss": "https://jcf.gov.jm/feed/",
+   "activo": true,
+   "nota": "Jamaica Constabulary Force"
+  },
+  {
+   "nombre": "Trinidad Express",
+   "iso3": "TTO",
+   "tipo": "prensa",
+   "url_rss": "https://trinidadexpress.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc",
+   "activo": true,
+   "nota": "Diario de referencia (canal de búsqueda BLOX, sección news)"
+  },
+  {
+   "nombre": "CNC3",
+   "iso3": "TTO",
+   "tipo": "prensa",
+   "url_rss": "https://www.cnc3.co.tt/feed/",
+   "activo": true,
+   "nota": "Televisión (grupo Guardian Media)"
+  },
+  {
+   "nombre": "Government News TT",
+   "iso3": "TTO",
+   "tipo": "oficial",
+   "url_rss": "https://www.ttparliament.org/feed/",
+   "activo": true,
+   "nota": "Parlamento de Trinidad y Tobago (ttparliament.org)"
+  },
+  {
+   "nombre": "Tribune 242",
+   "iso3": "BHS",
+   "tipo": "prensa",
+   "url_rss": "https://www.tribune242.com/rss/headlines/",
+   "activo": true,
+   "nota": "Diario, generalista"
+  },
+  {
+   "nombre": "Nassau Guardian",
+   "iso3": "BHS",
+   "tipo": "prensa",
+   "url_rss": "https://thenassauguardian.com/search/?f=rss&t=article&l=50&s=start_time&sd=desc",
+   "activo": true,
+   "nota": "Diario de referencia (canal de búsqueda BLOX)"
+  },
+  {
+   "nombre": "Eye Witness News",
+   "iso3": "BHS",
+   "tipo": "prensa",
+   "url_rss": "https://ewnews.com/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "ZNS Bahamas",
+   "iso3": "BHS",
+   "tipo": "prensa",
+   "url_rss": "https://znsbahamas.com/feed/",
+   "activo": true,
+   "nota": "Radiodifusora estatal"
+  },
+  {
+   "nombre": "OPM Bahamas",
+   "iso3": "BHS",
+   "tipo": "oficial",
+   "url_rss": "https://opm.gov.bs/feed/",
+   "activo": true,
+   "nota": "Office of the Prime Minister"
+  },
+  {
+   "nombre": "Barbados Today",
+   "iso3": "BRB",
+   "tipo": "prensa",
+   "url_rss": "https://barbadostoday.bb/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "CBC Barbados",
+   "iso3": "BRB",
+   "tipo": "prensa",
+   "url_rss": "https://www.cbc.bb/feed/",
+   "activo": true,
+   "nota": "Caribbean Broadcasting Corporation, estatal"
+  },
+  {
+   "nombre": "Starcom Network",
+   "iso3": "BRB",
+   "tipo": "prensa",
+   "url_rss": "https://starcomnetwork.net/feed/",
+   "activo": true,
+   "nota": "Radio, generalista"
+  },
+  {
+   "nombre": "Antigua Observer",
+   "iso3": "ATG",
+   "tipo": "prensa",
+   "url_rss": "https://antiguaobserver.com/feed/",
+   "activo": true,
+   "nota": "Diario privado, crítico"
+  },
+  {
+   "nombre": "Antigua News",
+   "iso3": "ATG",
+   "tipo": "prensa",
+   "url_rss": "https://antigua.news/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Real News Antigua",
+   "iso3": "ATG",
+   "tipo": "prensa",
+   "url_rss": "https://realnewsantigua.com/rss.xml",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "ABS TV Radio",
+   "iso3": "ATG",
+   "tipo": "oficial",
+   "url_rss": "https://abstvradio.com/feed/",
+   "activo": true,
+   "nota": "Antigua and Barbuda Broadcasting Service, estatal. Sustituto: ab.gov.ag no publica canal"
+  },
+  {
+   "nombre": "Dominica News Online",
+   "iso3": "DMA",
+   "tipo": "prensa",
+   "url_rss": "https://dominicanewsonline.com/news/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Emonews Dominica",
+   "iso3": "DMA",
+   "tipo": "prensa",
+   "url_rss": "https://emonewsdm.com/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Dominica Broadcasting",
+   "iso3": "DMA",
+   "tipo": "prensa",
+   "url_rss": "https://www.dbcradio.net/feed/",
+   "activo": true,
+   "nota": "DBS Radio, estatutaria"
+  },
+  {
+   "nombre": "NOW Grenada",
+   "iso3": "GRD",
+   "tipo": "prensa",
+   "url_rss": "https://www.nowgrenada.com/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Parliament GD",
+   "iso3": "GRD",
+   "tipo": "oficial",
+   "url_rss": "https://grenadaparliament.gd/feed/",
+   "activo": true,
+   "nota": "Parlamento de Granada"
+  },
+  {
+   "nombre": "The St Kitts Nevis Observer",
+   "iso3": "KNA",
+   "tipo": "prensa",
+   "url_rss": "https://www.thestkittsnevisobserver.com/feed/",
+   "activo": true,
+   "nota": "Semanario, generalista"
+  },
+  {
+   "nombre": "St Kitts Nevis Times",
+   "iso3": "KNA",
+   "tipo": "prensa",
+   "url_rss": "https://sknnews.com/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "ZIZ Online",
+   "iso3": "KNA",
+   "tipo": "prensa",
+   "url_rss": "https://zizonline.com/feed/",
+   "activo": true,
+   "nota": "Radiodifusora estatal"
+  },
+  {
+   "nombre": "SKNIS",
+   "iso3": "KNA",
+   "tipo": "oficial",
+   "url_rss": "https://sknis.gov.kn/feed/",
+   "activo": true,
+   "nota": "St Kitts and Nevis Information Service"
+  },
+  {
+   "nombre": "St Lucia Times",
+   "iso3": "LCA",
+   "tipo": "prensa",
+   "url_rss": "https://stluciatimes.com/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "The Voice St Lucia",
+   "iso3": "LCA",
+   "tipo": "prensa",
+   "url_rss": "https://thevoiceslu.com/feed/",
+   "activo": true,
+   "nota": "Diario, generalista"
+  },
+  {
+   "nombre": "St Lucia Star",
+   "iso3": "LCA",
+   "tipo": "prensa",
+   "url_rss": "https://stluciastar.com/feed/",
+   "activo": true,
+   "nota": "Semanario; cadencia baja (último ítem a 26 días)"
+  },
+  {
+   "nombre": "Govt Saint Lucia news",
+   "iso3": "LCA",
+   "tipo": "oficial",
+   "url_rss": "https://www.govt.lc/news/rss",
+   "activo": true,
+   "nota": "Portal del Gobierno de Santa Lucía"
+  },
+  {
+   "nombre": "Searchlight",
+   "iso3": "VCT",
+   "tipo": "prensa",
+   "url_rss": "https://searchlight.vc/feed/",
+   "activo": true,
+   "nota": "Diario, generalista"
+  },
+  {
+   "nombre": "iWitness News",
+   "iso3": "VCT",
+   "tipo": "prensa",
+   "url_rss": "https://www.iwnsvg.com/feed/",
+   "activo": true,
+   "nota": "Digital independiente"
+  },
+  {
+   "nombre": "St Vincent Times",
+   "iso3": "VCT",
+   "tipo": "prensa",
+   "url_rss": "https://www.stvincenttimes.com/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "NBC SVG",
+   "iso3": "VCT",
+   "tipo": "prensa",
+   "url_rss": "https://nbcsvg.com/feed/",
+   "activo": true,
+   "nota": "Radio nacional, estatal"
+  },
+  {
+   "nombre": "One News SVG",
+   "iso3": "VCT",
+   "tipo": "prensa",
+   "url_rss": "https://onenewsstvincent.com/feed/",
+   "activo": true,
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "NEMO SVG",
+   "iso3": "VCT",
+   "tipo": "oficial",
+   "url_rss": "https://nemo.gov.vc/nemo/index.php?format=feed&type=rss",
+   "activo": true,
+   "nota": "National Emergency Management Organisation (Joomla; 4 ítems)"
+  }
+ ]
 }

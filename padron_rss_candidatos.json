@@ -1,0 +1,1848 @@
+{
+ "fecha": "2026-09-21",
+ "metodo": "Cada canal se abrió el 21/9/2026 con un script propio (Python urllib; agente 'FEMONOE-RSS-check', y reintento con agente de navegador para los 403). Se consultó antes robots.txt de cada dominio (urllib.robotparser; si prohíbe la ruta, no entra). Se parseó el XML (RSS 2.0, Atom o RDF) y se tomó la fecha más reciente entre pubDate/updated/published/dc:date de los ítems. Entra sólo lo que respondió como canal válido con ítems y último ítem de los últimos 30 días (21/8 a 21/9/2026). Cuando la URL dada no servía, se buscó el <link rel=alternate> de la portada y las rutas /feed, /feed/, /rss, /rss.xml, /index.rss, /arc/outboundfeeds/rss/, /feed.xml, /atom.xml. Semilla: observatorio-fusk/colectores/medios.json (sólo 'prensa' con país del padrón; 145 canales probados, de los cuales varios estaban vencidos). oficiales.json no tenía canales RSS (son portales CKAN/Socrata), así que las fuentes oficiales se buscaron desde cero. Tope aplicado: 6 medios y 3 oficiales por país; con más candidatos válidos se eligió por diversidad de línea editorial. Los medios estatales van como 'prensa' con nota; sólo donde ningún organismo publica canal se usó una emisora estatal como sustituto 'oficial', y la nota lo dice. 'ultimo_item' es la fecha del ítem más reciente al momento de la prueba.",
+ "fuentes": [
+  {
+   "nombre": "Infobae",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://www.infobae.com/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital de mayor alcance; línea generalista"
+  },
+  {
+   "nombre": "La Nación",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario tradicional, centroderecha liberal"
+  },
+  {
+   "nombre": "Clarín",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://clarin.com/rss",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Grupo Clarín, centro"
+  },
+  {
+   "nombre": "Página/12",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://pagina12.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Centroizquierda, afín al peronismo kirchnerista"
+  },
+  {
+   "nombre": "Perfil",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://www.perfil.com/feed",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Editorial Perfil, independiente de los grandes grupos"
+  },
+  {
+   "nombre": "elDiarioAR",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://www.eldiarioar.com/rss/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Nativo digital, progresista"
+  },
+  {
+   "nombre": "Casa Rosada discursos",
+   "iso3": "ARG",
+   "tipo": "oficial",
+   "url_rss": "https://www.casarosada.gob.ar/informacion/discursos?format=feed&type=rss",
+   "idioma": "es",
+   "ultimo_item": "2026-09-09",
+   "nota": "Presidencia de la Nación, discursos (Joomla)"
+  },
+  {
+   "nombre": "Argentina.gob.ar noticias",
+   "iso3": "ARG",
+   "tipo": "oficial",
+   "url_rss": "https://www.argentina.gob.ar/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-04",
+   "nota": "Portal del Estado nacional; la ruta /noticias/rss redirige a /rss.xml"
+  },
+  {
+   "nombre": "Ministerio de Seguridad AR",
+   "iso3": "ARG",
+   "tipo": "oficial",
+   "url_rss": "https://www.argentina.gob.ar/seguridad/noticias/rss",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Noticias del Ministerio de Seguridad Nacional"
+  },
+  {
+   "nombre": "Folha de S.Paulo",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
+   "idioma": "pt",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario de referencia, centro"
+  },
+  {
+   "nombre": "G1 Globo",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://g1.globo.com/rss/g1/",
+   "idioma": "pt",
+   "ultimo_item": "2026-09-21",
+   "nota": "Grupo Globo, generalista"
+  },
+  {
+   "nombre": "Estadão",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/politica/",
+   "idioma": "pt",
+   "ultimo_item": "2026-09-21",
+   "nota": "O Estado de S. Paulo, centroderecha; canal de política"
+  },
+  {
+   "nombre": "Agência Brasil últimas",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+   "idioma": "pt",
+   "ultimo_item": "2026-09-21",
+   "nota": "Agencia pública (EBC); la semilla rss.xml está vencida desde 2020, se usa la nueva ruta"
+  },
+  {
+   "nombre": "Agência Pública",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://apublica.org/feed/",
+   "idioma": "pt",
+   "ultimo_item": "2026-09-21",
+   "nota": "Periodismo de investigación independiente"
+  },
+  {
+   "nombre": "Intercept Brasil",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://www.intercept.com.br/feed/",
+   "idioma": "pt",
+   "ultimo_item": "2026-09-21",
+   "nota": "Investigación, izquierda independiente"
+  },
+  {
+   "nombre": "Planalto notícias",
+   "iso3": "BRA",
+   "tipo": "oficial",
+   "url_rss": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/RSS",
+   "idioma": "pt",
+   "ultimo_item": "2026-09-16",
+   "nota": "Presidencia de la República (gov.br/planalto)"
+  },
+  {
+   "nombre": "Ministério da Defesa",
+   "iso3": "BRA",
+   "tipo": "oficial",
+   "url_rss": "https://www.gov.br/defesa/pt-br/centrais-de-conteudo/noticias/RSS",
+   "idioma": "pt",
+   "ultimo_item": "2026-08-31",
+   "nota": "Ministerio de Defensa (gov.br)"
+  },
+  {
+   "nombre": "Agência Senado",
+   "iso3": "BRA",
+   "tipo": "oficial",
+   "url_rss": "https://www12.senado.leg.br/noticias/feed/todasnoticias/RSS",
+   "idioma": "pt",
+   "ultimo_item": "2026-09-21",
+   "nota": "Senado Federal, agencia de noticias legislativa"
+  },
+  {
+   "nombre": "La Tercera",
+   "iso3": "CHL",
+   "tipo": "prensa",
+   "url_rss": "https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Grupo Copesa, centroderecha"
+  },
+  {
+   "nombre": "BioBioChile",
+   "iso3": "CHL",
+   "tipo": "prensa",
+   "url_rss": "https://feeds.feedburner.com/radiobiobio/NNeJ",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Radio Bío-Bío, independiente regional"
+  },
+  {
+   "nombre": "CIPER",
+   "iso3": "CHL",
+   "tipo": "prensa",
+   "url_rss": "https://www.ciperchile.cl/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Periodismo de investigación"
+  },
+  {
+   "nombre": "Interferencia",
+   "iso3": "CHL",
+   "tipo": "prensa",
+   "url_rss": "https://interferencia.cl/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Investigación, izquierda independiente"
+  },
+  {
+   "nombre": "El Ciudadano",
+   "iso3": "CHL",
+   "tipo": "prensa",
+   "url_rss": "https://www.elciudadano.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Alternativo, izquierda"
+  },
+  {
+   "nombre": "Ministerio de Defensa CL",
+   "iso3": "CHL",
+   "tipo": "oficial",
+   "url_rss": "https://www.defensa.cl/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Ministerio de Defensa Nacional"
+  },
+  {
+   "nombre": "Fiscalía CL",
+   "iso3": "CHL",
+   "tipo": "oficial",
+   "url_rss": "https://www.fiscaliadechile.cl/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-11",
+   "nota": "Fiscalía Nacional (Ministerio Público, órgano autónomo)"
+  },
+  {
+   "nombre": "Subdere",
+   "iso3": "CHL",
+   "tipo": "oficial",
+   "url_rss": "https://www.subdere.gov.cl/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Subsecretaría de Desarrollo Regional (Interior)"
+  },
+  {
+   "nombre": "ABC Color",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "url_rss": "https://www.abc.com.py/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario de mayor circulación, crítico del oficialismo"
+  },
+  {
+   "nombre": "La Nación PY",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "url_rss": "https://www.lanacion.com.py/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Grupo Nación, cercano al oficialismo colorado"
+  },
+  {
+   "nombre": "El Nacional PY",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "url_rss": "https://elnacional.com.py/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital independiente"
+  },
+  {
+   "nombre": "NPY",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "url_rss": "https://www.npy.com.py/index.rss",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Noticias Paraguay, grupo Nación Media"
+  },
+  {
+   "nombre": "Unicanal",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "url_rss": "https://www.unicanal.com.py/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-20",
+   "nota": "Televisión, generalista"
+  },
+  {
+   "nombre": "Megacadena",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "url_rss": "https://www.megacadena.com.py/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Radio y TV, generalista"
+  },
+  {
+   "nombre": "Ministerio del Interior PY",
+   "iso3": "PRY",
+   "tipo": "oficial",
+   "url_rss": "https://www.mdi.gov.py/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-19",
+   "nota": "Ministerio del Interior"
+  },
+  {
+   "nombre": "MITIC",
+   "iso3": "PRY",
+   "tipo": "oficial",
+   "url_rss": "https://www.mitic.gov.py/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-18",
+   "nota": "Ministerio de Tecnologías de la Información y Comunicación (comunicación del Gobierno)"
+  },
+  {
+   "nombre": "SEN Paraguay",
+   "iso3": "PRY",
+   "tipo": "oficial",
+   "url_rss": "https://www.sen.gov.py/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-10",
+   "nota": "Secretaría de Emergencia Nacional (protección civil)"
+  },
+  {
+   "nombre": "La Diaria",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "url_rss": "https://ladiaria.com.uy/feeds/articulos/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Cooperativa, centroizquierda"
+  },
+  {
+   "nombre": "El Observador",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "url_rss": "https://www.elobservador.com.uy/rss/pages/home.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Centroderecha, economía"
+  },
+  {
+   "nombre": "Búsqueda",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "url_rss": "https://www.busqueda.com.uy/rss/pages/home.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Semanario, liberal"
+  },
+  {
+   "nombre": "Brecha",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "url_rss": "https://brecha.com.uy/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-18",
+   "nota": "Semanario, izquierda independiente"
+  },
+  {
+   "nombre": "Subrayado",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "url_rss": "https://www.subrayado.com.uy/rss/pages/home.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Canal 10, informativo televisivo"
+  },
+  {
+   "nombre": "IMPO",
+   "iso3": "URY",
+   "tipo": "oficial",
+   "url_rss": "https://www.impo.com.uy/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-16",
+   "nota": "Dirección Nacional de Impresiones y Publicaciones Oficiales (Diario Oficial)"
+  },
+  {
+   "nombre": "Parlamento UY",
+   "iso3": "URY",
+   "tipo": "oficial",
+   "url_rss": "https://parlamento.gub.uy/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Parlamento del Uruguay"
+  },
+  {
+   "nombre": "El Deber",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "url_rss": "https://eldeber.com.bo/feed",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Santa Cruz, centroderecha; la semilla rss/portada.xml está vencida desde 2024, se usa /feed"
+  },
+  {
+   "nombre": "La Razón",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "url_rss": "https://www.la-razon.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "La Paz, generalista"
+  },
+  {
+   "nombre": "Opinión",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "url_rss": "https://www.opinion.com.bo/rss/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Cochabamba, generalista"
+  },
+  {
+   "nombre": "Brújula Digital",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "url_rss": "https://www.brujuladigital.net/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital independiente, crítico"
+  },
+  {
+   "nombre": "El Diario",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "url_rss": "https://www.eldiario.net/portal/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Decano de la prensa, La Paz"
+  },
+  {
+   "nombre": "ABI",
+   "iso3": "BOL",
+   "tipo": "oficial",
+   "url_rss": "https://abi.bo/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Agencia Boliviana de Información (estatal)"
+  },
+  {
+   "nombre": "Presidencia BO",
+   "iso3": "BOL",
+   "tipo": "oficial",
+   "url_rss": "https://www.presidencia.gob.bo/index.php/feed",
+   "idioma": "es",
+   "ultimo_item": "2026-09-15",
+   "nota": "Presidencia del Estado Plurinacional"
+  },
+  {
+   "nombre": "El Tiempo",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "url_rss": "https://www.eltiempo.com/rss/colombia.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Casa Editorial El Tiempo, centro; canal Colombia"
+  },
+  {
+   "nombre": "El Espectador",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "url_rss": "https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Centroizquierda liberal"
+  },
+  {
+   "nombre": "Semana",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "url_rss": "https://www.semana.com/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Derecha, crítica del gobierno Petro"
+  },
+  {
+   "nombre": "La Silla Vacía",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "url_rss": "https://www.lasillavacia.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Nativo digital, política"
+  },
+  {
+   "nombre": "Vorágine",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "url_rss": "https://voragine.co/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-20",
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "Policía Nacional CO",
+   "iso3": "COL",
+   "tipo": "oficial",
+   "url_rss": "https://www.policia.gov.co/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Policía Nacional de Colombia"
+  },
+  {
+   "nombre": "Ejército CO",
+   "iso3": "COL",
+   "tipo": "oficial",
+   "url_rss": "https://www.ejercito.mil.co/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Ejército Nacional"
+  },
+  {
+   "nombre": "Cancillería CO",
+   "iso3": "COL",
+   "tipo": "oficial",
+   "url_rss": "https://www.cancilleria.gov.co/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-12",
+   "nota": "Ministerio de Relaciones Exteriores"
+  },
+  {
+   "nombre": "El Universo",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "url_rss": "https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Guayaquil, diario de referencia"
+  },
+  {
+   "nombre": "El Comercio EC",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "url_rss": "https://www.elcomercio.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Quito, generalista"
+  },
+  {
+   "nombre": "Expreso",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "url_rss": "https://www.expreso.ec/rss",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Guayaquil, centroderecha"
+  },
+  {
+   "nombre": "Plan V",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "url_rss": "https://planv.com.ec/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "Presidencia EC",
+   "iso3": "ECU",
+   "tipo": "oficial",
+   "url_rss": "https://www.presidencia.gob.ec/rss/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-17",
+   "nota": "Presidencia de la República"
+  },
+  {
+   "nombre": "Ministerio del Interior EC",
+   "iso3": "ECU",
+   "tipo": "oficial",
+   "url_rss": "https://www.ministeriodelinterior.gob.ec/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Ministerio del Interior (seguridad)"
+  },
+  {
+   "nombre": "Gestión de Riesgos EC",
+   "iso3": "ECU",
+   "tipo": "oficial",
+   "url_rss": "https://www.gestionderiesgos.gob.ec/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-18",
+   "nota": "Secretaría de Gestión de Riesgos (protección civil); respondió al segundo intento"
+  },
+  {
+   "nombre": "El Comercio",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://elcomercio.pe/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Grupo El Comercio, centroderecha"
+  },
+  {
+   "nombre": "La República",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://larepublica.pe/rss/politica",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Centroizquierda; canal de política"
+  },
+  {
+   "nombre": "RPP",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://rpp.pe/feed",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Radio, generalista"
+  },
+  {
+   "nombre": "Gestión",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://gestion.pe/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Economía y negocios (grupo El Comercio)"
+  },
+  {
+   "nombre": "IDL-Reporteros",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://www.idl-reporteros.pe/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-18",
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "La Encerrona",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://laencerrona.pe/feed",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Boletín independiente de actualidad política"
+  },
+  {
+   "nombre": "Andina",
+   "iso3": "PER",
+   "tipo": "oficial",
+   "url_rss": "https://andina.pe/agencia/rss.aspx",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Agencia Peruana de Noticias (estatal, Editora Perú)"
+  },
+  {
+   "nombre": "El Nacional VE",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://www.elnacional.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Opositor; edición digital editada desde el exterior tras la confiscación de su sede"
+  },
+  {
+   "nombre": "TalCual",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://talcualdigital.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Independiente, crítico"
+  },
+  {
+   "nombre": "Runrunes",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://runrun.es/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "Armando.info",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://armando.info/feed",
+   "idioma": "es",
+   "ultimo_item": "2026-09-20",
+   "nota": "Investigación; equipo en el exilio"
+  },
+  {
+   "nombre": "Crónica Uno",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://cronica.uno/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Independiente, derechos humanos y servicios"
+  },
+  {
+   "nombre": "El Pitazo",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://elpitazo.net/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Independiente, cobertura regional"
+  },
+  {
+   "nombre": "Radio Mundial",
+   "iso3": "VEN",
+   "tipo": "oficial",
+   "url_rss": "https://www.radiomundial.com.ve/feed",
+   "idioma": "es",
+   "ultimo_item": "2026-09-19",
+   "nota": "Emisora del Estado venezolano (RNV). Sustituto: ningún portal .gob.ve respondió (VTV, MinCI, Cancillería, Mindefensa, Ministerio Público)"
+  },
+  {
+   "nombre": "Kaieteur News",
+   "iso3": "GUY",
+   "tipo": "prensa",
+   "url_rss": "https://www.kaieteurnewsonline.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Privado, crítico"
+  },
+  {
+   "nombre": "Demerara Waves",
+   "iso3": "GUY",
+   "tipo": "prensa",
+   "url_rss": "https://demerarawaves.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital independiente"
+  },
+  {
+   "nombre": "iNews Guyana",
+   "iso3": "GUY",
+   "tipo": "prensa",
+   "url_rss": "https://inewsguyana.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Guyana Chronicle",
+   "iso3": "GUY",
+   "tipo": "prensa",
+   "url_rss": "https://guyanachronicle.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario estatal"
+  },
+  {
+   "nombre": "DPI Guyana",
+   "iso3": "GUY",
+   "tipo": "oficial",
+   "url_rss": "https://dpi.gov.gy/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Department of Public Information"
+  },
+  {
+   "nombre": "Ministry of Home Affairs GY",
+   "iso3": "GUY",
+   "tipo": "oficial",
+   "url_rss": "https://moha.gov.gy/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-02",
+   "nota": "Ministerio del Interior (seguridad)"
+  },
+  {
+   "nombre": "Starnieuws",
+   "iso3": "SUR",
+   "tipo": "prensa",
+   "url_rss": "https://www.starnieuws.com/rss/starnieuws.rss",
+   "idioma": "nl",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital de referencia"
+  },
+  {
+   "nombre": "Suriname Herald",
+   "iso3": "SUR",
+   "tipo": "prensa",
+   "url_rss": "https://srherald.com/feed/",
+   "idioma": "nl",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Waterkant",
+   "iso3": "SUR",
+   "tipo": "prensa",
+   "url_rss": "https://www.waterkant.net/feed/",
+   "idioma": "nl",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "GFC Nieuws",
+   "iso3": "SUR",
+   "tipo": "prensa",
+   "url_rss": "https://www.gfcnieuws.com/feed/",
+   "idioma": "nl",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Dagblad Suriname",
+   "iso3": "SUR",
+   "tipo": "prensa",
+   "url_rss": "https://www.dbsuriname.com/feed/",
+   "idioma": "nl",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario impreso"
+  },
+  {
+   "nombre": "Gov.sr",
+   "iso3": "SUR",
+   "tipo": "oficial",
+   "url_rss": "https://gov.sr/feed/",
+   "idioma": "nl",
+   "ultimo_item": "2026-09-21",
+   "nota": "Portal del Gobierno de Surinam"
+  },
+  {
+   "nombre": "Politie Suriname",
+   "iso3": "SUR",
+   "tipo": "oficial",
+   "url_rss": "https://www.politie.sr/feed/",
+   "idioma": "nl",
+   "ultimo_item": "2026-09-21",
+   "nota": "Cuerpo de Policía de Surinam"
+  },
+  {
+   "nombre": "La Jornada",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://www.jornada.com.mx/rss/edicion.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Izquierda, cercana al oficialismo"
+  },
+  {
+   "nombre": "Reforma",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://www.reforma.com/rss/portada.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Grupo Reforma, centroderecha, crítico"
+  },
+  {
+   "nombre": "El Universal",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://www.eluniversal.com.mx/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Generalista, centro"
+  },
+  {
+   "nombre": "El Financiero",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://www.elfinanciero.com.mx/rss",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Economía, centro"
+  },
+  {
+   "nombre": "Zeta Tijuana",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://zetatijuana.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Semanario de Baja California, crimen organizado"
+  },
+  {
+   "nombre": "Pie de Página",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://piedepagina.mx/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-20",
+   "nota": "Periodismo independiente, derechos humanos"
+  },
+  {
+   "nombre": "DOF sumario",
+   "iso3": "MEX",
+   "tipo": "oficial",
+   "url_rss": "https://dof.gob.mx/sumario.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario Oficial de la Federación. El canal no trae pubDate: la fecha va en <valueDate> (21/09/2026); el lector debe tomarla de ahí"
+  },
+  {
+   "nombre": "Amandala",
+   "iso3": "BLZ",
+   "tipo": "prensa",
+   "url_rss": "https://amandala.com.bz/news/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-18",
+   "nota": "Semanario, independiente"
+  },
+  {
+   "nombre": "Breaking Belize News",
+   "iso3": "BLZ",
+   "tipo": "prensa",
+   "url_rss": "https://www.breakingbelizenews.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Channel 5 Belize",
+   "iso3": "BLZ",
+   "tipo": "prensa",
+   "url_rss": "https://edition.channel5belize.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-20",
+   "nota": "Televisión, generalista"
+  },
+  {
+   "nombre": "Belize Press Office",
+   "iso3": "BLZ",
+   "tipo": "oficial",
+   "url_rss": "https://www.pressoffice.gov.bz/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-18",
+   "nota": "Oficina de Prensa del Gobierno"
+  },
+  {
+   "nombre": "La Nacion CR",
+   "iso3": "CRI",
+   "tipo": "prensa",
+   "url_rss": "https://www.nacion.com/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario de referencia, centroderecha"
+  },
+  {
+   "nombre": "Semanario Universidad",
+   "iso3": "CRI",
+   "tipo": "prensa",
+   "url_rss": "https://www.semanariouniversidad.com/feed",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Universidad de Costa Rica, independiente"
+  },
+  {
+   "nombre": "Delfino",
+   "iso3": "CRI",
+   "tipo": "prensa",
+   "url_rss": "https://delfino.cr/feed",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, política"
+  },
+  {
+   "nombre": "El Mundo CR",
+   "iso3": "CRI",
+   "tipo": "prensa",
+   "url_rss": "https://elmundo.cr/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Presidencia CR",
+   "iso3": "CRI",
+   "tipo": "oficial",
+   "url_rss": "https://www.presidencia.go.cr/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-17",
+   "nota": "Presidencia de la República"
+  },
+  {
+   "nombre": "elsalvador.com",
+   "iso3": "SLV",
+   "tipo": "prensa",
+   "url_rss": "https://www.elsalvador.com/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "El Diario de Hoy, centroderecha"
+  },
+  {
+   "nombre": "Diario El Salvador",
+   "iso3": "SLV",
+   "tipo": "prensa",
+   "url_rss": "https://diarioelsalvador.com/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Oficialista, cercano al gobierno Bukele"
+  },
+  {
+   "nombre": "Diario Co Latino",
+   "iso3": "SLV",
+   "tipo": "prensa",
+   "url_rss": "https://www.diariocolatino.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Izquierda"
+  },
+  {
+   "nombre": "Revista Factum",
+   "iso3": "SLV",
+   "tipo": "prensa",
+   "url_rss": "https://www.revistafactum.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-20",
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "Gato Encerrado",
+   "iso3": "SLV",
+   "tipo": "prensa",
+   "url_rss": "https://gatoencerrado.news/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-18",
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "Presidencia SV",
+   "iso3": "SLV",
+   "tipo": "oficial",
+   "url_rss": "https://www.presidencia.gob.sv/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-07",
+   "nota": "Presidencia de la República"
+  },
+  {
+   "nombre": "Protección Civil SV",
+   "iso3": "SLV",
+   "tipo": "oficial",
+   "url_rss": "https://www.proteccioncivil.gob.sv/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Dirección General de Protección Civil"
+  },
+  {
+   "nombre": "Prensa Libre",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "url_rss": "https://www.prensalibre.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario de referencia"
+  },
+  {
+   "nombre": "La Hora",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "url_rss": "https://lahora.gt/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario vespertino, independiente"
+  },
+  {
+   "nombre": "República",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "url_rss": "https://www.republica.gt/feed",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, derecha"
+  },
+  {
+   "nombre": "Plaza Pública",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "url_rss": "https://plazapublica.com.gt/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Universidad Rafael Landívar, investigación"
+  },
+  {
+   "nombre": "Agencia Ocote",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "url_rss": "https://www.agenciaocote.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-19",
+   "nota": "Periodismo independiente"
+  },
+  {
+   "nombre": "Diario de Centro América",
+   "iso3": "GTM",
+   "tipo": "oficial",
+   "url_rss": "https://dca.gob.gt/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario oficial de la República"
+  },
+  {
+   "nombre": "CONRED",
+   "iso3": "GTM",
+   "tipo": "oficial",
+   "url_rss": "https://conred.gob.gt/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Coordinadora Nacional para la Reducción de Desastres (el canal trae un solo ítem)"
+  },
+  {
+   "nombre": "La Prensa",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "url_rss": "https://laprensa.hn/rss/portada.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Grupo Opsa, San Pedro Sula"
+  },
+  {
+   "nombre": "El Heraldo",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "url_rss": "https://elheraldo.hn/rss/portada.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Grupo Opsa, Tegucigalpa"
+  },
+  {
+   "nombre": "Proceso Digital",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "url_rss": "https://proceso.hn/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Criterio",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "url_rss": "https://criterio.hn/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Independiente, crítico"
+  },
+  {
+   "nombre": "Contracorriente",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "url_rss": "https://contracorriente.red/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-18",
+   "nota": "Investigación independiente"
+  },
+  {
+   "nombre": "Secretaría de Seguridad HN",
+   "iso3": "HND",
+   "tipo": "oficial",
+   "url_rss": "https://www.seguridad.gob.hn/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-10",
+   "nota": "Secretaría de Seguridad"
+  },
+  {
+   "nombre": "Policía HN",
+   "iso3": "HND",
+   "tipo": "oficial",
+   "url_rss": "https://www.policianacional.gob.hn/feed",
+   "idioma": "es",
+   "ultimo_item": "2026-09-18",
+   "nota": "Policía Nacional"
+  },
+  {
+   "nombre": "Confidencial",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "url_rss": "https://confidencial.digital/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Independiente, en el exilio (Costa Rica)"
+  },
+  {
+   "nombre": "Divergentes",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "url_rss": "https://www.divergentes.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Independiente, en el exilio"
+  },
+  {
+   "nombre": "Despacho 505",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "url_rss": "https://despacho505.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Independiente, en el exilio"
+  },
+  {
+   "nombre": "Nicaragua Investiga",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "url_rss": "https://nicaraguainvestiga.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Independiente, en el exilio"
+  },
+  {
+   "nombre": "TN8",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "url_rss": "https://www.tn8.tv/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-08-31",
+   "nota": "Oficialista (grupo afín a la familia presidencial)"
+  },
+  {
+   "nombre": "Viva Nicaragua",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "url_rss": "https://www.vivanicaragua.com.ni/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Canal 13, oficialista"
+  },
+  {
+   "nombre": "Canal 6",
+   "iso3": "NIC",
+   "tipo": "oficial",
+   "url_rss": "https://canal6.com.ni/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Canal 6, televisión estatal. Sustituto: El 19 Digital (portal de la Presidencia) responde 403 y ningún sitio .gob.ni entregó canal"
+  },
+  {
+   "nombre": "La Prensa PA",
+   "iso3": "PAN",
+   "tipo": "prensa",
+   "url_rss": "https://www.prensa.com/arc/outboundfeeds/rss/?outputType=xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario de referencia, crítico"
+  },
+  {
+   "nombre": "TVN Noticias",
+   "iso3": "PAN",
+   "tipo": "prensa",
+   "url_rss": "https://www.tvn-2.com/rss/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Televisión, generalista"
+  },
+  {
+   "nombre": "Telemetro",
+   "iso3": "PAN",
+   "tipo": "prensa",
+   "url_rss": "https://www.telemetro.com/rss/pages/home.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Televisión (Medcom), generalista"
+  },
+  {
+   "nombre": "Crítica",
+   "iso3": "PAN",
+   "tipo": "prensa",
+   "url_rss": "https://www.critica.com.pa/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Popular, grupo Epasa"
+  },
+  {
+   "nombre": "Ministerio de Seguridad PA",
+   "iso3": "PAN",
+   "tipo": "oficial",
+   "url_rss": "https://www.minseg.gob.pa/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-17",
+   "nota": "Ministerio de Seguridad Pública"
+  },
+  {
+   "nombre": "SINAPROC",
+   "iso3": "PAN",
+   "tipo": "oficial",
+   "url_rss": "https://www.sinaproc.gob.pa/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-17",
+   "nota": "Sistema Nacional de Protección Civil"
+  },
+  {
+   "nombre": "Granma",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "http://www.granma.cu/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Órgano oficial del Partido Comunista de Cuba"
+  },
+  {
+   "nombre": "14ymedio",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "https://www.14ymedio.com/rss/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Independiente, crítico"
+  },
+  {
+   "nombre": "Diario de Cuba",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "https://diariodecuba.com/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Independiente, editado desde el exterior"
+  },
+  {
+   "nombre": "CiberCuba",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "https://www.cibercuba.com/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital del exilio"
+  },
+  {
+   "nombre": "OnCuba",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "https://oncubanews.com/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Independiente, línea moderada"
+  },
+  {
+   "nombre": "Periodismo de Barrio",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "https://periodismodebarrio.org/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-18",
+   "nota": "Independiente, comunidades y ambiente"
+  },
+  {
+   "nombre": "Presidencia CU",
+   "iso3": "CUB",
+   "tipo": "oficial",
+   "url_rss": "https://www.presidencia.gob.cu/es/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-18",
+   "nota": "Presidencia de la República"
+  },
+  {
+   "nombre": "ACN",
+   "iso3": "CUB",
+   "tipo": "oficial",
+   "url_rss": "https://www.acn.cu/?format=feed&type=rss",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Agencia Cubana de Noticias (estatal)"
+  },
+  {
+   "nombre": "Cubadebate",
+   "iso3": "CUB",
+   "tipo": "oficial",
+   "url_rss": "http://www.cubadebate.cu/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Portal estatal de la Unión de Periodistas / ICRT; portavoz oficioso"
+  },
+  {
+   "nombre": "Diario Libre",
+   "iso3": "DOM",
+   "tipo": "prensa",
+   "url_rss": "https://www.diariolibre.com/rss/portada.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario de referencia"
+  },
+  {
+   "nombre": "Hoy RD",
+   "iso3": "DOM",
+   "tipo": "prensa",
+   "url_rss": "https://hoy.com.do/rss/home.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario generalista"
+  },
+  {
+   "nombre": "Dominican Today",
+   "iso3": "DOM",
+   "tipo": "prensa",
+   "url_rss": "https://dominicantoday.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital en inglés"
+  },
+  {
+   "nombre": "Presidencia RD",
+   "iso3": "DOM",
+   "tipo": "oficial",
+   "url_rss": "https://presidencia.gob.do/rss.xml",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Presidencia de la República"
+  },
+  {
+   "nombre": "Interior y Policía RD",
+   "iso3": "DOM",
+   "tipo": "oficial",
+   "url_rss": "https://mip.gob.do/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Ministerio de Interior y Policía"
+  },
+  {
+   "nombre": "Cancillería RD",
+   "iso3": "DOM",
+   "tipo": "oficial",
+   "url_rss": "https://mirex.gob.do/feed/",
+   "idioma": "es",
+   "ultimo_item": "2026-09-21",
+   "nota": "Ministerio de Relaciones Exteriores"
+  },
+  {
+   "nombre": "Le Nouvelliste",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "url_rss": "https://lenouvelliste.com/feed",
+   "idioma": "fr",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario de referencia"
+  },
+  {
+   "nombre": "Le National",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "url_rss": "https://www.lenational.org/rss.xml",
+   "idioma": "fr",
+   "ultimo_item": "2026-09-19",
+   "nota": "Diario, generalista"
+  },
+  {
+   "nombre": "HaitiLibre",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "url_rss": "https://www.haitilibre.com/rss-flash.xml",
+   "idioma": "fr",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Juno7",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "url_rss": "https://www.juno7.ht/feed/",
+   "idioma": "fr",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Rezo Nodwes",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "url_rss": "https://rezonodwes.com/feed/",
+   "idioma": "fr",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Radio Télévision Caraïbes",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "url_rss": "https://www.radiotelevisioncaraibes.com/feed/",
+   "idioma": "fr",
+   "ultimo_item": "2026-09-21",
+   "nota": "Radio y TV"
+  },
+  {
+   "nombre": "Protection Civile HT",
+   "iso3": "HTI",
+   "tipo": "oficial",
+   "url_rss": "https://www.protectioncivile.gouv.ht/blog-feed.xml",
+   "idioma": "fr",
+   "ultimo_item": "2026-08-30",
+   "nota": "Direction générale de la Protection civile (canal de blog en Wix)"
+  },
+  {
+   "nombre": "The Gleaner",
+   "iso3": "JAM",
+   "tipo": "prensa",
+   "url_rss": "https://jamaica-gleaner.com/feed/rss.xml",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario de referencia"
+  },
+  {
+   "nombre": "Jamaica Observer",
+   "iso3": "JAM",
+   "tipo": "prensa",
+   "url_rss": "https://www.jamaicaobserver.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario, competencia del Gleaner"
+  },
+  {
+   "nombre": "The Star JM",
+   "iso3": "JAM",
+   "tipo": "prensa",
+   "url_rss": "https://jamaica-star.com/rss.xml",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Popular, mismo grupo que The Gleaner"
+  },
+  {
+   "nombre": "JIS",
+   "iso3": "JAM",
+   "tipo": "oficial",
+   "url_rss": "https://jis.gov.jm/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Jamaica Information Service"
+  },
+  {
+   "nombre": "OPM Jamaica",
+   "iso3": "JAM",
+   "tipo": "oficial",
+   "url_rss": "https://opm.gov.jm/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-16",
+   "nota": "Office of the Prime Minister"
+  },
+  {
+   "nombre": "JCF",
+   "iso3": "JAM",
+   "tipo": "oficial",
+   "url_rss": "https://jcf.gov.jm/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Jamaica Constabulary Force"
+  },
+  {
+   "nombre": "Trinidad Express",
+   "iso3": "TTO",
+   "tipo": "prensa",
+   "url_rss": "https://trinidadexpress.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario de referencia (canal de búsqueda BLOX, sección news)"
+  },
+  {
+   "nombre": "CNC3",
+   "iso3": "TTO",
+   "tipo": "prensa",
+   "url_rss": "https://www.cnc3.co.tt/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Televisión (grupo Guardian Media)"
+  },
+  {
+   "nombre": "Government News TT",
+   "iso3": "TTO",
+   "tipo": "oficial",
+   "url_rss": "https://www.ttparliament.org/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Parlamento de Trinidad y Tobago (ttparliament.org)"
+  },
+  {
+   "nombre": "Tribune 242",
+   "iso3": "BHS",
+   "tipo": "prensa",
+   "url_rss": "https://www.tribune242.com/rss/headlines/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario, generalista"
+  },
+  {
+   "nombre": "Nassau Guardian",
+   "iso3": "BHS",
+   "tipo": "prensa",
+   "url_rss": "https://thenassauguardian.com/search/?f=rss&t=article&l=50&s=start_time&sd=desc",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario de referencia (canal de búsqueda BLOX)"
+  },
+  {
+   "nombre": "Eye Witness News",
+   "iso3": "BHS",
+   "tipo": "prensa",
+   "url_rss": "https://ewnews.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "ZNS Bahamas",
+   "iso3": "BHS",
+   "tipo": "prensa",
+   "url_rss": "https://znsbahamas.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Radiodifusora estatal"
+  },
+  {
+   "nombre": "OPM Bahamas",
+   "iso3": "BHS",
+   "tipo": "oficial",
+   "url_rss": "https://opm.gov.bs/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-20",
+   "nota": "Office of the Prime Minister"
+  },
+  {
+   "nombre": "Barbados Today",
+   "iso3": "BRB",
+   "tipo": "prensa",
+   "url_rss": "https://barbadostoday.bb/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "CBC Barbados",
+   "iso3": "BRB",
+   "tipo": "prensa",
+   "url_rss": "https://www.cbc.bb/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Caribbean Broadcasting Corporation, estatal"
+  },
+  {
+   "nombre": "Starcom Network",
+   "iso3": "BRB",
+   "tipo": "prensa",
+   "url_rss": "https://starcomnetwork.net/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Radio, generalista"
+  },
+  {
+   "nombre": "Antigua Observer",
+   "iso3": "ATG",
+   "tipo": "prensa",
+   "url_rss": "https://antiguaobserver.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario privado, crítico"
+  },
+  {
+   "nombre": "Antigua News",
+   "iso3": "ATG",
+   "tipo": "prensa",
+   "url_rss": "https://antigua.news/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Real News Antigua",
+   "iso3": "ATG",
+   "tipo": "prensa",
+   "url_rss": "https://realnewsantigua.com/rss.xml",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "ABS TV Radio",
+   "iso3": "ATG",
+   "tipo": "oficial",
+   "url_rss": "https://abstvradio.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Antigua and Barbuda Broadcasting Service, estatal. Sustituto: ab.gov.ag no publica canal"
+  },
+  {
+   "nombre": "Dominica News Online",
+   "iso3": "DMA",
+   "tipo": "prensa",
+   "url_rss": "https://dominicanewsonline.com/news/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Emonews Dominica",
+   "iso3": "DMA",
+   "tipo": "prensa",
+   "url_rss": "https://emonewsdm.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Dominica Broadcasting",
+   "iso3": "DMA",
+   "tipo": "prensa",
+   "url_rss": "https://www.dbcradio.net/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-18",
+   "nota": "DBS Radio, estatutaria"
+  },
+  {
+   "nombre": "NOW Grenada",
+   "iso3": "GRD",
+   "tipo": "prensa",
+   "url_rss": "https://www.nowgrenada.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "Parliament GD",
+   "iso3": "GRD",
+   "tipo": "oficial",
+   "url_rss": "https://grenadaparliament.gd/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-15",
+   "nota": "Parlamento de Granada"
+  },
+  {
+   "nombre": "The St Kitts Nevis Observer",
+   "iso3": "KNA",
+   "tipo": "prensa",
+   "url_rss": "https://www.thestkittsnevisobserver.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Semanario, generalista"
+  },
+  {
+   "nombre": "St Kitts Nevis Times",
+   "iso3": "KNA",
+   "tipo": "prensa",
+   "url_rss": "https://sknnews.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "ZIZ Online",
+   "iso3": "KNA",
+   "tipo": "prensa",
+   "url_rss": "https://zizonline.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Radiodifusora estatal"
+  },
+  {
+   "nombre": "SKNIS",
+   "iso3": "KNA",
+   "tipo": "oficial",
+   "url_rss": "https://sknis.gov.kn/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "St Kitts and Nevis Information Service"
+  },
+  {
+   "nombre": "St Lucia Times",
+   "iso3": "LCA",
+   "tipo": "prensa",
+   "url_rss": "https://stluciatimes.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "The Voice St Lucia",
+   "iso3": "LCA",
+   "tipo": "prensa",
+   "url_rss": "https://thevoiceslu.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Diario, generalista"
+  },
+  {
+   "nombre": "St Lucia Star",
+   "iso3": "LCA",
+   "tipo": "prensa",
+   "url_rss": "https://stluciastar.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-08-25",
+   "nota": "Semanario; cadencia baja (último ítem a 26 días)"
+  },
+  {
+   "nombre": "Govt Saint Lucia news",
+   "iso3": "LCA",
+   "tipo": "oficial",
+   "url_rss": "https://www.govt.lc/news/rss",
+   "idioma": "en",
+   "ultimo_item": "2026-09-18",
+   "nota": "Portal del Gobierno de Santa Lucía"
+  },
+  {
+   "nombre": "Searchlight",
+   "iso3": "VCT",
+   "tipo": "prensa",
+   "url_rss": "https://searchlight.vc/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-18",
+   "nota": "Diario, generalista"
+  },
+  {
+   "nombre": "iWitness News",
+   "iso3": "VCT",
+   "tipo": "prensa",
+   "url_rss": "https://www.iwnsvg.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital independiente"
+  },
+  {
+   "nombre": "St Vincent Times",
+   "iso3": "VCT",
+   "tipo": "prensa",
+   "url_rss": "https://www.stvincenttimes.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "NBC SVG",
+   "iso3": "VCT",
+   "tipo": "prensa",
+   "url_rss": "https://nbcsvg.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-18",
+   "nota": "Radio nacional, estatal"
+  },
+  {
+   "nombre": "One News SVG",
+   "iso3": "VCT",
+   "tipo": "prensa",
+   "url_rss": "https://onenewsstvincent.com/feed/",
+   "idioma": "en",
+   "ultimo_item": "2026-09-21",
+   "nota": "Digital, generalista"
+  },
+  {
+   "nombre": "NEMO SVG",
+   "iso3": "VCT",
+   "tipo": "oficial",
+   "url_rss": "https://nemo.gov.vc/nemo/index.php?format=feed&type=rss",
+   "idioma": "en",
+   "ultimo_item": "2026-08-31",
+   "nota": "National Emergency Management Organisation (Joomla; 4 ítems)"
+  }
+ ],
+ "paises_sin_rss": [],
+ "vacios": [
+  "Oficial sin canal verificable: Barbados (GIS y PMO responden 403 al robot; foreign.gov.bb vencido, último ítem 24/6/2026; gov.bb, dem.gov.bb y el Parlamento sin canal) y Dominica (news.gov.dm y dominica.gov.dm sin canal; odm.gov.dm vencido desde 3/12/2025; opm.gov.dm bloqueado por robots.txt).",
+  "Oficial sólo por sustituto (emisora estatal, no organismo): Venezuela (Radio Mundial; VTV, MinCI y Correo del Orinoco no resuelven DNS o no responden desde fuera; mppre, Ministerio Público y MPPRIJP sin respuesta; Conatel vencido, 12/8/2026), Nicaragua (Canal 6; El 19 Digital responde 403, policia.gob.ni corta la conexión) y Antigua y Barbuda (ABS; ab.gov.ag sin canal).",
+  "Oficial con una sola fuente: Perú (Andina; gob.pe y El Peruano no publican canal), México (DOF; gob.mx no ofrece RSS para Presidencia, SSPC, SEMAR ni FGR; el canal del DOF trae la fecha en <valueDate> y no en pubDate), Venezuela, Nicaragua, Belice, Costa Rica, Haití (la Primature no publica desde 10/2/2025), Trinidad y Tobago (sólo el Parlamento; news.gov.tt vencido desde 11/2/2025, opm.gov.tt canal vacío, TTPS y ODPM sin canal), Bahamas, Granada (sólo el Parlamento; gov.gd sin canal), San Cristóbal y Nieves, Santa Lucía, San Vicente, Antigua y Barbuda.",
+  "Prensa por debajo del mínimo de 3: Granada (1: NOW Grenada; GBN y The New Today Grenada sin canal o 403; thenewtoday.gd vencido desde 17/10/2024; Big Drum Nation vencido) y Trinidad y Tobago (2; Newsday tiene el canal vencido en 30/5/2026; Guardian TT y TV6 sin canal; Wired868 403).",
+  "Canales que responden 403 al robot aun con agente de navegador (probable protección antibots): Efecto Cocuyo (VEN), La Prensa y Artículo 66 (NIC), El 19 Digital (NIC), elTOQUE (CUB), Milenio (MEX), AGN y guatemala.gob.gt (GTM), Presidencia (HND), CNE (CRI), gob.cl y PDI (CHL), El Caribe y El Nuevo Diario (DOM), Ñandutí (PRY), Nation News y GIS (BRB), Antigua Newsroom (ATG), WINN FM (KNA). No entran; exigirían navegador real.",
+  "Excluidos por robots.txt: Ecuavisa (ECU), De Ware Tijd (SUR), AlterPresse (HTI), InfoAmazonia (BRA), La Prensa Gráfica (SLV), News Room Guyana (GUY), The Vincentian (VCT).",
+  "Canales de la semilla medios.json vencidos (último ítem con más de 30 días): Agência Brasil rss.xml (2020; se reemplazó por rss/ultimasnoticias/feed.xml), El Deber rss/portada.xml (2024; se reemplazó por /feed), Erbol (2021), El Surtidor (4/2024), Hoy Paraguay (12/2023), Prodavinci (12/2024), Quinto Elemento Lab (4/2026), Foco Panamá (3/2026), Panamá América (canal sin fechas), Gazette Haiti (2019), The Reporter Belize (1/2025), St Lucia News Online (1/7/2026), Newsday (5/2026), The New Today Grenada (10/2024). Conviene corregir medios.json en el otro proyecto.",
+  "Chile: no hay canal de Presidencia ni del Gobierno (gob.cl 403, prensa.presidencia.cl no resuelve); se cubrió con Defensa, Fiscalía y Subdere. Carabineros rechaza la conexión y Senapred no publica canal.",
+  "Uruguay: los sitios gub.uy (Presidencia, Interior, Sinae) no publican RSS; se cubrió con IMPO y el Parlamento.",
+  "Brasil: gov.br/rss.xml (canal genérico al que redirigen PF, MJ y MIDR) no es de noticias sino de servicios, y se descartó; Agência Gov está vencida (7/2023).",
+  "Paraguay: la Agencia IP está vencida (último ítem 3/8/2026) y presidencia.gov.py no respondió (tiempo agotado).",
+  "No se evaluó la fiabilidad de ninguna fuente: la línea editorial en 'nota' es orientativa y la calificación corresponde al equipo analítico (doctrina/fuentes.md)."
+ ]
+}

@@ -138,6 +138,38 @@ def youtube(canal_id: str) -> list:
              "cuenta": canal_id} for e in raiz.findall("a:entry", ns)]
 
 
+def rss(url: str) -> list:
+    """Canal RSS o Atom de un medio o de un organismo. Lee la fecha de donde venga:
+    pubDate, updated, published, dc:date o valueDate (Diario Oficial de México)."""
+    from email.utils import parsedate_to_datetime
+    raiz = ElementTree.fromstring(pedir(url, segundos=40, intentos=2, espera=5))
+    salida = []
+    for e in raiz.iter():
+        etiqueta = e.tag.rsplit("}", 1)[-1]
+        if etiqueta not in ("item", "entry"):
+            continue
+        campos = {c.tag.rsplit("}", 1)[-1]: c for c in e}
+        titulo = (campos.get("title").text if campos.get("title") is not None else "") or ""
+        resumen = ""
+        for k in ("description", "summary"):
+            if campos.get(k) is not None and campos[k].text:
+                resumen = _sin_etiquetas(campos[k].text)[:300]
+                break
+        enlace = campos.get("link")
+        enlace = (enlace.get("href") or enlace.text or "") if enlace is not None else ""
+        fecha = ""
+        for k in ("pubDate", "updated", "published", "date", "valueDate"):
+            if campos.get(k) is not None and campos[k].text:
+                crudo = campos[k].text.strip()
+                try:
+                    fecha = parsedate_to_datetime(crudo).isoformat() if k == "pubDate" else crudo
+                except (TypeError, ValueError):
+                    fecha = crudo
+                break
+        salida.append({"fecha": fecha, "texto": f"{titulo}. {resumen}".strip(), "enlace": enlace.strip(), "cuenta": url})
+    return salida
+
+
 def _clasificar(m: dict) -> None:
     t = _plano(m["texto"])
     paises = [iso for iso, pat in PATRON_PAIS.items() if pat.search(t)]
@@ -166,6 +198,9 @@ def main():
     for m in CONF.get("mastodon", []):
         if m.get("activo", True):
             juntar("mastodon", m.get("iso3", "REG"), mastodon, m["instancia"])
+    for r in CONF.get("rss", []):
+        if r.get("activo", True):
+            juntar("rss", r["iso3"], rss, r["url_rss"])
     for y in CONF.get("youtube", []):
         if y.get("activo", True):
             juntar("youtube", y["iso3"], youtube, y["canal_id"])
