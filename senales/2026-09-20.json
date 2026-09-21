@@ -1,7 +1,7 @@
 {
  "fecha": "2026-09-20",
- "umbrales_version": "0.2",
- "umbrales_huella": "ce50b8512414",
+ "umbrales_version": "0.3",
+ "umbrales_huella": "08766f5546d3",
  "cantidad": 1,
  "senales": [
   {
@@ -26,7 +26,6 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 5,
-     "nota": "Agregado el 20/9 tras el ensayo: en Venezuela, Colombia y México hay bloqueos confirmados casi todos los días; el bloqueo se mide contra lo habitual del país",
      "valor": 655.0,
      "mediana": 0.0,
      "p_poisson": 0.0,
