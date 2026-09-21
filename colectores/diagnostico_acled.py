@@ -17,6 +17,9 @@ def probar(token, etiqueta, params):
     except Exception as e:  # noqa: BLE001
         print(f"{etiqueta:38s} FALLA {type(e).__name__}: {str(e)[:100]}")
         return
+    for k in ("messages", "data_query_restrictions", "status", "total_count", "count"):
+        if d.get(k) not in (None, [], ""):
+            print(f"   {k}: {str(d[k])[:400]}")
     filas = d.get("data") or []
     fechas = sorted(f.get("event_date", "") for f in filas)
     print(f"{etiqueta:38s} filas={len(filas):6d}  claves={sorted(k for k in d if k != 'data')}  "
