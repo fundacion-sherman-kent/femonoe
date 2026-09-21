@@ -171,8 +171,30 @@ def evaluar(dia: date) -> list:
                 "tamano": max((s.get("veces") or 0) for s in del_eje),
                 "senales": del_eje,
             })
+    _corroborar_por_presencia(salida, dia)
     salida.sort(key=lambda x: (not x["hecho_duro"], not x["dos_ejes"], -len(x["familias"]), -x["tamano"]))
     return salida
+
+
+SERIE_REDES = {"gobernabilidad": "redes_gobernabilidad", "seguridad": "redes_seguridad",
+               "entorno informativo": "redes_informativo"}
+
+
+def _corroborar_por_presencia(salida, dia):
+    """Las redes todavía no tienen historia para medir desvíos. Mientras tanto
+    confirman por presencia: mensajes del mismo país y eje, en las 72 horas previas,
+    por encima del piso. Queda marcado así en la señal."""
+    ventana = C["horas_corroboracion"] // 24
+    for s in salida:
+        if "redes" in s["familias"]:
+            continue
+        reglas = CONF["diarias"].get(SERIE_REDES[s["eje"]])
+        serie = leer_serie(SERIE_REDES[s["eje"]]).get(s["iso3"], {})
+        total = sum(serie.get((dia - timedelta(days=k)).isoformat(), 0) for k in range(ventana))
+        if reglas and total >= reglas["piso"]:
+            s["familias"] = sorted(s["familias"] + ["redes"])
+            s["fuente_unica"] = len(s["familias"]) < 2
+            s["redes_por_presencia"] = int(total)
 
 
 def escribir(dia: date, senales: list):

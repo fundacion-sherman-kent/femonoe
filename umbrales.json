@@ -1,12 +1,13 @@
 {
- "version": "0.4",
+ "version": "0.5",
  "fecha": "2026-09-21",
  "cambios": [
   "0.2 · I-2b: el bloqueo de sitios se mide contra lo habitual del país. En Venezuela, Colombia y México hay bloqueos confirmados casi todos los días (295, 283 y 234 de 400).",
   "0.3 · Jubilado el buscador de GDELT: falló dos corridas seguidas y devuelve series distintas entre consultas. Protestas y violencia pasan a los archivos diarios de hechos de GDELT (G-1 y S-1), que son fijos.",
   "0.3 · ACLED baja a corroboración: su cuenta sólo entrega hechos de más de doce meses (date_recency, corte 21/9/2025). Vuelve a ser disparador si ACLED levanta la restricción.",
   "0.3 · Cortes de internet: hacen falta 3 alertas críticas en el día. Con 1 sola disparaban 10 veces por semana; con 3, 1,3.",
-  "0.4 · Bloqueo nuevo: hacen falta 5 sitios bloqueados, no 1. Con 1, Venezuela disparaba por un solo sitio tras 28 días quietos (6 avisos en 90 días contra 2)."
+  "0.4 · Bloqueo nuevo: hacen falta 5 sitios bloqueados, no 1. Con 1, Venezuela disparaba por un solo sitio tras 28 días quietos (6 avisos en 90 días contra 2).",
+  "0.5 · Nueva familia «redes»: Telegram, Mastodon, Bluesky y YouTube, clasificados por país y eje. Confirma, no dispara. Suma I-5, difusión coordinada: el mismo texto el mismo día en tres cuentas o más."
  ],
  "estado": "PROPUESTA de la Oficina (direccion/ideas/I-08-umbrales.md). No se mueve durante la prueba salvo una corrección declarada.",
  "comun": {
@@ -50,6 +51,43 @@
    "z_robusto": 3,
    "piso": 3,
    "abre": false
+  },
+  "redes_gobernabilidad": {
+   "eje": "gobernabilidad",
+   "codigo": "G-4r",
+   "familia": "redes",
+   "veces_mediana": 3,
+   "z_robusto": 3,
+   "piso": 5,
+   "abre": false
+  },
+  "redes_seguridad": {
+   "eje": "seguridad",
+   "codigo": "S-5r",
+   "familia": "redes",
+   "veces_mediana": 3,
+   "z_robusto": 3,
+   "piso": 5,
+   "abre": false
+  },
+  "redes_informativo": {
+   "eje": "entorno informativo",
+   "codigo": "I-6r",
+   "familia": "redes",
+   "veces_mediana": 3,
+   "z_robusto": 3,
+   "piso": 5,
+   "abre": false
+  },
+  "redes_coordinado": {
+   "eje": "entorno informativo",
+   "codigo": "I-5",
+   "familia": "redes",
+   "veces_mediana": 3,
+   "z_robusto": 3,
+   "piso": 2,
+   "abre": false,
+   "nota": "Una noticia replicada por varios medios también cuenta como difusión coordinada: lo distingue una persona"
   }
  },
  "calendario": {

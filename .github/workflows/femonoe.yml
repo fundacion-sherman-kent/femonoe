@@ -11,7 +11,7 @@ on:
         description: "Correr una sola fuente"
         type: choice
         default: todas
-        options: [todas, ooni, ioda, acled, hechos, contexto]
+        options: [todas, ooni, ioda, acled, hechos, redes, contexto]
   schedule:
     - cron: "10 9 * * *"   # 6:10 en la Argentina; SIWA corre entre las 5:40 y las 7:50 UTC
 
@@ -76,6 +76,11 @@ jobs:
         env:
           ACLED_USUARIO: ${{ secrets.ACLED_USUARIO }}
           ACLED_CLAVE: ${{ secrets.ACLED_CLAVE }}
+      - name: Redes y mensajería · Telegram, Mastodon, Bluesky y YouTube
+        if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'redes'
+        run: python colectores/redes.py
+        working-directory: .
+        continue-on-error: true
       - name: Contexto · desastres naturales
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'contexto'
         run: python colectores/contexto.py
@@ -88,7 +93,7 @@ jobs:
         run: |
           git config user.name "robot-femonoe"
           git config user.email "robot-femonoe@users.noreply.github.com"
-          git add datos senales
+          git add datos senales redes.json
           git commit -m "FEMÓNOE $(date +%F)" || echo "Sin novedades"
           git pull --rebase -X theirs
           git push

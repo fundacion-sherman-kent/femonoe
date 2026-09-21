@@ -1,0 +1,89 @@
+{
+ "nota": "Padrón de fuentes de redes y mensajería de FEMÓNOE. Públicas y sin cuenta. Se agregan y se sacan sin tocar el programa. iso3: país de la fuente; REG = regional.",
+ "telegram": [
+  {
+   "canal": "clarincom",
+   "iso3": "ARG",
+   "tipo": "prensa"
+  },
+  {
+   "canal": "france24_es",
+   "iso3": "REG",
+   "tipo": "prensa"
+  },
+  {
+   "canal": "elcomerciocom",
+   "iso3": "PER",
+   "tipo": "prensa"
+  },
+  {
+   "canal": "ONU_es",
+   "iso3": "REG",
+   "tipo": "organismo"
+  }
+ ],
+ "mastodon": [
+  {
+   "instancia": "hispagatos.space",
+   "iso3": "REG",
+   "activo": true
+  },
+  {
+   "instancia": "tkz.one",
+   "iso3": "REG",
+   "activo": true
+  },
+  {
+   "instancia": "mast.lat",
+   "iso3": "REG",
+   "activo": true
+  },
+  {
+   "instancia": "mastodon.cl",
+   "iso3": "CHL",
+   "activo": true
+  },
+  {
+   "instancia": "mastodon.cr",
+   "iso3": "CRI",
+   "activo": true
+  },
+  {
+   "instancia": "boriken.social",
+   "iso3": "REG",
+   "activo": true
+  },
+  {
+   "instancia": "masto.es",
+   "iso3": "REG",
+   "activo": true
+  },
+  {
+   "instancia": "masto.pt",
+   "iso3": "REG",
+   "activo": true
+  },
+  {
+   "instancia": "colorid.es",
+   "iso3": "REG",
+   "activo": true
+  },
+  {
+   "instancia": "organica.social",
+   "iso3": "REG",
+   "activo": true
+  },
+  {
+   "instancia": "mastodon.bahia.no",
+   "iso3": "REG",
+   "activo": true
+  },
+  {
+   "instancia": "tuiter.rocks",
+   "iso3": "REG",
+   "activo": true
+  }
+ ],
+ "youtube": [],
+ "bluesky_por_pais": true
+}
