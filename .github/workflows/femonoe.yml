@@ -11,7 +11,7 @@ on:
         description: "Correr una sola fuente"
         type: choice
         default: todas
-        options: [todas, ooni, ioda, acled, gdelt, contexto]
+        options: [todas, ooni, ioda, acled, hechos, contexto]
   schedule:
     - cron: "10 9 * * *"   # 6:10 en la Argentina; SIWA corre entre las 5:40 y las 7:50 UTC
 
@@ -27,38 +27,38 @@ env:
   PYTHONIOENCODING: utf-8
 
 jobs:
-  # GDELT va aparte porque obliga a esperar entre consulta y consulta: si tropieza
-  # o se queda sin tiempo, no arrastra al resto de la corrida.
-  gdelt:
-    if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'gdelt'
+  # Los archivos diarios de hechos van aparte: son muchos y pesados, y si el
+  # colector se queda sin tiempo no arrastra al resto de la corrida.
+  hechos:
+    if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'hechos'
     runs-on: ubuntu-latest
     timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - name: GDELT · cobertura de prensa
-        run: python colectores/gdelt.py
+      - name: Hechos de GDELT · protestas y violencia
+        run: python colectores/eventos.py
         continue-on-error: true
       - name: Guardar
         run: |
           git config user.name "robot-femonoe"
           git config user.email "robot-femonoe@users.noreply.github.com"
           git add datos
-          git commit -m "GDELT $(date +%F)" || echo "Sin novedades"
+          git commit -m "Hechos $(date +%F)" || echo "Sin novedades"
           git pull --rebase -X theirs
           git push
 
   fuentes:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    needs: gdelt
+    needs: hechos
     if: always()
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - name: Traer lo que dejó GDELT
+      - name: Traer lo que dejaron los hechos
         run: git pull --ff-only
 
       - name: OONI · bloqueos

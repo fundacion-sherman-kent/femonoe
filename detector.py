@@ -115,14 +115,20 @@ def _hechos_duros(dia):
     salida = []
     reglas = CONF["hechos_duros"]
     desde = dia - timedelta(days=7)
-    for nombre in ("acled_hecho_grave", "ioda_corte"):
-        f = EVENTOS / f"{nombre}.json"
-        if not f.exists():
-            continue
+    f = EVENTOS / "acled_hecho_grave.json"
+    if f.exists():
         for e in json.loads(f.read_text(encoding="utf-8")):
-            d = date.fromisoformat(e["fecha"])
-            if (nombre == "ioda_corte" and d == dia) or (nombre != "ioda_corte" and desde < d <= dia):
-                salida.append({**reglas[nombre], **e, "clase": "hecho_duro"})
+            if desde < date.fromisoformat(e["fecha"]) <= dia:
+                salida.append({**reglas["acled_hecho_grave"], **e, "clase": "hecho_duro"})
+    # corte de internet: una sola alerta crítica es ruido —el 6 % de los días-país
+    # tiene alguna—; un corte real lo ven varias mediciones el mismo día
+    r = reglas["ioda_corte"]
+    for iso, s in leer_serie("ioda_criticas").items():
+        v = s.get(dia.isoformat(), 0)
+        if v >= r["criticas_minimas"]:
+            salida.append({**r, "iso3": iso, "senal": "ioda_corte", "clase": "hecho_duro",
+                           "fecha": dia.isoformat(), "valor": v,
+                           "detalle": f"{int(v)} alertas críticas de corte en el día"})
     # bloqueo nuevo: confirmado hoy en un país sin bloqueos en los 28 días previos
     r = reglas["ooni_bloqueo"]
     for iso, s in leer_serie("ooni_confirmados").items():
