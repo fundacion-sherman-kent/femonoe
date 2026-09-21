@@ -1,0 +1,83 @@
+[
+ {
+  "id": "acled-MEX108695",
+  "fecha": "2025-08-22",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 12 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-COL33936",
+  "fecha": "2025-08-24",
+  "iso3": "COL",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 10 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-HTI10124",
+  "fecha": "2025-08-25",
+  "iso3": "HTI",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 15 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-MEX109454",
+  "fecha": "2025-08-31",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 12 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-HTI11070",
+  "fecha": "2025-09-06",
+  "iso3": "HTI",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 19 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-HTI11067",
+  "fecha": "2025-09-07",
+  "iso3": "HTI",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 15 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-HTI11073",
+  "fecha": "2025-09-11",
+  "iso3": "HTI",
+  "senal": "acled_hecho_grave",
+  "detalle": "Violence against civilians: 50 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-HTI11124",
+  "fecha": "2025-09-14",
+  "iso3": "HTI",
+  "senal": "acled_hecho_grave",
+  "detalle": "Violence against civilians: 10 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-HTI11102",
+  "fecha": "2025-09-20",
+  "iso3": "HTI",
+  "senal": "acled_hecho_grave",
+  "detalle": "Explosions/Remote violence: 21 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ }
+]
