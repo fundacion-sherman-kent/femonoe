@@ -22,41 +22,63 @@ concurrency:
   group: femonoe
   cancel-in-progress: false
 
+env:
+  RELLENO: ${{ inputs.relleno && '1' || '0' }}
+  PYTHONIOENCODING: utf-8
+
 jobs:
-  correr:
+  # GDELT va aparte porque obliga a esperar entre consulta y consulta: si tropieza
+  # o se queda sin tiempo, no arrastra al resto de la corrida.
+  gdelt:
+    if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'gdelt'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
-    env:
-      RELLENO: ${{ inputs.relleno && '1' || '0' }}
-      PYTHONIOENCODING: utf-8
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: {python-version: "3.12"}
+      - name: GDELT · cobertura de prensa
+        run: python colectores/gdelt.py
+        continue-on-error: true
+      - name: Guardar
+        run: |
+          git config user.name "robot-femonoe"
+          git config user.email "robot-femonoe@users.noreply.github.com"
+          git add datos
+          git commit -m "GDELT $(date +%F)" || echo "Sin novedades"
+          git pull --rebase -X theirs
+          git push
+
+  fuentes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    needs: gdelt
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Traer lo que dejó GDELT
+        run: git pull --ff-only
 
       - name: OONI · bloqueos
-        run: python colectores/ooni.py
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ooni'
+        run: python colectores/ooni.py
         continue-on-error: true
       - name: IODA · cortes de conectividad
-        run: python colectores/ioda.py
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ioda'
+        run: python colectores/ioda.py
         continue-on-error: true
       - name: ACLED · protestas y violencia
-        run: python colectores/acled.py
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'acled'
+        run: python colectores/acled.py
         continue-on-error: true
         env:
           ACLED_USUARIO: ${{ secrets.ACLED_USUARIO }}
           ACLED_CLAVE: ${{ secrets.ACLED_CLAVE }}
-      - name: GDELT · cobertura de prensa
-        run: python colectores/gdelt.py
-        if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'gdelt'
-        continue-on-error: true
       - name: Contexto · desastres naturales
-        run: python colectores/contexto.py
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'contexto'
+        run: python colectores/contexto.py
         continue-on-error: true
 
       - name: Detector

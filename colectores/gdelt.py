@@ -22,15 +22,22 @@ URL = ("https://api.gdeltproject.org/api/v2/doc/doc?query={q}&mode=timelinevolra
        "&timespan={span}&format=json")
 
 
+MINUTOS = 90  # presupuesto de tiempo: GDELT obliga a ir despacio y el robot tiene tope
+
+
 def main():
     span = "3months" if dias_atras() > 30 else "10days"
-    caidas = 0
+    arranque = time.time()
+    caidas = sin_tiempo = 0
     for senal, tema in TEMAS.items():
         filas = []
-        for p in padron():
+        for n, p in enumerate(padron(), 1):
+            if time.time() - arranque > MINUTOS * 60:
+                sin_tiempo += 1
+                continue
             q = urllib.parse.quote(f'"{p["nombre_en"]}" {tema}')
             try:
-                d = pedir_json(URL.format(q=q, span=span), segundos=90, intentos=4, espera=30)
+                d = pedir_json(URL.format(q=q, span=span), segundos=90, intentos=3, espera=25)
                 serie = (d.get("timeline") or [{}])[0].get("data") or []
             except Exception:  # noqa: BLE001
                 caidas += 1
@@ -38,10 +45,13 @@ def main():
             for punto in serie:
                 f = str(punto.get("date", ""))
                 filas.append((f"{f[:4]}-{f[4:6]}-{f[6:8]}", p["iso3"], punto.get("value", 0)))
-            time.sleep(8)
+            if n % 5 == 0 and filas:  # se guarda de a poco: un corte no se lleva todo
+                guardar_serie(senal, filas)
+                filas = []
+            time.sleep(6)
         guardar_serie(senal, filas)
-        print(f"GDELT {senal}: {len(filas)} filas")
-    print(f"GDELT: {caidas} consultas sin respuesta de {len(TEMAS) * 33}")
+        print(f"GDELT {senal}: listo")
+    print(f"GDELT: {caidas} consultas sin respuesta, {sin_tiempo} sin tiempo, de {len(TEMAS) * 33}")
 
 
 if __name__ == "__main__":
