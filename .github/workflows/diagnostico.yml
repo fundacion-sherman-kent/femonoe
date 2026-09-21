@@ -1,0 +1,24 @@
+name: FEMÓNOE · diagnóstico
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  acled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: ¿Hasta qué fecha entrega ACLED?
+        run: python colectores/diagnostico_acled.py
+        working-directory: .
+        env:
+          PYTHONPATH: colectores
+          PYTHONIOENCODING: utf-8
+          ACLED_USUARIO: ${{ secrets.ACLED_USUARIO }}
+          ACLED_CLAVE: ${{ secrets.ACLED_CLAVE }}
