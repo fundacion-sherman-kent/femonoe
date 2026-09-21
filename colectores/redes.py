@@ -90,6 +90,13 @@ PATRON_EJE = {e: re.compile(p) for e, p in EJES.items()}
 
 
 
+def _lineas(archivo) -> list:
+    """Renglones de un archivo diario de mensajes. Se corta sólo en el salto de
+    línea real: splitlines() también corta en separadores Unicode (U+2028) que
+    algunos mensajes traen dentro del texto, y rompía la lectura."""
+    return [l for l in archivo.read_text(encoding="utf-8").split(chr(10)) if l.strip()]
+
+
 def _sin_etiquetas(t: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t or ""))).strip()
 
@@ -214,7 +221,7 @@ def main():
     for k in range(0, 8):
         f = MENSAJES / f"{(ahora - timedelta(days=k)).date()}.jsonl"
         if f.exists():
-            vistos |= {json.loads(l)["enlace"] for l in f.read_text(encoding="utf-8").splitlines() if l.strip()}
+            vistos |= {json.loads(l)["enlace"] for l in _lineas(f)}
     nuevos = []
     for m in crudos:
         if not m.get("enlace") or m["enlace"] in vistos or not m.get("fecha"):
@@ -232,7 +239,7 @@ def main():
     for k in range(0, 8):
         f = MENSAJES / f"{(ahora - timedelta(days=k)).date()}.jsonl"
         if f.exists():
-            todos += [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
+            todos += [json.loads(l) for l in _lineas(f)]
     cuenta = {}
     grupos = {}
     for m in todos:
