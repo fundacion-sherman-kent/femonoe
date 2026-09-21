@@ -7,6 +7,11 @@ on:
         description: "Traer la historia larga (400 días) para el ensayo"
         type: boolean
         default: false
+      solo:
+        description: "Correr una sola fuente"
+        type: choice
+        default: todas
+        options: [todas, ooni, ioda, acled, gdelt, contexto]
   schedule:
     - cron: "10 9 * * *"   # 6:10 en la Argentina; SIWA corre entre las 5:40 y las 7:50 UTC
 
@@ -32,21 +37,26 @@ jobs:
 
       - name: OONI · bloqueos
         run: python colectores/ooni.py
+        if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ooni'
         continue-on-error: true
       - name: IODA · cortes de conectividad
         run: python colectores/ioda.py
+        if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ioda'
         continue-on-error: true
       - name: ACLED · protestas y violencia
         run: python colectores/acled.py
+        if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'acled'
         continue-on-error: true
         env:
           ACLED_USUARIO: ${{ secrets.ACLED_USUARIO }}
           ACLED_CLAVE: ${{ secrets.ACLED_CLAVE }}
       - name: GDELT · cobertura de prensa
         run: python colectores/gdelt.py
+        if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'gdelt'
         continue-on-error: true
       - name: Contexto · desastres naturales
         run: python colectores/contexto.py
+        if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'contexto'
         continue-on-error: true
 
       - name: Detector
