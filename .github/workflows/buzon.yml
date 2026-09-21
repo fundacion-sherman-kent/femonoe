@@ -1,0 +1,35 @@
+name: FEMÓNOE · buzón
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "5 */4 * * *"   # cada cuatro horas: Telegram guarda lo pendiente sólo 24 h
+
+permissions:
+  contents: write
+
+concurrency:
+  group: femonoe
+  cancel-in-progress: false
+
+jobs:
+  buzon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Leer el buzón
+        run: python colectores/buzon.py
+        env:
+          PYTHONIOENCODING: utf-8
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      - name: Guardar
+        run: |
+          git config user.name "robot-femonoe"
+          git config user.email "robot-femonoe@users.noreply.github.com"
+          git add datos
+          git commit -m "Buzón $(date +%F\ %H:%M)" || echo "Sin novedades"
+          git pull --rebase -X theirs
+          git push
