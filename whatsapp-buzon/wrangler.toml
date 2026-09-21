@@ -1,0 +1,9 @@
+name = "femonoe-buzon"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+
+# El espacio de almacenamiento se crea una sola vez; su identificador lo completa
+# la acción de despliegue (ver .github/workflows/buzon-whatsapp-desplegar.yml).
+[[kv_namespaces]]
+binding = "BUZON"
+id = "COMPLETAR_AL_CREAR"

@@ -20,11 +20,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - name: Leer el buzón
+      - name: Leer el buzón de Telegram
         run: python colectores/buzon.py
+        continue-on-error: true
         env:
           PYTHONIOENCODING: utf-8
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      - name: Leer el buzón de WhatsApp
+        run: python colectores/buzon_whatsapp.py
+        continue-on-error: true
+        env:
+          PYTHONIOENCODING: utf-8
+          WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
       - name: Guardar
         run: |
           git config user.name "robot-femonoe"
