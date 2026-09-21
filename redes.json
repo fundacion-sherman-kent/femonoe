@@ -1,41 +1,1337 @@
 {
- "nota": "Padrón de fuentes de redes y mensajería de FEMÓNOE. Públicas y sin cuenta. Se agregan y se sacan sin tocar el programa. iso3: país de la fuente; REG = regional.",
+ "nota": "Padrón de fuentes de redes y mensajería de FEMÓNOE, armado el 21/9/2026: cada canal se abrió en el momento y mostró publicaciones recientes. Públicas y sin cuenta. iso3 = país de la fuente; REG = regional. Los canales de crónica roja de operador anónimo sirven como alerta, no como fuente acreditada (ver 'nota').",
  "telegram": [
   {
    "canal": "clarincom",
    "iso3": "ARG",
-   "tipo": "prensa"
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Clarin, 7,9 mil suscriptores. Re-verificado."
+  },
+  {
+   "canal": "lanacionar",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "LA NACION (lanacion.com.ar), 5 mil. Reemplaza al descartado 'LANACION'. Cadencia baja: ultimo mensaje hace 3 semanas."
+  },
+  {
+   "canal": "pagina12",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Canal oficial de Pagina|12, 6,9 mil."
+  },
+  {
+   "canal": "infobaeamerica",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Infobae America, 9,6 mil; enlaces infob.ae. Cobertura regional. Reemplaza al descartado 'infobae'."
+  },
+  {
+   "canal": "eldestapeweb",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "El Destape (eldestapeweb.com), 2 mil."
+  },
+  {
+   "canal": "canal26_noticias",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Cuenta oficial de canal26.com, 11,7 mil. Mucho contenido de espectaculos."
+  },
+  {
+   "canal": "cnnbrasil",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "idioma": "pt",
+   "nota": "CNN Brasil, 27,6 mil."
+  },
+  {
+   "canal": "metropoles",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "idioma": "pt",
+   "nota": "Metropoles (DF), 11,5 mil; el propio medio anuncia el canal."
+  },
+  {
+   "canal": "poder360",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "idioma": "pt",
+   "nota": "Canal oficial de Poder360, 12,1 mil."
+  },
+  {
+   "canal": "exercito_oficial",
+   "iso3": "BRA",
+   "tipo": "seguridad",
+   "idioma": "pt",
+   "nota": "Exercito Brasileiro, 29,4 mil. Unico canal federal de seguridad/defensa activo hallado (Min. Saude parado desde 2025-07; Policia Federal desde 2025-10)."
+  },
+  {
+   "canal": "aosfatos",
+   "iso3": "BRA",
+   "tipo": "verificador",
+   "idioma": "pt",
+   "nota": "Aos Fatos (aosfatos.org), 5,4 mil. Verificador IFCN."
+  },
+  {
+   "canal": "estadaoverifica",
+   "iso3": "BRA",
+   "tipo": "verificador",
+   "idioma": "pt",
+   "nota": "Estadao Verifica, 3,9 mil."
+  },
+  {
+   "canal": "SenapredChile",
+   "iso3": "CHL",
+   "tipo": "proteccion_civil",
+   "idioma": "es",
+   "nota": "Cuenta oficial del Servicio Nacional de Prevencion y Respuesta ante Desastres, 3,5 mil. Alertas de emergencia."
+  },
+  {
+   "canal": "noticiaschile",
+   "iso3": "CHL",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Agregador de medios chilenos, 3,8 mil, operador no identificado. Ninguno de los grandes medios chilenos tiene canal activo."
+  },
+  {
+   "canal": "pcdechile",
+   "iso3": "CHL",
+   "tipo": "oposicion",
+   "idioma": "es",
+   "nota": "Canal oficial del Partido Comunista de Chile, 1,5 mil. Oposicion al gobierno de Kast."
+  },
+  {
+   "canal": "ultimahoradigitalnoticias",
+   "iso3": "PRY",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Retransmite enlaces de ultimahora.com, 2,3 mil. No consta que sea oficial del diario."
+  },
+  {
+   "canal": "elpaisuruguay",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "EL PAIS Uruguay, 3,6 mil."
+  },
+  {
+   "canal": "montevideoportal",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Se declara 'No Oficial': retransmite Montevideo Portal. 1,2 mil."
+  },
+  {
+   "canal": "bajolalupauycanal",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Bajo la Lupa (periodismo independiente, Esteban Queimada), 3,2 mil."
+  },
+  {
+   "canal": "inumet",
+   "iso3": "URY",
+   "tipo": "proteccion_civil",
+   "idioma": "es",
+   "nota": "Se declara 'No Oficial': retransmite advertencias y pronosticos de inumet.gub.uy. 59 suscriptores. Usar solo como aviso; confirmar en la fuente oficial."
+  },
+  {
+   "canal": "correodelsur",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Diario Correo del Sur (Sucre), 3,5 mil."
+  },
+  {
+   "canal": "laoctavabo",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "La Octava (laoctavabo.com), 91 suscriptores. Medio menor."
+  },
+  {
+   "canal": "ATB_Digital",
+   "iso3": "BOL",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "OJO: el usuario dice ATB pero el titulo es 'En Conexion' y enlaza conexionbol.com, no a ATB. 251 suscriptores; mucho deporte."
+  },
+  {
+   "canal": "colombiainforma",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Canal oficial de la Agencia Colombia Informa (medio alternativo), 1,8 mil."
+  },
+  {
+   "canal": "AnalisisUrbano",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Analisis Urbano (analisisurbano.org), Medellin; foco en criminalidad urbana y rural. 3,6 mil."
+  },
+  {
+   "canal": "colombia24h",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Agregador de noticias, 8,4 mil, operador no identificado; util para orden publico."
+  },
+  {
+   "canal": "EnterateCali",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Canal oficial de enteratecali.net, 10,2 mil. Regional (Cali) con notas nacionales."
+  },
+  {
+   "canal": "colombiaoscuro",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Cronica roja, 194 mil suscriptores, operador anonimo con publicidad. Senal temprana de orden publico; credibilidad baja, exige segunda fuente."
+  },
+  {
+   "canal": "primiciasec",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Canal de Primicias.ec, 2,9 mil."
+  },
+  {
+   "canal": "NoticiaUrgenteEcuador",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Sucesos y violencia, 189 mil, operador anonimo con publicidad. Senal temprana; credibilidad baja."
+  },
+  {
+   "canal": "ZonaRojasubof",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Cronica roja y extorsion, 204 mil, operador anonimo. Senal temprana; credibilidad baja."
+  },
+  {
+   "canal": "guayaquilnoticiasgy",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Sucesos de Guayaquil, 6,4 mil, operador anonimo."
+  },
+  {
+   "canal": "NoticiasExpresoExtra",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Canal oficial de Telegram de Expreso (Peru), 2 mil."
+  },
+  {
+   "canal": "elcomerciope",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Enlaces a elcomercio.pe, 355 suscriptores; sin descripcion, no consta que sea oficial."
+  },
+  {
+   "canal": "diariocorreo",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Enlaces a diariocorreo.pe (ediciones regionales), 532; sin descripcion, no consta que sea oficial."
+  },
+  {
+   "canal": "ojopublico",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Ojo Publico (periodismo de investigacion; tiene unidad de verificacion, Ojobionico), 2,1 mil."
+  },
+  {
+   "canal": "epicentrotv",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Epicentro TV, medio digital, 816."
+  },
+  {
+   "canal": "Senamhi_Peru",
+   "iso3": "PER",
+   "tipo": "proteccion_civil",
+   "idioma": "es",
+   "nota": "Senamhi, servicio meteorologico estatal (adscrito al MINAM), 3,7 mil. Avisos meteorologicos."
+  },
+  {
+   "canal": "ElUniversalVzla",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Canal oficial de eluniversal.com (Venezuela), 12,3 mil."
+  },
+  {
+   "canal": "elpitazo",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "El Pitazo, medio independiente, 15,6 mil."
+  },
+  {
+   "canal": "vtv_canal8",
+   "iso3": "VEN",
+   "tipo": "gobierno",
+   "idioma": "es",
+   "nota": "Venezolana de Television, medio estatal, 44 mil. Voz oficial."
+  },
+  {
+   "canal": "vicetl",
+   "iso3": "VEN",
+   "tipo": "gobierno",
+   "idioma": "es",
+   "nota": "Canal oficial de la Vicepresidencia Ejecutiva, 7,8 mil."
+  },
+  {
+   "canal": "MIJPVZLA",
+   "iso3": "VEN",
+   "tipo": "seguridad",
+   "idioma": "es",
+   "nota": "Ministerio del Poder Popular para Relaciones Interiores, Justicia y Paz, 2 mil."
+  },
+  {
+   "canal": "ventevenezuela",
+   "iso3": "VEN",
+   "tipo": "oposicion",
+   "idioma": "es",
+   "nota": "Vente Venezuela (partido coordinado por Maria Corina Machado), 11,6 mil. Cadencia baja."
+  },
+  {
+   "canal": "animalpolitico",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Animal Politico, 10 mil."
+  },
+  {
+   "canal": "sinembargomx",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "SinEmbargo.mx, 13,8 mil."
+  },
+  {
+   "canal": "SINLINEAMXnoticias",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Canal oficial de Sin Linea Mx (sinlineamx.com), 5,3 mil."
+  },
+  {
+   "canal": "noticiasmexico",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Agregador (enlaza Proceso, Aristegui, SinEmbargo, Animal), 3,3 mil; operador no identificado."
+  },
+  {
+   "canal": "NOTMEX",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Agregador (El Financiero, Informador, La Jornada), 6,8 mil; no es la agencia estatal Notimex."
+  },
+  {
+   "canal": "canalblogdelnarco",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Blog del Narco, 111 mil, anonimo, material grafico de violencia criminal. Senal temprana de seguridad; credibilidad baja, exige segunda fuente."
+  },
+  {
+   "canal": "teleticacom",
+   "iso3": "CRI",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Canal oficial de Teletica.com, 3,8 mil."
+  },
+  {
+   "canal": "noticias_cr",
+   "iso3": "CRI",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Agregador 'Tico Noticias', 2,7 mil; mezcla El Financiero CR con RT. Operador no identificado."
+  },
+  {
+   "canal": "tcsahoracanal",
+   "iso3": "SLV",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "tcsahora.com (grupo TCS), 341 suscriptores; mucho espectaculo."
+  },
+  {
+   "canal": "tvgtnoticiasoficial",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "tvGT Noticias (tvgtnoticias.com), 3,7 mil; sucesos y seguridad."
+  },
+  {
+   "canal": "pzpexplica",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Cuenta oficial de Plaza Publica (periodismo de investigacion), 3,8 mil. Resumen semanal."
+  },
+  {
+   "canal": "Canal9DigitalGuatemala",
+   "iso3": "GTM",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "12,7 mil; predomina deporte y entretenimiento. Valor bajo para los tres ejes."
+  },
+  {
+   "canal": "elheraldohn",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "EL HERALDO (elheraldo.hn), 2,4 mil."
+  },
+  {
+   "canal": "contracorrientehn",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Contra Corriente, periodismo de profundidad independiente, 506."
+  },
+  {
+   "canal": "diarioelmundo",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Diario El Mundo de Honduras (enlaza elmundo.hn), 83. No confundir con El Mundo de El Salvador."
+  },
+  {
+   "canal": "mtminformativohn",
+   "iso3": "HND",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Sucesos, 29,5 mil, operador con publicidad. Senal temprana; credibilidad baja."
+  },
+  {
+   "canal": "canal4noticias",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Canal 4 (canal4.com.ni), medio oficialista; voz del gobierno Ortega-Murillo. 2,1 mil."
+  },
+  {
+   "canal": "canal2nicaragua",
+   "iso3": "NIC",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Canal 2, 1,4 mil; pocos mensajes."
+  },
+  {
+   "canal": "NicaraguaNoticias100",
+   "iso3": "NIC",
+   "tipo": "oposicion",
+   "idioma": "es",
+   "nota": "Alertas 100% Noticias, medio en el exilio, 7,2 mil."
+  },
+  {
+   "canal": "confidencialnicaragua",
+   "iso3": "NIC",
+   "tipo": "oposicion",
+   "idioma": "es",
+   "nota": "Confidencial, periodismo de investigacion en el exilio, 2 mil."
+  },
+  {
+   "canal": "noticiasarticulo66",
+   "iso3": "NIC",
+   "tipo": "oposicion",
+   "idioma": "es",
+   "nota": "Articulo 66, medio digital independiente en el exilio, 1,5 mil."
+  },
+  {
+   "canal": "NicaraguaActualNoticias",
+   "iso3": "NIC",
+   "tipo": "oposicion",
+   "idioma": "es",
+   "nota": "Nicaragua Actual (nicaraguaactual.tv), critico, dentro y fuera del pais. 3 mil."
+  },
+  {
+   "canal": "TReporta",
+   "iso3": "PAN",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Telemetro Reporta, noticiero de mayor audiencia, 4,8 mil."
+  },
+  {
+   "canal": "elsiglodigital",
+   "iso3": "PAN",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "El Siglo, 793."
+  },
+  {
+   "canal": "traficocpanama",
+   "iso3": "PAN",
+   "tipo": "sociedad_civil",
+   "idioma": "es",
+   "nota": "Estado del transito en Ciudad de Panama y el pais, 23,6 mil. Util para cortes de ruta y protestas."
+  },
+  {
+   "canal": "cubadebate",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Cubadebate, portal oficialista, 73,4 mil."
+  },
+  {
+   "canal": "CanalCubanoDeNoticias",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Canal Caribe (television estatal), 1,5 mil."
+  },
+  {
+   "canal": "presidenciaCuba",
+   "iso3": "CUB",
+   "tipo": "gobierno",
+   "idioma": "es",
+   "nota": "Canal oficial de la Presidencia y el Gobierno, 11,5 mil."
+  },
+  {
+   "canal": "minrexcuba",
+   "iso3": "CUB",
+   "tipo": "gobierno",
+   "idioma": "es",
+   "nota": "Cancilleria de Cuba, 2,9 mil."
+  },
+  {
+   "canal": "cibercuba",
+   "iso3": "CUB",
+   "tipo": "oposicion",
+   "idioma": "es",
+   "nota": "CiberCuba, medio de la diaspora, 52,4 mil."
+  },
+  {
+   "canal": "PeriodicoCubano",
+   "iso3": "CUB",
+   "tipo": "oposicion",
+   "idioma": "es",
+   "nota": "Periodico Cubano (periodicocubano.com), medio independiente fuera de la isla, 7 mil."
+  },
+  {
+   "canal": "Noticias_Dominicana",
+   "iso3": "DOM",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "13,1 mil; enlaza noticiasrd.info y X. Operador no identificado."
+  },
+  {
+   "canal": "josepeguero",
+   "iso3": "DOM",
+   "tipo": "prensa",
+   "idioma": "es",
+   "nota": "Canal del medio 'Ensegundos Noticias Republica Dominicana', 3 mil; el usuario lleva nombre de persona, pero el canal funciona como medio."
+  },
+  {
+   "canal": "haitianaute",
+   "iso3": "HTI",
+   "tipo": "prensa",
+   "idioma": "fr",
+   "nota": "Haitianaute (haitianaute.com), 1,6 mil; mezcla actualidad con efemerides historicas. Valor limitado."
+  },
+  {
+   "canal": "Jadailynews",
+   "iso3": "JAM",
+   "tipo": "prensa",
+   "idioma": "en",
+   "nota": "Ja Daily News, 12,2 mil; agregador de operador no identificado (sucesos, pandillas). Credibilidad baja."
   },
   {
    "canal": "france24_es",
    "iso3": "REG",
    "tipo": "prensa"
+  }
+ ],
+ "youtube": [
+  {
+   "iso3": "MEX",
+   "canal_id": "UCFxHplbcoJK9m70c4VyTIxg",
+   "nombre": "MILENIO",
+   "tipo": "prensa",
+   "activo": true
   },
   {
-   "canal": "elcomerciocom",
+   "iso3": "MEX",
+   "canal_id": "UCUsm-fannqOY02PNN67C0KA",
+   "nombre": "NMás",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "MEX",
+   "canal_id": "UCvzHrtf9by1-UY67SfZse8w",
+   "nombre": "Gobierno de México",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "BLZ",
+   "canal_id": "UC0xLyicoeOd6KsNbl1Qst1g",
+   "nombre": "Greater Belize Media",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BLZ",
+   "canal_id": "UC2WFLCs_GDHKuN20cV9Cbgg",
+   "nombre": "Government of Belize Press Office",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "CRI",
+   "canal_id": "UCr6TeVofbyCvtCdxV_niQKQ",
+   "nombre": "Noticias Repretel",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "CRI",
+   "canal_id": "UCOC6n5gbktagxIUrQrp42yw",
+   "nombre": "Teletica",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "SLV",
+   "canal_id": "UC4rvyYYuqGGti3-u6VjN4SA",
+   "nombre": "Canal 12 El Salvador",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "SLV",
+   "canal_id": "UCNz2y0qMguce8wyxl0oFXUw",
+   "nombre": "La Prensa Gráfica",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "SLV",
+   "canal_id": "UCUd3i3w8AKinobDEeEmjmWA",
+   "nombre": "TCS Noticias",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "GTM",
+   "canal_id": "UCEepOY2svuxbsJ-zsAPT9Fg",
+   "nombre": "Prensa Libre",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "GTM",
+   "canal_id": "UCdSVqHGHzyMTXSafUHY-e-w",
+   "nombre": "Guatevisión",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "HND",
+   "canal_id": "UC4wqQp9kiRRIT7yOKtg11hg",
+   "nombre": "Televicentro Noticias",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "HND",
+   "canal_id": "UCIs6fmAXOI1K2jgkoBdWveg",
+   "nombre": "HCH En Vivo",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "NIC",
+   "canal_id": "UC9JT_t5m3dq-uUyb5hfG17w",
+   "nombre": "Canal 10 Nicaragua",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "NIC",
+   "canal_id": "UCWIsW6Kqu-swX6xH9jSQXow",
+   "nombre": "Canal 4 Nicaragua",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "NIC",
+   "canal_id": "UCOsDpCQ9uCIEsejWDWOP-Hg",
+   "nombre": "100% Noticias",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "NIC",
+   "canal_id": "UCc3cBMPnUvyP4-pz_nYuXGg",
+   "nombre": "La Prensa Nicaragua",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "PAN",
+   "canal_id": "UC_r4iEfF8Nx6IAIZydux7yg",
+   "nombre": "TVN Noticias",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "PAN",
+   "canal_id": "UClWy7pmQueesboXMu8Bjwdw",
+   "nombre": "Presidencia de Panamá",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "CUB",
+   "canal_id": "UCG4OI7ugDOnfo2tgWJFyvMw",
+   "nombre": "Canal Caribe",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "CUB",
+   "canal_id": "UCXCgMWmwx-6BbCyVThijKQQ",
+   "nombre": "Cubadebate",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "DOM",
+   "canal_id": "UCREhPCUIpjtDVwGTYagk0Iw",
+   "nombre": "Listín Diario",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "DOM",
+   "canal_id": "UCi6nMrdBfNNNXSY0N4iv8MA",
+   "nombre": "Diario Libre",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "HTI",
+   "canal_id": "UCWwP6VfG61i7BWSV0H3Jn9A",
+   "nombre": "Radio Television Caraïbes",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "HTI",
+   "canal_id": "UC0CcMPD81I1ktf7Yto8r7PQ",
+   "nombre": "Radio Télé Pacific",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "HTI",
+   "canal_id": "UCujbb2XNnXBSkaJXnEnPb8A",
+   "nombre": "Tele Ginen",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "HTI",
+   "canal_id": "UCsrshxT_qpz5TAiBLZwyUOw",
+   "nombre": "TNH",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "JAM",
+   "canal_id": "UC1Ga-Hv1-dLz9zoAz81d9tA",
+   "nombre": "Television Jamaica",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "JAM",
+   "canal_id": "UCV2EtSzQ09E656SR4zcRvSA",
+   "nombre": "Jamaica Gleaner",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "JAM",
+   "canal_id": "UCT6cAZGuOgJlXrEoPv8jtEw",
+   "nombre": "Jamaica Information Service",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "TTO",
+   "canal_id": "UC4aMlN15zu2pX3fMB4HAsNA",
+   "nombre": "CNC3 Television Prime",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "TTO",
+   "canal_id": "UC3pLjximivazMST1XP4PNpw",
+   "nombre": "TT Newsday",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BHS",
+   "canal_id": "UCmKypNsPUqQ-3UWb1cyDs4Q",
+   "nombre": "Our News",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BHS",
+   "canal_id": "UC1BN2rEHho7wmM-GEIEm7FA",
+   "nombre": "Eyewitness News Bahamas",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BRB",
+   "canal_id": "UCkXtBMk1R5zazFlA52LcGQg",
+   "nombre": "CBC Barbados",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BRB",
+   "canal_id": "UCPFmI32wmgKkmQZGFYB86Og",
+   "nombre": "The Nation Barbados",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BRB",
+   "canal_id": "UCj6BG79Aj1HFj_EAoZeptzA",
+   "nombre": "Barbados Today",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BRB",
+   "canal_id": "UCFM2ZOKVO8a4T3z7ChlrhpA",
+   "nombre": "Barbados GIS",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "ATG",
+   "canal_id": "UCLf4JveOqiz4V-EMXJlltUw",
+   "nombre": "Government of Antigua and Barbuda",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "ATG",
+   "canal_id": "UC86OU1TC5LKlqpBLBElAnaQ",
+   "nombre": "Antigua News",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "DMA",
+   "canal_id": "UCPhmdFljqjcsh6eeQz7_W6Q",
+   "nombre": "Government of Dominica",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "DMA",
+   "canal_id": "UCxwP8k3FKfweOg_SbKG3HRQ",
+   "nombre": "EmoNews",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "DMA",
+   "canal_id": "UCniEQa23gsjzTtFpBLDv3DA",
+   "nombre": "Kairi FM",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "DMA",
+   "canal_id": "UCfaJxUEH8Po4dQ7E3nFOsSg",
+   "nombre": "Dominica News Online",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "GRD",
+   "canal_id": "UC_xvFuli4SHj4Ja9HhDp-kA",
+   "nombre": "Grenada Broadcasting Network",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "GRD",
+   "canal_id": "UC0lyyB7V2k0NqW3ewbRFfGQ",
+   "nombre": "GIS Grenada",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "KNA",
+   "canal_id": "UCMM3pFsfN2CYHpUa-xMbKQg",
+   "nombre": "ZIZOnline",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "KNA",
+   "canal_id": "UCOblxaqxpfviaLV1oBEX02g",
+   "nombre": "SKNIS",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "LCA",
+   "canal_id": "UC4al3A_gysYEIzAM1L2qZbg",
+   "nombre": "Saint Lucia Government",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "LCA",
+   "canal_id": "UCnyL2A3t8Q-_Qs1NusOPy2Q",
+   "nombre": "HTS News4orce",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "LCA",
+   "canal_id": "UC1oT-5lGmqnuc_XjMxbZNpw",
+   "nombre": "St. Lucia Times",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "VCT",
+   "canal_id": "UCDESq5-bsyAKrmmZ6B-vPlQ",
+   "nombre": "SVG-TV News",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "VCT",
+   "canal_id": "UCBdj3-wcKGJXwmGjZdBOFHw",
+   "nombre": "Searchlight SVG",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "VCT",
+   "canal_id": "UC0hNcQdsdst3gYb3BjHTRkA",
+   "nombre": "iWitness News",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "ARG",
+   "canal_id": "UCj6PcyLvpnIRT_2W_mwa9Aw",
+   "nombre": "Todo Noticias",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "ARG",
+   "canal_id": "UCba3hpU7EFBSk817y9qZkiA",
+   "nombre": "La Nación",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "ARG",
+   "canal_id": "UCjMGMWnToRcQRqmyVB4R2xQ",
+   "nombre": "Clarín",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "ARG",
+   "canal_id": "UCXOIosipLXV0p_35MjTu0Aw",
+   "nombre": "Casa Rosada",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "BRA",
+   "canal_id": "UCp6RRaz93Pt2xYZoEye_rLA",
+   "nombre": "GloboNews",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BRA",
+   "canal_id": "UCmYuiV9wAR3i8p19Ygc7izg",
+   "nombre": "Folha de S.Paulo",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BRA",
+   "canal_id": "UCoa-D_VfMkFrCYodrOC9-mA",
+   "nombre": "Band Jornalismo",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BRA",
+   "canal_id": "UCjaWLFTNqLkq3ZY2BJ4NYRg",
+   "nombre": "CanalGov",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "CHL",
+   "canal_id": "UCTXNz3gjAypWp3EhlIATEJQ",
+   "nombre": "24 Horas TVN",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "CHL",
+   "canal_id": "UCsRnhjcUCR78Q3Ud6OXCTNg",
+   "nombre": "Teletrece",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "CHL",
+   "canal_id": "UCpOAcjJNAp0Y0fhznRrXIJQ",
+   "nombre": "CNN Chile",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "CHL",
+   "canal_id": "UC_5Sh9VhJlgCspl4mLM2duw",
+   "nombre": "Gobierno de Chile",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "PRY",
+   "canal_id": "UC8NNg2qEuMQIXlqPS-eu_ig",
+   "nombre": "SNT Paraguay",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "PRY",
+   "canal_id": "UCtM-kY8-zx8zzsrWKVUffyA",
+   "nombre": "Telefuturo",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "PRY",
+   "canal_id": "UCXm5UbX1eXIFmFE0lz1etiA",
+   "nombre": "NPY",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "URY",
+   "canal_id": "UC3QAqpAruUVvqKuWOzmkItg",
+   "nombre": "El País Uruguay",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "URY",
+   "canal_id": "UCimPJKAbuM6z6b6DPZz86Mw",
+   "nombre": "Teledoce",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "URY",
+   "canal_id": "UCp6X5jzfmwbOeclRArOi18g",
+   "nombre": "Canal 4",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BOL",
+   "canal_id": "UCBTuUY99I5plMaC_ZcmXIYw",
+   "nombre": "Unitel",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BOL",
+   "canal_id": "UCaIoV23UMZNifJ3G-djMU-Q",
+   "nombre": "Red Uno",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "BOL",
+   "canal_id": "UCeHu94MFdCgRpPB8bveGTMg",
+   "nombre": "eju.tv",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "COL",
+   "canal_id": "UC2Xq2PK-got3Rtz9ZJ32hLQ",
+   "nombre": "Noticias Caracol",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "COL",
+   "canal_id": "UCnr6pbeXJmkNQJ9PSYle7QQ",
+   "nombre": "Noticias RCN",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "COL",
+   "canal_id": "UCe5-b0fCK3eQCpwS6MT0aNw",
+   "nombre": "El Tiempo",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "COL",
+   "canal_id": "UCykAfJIwT4VSQDFdRrZ1DXA",
+   "nombre": "RTVC Noticias",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "ECU",
+   "canal_id": "UCRUV3nUNSc-xpBrTwQOCQQg",
+   "nombre": "Ecuavisa",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "ECU",
+   "canal_id": "UCF6l9n-qIo3NZ12-TS32nqw",
+   "nombre": "El Comercio Ecuador",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "ECU",
+   "canal_id": "UCfXVS_zw_XmAx8iIiia1IkA",
+   "nombre": "Ecuador TV",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "ECU",
+   "canal_id": "UCn2XiuAROvRcqscSI2Ni-6A",
+   "nombre": "Presidencia del Ecuador",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
    "iso3": "PER",
-   "tipo": "prensa"
+   "canal_id": "UC5j8-2FT0ZMMBkmK72R4aeA",
+   "nombre": "RPP Noticias",
+   "tipo": "prensa",
+   "activo": true
   },
   {
-   "canal": "ONU_es",
-   "iso3": "REG",
-   "tipo": "organismo"
+   "iso3": "PER",
+   "canal_id": "UCpSJ5fGhmAME9Kx2D3ZvN3Q",
+   "nombre": "Latina Noticias",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "PER",
+   "canal_id": "UC-B7Xv56uNRDkj0vC3QW8Cg",
+   "nombre": "La República",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "PER",
+   "canal_id": "UCtgAzE8TaeTB3Owqho52E3g",
+   "nombre": "Presidencia del Perú",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "VEN",
+   "canal_id": "UCL1TMK6T2MpnLUk9mpvMdKQ",
+   "nombre": "Efecto Cocuyo",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "VEN",
+   "canal_id": "UCehmligXGWQbJGQF12cK9UA",
+   "nombre": "El Pitazo",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "VEN",
+   "canal_id": "UCKzo7oVJPgzN7FVRHo0WC-Q",
+   "nombre": "Venevisión",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "VEN",
+   "canal_id": "UC2V_WrmWpQ7jIwAWQprlIfw",
+   "nombre": "El Estímulo",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "GUY",
+   "canal_id": "UCfQPeIIXEXyyVFLo0bmlmlw",
+   "nombre": "News Room Guyana",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "GUY",
+   "canal_id": "UCGA8-rFam5zwrBs7GZ1tRpw",
+   "nombre": "DPI Guyana",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "GUY",
+   "canal_id": "UCo9IuUxdo6XLGLEWEI4G3gw",
+   "nombre": "Office of the President Guyana",
+   "tipo": "gobierno",
+   "activo": true
+  },
+  {
+   "iso3": "SUR",
+   "canal_id": "UCoIHWK-MFMoMIthGSBErOzA",
+   "nombre": "ATV Suriname",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "SUR",
+   "canal_id": "UCArsjN6Jd6sZsKqd0XTrCeA",
+   "nombre": "Suriname Herald",
+   "tipo": "prensa",
+   "activo": true
+  },
+  {
+   "iso3": "SUR",
+   "canal_id": "UCBXcFSOZE5aN4nPGqJZYD3Q",
+   "nombre": "StarNieuws",
+   "tipo": "prensa",
+   "activo": true
   }
  ],
  "mastodon": [
   {
-   "instancia": "hispagatos.space",
-   "iso3": "REG",
+   "instancia": "mastodon.com.br",
+   "iso3": "BRA",
    "activo": true
   },
   {
-   "instancia": "tkz.one",
-   "iso3": "REG",
+   "instancia": "bolha.us",
+   "iso3": "BRA",
    "activo": true
   },
   {
-   "instancia": "mast.lat",
-   "iso3": "REG",
+   "instancia": "colorid.es",
+   "iso3": "BRA",
+   "activo": true
+  },
+  {
+   "instancia": "organica.social",
+   "iso3": "BRA",
+   "activo": true
+  },
+  {
+   "instancia": "conversafiada.net",
+   "iso3": "BRA",
+   "activo": true
+  },
+  {
+   "instancia": "capivarinha.club",
+   "iso3": "BRA",
+   "activo": true
+  },
+  {
+   "instancia": "burnthis.town",
+   "iso3": "BRA",
+   "activo": true
+  },
+  {
+   "instancia": "instancia.org",
+   "iso3": "BRA",
+   "activo": true
+  },
+  {
+   "instancia": "piupiupiu.com.br",
+   "iso3": "BRA",
+   "activo": true
+  },
+  {
+   "instancia": "bertha.social",
+   "iso3": "BRA",
+   "activo": true
+  },
+  {
+   "instancia": "pynews.com.br",
+   "iso3": "BRA",
+   "activo": true
+  },
+  {
+   "instancia": "mastodon.bahia.no",
+   "iso3": "BRA",
+   "activo": true
+  },
+  {
+   "instancia": "mato.social",
+   "iso3": "BRA",
+   "activo": true
+  },
+  {
+   "instancia": "mastodon.nudecri.unicamp.br",
+   "iso3": "BRA",
+   "activo": true
+  },
+  {
+   "instancia": "mastodon.mx",
+   "iso3": "MEX",
+   "activo": true
+  },
+  {
+   "instancia": "col.social",
+   "iso3": "COL",
+   "activo": true
+  },
+  {
+   "instancia": "lile.cl",
+   "iso3": "CHL",
    "activo": true
   },
   {
@@ -49,41 +1345,50 @@
    "activo": true
   },
   {
+   "instancia": "rebel.ar",
+   "iso3": "ARG",
+   "activo": true
+  },
+  {
+   "instancia": "ahsocial.ar",
+   "iso3": "ARG",
+   "activo": true
+  },
+  {
+   "instancia": "vzla.masto.host",
+   "iso3": "VEN",
+   "activo": true
+  },
+  {
+   "instancia": "nicaloro.com",
+   "iso3": "NIC",
+   "activo": true
+  },
+  {
+   "instancia": "sivar.cafe",
+   "iso3": "SLV",
+   "activo": true
+  },
+  {
+   "instancia": "terere.social",
+   "iso3": "PRY",
+   "activo": true
+  },
+  {
+   "instancia": "mast.lat",
+   "iso3": "REG",
+   "activo": true
+  },
+  {
+   "instancia": "hispagatos.space",
+   "iso3": "REG",
+   "activo": true
+  },
+  {
    "instancia": "boriken.social",
-   "iso3": "REG",
-   "activo": true
-  },
-  {
-   "instancia": "masto.es",
-   "iso3": "REG",
-   "activo": true
-  },
-  {
-   "instancia": "masto.pt",
-   "iso3": "REG",
-   "activo": true
-  },
-  {
-   "instancia": "colorid.es",
-   "iso3": "REG",
-   "activo": true
-  },
-  {
-   "instancia": "organica.social",
-   "iso3": "REG",
-   "activo": true
-  },
-  {
-   "instancia": "mastodon.bahia.no",
-   "iso3": "REG",
-   "activo": true
-  },
-  {
-   "instancia": "tuiter.rocks",
    "iso3": "REG",
    "activo": true
   }
  ],
- "youtube": [],
- "bluesky_por_pais": true
+ "bluesky": []
 }
