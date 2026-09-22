@@ -1,0 +1,39 @@
+{
+ "fecha": "2026-09-21",
+ "umbrales_version": "0.5",
+ "umbrales_huella": "fc8439e700e7",
+ "cantidad": 1,
+ "senales": [
+  {
+   "iso3": "CUB",
+   "pais": "Cuba",
+   "eje": "entorno informativo",
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "ooni",
+    "redes"
+   ],
+   "fuente_unica": false,
+   "tamano": 0,
+   "senales": [
+    {
+     "iso3": "CUB",
+     "senal": "ooni_confirmados",
+     "clase": "desvio",
+     "eje": "entorno informativo",
+     "codigo": "I-2b",
+     "familia": "ooni",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "valor": 371.0,
+     "mediana": 0.0,
+     "p_poisson": 0.0,
+     "sensible": false
+    }
+   ],
+   "redes_por_presencia": 5
+  }
+ ]
+}
