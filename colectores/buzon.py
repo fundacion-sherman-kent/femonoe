@@ -48,7 +48,7 @@ def main():
             continue
         registro = {
             "fuente": "buzon",
-            "cuenta": str((m.get("forward_origin") or {}).get("type", "reenvio")),
+            "cuenta": ("reenvio-" + m["forward_origin"].get("type", "")) if m.get("forward_origin") else "directo",
             "fecha": datetime.fromtimestamp(m.get("date", 0), timezone.utc).isoformat(),
             "texto": texto[:600],
             "enlace": (re.search(r"https?://\S+", texto) or [f"telegram-buzon-{u['update_id']}"])[0],

@@ -46,7 +46,13 @@ export default {
     // 2 · Llega un mensaje: se comprueba la firma y se guarda.
     if (request.method === "POST" && url.pathname === "/webhook") {
       const cuerpo = await request.text();
-      if (!(await firmaValida(request, cuerpo, env.APP_SECRET))) {
+      // diagnóstico: se anota cada llegada, sin guardar el contenido rechazado
+      const firmaOk = await firmaValida(request, cuerpo, env.APP_SECRET);
+      await env.BUZON.put("diag:ultima_llegada", JSON.stringify({
+        hora: new Date().toISOString(), firma_valida: firmaOk, bytes: cuerpo.length,
+        campo: (() => { try { return JSON.parse(cuerpo).entry[0].changes[0].field; } catch (e) { return null; } })(),
+      }), { expirationTtl: SIETE_DIAS });
+      if (!firmaOk) {
         return new Response("firma inválida", { status: 401 });
       }
       const datos = JSON.parse(cuerpo);
@@ -81,6 +87,15 @@ export default {
         await env.BUZON.delete(k.name);
       }
       return Response.json({ mensajes: salida });
+    }
+
+    // 4 · Diagnóstico para la Oficina: cuándo llegó lo último y si la firma era válida.
+    if (request.method === "POST" && url.pathname === "/estado") {
+      if (request.headers.get("Authorization") !== `Bearer ${env.ROBOT_CLAVE}`) {
+        return new Response("no", { status: 403 });
+      }
+      const pendientes = (await env.BUZON.list({ prefix: "msg:" })).keys.length;
+      return Response.json({ ultima_llegada: JSON.parse((await env.BUZON.get("diag:ultima_llegada")) || "null"), pendientes });
     }
 
     return new Response("FEMÓNOE · buzón", { status: 404 });
