@@ -8,6 +8,7 @@ Sólo entra lo de remitentes autorizados (buzon.json, "whatsapp"); lo demás que
 aparte hasta que la dirección lo autorice. Sin tokens de IA."""
 import json
 import os
+import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -38,8 +39,12 @@ def main():
         registro = {
             "fuente": "whatsapp-buzon", "cuenta": "reenvio" if m.get("reenviado") else "directo",
             "fecha": datetime.fromtimestamp(int(m.get("fecha") or 0), timezone.utc).isoformat(),
-            "texto": (m.get("texto") or "")[:600], "enlace": f"whatsapp-buzon-{m.get('id')}",
-            "iso3_fuente": "REG", "contexto": m.get("contexto"),
+            "texto": (m.get("texto") or "")[:600],
+            # WhatsApp no conserva de qué canal viene un reenvío (probado el 22/9/2026: sólo
+            # marca "forwarded"). El enlace que trae el texto identifica al medio: se usa ese.
+            "enlace": (re.search(r"https?://\S+", m.get("texto") or "") or [f"whatsapp-buzon-{m.get('id')}"])[0],
+            "iso3_fuente": (re.search(r"#([A-Z]{3})", m.get("texto") or "") or [None, "REG"])[1],
+            "contexto": m.get("contexto"),
         }
         if m.get("remitente") not in autorizados:
             registro["remitente"] = m.get("remitente")
