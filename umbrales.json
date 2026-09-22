@@ -151,5 +151,12 @@
   "familias",
   "tamano_desvio"
  ],
- "tope_semanal": 5
+ "tope_semanal": 5,
+ "tope_semanal_regla": "5 alertas NUEVAS por semana (decisión de la dirección, 22/9/2026). No limita las vigentes a la vez.",
+ "marcador": {
+  "visible_desde": "Beta (20/10/2026)",
+  "leyenda": "en calibración",
+  "hasta": "20 alertas vencidas",
+  "decision": "dirección, 22/9/2026"
+ }
 }
