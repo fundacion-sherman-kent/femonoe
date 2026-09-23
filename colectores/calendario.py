@@ -38,12 +38,12 @@ MINUTOS = 40          # presupuesto: si se agota, guarda lo que juntó
 DIAS_ATRAS = 60       # una elección reciente también mueve el umbral
 DIAS_ADELANTE = 540
 
-# Clases de Wikidata que cuentan como fecha institucional.
-CLASES = {
-    "Q40231": "elección",
-    "Q4504495": "referéndum",
-    "Q380782": "toma de posesión",
-}
+# Clases de Wikidata que cuentan como fecha institucional. Verificadas en vivo el
+# 23/9/2026: Q40231 es «elección» y Q43109, «referéndum». Las dos que se habían
+# usado antes —Q4504495 y Q380782— resultaron ser «ceremonia de premiación» y
+# «comandante en jefe», y metían ruido. Lo demás —juicios, plazos
+# constitucionales, asunciones— entra por `calendario_base.json`, a mano.
+CLASES = {"Q40231": "elección", "Q43109": "referéndum"}
 
 
 def _consultar(consulta: str, segundos: int = 120) -> list:
@@ -74,19 +74,29 @@ def _qids(isos: list) -> dict:
 
 
 def _fechas_del_pais(qid: str, desde: date, hasta: date) -> list:
+    """Sólo fechas con precisión de día. Wikidata guarda muchas elecciones con
+    precisión de año, y las devuelve como «1 de enero»: tomarlas por buenas haría
+    bajar el umbral un día cualquiera. Se descartan."""
     clases = " ".join(f"wd:{q}" for q in CLASES)
-    filas = _consultar(f"""SELECT ?e ?eLabel ?fecha ?tipoLabel WHERE {{
+    filas = _consultar(f"""SELECT DISTINCT ?e ?eLabel ?fecha ?raizLabel WHERE {{
       VALUES ?raiz {{ {clases} }}
-      ?e wdt:P17 wd:{qid} ; wdt:P585 ?fecha ; wdt:P31/wdt:P279* ?raiz ; wdt:P31 ?tipo .
+      ?e wdt:P17 wd:{qid} ; wdt:P31/wdt:P279* ?raiz ; p:P585 ?dec .
+      ?dec psv:P585 ?nodo .
+      ?nodo wikibase:timeValue ?fecha ; wikibase:timePrecision ?precision .
+      FILTER(?precision >= 11)
       FILTER(?fecha >= "{desde}T00:00:00Z"^^xsd:dateTime
              && ?fecha <= "{hasta}T00:00:00Z"^^xsd:dateTime)
       SERVICE wikibase:label {{ bd:serviceParam wikibase:language "es,en". }}
     }} ORDER BY ?fecha LIMIT 40""")
-    salida = []
+    salida, vistos = [], set()
     for f in filas:
+        clave = (f["e"]["value"], f["fecha"]["value"][:10])
+        if clave in vistos:
+            continue
+        vistos.add(clave)
         salida.append({
             "fecha": f["fecha"]["value"][:10],
-            "tipo": f.get("tipoLabel", {}).get("value", "fecha institucional"),
+            "tipo": f.get("raizLabel", {}).get("value", "fecha institucional"),
             "titulo": f.get("eLabel", {}).get("value", ""),
             "fuente": "Wikidata",
             "url": f["e"]["value"],
@@ -106,14 +116,18 @@ def _base() -> list:
 
 
 def _fusionar(base: list, hallado: list) -> list:
-    """Lo confirmado manda: si una fecha del país ya está en la base, la de
-    Wikidata no la duplica ni la pisa."""
-    salida = list(base)
-    fijas = {(e["iso3"], e["fecha"]) for e in base}
+    """Una entrada por país y día. Lo confirmado manda: si la base ya tiene esa
+    fecha, la de Wikidata no la duplica ni la pisa. Dos actos el mismo día en el
+    mismo país son la misma ventana: se juntan en una sola línea."""
+    por_dia = {(e["iso3"], e["fecha"]): e for e in base}
     for e in hallado:
-        if (e["iso3"], e["fecha"]) not in fijas:
-            salida.append(e)
-    return sorted(salida, key=lambda e: (e["fecha"], e["iso3"]))
+        clave = (e["iso3"], e["fecha"])
+        previa = por_dia.get(clave)
+        if previa is None:
+            por_dia[clave] = e
+        elif not previa.get("confirmado") and e["titulo"] not in previa["titulo"]:
+            previa["titulo"] = f"{previa['titulo']} · {e['titulo']}"
+    return sorted(por_dia.values(), key=lambda e: (e["fecha"], e["iso3"]))
 
 
 def ver():

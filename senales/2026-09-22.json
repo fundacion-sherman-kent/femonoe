@@ -2,8 +2,54 @@
  "fecha": "2026-09-22",
  "umbrales_version": "0.5",
  "umbrales_huella": "fc8439e700e7",
- "cantidad": 1,
+ "cantidad": 2,
  "senales": [
+  {
+   "iso3": "PER",
+   "pais": "Perú",
+   "eje": "seguridad",
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "fuente_unica": false,
+   "tamano": 3.6,
+   "senales": [
+    {
+     "iso3": "PER",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 18.0,
+     "mediana": 5.0,
+     "veces": 3.6,
+     "sensible": true
+    },
+    {
+     "iso3": "PER",
+     "senal": "redes_seguridad",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-5r",
+     "familia": "redes",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 29.0,
+     "mediana": 0.0,
+     "p_poisson": 0.0,
+     "sensible": true
+    }
+   ]
+  },
   {
    "iso3": "CUB",
    "pais": "Cuba",
