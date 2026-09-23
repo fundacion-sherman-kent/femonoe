@@ -120,13 +120,6 @@
    "puntaje": 12
   },
   {
-   "iso3": "GRD",
-   "pais": "Granada",
-   "series": 4,
-   "fuentes": 4,
-   "puntaje": 12
-  },
-  {
    "iso3": "KNA",
    "pais": "San Cristóbal y Nieves",
    "series": 3,
@@ -141,6 +134,13 @@
    "puntaje": 13
   },
   {
+   "iso3": "GRD",
+   "pais": "Granada",
+   "series": 4,
+   "fuentes": 6,
+   "puntaje": 14
+  },
+  {
    "iso3": "LCA",
    "pais": "Santa Lucía",
    "series": 4,
@@ -151,8 +151,8 @@
    "iso3": "VCT",
    "pais": "San Vicente y las Granadinas",
    "series": 3,
-   "fuentes": 9,
-   "puntaje": 15
+   "fuentes": 10,
+   "puntaje": 16
   },
   {
    "iso3": "BRB",
@@ -172,8 +172,8 @@
    "iso3": "BLZ",
    "pais": "Belice",
    "series": 6,
-   "fuentes": 6,
-   "puntaje": 18
+   "fuentes": 7,
+   "puntaje": 19
   },
   {
    "iso3": "TTO",
@@ -193,14 +193,14 @@
    "iso3": "SUR",
    "pais": "Surinam",
    "series": 7,
-   "fuentes": 10,
+   "fuentes": 11,
    "puntaje": 24
   },
   {
    "iso3": "CRI",
    "pais": "Costa Rica",
    "series": 7,
-   "fuentes": 10,
+   "fuentes": 12,
    "puntaje": 24
   },
   {
@@ -221,56 +221,56 @@
    "iso3": "URY",
    "pais": "Uruguay",
    "series": 8,
-   "fuentes": 14,
+   "fuentes": 15,
    "puntaje": 26
   },
   {
    "iso3": "ECU",
    "pais": "Ecuador",
    "series": 8,
-   "fuentes": 15,
+   "fuentes": 16,
    "puntaje": 26
   },
   {
    "iso3": "PAN",
    "pais": "Panamá",
    "series": 8,
-   "fuentes": 10,
+   "fuentes": 12,
    "puntaje": 26
   },
   {
    "iso3": "DOM",
    "pais": "República Dominicana",
    "series": 8,
-   "fuentes": 10,
+   "fuentes": 13,
    "puntaje": 26
   },
   {
    "iso3": "ARG",
    "pais": "Argentina",
    "series": 9,
-   "fuentes": 21,
+   "fuentes": 22,
    "puntaje": 28
   },
   {
    "iso3": "BRA",
    "pais": "Brasil",
    "series": 9,
-   "fuentes": 32,
+   "fuentes": 33,
    "puntaje": 28
   },
   {
    "iso3": "COL",
    "pais": "Colombia",
    "series": 9,
-   "fuentes": 17,
+   "fuentes": 18,
    "puntaje": 28
   },
   {
    "iso3": "SLV",
    "pais": "El Salvador",
    "series": 9,
-   "fuentes": 12,
+   "fuentes": 13,
    "puntaje": 28
   },
   {
@@ -298,7 +298,7 @@
    "iso3": "CHL",
    "pais": "Chile",
    "series": 10,
-   "fuentes": 17,
+   "fuentes": 19,
    "puntaje": 30
   },
   {
@@ -319,28 +319,28 @@
    "iso3": "GTM",
    "pais": "Guatemala",
    "series": 10,
-   "fuentes": 12,
+   "fuentes": 14,
    "puntaje": 30
   },
   {
    "iso3": "CUB",
    "pais": "Cuba",
    "series": 10,
-   "fuentes": 17,
+   "fuentes": 18,
    "puntaje": 30
   },
   {
    "iso3": "VEN",
    "pais": "Venezuela",
    "series": 11,
-   "fuentes": 18,
+   "fuentes": 20,
    "puntaje": 32
   },
   {
    "iso3": "MEX",
    "pais": "México",
    "series": 11,
-   "fuentes": 17,
+   "fuentes": 19,
    "puntaje": 32
   }
  ],
