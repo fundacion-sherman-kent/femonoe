@@ -90,7 +90,7 @@ def _celda(p, suyas):
         for nombre, sigla in EJES)
     aviso = ('<span class="naranja" title="alerta vencida sin evidencia suficiente '
              'para calificar"></span>') if naranja else ""
-    return (f'<article class="celda{" viva" if ejes else ""}">'
+    return (f'<article class="celda{" viva" if ejes else ""}" id="pais-{p["iso3"]}">'
             f'<img src="banderas/{p["iso3"]}.png" alt="" width="30" height="22" loading="lazy">'
             f'<div class="quien"><b>{_escapar(p["nombre"])}</b>'
             f'<small>{p["iso3"]} · {_escapar(p["bloque"])}</small></div>'
@@ -115,6 +115,91 @@ def _tarjeta(a):
             f'<p class="hecho">{hecho}</p>'
             f'<p class="meta">Probabilidad <b>{_escapar(prob)}</b> · plazo {_escapar(plazo)} días '
             f'· {_escapar(a["estado"])}</p>{disenso}</article>')
+
+
+# ---------------------------------------------------------------------------
+# Catálogo de la guía. Lo refresca este mismo programa, como el de SIWA: los 33
+# salen del padrón, y las respuestas son las de la casa. La guía corre entera en
+# el navegador, sin gastar un token y sin consultar ninguna IA paga.
+# ---------------------------------------------------------------------------
+PREGUNTAS = [
+    {"q": "que es femonoe que es esto para que sirve plataforma",
+     "r": "FEMÓNOE es la plataforma de alerta temprana de la Fundación Sherman Kent para los "
+          "33 Estados de América Latina y el Caribe, en tres ejes: gobernabilidad, seguridad y "
+          "entorno informativo. Cada alerta dice qué podría pasar, con qué probabilidad y en "
+          "qué plazo —y al vencer se publica si acertó."},
+    {"q": "como nace se hace proceso capas quien escribe el juicio",
+     "r": "En cuatro pasos. 1) El robot compara cada país con su propia línea de base y deja "
+          "las señales que se salen de lo habitual. 2) Se exige corroboración: dos familias de "
+          "fuentes independientes, o la credibilidad desciende y queda rotulado. 3) El equipo "
+          "de análisis escribe el juicio, y el décimo hombre lo impugna. 4) Al vencer el plazo "
+          "se marca el resultado. La máquina nunca alerta sola, y la Oficina nunca publica "
+          "sola: la dirección cura cada alerta antes de que salga."},
+    {"q": "decimo hombre disenso quien discute la alerta",
+     "r": "El décimo hombre es el disenso obligatorio de la casa: si la Oficina anuncia que "
+          "algo va a pasar, él construye el mejor caso posible para que no pase, con su propia "
+          "evidencia. No tiene que estar convencido: ese es el punto. Su dictamen se publica al "
+          "lado de la alerta, con la respuesta de la Oficina. Sin dictamen, la alerta no sale."},
+    {"q": "naranja color punto que significa",
+     "r": "El naranja señala una sola cosa en toda la página: una alerta que venció sin "
+          "evidencia suficiente para calificarla. Ni acertó ni falló: no se pudo saber, y se "
+          "dice."},
+    {"q": "aciertan marcador acierto calibracion tasa miden resultado",
+     "r": "El criterio con que se va a dar por cumplida o fallada se fija cuando nace la "
+          "alerta, antes de saber el resultado. Por eso el marcador no se puede acomodar "
+          "después. Hasta reunir 20 alertas vencidas se muestra con la leyenda «en "
+          "calibración», y siempre con los números reales."},
+    {"q": "de donde salen los datos fuentes fuente",
+     "r": "De fuentes públicas y abiertas: mediciones de bloqueo y de cortes de conectividad, "
+          "registros de hechos de protesta y violencia, prensa y canales públicos leídos por "
+          "vías abiertas. Cada señal declara de qué familia de fuentes viene. Con una sola "
+          "familia, el dato entra rotulado y no sostiene un juicio de confianza alta."},
+    {"q": "umbral tope semanal cuantas emiten por que no aparece ninguna",
+     "r": "El umbral es relativo a cada país: se compara contra lo que ese país tiene por "
+          "costumbre, no contra un promedio de la región. Un país sin alertas es un país que "
+          "no se salió de lo suyo. Además hay un tope de 5 alertas nuevas por semana, para que "
+          "el juicio humano no se desborde."},
+    {"q": "cada cuanto se actualiza frecuencia robot",
+     "r": "El robot corre todos los días y deja sus señales fechadas. El calendario "
+          "institucional se actualiza una vez por semana."},
+    {"q": "diferencia con siwa observatorio",
+     "r": "SIWA dice cómo está cada país, con cifras calificadas. FEMÓNOE dice qué está por "
+          "pasar, con probabilidad y plazo. Son dos registros distintos de la misma casa."},
+    {"q": "quien firma responsable autor",
+     "r": "Las firma el Equipo de Análisis de la Fundación Sherman Kent, sin nombres propios: "
+          "las alertas hablan de indicadores y de hechos, nunca de personas."},
+]
+
+SECCIONES = [
+    {"archivo": "mosaico", "rotulo": "El mosaico de los 33 Estados",
+     "s": "mapa paises estados mosaico banderas ejes letras"},
+    {"archivo": "alertas", "rotulo": "Las alertas, con el disenso al lado",
+     "s": "alerta vigente probabilidad plazo decimo hombre"},
+    {"archivo": "calendario", "rotulo": "El calendario institucional",
+     "s": "elecciones calendario fechas comicios referendum"},
+]
+
+
+def _catalogo():
+    # Los genéricos van primero: si la consulta no nombra un eje, la guía lleva a
+    # la sección entera en vez de elegir un eje al azar.
+    temas = [{"slug": "alertas", "eje": "General", "rotulo": "Las alertas vigentes"},
+             {"slug": "mosaico", "eje": "General", "rotulo": "Los 33 Estados"},
+             {"slug": "calendario", "eje": "General", "rotulo": "El calendario institucional"}]
+    for nombre, _ in EJES:
+        temas.append({"slug": "mosaico", "eje": nombre.capitalize(),
+                      "rotulo": f"Los 33 Estados en {nombre}"})
+        temas.append({"slug": "alertas", "eje": nombre.capitalize(),
+                      "rotulo": f"Alertas de {nombre}"})
+    return {
+        "generado_nota": "Catálogo de la guía de FEMÓNOE. Lo escribe tablero.py con cada "
+                         "corrida: los 33 Estados salen del padrón.",
+        "ejes_orden": [n.capitalize() for n, _ in EJES],
+        "temas": temas,
+        "paises": [{"slug": p["iso3"], "rotulo": p["nombre"]} for p in PADRON],
+        "herramientas": SECCIONES,
+        "faq": PREGUNTAS,
+    }
 
 
 def construir():
@@ -147,6 +232,10 @@ def construir():
     salida = RAIZ / "tablero"
     salida.mkdir(exist_ok=True)
     (salida / "index.html").write_text(html, encoding="utf-8")
+    comun = salida / "_comun"
+    comun.mkdir(exist_ok=True)
+    (comun / "guia-femonoe.json").write_text(
+        json.dumps(_catalogo(), ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Tablero escrito: {salida / 'index.html'} · {len(PADRON)} Estados · "
           f"{len(vigentes)} alertas vigentes")
 
@@ -175,7 +264,7 @@ PLANTILLA = """<!doctype html>
   .franja {{
     display: flex; align-items: center; justify-content: space-between;
     flex-wrap: wrap; gap: 16px; padding: 12px 20px;
-    background: var(--superficie); border-bottom: 1px solid var(--linea);
+    background: var(--superficie); border-bottom: 3px solid var(--violeta);
   }}
   .marca {{ display: flex; align-items: center; gap: 18px; }}
   .marca a {{ display: block; line-height: 0; }}
@@ -220,6 +309,11 @@ PLANTILLA = """<!doctype html>
     background: var(--superficie); border: 1px solid var(--linea); padding: 10px 12px;
   }}
   .celda.viva {{ border-color: var(--violeta); }}
+  .celda:target {{
+    border-color: var(--violeta); box-shadow: 0 0 0 3px rgba(140,0,224,.18);
+    scroll-margin-top: 90px;
+  }}
+  h2 {{ scroll-margin-top: 80px; }}
   .celda img {{ flex: none; border: 1px solid var(--linea); object-fit: cover; }}
   .quien {{ min-width: 0; }}
   .quien b {{ display: block; font-size: .9rem; line-height: 1.25; }}
@@ -309,15 +403,17 @@ PLANTILLA = """<!doctype html>
     <span>Umbrales <b>v{version}</b></span>
   </div>
 
-  <h2>Los 33 Estados</h2>
+  <h2 id="mosaico">Los 33 Estados</h2>
   <div class="mosaico">{celdas}</div>
 
-  <h2>Alertas</h2>
+  <h2 id="alertas">Alertas</h2>
   <div class="alertas">{tarjetas}</div>
 
-  <h2>Calendario institucional</h2>
+  <h2 id="calendario">Calendario institucional</h2>
   <ul class="calendario">{fechas}</ul>
 </main>
+
+<script defer src="_comun/guia-femonoe.js"></script>
 
 <footer>
   <b>Equipo de Análisis · Fundación Sherman Kent.</b>
