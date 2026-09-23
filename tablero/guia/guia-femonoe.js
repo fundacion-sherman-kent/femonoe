@@ -136,7 +136,7 @@
 
   function saludar() {
     hilo.innerHTML = ""; ctxPais = null;
-    burbuja("gf-bot", "Hola. Soy la guía de FEMÓNOE. Te llevo al eje que quieras mirar, a cualquiera de los 33 Estados, o te explico cómo nace una alerta.\n\n¿Por dónde arrancamos?");
+    burbuja("gf-bot", "Guía de FEMÓNOE. Orienta por eje, por Estado o sobre el método con que se produce una alerta.\n\n¿Por dónde empezamos?");
     var chipsEje = DATOS.ejes_orden.map(function (e) { return { t: e, eje: 1, fn: function () { abrirEje(e); } }; });
     chipsEje.push({ t: "Un Estado", fn: function () {
       burbuja("gf-yo", "Un Estado");

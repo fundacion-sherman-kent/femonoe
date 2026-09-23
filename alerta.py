@@ -15,7 +15,8 @@ plazo más corto.
   python alerta.py tablero                 en qué anda cada alerta
   python alerta.py panel <id>              junta las dos lecturas en un juicio
   python alerta.py revisar <id>            qué le falta para pasar de estado
-  python alerta.py curar <id>              la dirección la aprueba
+  python alerta.py curar <id> [motivo]     la dirección la aprueba
+  python alerta.py descartar <id> <motivo> la alerta no sale, y se anota por qué
   python alerta.py publicar <id>           sale al tablero
   python alerta.py vencer <id> ocurrio|no_ocurrio|sin_evidencia
   python alerta.py marcador                aciertos sobre alertas vencidas
@@ -32,7 +33,7 @@ ALERTAS = RAIZ / "alertas"
 CONF = json.loads((RAIZ / "umbrales.json").read_text(encoding="utf-8"))
 NOMBRE = {p["iso3"]: p["nombre"] for p in padron()}
 FIRMA = "Equipo de Análisis · Fundación Sherman Kent"
-BANDAS = ["casi con certeza no", "muy improbable", "improbable", "posible",
+BANDAS = ["casi con certeza no", "muy improbable", "improbable", "posibilidades parejas",
           "probable", "muy probable", "casi con certeza"]
 RESULTADOS = {"ocurrio": "ocurrió", "no_ocurrio": "no ocurrió",
               "sin_evidencia": "vencida sin evidencia suficiente"}
@@ -175,13 +176,74 @@ def consolidar(ident):
             f"contexto, «{dos['probabilidad']}». Rige la banda más baja.")
     else:
         a["panel"]["divergencia"] = "Las dos lecturas coincidieron en la banda."
+    # Foto de lo que propuso el panel, antes de que la dirección toque nada. Es
+    # contra esta foto que se mide después qué corrige la curaduría.
+    a["juicio_propuesto"] = {"probabilidad": j["probabilidad"], "plazo_dias": j["plazo_dias"],
+                             "confianza": j["confianza"],
+                             "hecho_anunciado": j.get("hecho_anunciado"),
+                             "criterio_de_resolucion": a.get("criterio_de_resolucion")}
+    a["reglas_aplicadas"] = _aplicar_reglas(a)
     _guardar(a)
     print(f"{ident}: panel consolidado · {j['probabilidad']} · confianza {j['confianza']} "
           f"· {j['plazo_dias']} días")
+    for r in a["reglas_aplicadas"]:
+        print(f"  regla de curaduría aplicada: {r}")
     print("  " + a["panel"]["divergencia"])
     falta = _pendientes(a)
     for f in falta:
         print(f"  falta: {f}")
+
+
+def _aplicar_reglas(a):
+    """Aplica las correcciones que la dirección viene haciendo siempre y que ya
+    autorizó a automatizar. Ninguna regla se aplica sola: entra en juego cuando
+    la dirección la aprueba en el aprendiz. Lo aplicado queda a la vista."""
+    archivo = RAIZ / "curaduria" / "reglas.json"
+    if not archivo.exists():
+        return []
+    aplicadas = []
+    j = a["juicio"]
+    for regla in json.loads(archivo.read_text(encoding="utf-8")):
+        if regla.get("estado") != "aprobada":
+            continue
+        if regla["tipo"] == "banda" and j["probabilidad"] in BANDAS:
+            i = BANDAS.index(j["probabilidad"]) + int(regla["ajuste"])
+            i = max(0, min(len(BANDAS) - 1, i))
+            if BANDAS[i] != j["probabilidad"]:
+                aplicadas.append(f"{regla['id']}: {j['probabilidad']} a {BANDAS[i]}")
+                j["probabilidad"] = BANDAS[i]
+        elif regla["tipo"] == "plazo":
+            nuevo = max(7, min(21, int(j["plazo_dias"]) + int(regla["ajuste"])))
+            if nuevo != int(j["plazo_dias"]):
+                aplicadas.append(f"{regla['id']}: {j['plazo_dias']} a {nuevo} días")
+                j["plazo_dias"] = nuevo
+        elif regla["tipo"] == "fuente_unica" and a["senal"].get("fuente_unica"):
+            aplicadas.append(f"{regla['id']}: fuente única, no se eleva a curaduría")
+            a["estado"] = "detenida"
+    return aplicadas
+
+
+def _registrar(a, accion, motivo):
+    """Todo lo que la dirección corrige o rechaza queda anotado. De acá aprende
+    el aprendiz: sin registro no hay nada que aprender."""
+    carpeta = RAIZ / "curaduria"
+    carpeta.mkdir(exist_ok=True)
+    prop = a.get("juicio_propuesto") or {}
+    j = a["juicio"]
+    final = {"probabilidad": j.get("probabilidad"), "plazo_dias": j.get("plazo_dias"),
+             "confianza": j.get("confianza"), "hecho_anunciado": j.get("hecho_anunciado"),
+             "criterio_de_resolucion": a.get("criterio_de_resolucion")}
+    cambios = [k for k, v in final.items() if prop.get(k) is not None and prop.get(k) != v]
+    registro = {"fecha": date.today().isoformat(), "id": a["id"], "iso3": a["iso3"],
+                "eje": a["eje"], "accion": accion, "motivo": motivo,
+                "propuesto": prop, "final": final, "cambios": cambios,
+                "fuente_unica": a["senal"].get("fuente_unica"),
+                "familias": a["senal"].get("familias"),
+                "hecho_duro": a["senal"].get("hecho_duro"),
+                "reglas_aplicadas": a.get("reglas_aplicadas", [])}
+    with (carpeta / "registro.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps(registro, ensure_ascii=False) + chr(10))
+    return cambios
 
 
 def revisar(ident):
@@ -333,7 +395,11 @@ def main():
     elif orden == "revisar":
         revisar(resto[0])
     elif orden == "curar":
-        curar(resto[0])
+        curar(resto[0], " ".join(resto[1:]) or None)
+    elif orden == "descartar":
+        if len(resto) < 2:
+            sys.exit("Hace falta el motivo: python alerta.py descartar <id> <motivo>")
+        descartar(resto[0], " ".join(resto[1:]))
     elif orden == "publicar":
         publicar(resto[0])
     elif orden == "vencer":

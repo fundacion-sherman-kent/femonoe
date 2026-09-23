@@ -38,7 +38,7 @@ EJES = [("gobernabilidad", "G"), ("seguridad", "S"), ("entorno informativo", "I"
 FUNDACION = ("https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral"
              "&amp;utm_campaign=tablero")
 SIWA = "https://siwa.fundacionkent.org/sitio/pais/{slug}.html"
-BANDAS = ["casi con certeza", "muy probable", "probable", "posible",
+BANDAS = ["casi con certeza", "muy probable", "probable", "posibilidades parejas",
           "improbable", "muy improbable", "casi con certeza no"]
 FALTA = "COMPLETAR"
 
@@ -201,10 +201,9 @@ def _marcador(alertas):
 def _bandas(alertas):
     vencidas = [a for a in alertas if a["estado"] == "vencida"]
     if not vencidas:
-        return ('<p class="vacio">Todavía no venció ninguna alerta. Acá va a verse, banda por '
-                'banda del léxico de Kent, cuántas de las que la casa anunció ocurrieron —y el '
-                'marcador se muestra desde la Beta con la leyenda «en calibración» hasta reunir '
-                '20 alertas vencidas.</p>')
+        return ('<p class="vacio">Sin alertas vencidas. El marcador informa, banda por banda '
+                'del léxico de Kent, qué proporción de lo anunciado se cumplió; lleva la leyenda '
+                '«en calibración» hasta reunir 20 casos.</p>')
     filas = []
     for banda in BANDAS:
         de_la_banda = [a for a in vencidas if a["juicio"]["probabilidad"] == banda]
@@ -328,9 +327,9 @@ def _tarjeta(a):
     primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
     valores = _serie(primera.get("senal", ""), a["iso3"], date.fromisoformat(a["senal"]["fecha"]))
     chispa = _chispa(valores, primera.get("mediana"))
-    pie = (f'<figcaption>{_escapar(primera.get("senal", ""))} · '
-           f'30 días hasta el {a["senal"]["fecha"]}; la línea punteada es lo habitual '
-           f'en {_escapar(a["pais"])}</figcaption>') if chispa else ""
+    pie = (f'<figcaption>{_escapar(primera.get("senal", ""))}, 30 días al '
+           f'{a["senal"]["fecha"]}. La línea punteada marca la mediana de '
+           f'{_escapar(a["pais"])}.</figcaption>') if chispa else ""
     return (f'<article class="alerta"><header><b>{_escapar(a["pais"])}</b>'
             f'<span>{_escapar(a["eje"])}</span></header>'
             f'<p class="hecho">{hecho}</p>'
@@ -403,13 +402,13 @@ PREGUNTAS = [
           "familia, el dato entra rotulado y no sostiene un juicio de confianza alta."},
     {"q": "umbral tope semanal cuantas emiten por que no aparece ninguna",
      "r": "El umbral es relativo a cada país: se compara contra lo que ese país tiene por "
-          "costumbre, no contra un promedio de la región. Un país sin alertas es un país que "
-          "no se salió de lo suyo. Además hay un tope de 5 alertas nuevas por semana, para que "
-          "el juicio humano no se desborde."},
+          "costumbre, no contra un promedio de la región. Un Estado sin alertas es un Estado "
+          "cuyas mediciones no se apartaron de su propia línea de base. Rige además un tope de "
+          "5 alertas nuevas por semana."},
     {"q": "chispa grafico linea punteada que es ese dibujo",
-     "r": "Es la serie de los últimos 30 días que disparó la alerta, y la línea punteada es lo "
-          "habitual en ese país. Así se ve de dónde salió la alerta, sin tener que creer en el "
-          "número."},
+     "r": "Es la serie de los últimos 30 días que originó la alerta. La línea punteada marca la "
+          "mediana de ese Estado: el lector ve el dato y su línea de base juntos, y no depende "
+          "de la palabra de la casa."},
     {"q": "cada cuanto se actualiza frecuencia robot",
      "r": "El robot corre todos los días y deja sus señales fechadas. El calendario "
           "institucional se actualiza una vez por semana."},
@@ -470,8 +469,7 @@ def construir():
 
     celdas = "".join(_celda(p, por_pais.get(p["iso3"], [])) for p in PADRON)
     tarjetas = "".join(_tarjeta(a) for a in alertas[:6]) or (
-        '<p class="vacio">Ninguna alerta abierta. Cuando el robot marque una señal y el '
-        'equipo de análisis escriba el juicio, aparece acá.</p>')
+        '<p class="vacio">Sin alertas vigentes al cierre de esta edición.</p>')
     fechas = "".join(
         f'<li><b>{e["fecha"]}</b><span class="pais">{e["iso3"]}</span>'
         f'<span class="que">{_escapar(e["titulo"])[:78]}</span>'
@@ -733,8 +731,8 @@ PLANTILLA = """<!doctype html>
     <div class="mosaico">@@celdas@@</div>
     <figure class="caja-mapa">
       @@mapa@@
-      <figcaption>Tocá un Estado para abrir su ficha. En violeta, los que tienen alerta
-        vigente; el círculo marca a los que, a esta escala, no llegan a dibujarse.
+      <figcaption>En violeta, los Estados con alerta vigente. El círculo señala a los que
+        no alcanzan tamaño de dibujo a esta escala. Cada Estado abre su ficha.
         Contornos de Natural Earth 1:50 m, de dominio público.
         <b>Las Islas Malvinas integran la Argentina</b>, conforme la posición argentina que
         sigue la Fundación; el detalle, al pie.</figcaption>
@@ -757,6 +755,7 @@ PLANTILLA = """<!doctype html>
   /* La ficha de cada Estado. Los datos ya vienen en la página: no se pide nada
      a ningún servidor, y la ficha abre igual con el archivo en el escritorio. */
   window.FEMONOE = @@fichas@@;
+  window.FEMONOE_FECHA = "@@hoy@@";
   (function () {
     var panel = document.getElementById("ficha");
     var esc = function (s) {
@@ -767,10 +766,11 @@ PLANTILLA = """<!doctype html>
       var f = window.FEMONOE[iso];
       if (!f) return;
       var h = '<button class="cerrar" aria-label="Cerrar la ficha">&times;</button>' +
-        '<h3>' + esc(f.nombre) + '</h3><div class="bloque">' + esc(f.bloque) + '</div>';
+        '<h3>' + esc(f.nombre) + '</h3><div class="bloque">' + esc(f.bloque) +
+        ' · edición del ' + esc(window.FEMONOE_FECHA || '') + '</div>';
       h += '<h4>Alertas</h4>';
       if (!f.alertas.length) {
-        h += '<p class="vacio">Sin alertas. Este Estado no se salió de lo suyo.</p>';
+        h += '<p class="vacio">Sin alertas vigentes ni vencidas.</p>';
       } else {
         f.alertas.forEach(function (a) {
           var viva = (a.estado === "publicada" || a.estado === "curada");
@@ -783,8 +783,8 @@ PLANTILLA = """<!doctype html>
       }
       h += '<h4>Señales de los últimos días</h4>';
       if (!f.senales.length) {
-        h += '<p class="vacio">Ninguna señal pasó el umbral. Una señal no es una alerta: ' +
-          'es lo que el robot deja para que una persona lo mire.</p>';
+        h += '<p class="vacio">Ninguna medición superó el umbral del Estado en los ' +
+          'últimos catorce días.</p>';
       } else {
         f.senales.forEach(function (s) {
           h += '<div class="item"><b>' + esc(s.fecha) + '</b> · ' + esc(s.eje) +
@@ -800,7 +800,7 @@ PLANTILLA = """<!doctype html>
         });
       }
       h += '<a class="aSiwa" href="' + esc(f.siwa) + '" target="_blank" rel="noopener">' +
-        'Cómo está hoy ' + esc(f.nombre) + ', en SIWA &nearr;</a>';
+        esc(f.nombre) + ' en SIWA: situación actual con cifras calificadas &nearr;</a>';
       panel.innerHTML = h;
       panel.hidden = false;
       panel.querySelector(".cerrar").onclick = cerrar;

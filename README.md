@@ -23,7 +23,14 @@ Gobierno y decisiones: `ClaudeGral/direccion/ideas/I-08-alerta-temprana.md` y
    `calendario_base.json`, que es lo confirmado a mano contra la autoridad
    electoral. De ahí sale el multiplicador que baja el umbral en la ventana de
    21 días.
-6. **Tablero** (`tablero.py`) arma `tablero/index.html`: el mosaico de los 33,
+6. **Motor de automejora** (`mejoras.py`, semanal) mide el pulso de las señales,
+   la salud de cada fuente, la cobertura de los 33 y la calibración por banda de
+   Kent, y **propone** correcciones. Nunca aplica.
+7. **Aprendiz de curaduría** (`aprendiz.py`, semanal) aprende de lo que la
+   dirección corrige al curar y propone convertir en regla la corrección que se
+   repite. **Una regla sólo se aplica si la dirección la aprueba**, y queda
+   escrita en la alerta.
+8. **Tablero** (`tablero.py`) arma `tablero/index.html`: el mosaico de los 33,
    las alertas con su disenso, el marcador y el calendario. Una sola página,
    sin servidor, que se abre con doble clic.
 
@@ -47,6 +54,10 @@ Paso a paso para la dirección en
 
 `ACLED_USUARIO` · `ACLED_CLAVE` — la misma cuenta de la Fundación que usa SIWA,
 copiada acá.
+
+`GROQ_CLAVE` — **opcional**, copia propia de la clave gratuita de Groq. Sólo la
+usa el motor de automejora para proponer fuentes nuevas en los Estados peor
+cubiertos. Sin ella el motor corre igual y lo declara en su informe.
 
 ## Ensayo contra la historia
 

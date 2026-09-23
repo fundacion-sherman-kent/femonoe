@@ -240,11 +240,11 @@
   },
   {
    "q": "umbral tope semanal cuantas emiten por que no aparece ninguna",
-   "r": "El umbral es relativo a cada país: se compara contra lo que ese país tiene por costumbre, no contra un promedio de la región. Un país sin alertas es un país que no se salió de lo suyo. Además hay un tope de 5 alertas nuevas por semana, para que el juicio humano no se desborde."
+   "r": "El umbral es relativo a cada país: se compara contra lo que ese país tiene por costumbre, no contra un promedio de la región. Un Estado sin alertas es un Estado cuyas mediciones no se apartaron de su propia línea de base. Rige además un tope de 5 alertas nuevas por semana."
   },
   {
    "q": "chispa grafico linea punteada que es ese dibujo",
-   "r": "Es la serie de los últimos 30 días que disparó la alerta, y la línea punteada es lo habitual en ese país. Así se ve de dónde salió la alerta, sin tener que creer en el número."
+   "r": "Es la serie de los últimos 30 días que originó la alerta. La línea punteada marca la mediana de ese Estado: el lector ve el dato y su línea de base juntos, y no depende de la palabra de la casa."
   },
   {
    "q": "cada cuanto se actualiza frecuencia robot",
