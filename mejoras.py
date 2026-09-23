@@ -20,8 +20,9 @@ Mira cinco cosas y escribe lo que encuentra en `mejoras/AAAA-MM-DD.md`:
    léxico de Kent, contra el rango que esa banda declara en `doctrina/lexico.md`.
    Si una banda viene inflada, propone corregirla.
 5. **Lo que falta.** Fuentes candidatas para los Estados peor cubiertos. Esta es
-   la única parte que usa un modelo, y usa uno **gratuito** (Groq/Llama). Sin
-   clave, el motor corre igual y lo dice.
+   la única parte que usa un modelo, y usa uno **gratuito** de Groq: el más capaz
+   que la cuenta ofrezca ese día, elegido solo. Sin clave, el motor corre igual y
+   lo dice.
 
 **Lo que este programa nunca hace: cambiar un umbral, agregar una fuente o tocar
 una alerta.** Propone; incorporar es decisión humana. Es la misma regla que rige
@@ -246,12 +247,18 @@ def _llama(pregunta, sistema):
     except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError,
             KeyError, ValueError) as e:
         return {"modelo": "error", "texto": f"No se pudo pedir la lista de modelos: {e}"}
-    candidatos = [m for m in modelos if "llama" in m.lower() and "guard" not in m.lower()]
+    # El catálogo gratuito cambia solo: el 23/9/2026 Groq dejó de ofrecer Llama de
+    # texto y los únicos «llama» que quedaron son clasificadores de seguridad. Por
+    # eso no se pide un modelo por nombre: se descartan los que no escriben texto
+    # —voz, transcripción y clasificadores— y se prefiere el más capaz que haya.
+    NO_ESCRIBEN = ("whisper", "guard", "orpheus", "tts", "embed", "rerank", "safeguard")
+    PREFERIDOS = ("gpt-oss-120b", "llama-3.3-70b", "qwen", "gpt-oss-20b", "allam")
+    candidatos = [m for m in modelos if not any(x in m.lower() for x in NO_ESCRIBEN)]
     if not candidatos:
         return {"modelo": "sin modelo",
-                "texto": f"La cuenta devolvió {len(modelos)} modelos y ninguno es un Llama "
-                         f"de texto. Disponibles: {', '.join(sorted(modelos)[:12])}"}
-    modelo = sorted(candidatos, key=len)[0]
+                "texto": f"La cuenta devolvió {len(modelos)} modelos y ninguno escribe texto. "
+                         f"Disponibles: {', '.join(sorted(modelos)[:12])}"}
+    modelo = next((m for p in PREFERIDOS for m in candidatos if p in m.lower()), candidatos[0])
     try:
         cuerpo = json.dumps({
             "model": modelo, "temperature": 0.2,
