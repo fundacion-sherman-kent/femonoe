@@ -3,110 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FEMÓNOE · alerta temprana</title>
+<title>FEMÓNOE · alerta temprana para América Latina y el Caribe</title>
 <style>
   :root {
-    --azul: #00121E; --elevada: #0A1620; --gris-tit: #C6C6C5;
-    --violeta: #BA66EC; --acero: #667B89; --naranja: #FB6500;
-    --texto: #DFE6EB; --secundario: #9FB0BC; --terciario: #8C9AA8;
+    --azul: #00121E; --fondo: #F9F9F7; --superficie: #FFFFFF; --linea: #DDE2E5;
+    --violeta: #8C00E0; --violeta-claro: #BA66EC;
+    --violeta-profundo: #460070; --acero: #667B89; --texto2: #5A6E7B;
+    --naranja: #FB6500;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: var(--azul); color: var(--texto);
+    margin: 0; background: var(--fondo); color: var(--azul);
     font-family: Inter, "Segoe UI", system-ui, sans-serif; font-weight: 500;
-    line-height: 1.5; padding: 0 16px 48px;
+    line-height: 1.5;
   }
-  .banda {
-    background: var(--elevada); border: 1px solid rgba(198,198,197,.18);
-    margin: 20px auto 0; max-width: 1180px; padding: 18px 24px; text-align: center;
+
+  /* Franja institucional, como la de SIWA: blanca, con el logotipo enlazado. */
+  .franja {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px; padding: 12px 20px;
+    background: var(--superficie); border-bottom: 1px solid var(--linea);
   }
-  .banda h1 {
-    color: var(--gris-tit); font-weight: 700; letter-spacing: .14em;
-    font-size: 1.1rem; margin: 0; text-transform: uppercase;
+  .marca { display: flex; align-items: center; gap: 18px; }
+  .marca a { display: block; line-height: 0; }
+  .marca .logo { height: 54px; width: auto; }
+  .sep { width: 1px; height: 44px; background: rgba(0,18,30,.22); }
+  .nombre { display: flex; align-items: center; gap: 10px; }
+  .nombre .icono { width: 34px; height: 34px; }
+  .franja h1 {
+    font-size: 17px; margin: 0; font-weight: 700; letter-spacing: 2px; color: var(--azul);
   }
-  .banda p { color: var(--secundario); margin: 8px 0 0; font-size: .9rem; }
-  main { max-width: 1180px; margin: 0 auto; }
+  .franja small {
+    display: block; color: var(--texto2); font-size: 10.5px; font-weight: 500;
+    letter-spacing: .6px; text-transform: uppercase;
+  }
+  .franja-derecha {
+    display: flex; align-items: center; gap: 18px; font-size: .8rem; color: var(--texto2);
+  }
+  .franja-derecha b { color: var(--azul); }
+  .interno {
+    border: 1px solid var(--linea); padding: 4px 10px; letter-spacing: .06em;
+    text-transform: uppercase; font-size: .66rem;
+  }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 0 16px 56px; }
+  .bajada {
+    font-size: 1.02rem; max-width: 62ch; margin: 26px 0 0;
+    border-left: 3px solid var(--violeta); padding-left: 14px;
+  }
   .estado {
-    display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 18px 0 8px;
-    color: var(--secundario); font-size: .86rem;
+    display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 18px 0 0;
+    color: var(--texto2); font-size: .84rem;
   }
-  .estado b { color: var(--texto); }
+  .estado b { color: var(--azul); }
   h2 {
-    font-weight: 700; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--secundario); border-left: 3px solid var(--violeta);
-    padding-left: 10px; margin: 34px 0 14px;
+    font-weight: 700; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--texto2); margin: 36px 0 14px;
   }
-  .mosaico { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); }
+
+  .mosaico { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(222px, 1fr)); }
   .celda {
-    display: flex; align-items: center; gap: 10px; background: var(--elevada);
-    border: 1px solid rgba(198,198,197,.12); padding: 10px 12px; min-height: 64px;
+    display: flex; align-items: center; gap: 10px; min-height: 64px;
+    background: var(--superficie); border: 1px solid var(--linea); padding: 10px 12px;
   }
   .celda.viva { border-color: var(--violeta); }
-  .celda img { width: 28px; height: auto; flex: none; }
-  .celda div { min-width: 0; }
-  .celda b { display: block; font-size: .9rem; }
-  .celda small { color: var(--terciario); font-size: .72rem; }
+  .celda img { flex: none; border: 1px solid var(--linea); object-fit: cover; }
+  .quien { min-width: 0; }
+  .quien b { display: block; font-size: .9rem; line-height: 1.25; }
+  /* El bloque nunca parte la celda en tres líneas: se recorta. */
+  .quien small {
+    display: block; color: var(--texto2); font-size: .72rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   .luces { margin-left: auto; display: flex; gap: 4px; align-items: center; }
   .eje {
     width: 20px; height: 20px; display: grid; place-items: center; font-size: .66rem;
-    font-weight: 700; color: var(--acero); border: 1px solid rgba(102,123,137,.4);
+    font-weight: 700; color: var(--texto2); border: 1px solid var(--linea);
   }
-  .eje.viva { color: var(--azul); background: var(--violeta); border-color: var(--violeta); }
-  .naranja { width: 8px; height: 8px; background: var(--naranja); border-radius: 50%; }
-  .alertas { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  .alerta { background: var(--elevada); border: 1px solid rgba(198,198,197,.12); padding: 14px 16px; }
-  .alerta header { display: flex; justify-content: space-between; gap: 10px; font-size: .8rem; }
-  .alerta header span { color: var(--terciario); }
+  .eje.viva { color: #fff; background: var(--violeta); border-color: var(--violeta); }
+  .naranja {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--naranja); margin-left: 3px;
+  }
+
+  .alertas { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
+  .alerta { background: var(--superficie); border: 1px solid var(--linea); padding: 14px 16px; }
+  .alerta header { display: flex; justify-content: space-between; gap: 12px; font-size: .82rem; }
+  .alerta header span { color: var(--texto2); }
   .hecho { margin: 10px 0 6px; }
-  .meta { color: var(--secundario); font-size: .82rem; margin: 0 0 10px; }
+  .pendiente { color: var(--texto2); }
+  .meta { color: var(--texto2); font-size: .82rem; margin: 0 0 10px; }
   .disenso {
-    border-left: 3px solid var(--violeta); padding-left: 10px; margin: 0;
-    font-size: .82rem; color: var(--secundario);
+    border-left: 3px solid var(--violeta-claro); padding-left: 10px; margin: 0;
+    font-size: .82rem; color: var(--texto2);
   }
-  .disenso.pendiente { border-left-color: var(--acero); }
+  .disenso.falta { border-left-color: var(--linea); }
+
   ul.calendario { list-style: none; margin: 0; padding: 0; font-size: .86rem; }
   ul.calendario li {
-    display: flex; gap: 10px; align-items: baseline; padding: 7px 0;
-    border-bottom: 1px solid rgba(198,198,197,.1);
+    display: flex; gap: 12px; align-items: baseline; padding: 8px 0;
+    border-bottom: 1px solid var(--linea);
   }
-  ul.calendario span { margin-left: auto; font-size: .72rem; }
-  .ok { color: var(--violeta); }
-  .porconf { color: var(--terciario); }
-  .vacio { color: var(--terciario); }
+  ul.calendario .pais { color: var(--violeta); font-weight: 700; font-size: .78rem; }
+  ul.calendario .que { color: var(--texto2); }
+  .sello { margin-left: auto; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
+  .sello.ok { color: var(--violeta); }
+  .sello.porconf { color: var(--texto2); }
+  .vacio { color: var(--texto2); }
+
   footer {
-    max-width: 1180px; margin: 40px auto 0; padding-top: 16px; font-size: .78rem;
-    color: var(--acero); border-top: 1px solid rgba(198,198,197,.14);
+    max-width: 1180px; margin: 0 auto; padding: 18px 16px 48px; font-size: .78rem;
+    color: var(--texto2); border-top: 1px solid var(--linea);
   }
-  @media (max-width: 480px) { .banda { padding: 14px; } }
+  footer a { color: var(--violeta); }
+  @media (max-width: 560px) {
+    .marca .logo { height: 40px; }
+    .sep { display: none; }
+    .franja { padding: 10px 14px; gap: 10px; }
+  }
 </style>
 </head>
 <body>
-<div class="banda">
-  <h1>FEMÓNOE</h1>
-  <p>Alerta temprana para los 33 Estados de América Latina y el Caribe, con probabilidad
-     declarada, disenso publicado y registro público de aciertos.</p>
+
+<div class="franja">
+  <div class="marca">
+    <a href="https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=tablero" target="_blank" rel="noopener"
+       title="Ir a la web de la Fundación Sherman Kent">
+      <img class="logo" src="marca/fusk-lockup-color.svg"
+           alt="Fundación Sherman Kent"></a>
+    <div class="sep"></div>
+    <div class="nombre">
+      <img class="icono" src="marca/femonoe-marca.svg" alt="">
+      <div>
+        <h1>FEMÓNOE</h1>
+        <small>Alerta temprana · América Latina y el Caribe</small>
+      </div>
+    </div>
+  </div>
+  <div class="franja-derecha">
+    <span><b>0</b> alertas vigentes</span>
+    <span>Última corrida <b>2026-09-22</b></span>
+    <span class="interno">Uso interno</span>
+  </div>
 </div>
+
 <main>
+  <p class="bajada">Alerta temprana para los 33 Estados de América Latina y el Caribe,
+     con probabilidad declarada, disenso publicado y registro público de aciertos.</p>
+
   <div class="estado">
-    <span><b>0</b> alertas vigentes · tope de 5 nuevas por semana</span>
-    <span>Marcador: Todavía no venció ninguna alerta.</span>
-    <span>Última corrida del robot: <b>2026-09-22</b></span>
-    <span>Umbrales v0.5</span>
+    <span>Tope de <b>5</b> alertas nuevas por semana</span>
+    <span>Marcador: Todavía no venció ninguna alerta</span>
+    <span>Umbrales <b>v0.5</b></span>
   </div>
 
   <h2>Los 33 Estados</h2>
-  <div class="mosaico"><article class="celda"><img src="https://flagcdn.com/w40/ar.png" alt="" loading="lazy"><div><b>Argentina</b><small>ARG · Cono Sur</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/br.png" alt="" loading="lazy"><div><b>Brasil</b><small>BRA · Cono Sur</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/cl.png" alt="" loading="lazy"><div><b>Chile</b><small>CHL · Cono Sur</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/py.png" alt="" loading="lazy"><div><b>Paraguay</b><small>PRY · Cono Sur</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/uy.png" alt="" loading="lazy"><div><b>Uruguay</b><small>URY · Cono Sur</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/bo.png" alt="" loading="lazy"><div><b>Bolivia</b><small>BOL · Andina</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/co.png" alt="" loading="lazy"><div><b>Colombia</b><small>COL · Andina</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/ec.png" alt="" loading="lazy"><div><b>Ecuador</b><small>ECU · Andina</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/pe.png" alt="" loading="lazy"><div><b>Perú</b><small>PER · Andina</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/ve.png" alt="" loading="lazy"><div><b>Venezuela</b><small>VEN · Andina</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/gy.png" alt="" loading="lazy"><div><b>Guyana</b><small>GUY · Guayanas</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/sr.png" alt="" loading="lazy"><div><b>Surinam</b><small>SUR · Guayanas</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/mx.png" alt="" loading="lazy"><div><b>México</b><small>MEX · México y Centroamérica</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/bz.png" alt="" loading="lazy"><div><b>Belice</b><small>BLZ · México y Centroamérica</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/cr.png" alt="" loading="lazy"><div><b>Costa Rica</b><small>CRI · México y Centroamérica</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/sv.png" alt="" loading="lazy"><div><b>El Salvador</b><small>SLV · México y Centroamérica</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/gt.png" alt="" loading="lazy"><div><b>Guatemala</b><small>GTM · México y Centroamérica</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/hn.png" alt="" loading="lazy"><div><b>Honduras</b><small>HND · México y Centroamérica</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/ni.png" alt="" loading="lazy"><div><b>Nicaragua</b><small>NIC · México y Centroamérica</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/pa.png" alt="" loading="lazy"><div><b>Panamá</b><small>PAN · México y Centroamérica</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/cu.png" alt="" loading="lazy"><div><b>Cuba</b><small>CUB · Caribe</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/do.png" alt="" loading="lazy"><div><b>República Dominicana</b><small>DOM · Caribe</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/ht.png" alt="" loading="lazy"><div><b>Haití</b><small>HTI · Caribe</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/jm.png" alt="" loading="lazy"><div><b>Jamaica</b><small>JAM · Caribe</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/tt.png" alt="" loading="lazy"><div><b>Trinidad y Tobago</b><small>TTO · Caribe</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/bs.png" alt="" loading="lazy"><div><b>Bahamas</b><small>BHS · Caribe</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/bb.png" alt="" loading="lazy"><div><b>Barbados</b><small>BRB · Caribe</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/ag.png" alt="" loading="lazy"><div><b>Antigua y Barbuda</b><small>ATG · Caribe oriental</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/dm.png" alt="" loading="lazy"><div><b>Dominica</b><small>DMA · Caribe oriental</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/gd.png" alt="" loading="lazy"><div><b>Granada</b><small>GRD · Caribe oriental</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/kn.png" alt="" loading="lazy"><div><b>San Cristóbal y Nieves</b><small>KNA · Caribe oriental</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/lc.png" alt="" loading="lazy"><div><b>Santa Lucía</b><small>LCA · Caribe oriental</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article><article class="celda"><img src="https://flagcdn.com/w40/vc.png" alt="" loading="lazy"><div><b>San Vicente y las Granadinas</b><small>VCT · Caribe oriental</small></div><div class="luces"><span class="eje " title="gobernabilidad">G</span><span class="eje " title="seguridad">S</span><span class="eje " title="entorno informativo">I</span></div></article></div>
+  <div class="mosaico"><article class="celda"><img src="banderas/ARG.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Argentina</b><small>ARG · Cono Sur</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/BRA.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Brasil</b><small>BRA · Cono Sur</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/CHL.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Chile</b><small>CHL · Cono Sur</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/PRY.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Paraguay</b><small>PRY · Cono Sur</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/URY.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Uruguay</b><small>URY · Cono Sur</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/BOL.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Bolivia</b><small>BOL · Andina</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/COL.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Colombia</b><small>COL · Andina</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/ECU.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Ecuador</b><small>ECU · Andina</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/PER.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Perú</b><small>PER · Andina</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/VEN.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Venezuela</b><small>VEN · Andina</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/GUY.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Guyana</b><small>GUY · Guayanas</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/SUR.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Surinam</b><small>SUR · Guayanas</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/MEX.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>México</b><small>MEX · México y Centroamérica</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/BLZ.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Belice</b><small>BLZ · México y Centroamérica</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/CRI.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Costa Rica</b><small>CRI · México y Centroamérica</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/SLV.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>El Salvador</b><small>SLV · México y Centroamérica</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/GTM.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Guatemala</b><small>GTM · México y Centroamérica</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/HND.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Honduras</b><small>HND · México y Centroamérica</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/NIC.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Nicaragua</b><small>NIC · México y Centroamérica</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/PAN.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Panamá</b><small>PAN · México y Centroamérica</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/CUB.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Cuba</b><small>CUB · Caribe</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/DOM.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>República Dominicana</b><small>DOM · Caribe</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/HTI.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Haití</b><small>HTI · Caribe</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/JAM.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Jamaica</b><small>JAM · Caribe</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/TTO.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Trinidad y Tobago</b><small>TTO · Caribe</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/BHS.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Bahamas</b><small>BHS · Caribe</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/BRB.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Barbados</b><small>BRB · Caribe</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/ATG.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Antigua y Barbuda</b><small>ATG · Caribe oriental</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/DMA.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Dominica</b><small>DMA · Caribe oriental</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/GRD.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Granada</b><small>GRD · Caribe oriental</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/KNA.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>San Cristóbal y Nieves</b><small>KNA · Caribe oriental</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/LCA.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>Santa Lucía</b><small>LCA · Caribe oriental</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article><article class="celda"><img src="banderas/VCT.png" alt="" width="30" height="22" loading="lazy"><div class="quien"><b>San Vicente y las Granadinas</b><small>VCT · Caribe oriental</small></div><div class="luces"><span class="eje" title="gobernabilidad">G</span><span class="eje" title="seguridad">S</span><span class="eje" title="entorno informativo">I</span></div></article></div>
 
   <h2>Alertas</h2>
-  <div class="alertas"><article class="alerta"><header><b>Cuba</b><span>entorno informativo</span></header><p class="hecho"><i>borrador: el juicio todavía no está escrito</i></p><p class="meta">Probabilidad: <b>—</b> · plazo — días · estado: borrador</p><p class='disenso pendiente'>Sin dictamen del décimo hombre: esta alerta no puede publicarse.</p></article></div>
+  <div class="alertas"><article class="alerta"><header><b>Cuba</b><span>entorno informativo</span></header><p class="hecho"><i class="pendiente">Borrador: el juicio todavía no está escrito.</i></p><p class="meta">Probabilidad <b>—</b> · plazo — días · borrador</p><p class="disenso falta">Sin dictamen del décimo hombre: esta alerta no puede publicarse.</p></article></div>
 
   <h2>Calendario institucional</h2>
-  <ul class="calendario"><li><b>2026-09-30</b> · BHS · 2026 Bahamian parliamentary election<span class="porconf">sin confirmar</span></li><li><b>2026-10-04</b> · BRA · 2026 Brazilian parliamentary election · Elecciones generales de Brasil<span class="porconf">sin confirmar</span></li><li><b>2026-10-04</b> · PER · Elecciones regionales y municipales de Perú de 2026<span class="porconf">sin confirmar</span></li><li><b>2026-10-25</b> · BRA · Elecciones generales de Brasil de 2026<span class="porconf">sin confirmar</span></li><li><b>2027-02-28</b> · SLV · Elecciones legislativas de El Salvador de 2027<span class="porconf">sin confirmar</span></li><li><b>2027-06-06</b> · MEX · Elecciones estatales de Chihuahua de 2027<span class="porconf">sin confirmar</span></li><li><b>2027-06-30</b> · GRD · 2027 Grenadian general election<span class="porconf">sin confirmar</span></li></ul>
+  <ul class="calendario"><li><b>2026-09-30</b><span class="pais">BHS</span><span class="que">2026 Bahamian parliamentary election</span><span class="sello porconf">sin confirmar</span></li><li><b>2026-10-04</b><span class="pais">BRA</span><span class="que">2026 Brazilian parliamentary election · Elecciones generales de Brasil de 2026</span><span class="sello porconf">sin confirmar</span></li><li><b>2026-10-04</b><span class="pais">PER</span><span class="que">Elecciones regionales y municipales de Perú de 2026</span><span class="sello porconf">sin confirmar</span></li><li><b>2026-10-25</b><span class="pais">BRA</span><span class="que">Elecciones generales de Brasil de 2026</span><span class="sello porconf">sin confirmar</span></li><li><b>2027-02-28</b><span class="pais">SLV</span><span class="que">Elecciones legislativas de El Salvador de 2027</span><span class="sello porconf">sin confirmar</span></li><li><b>2027-06-06</b><span class="pais">MEX</span><span class="que">Elecciones estatales de Chihuahua de 2027</span><span class="sello porconf">sin confirmar</span></li><li><b>2027-06-30</b><span class="pais">GRD</span><span class="que">2027 Grenadian general election</span><span class="sello porconf">sin confirmar</span></li></ul>
 </main>
+
 <footer>
-  Equipo de Análisis · Fundación Sherman Kent — página generada el 2026-09-23.
-  Uso interno hasta la Beta del 20 de octubre de 2026. Ninguna alerta se publica
-  sin el dictamen del décimo hombre al lado ni sin la curaduría de la dirección.
+  <b>Equipo de Análisis · Fundación Sherman Kent.</b>
+  Página generada el 2026-09-23. Uso interno hasta la Beta del 20 de octubre de 2026.
+  Ninguna alerta se publica sin el dictamen del décimo hombre al lado ni sin la
+  curaduría de la dirección. El naranja señala una sola cosa: alerta vencida sin
+  evidencia suficiente para calificar.
+  <a href="https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=tablero" target="_blank" rel="noopener">fundacionkent.org</a>
 </footer>
 </body>
 </html>
