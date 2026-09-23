@@ -3302,6 +3302,105 @@
    "activo": true,
    "calidad": "sin calificar",
    "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Corte Suprema de Justicia",
+   "iso3": "COL",
+   "tipo": "oficial",
+   "url_rss": "https://cortesuprema.gov.co/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Asamblea Nacional del Ecuador",
+   "iso3": "ECU",
+   "tipo": "oficial",
+   "url_rss": "https://www.asambleanacional.gob.ec/es/rss.xml",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Suprema Corte de Justicia de la Nación",
+   "iso3": "MEX",
+   "tipo": "oficial",
+   "url_rss": "https://scjn.gob.mx/rss.xml",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Defensoría del Pueblo",
+   "iso3": "SLV",
+   "tipo": "oficial",
+   "url_rss": "https://defensoria.gob.sv/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Presidencia de la República de Guatemala",
+   "iso3": "GTM",
+   "tipo": "oficial",
+   "url_rss": "https://bernardoarevalo.presidencia.gob.gt/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Ministerio de Gobierno",
+   "iso3": "PAN",
+   "tipo": "oficial",
+   "url_rss": "https://www.mingob.gob.pa/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Defensoría del Pueblo",
+   "iso3": "PAN",
+   "tipo": "oficial",
+   "url_rss": "https://www.defensoria.gob.pa/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Policía Nacional",
+   "iso3": "DOM",
+   "tipo": "oficial",
+   "url_rss": "https://www.policianacional.gob.do/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Defensoría del Pueblo",
+   "iso3": "DOM",
+   "tipo": "oficial",
+   "url_rss": "https://defensordelpueblo.gob.do/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Elections and Boundaries Commission",
+   "iso3": "TTO",
+   "tipo": "oficial",
+   "url_rss": "https://ebctt.com/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Trinidad and Tobago y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Oficina del Primer Ministro de Saint Vincent y las Granadinas",
+   "iso3": "VCT",
+   "tipo": "oficial",
+   "url_rss": "https://pmoffice.gov.vc/pmoffice/index.php?format=feed&amp;type=atom",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
   }
  ]
 }
