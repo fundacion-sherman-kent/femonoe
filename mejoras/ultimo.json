@@ -349,5 +349,8 @@
   "bandas": [],
   "propuesta": null
  },
- "candidatas": null
+ "candidatas": {
+  "modelo": "sin clave",
+  "texto": ""
+ }
 }

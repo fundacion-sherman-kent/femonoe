@@ -231,21 +231,28 @@ def calibracion():
 
 # --------------------------------------------------------------------------
 def _llama(pregunta, sistema):
-    """El único tramo que usa un modelo, y usa uno gratuito. Sin clave, no corre:
-    el motor sigue andando y lo declara. El modelo se elige solo entre los que la
-    cuenta tenga disponibles, para que un cambio de nombre no lo rompa."""
+    """El único tramo que usa un modelo, y usa uno gratuito. Cada final posible
+    devuelve su motivo: «sin clave» no es lo mismo que «no hay modelo» ni que
+    «no respondió», y confundirlos deja al informe diciendo una cosa por otra."""
     clave = os.environ.get("GROQ_CLAVE") or os.environ.get("GROQ_API_KEY")
     if not clave:
-        return None
+        return {"modelo": "sin clave", "texto": ""}
     cab = {"Authorization": f"Bearer {clave}", "User-Agent": UA,
            "Content-Type": "application/json"}
     try:
         req = urllib.request.Request("https://api.groq.com/openai/v1/models", headers=cab)
         with urllib.request.urlopen(req, timeout=60) as r:
             modelos = [m["id"] for m in json.load(r).get("data", [])]
-        modelo = next((m for m in modelos if "llama" in m and "guard" not in m), None)
-        if not modelo:
-            return None
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError,
+            KeyError, ValueError) as e:
+        return {"modelo": "error", "texto": f"No se pudo pedir la lista de modelos: {e}"}
+    candidatos = [m for m in modelos if "llama" in m.lower() and "guard" not in m.lower()]
+    if not candidatos:
+        return {"modelo": "sin modelo",
+                "texto": f"La cuenta devolvió {len(modelos)} modelos y ninguno es un Llama "
+                         f"de texto. Disponibles: {', '.join(sorted(modelos)[:12])}"}
+    modelo = sorted(candidatos, key=len)[0]
+    try:
         cuerpo = json.dumps({
             "model": modelo, "temperature": 0.2,
             "messages": [{"role": "system", "content": sistema},
@@ -253,11 +260,12 @@ def _llama(pregunta, sistema):
         req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
                                      data=cuerpo, headers=cab)
         with urllib.request.urlopen(req, timeout=120) as r:
-            respuesta = json.load(r)["choices"][0]["message"]["content"]
-        return {"modelo": modelo, "texto": respuesta}
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError,
-            KeyError, ValueError) as e:
-        return {"modelo": "error", "texto": f"El modelo gratuito no respondió: {e}"}
+            return {"modelo": modelo, "texto": json.load(r)["choices"][0]["message"]["content"]}
+    except urllib.error.HTTPError as e:
+        detalle = e.read(2000).decode("utf-8", "replace")
+        return {"modelo": "error", "texto": f"{modelo} respondió {e.code}: {detalle[:400]}"}
+    except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:
+        return {"modelo": "error", "texto": f"{modelo} no respondió: {e}"}
 
 
 def candidatas(peor_cubiertos):
@@ -321,14 +329,17 @@ def escribir(datos):
         if k["propuesta"]:
             L += ["", f"> **Propuesta.** {k['propuesta']}"]
     L += ["", "## 5 · Fuentes candidatas", ""]
-    if datos["candidatas"] is None:
+    c = datos["candidatas"] or {"modelo": "sin clave", "texto": ""}
+    if c["modelo"] == "sin clave":
         L.append("Sin clave del modelo gratuito: este tramo no corrió. "
                  "Se carga `GROQ_CLAVE` en los secretos del depósito y vuelve a correr solo.")
+    elif c["modelo"] in ("sin modelo", "error"):
+        L.append(f"**El tramo no pudo correr.** {c['texto']}")
     else:
-        L += [f"Propuestas por **{datos['candidatas']['modelo']}**, gratis. "
+        L += [f"Propuestas por **{c['modelo']}**, gratis. "
               "**Ninguna entra al padrón sin verificarla en vivo**: el modelo puede "
               "equivocarse con una dirección, y acá no se incorpora nada sin comprobar.", "",
-              datos["candidatas"]["texto"]]
+              c["texto"]]
     L += ["", "---", "",
           "Motor de automejora de FEMÓNOE · corre gratis, sin gastar tokens. "
           "Mide, detecta y propone; **no aplica**."]
