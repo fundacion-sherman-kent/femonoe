@@ -18,6 +18,14 @@ Gobierno y decisiones: `ClaudeGral/direccion/ideas/I-08-alerta-temprana.md` y
 4. **Alertas** (`alerta.py`) lleva el ciclo de vida de cada una y hace cumplir
    los candados: borrador → dictamen del décimo hombre → curaduría de la
    dirección → publicada → vencida.
+5. **Calendario** (`colectores/calendario.py`, una vez por semana) trae las
+   elecciones y fechas institucionales de los 33 desde Wikidata y desde
+   `calendario_base.json`, que es lo confirmado a mano contra la autoridad
+   electoral. De ahí sale el multiplicador que baja el umbral en la ventana de
+   21 días.
+6. **Tablero** (`tablero.py`) arma `tablero/index.html`: el mosaico de los 33,
+   las alertas con su disenso, el marcador y el calendario. Una sola página,
+   sin servidor, que se abre con doble clic.
 
 ## El ciclo de una alerta
 

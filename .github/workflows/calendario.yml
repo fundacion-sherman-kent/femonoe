@@ -1,0 +1,43 @@
+name: FEMÓNOE · calendario institucional
+
+# El calendario cambia despacio: se actualiza una vez por semana. De él sale el
+# multiplicador que baja el umbral de 3 a 2 desvíos cuando un país tiene una
+# elección o un vencimiento dentro de los 21 días.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 8 * * 1"   # lunes, antes de la corrida diaria
+
+permissions:
+  contents: write
+
+concurrency:
+  group: femonoe-calendario
+  cancel-in-progress: false
+
+env:
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  calendario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Elecciones y fechas institucionales de los 33
+        run: python colectores/calendario.py
+        working-directory: .
+      - name: Guardar
+        run: |
+          git config user.name "robot-femonoe"
+          git config user.email "robot-femonoe@users.noreply.github.com"
+          git add calendario.json
+          git commit -m "Calendario $(date +%F)" || echo "Sin novedades"
+          git pull --rebase -X theirs
+          git push
