@@ -1,0 +1,54 @@
+name: FEMÓNOE · expandir el padrón de fuentes
+
+# Propone fuentes nuevas con un modelo gratuito, les busca el feed, lo verifica y
+# —si se pide— las incorpora marcadas «sin calificar»: se leen, pero no cuentan
+# como familia independiente hasta que una persona las califique.
+
+on:
+  workflow_dispatch:
+    inputs:
+      estados:
+        description: "Estados (ISO3 separados por espacio) o --todos"
+        type: string
+        default: "--todos"
+      incorporar:
+        description: "Sumar al padrón lo verificado"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: femonoe-expandir
+  cancel-in-progress: false
+
+env:
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  expandir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+
+      - name: Proponer, descubrir y verificar
+        run: python expandir.py ${{ inputs.estados }} ${{ inputs.incorporar && '--incorporar' || '' }}
+        env:
+          GROQ_CLAVE: ${{ secrets.GROQ_CLAVE }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+
+      - name: Guardar
+        run: |
+          git config user.name "robot-femonoe"
+          git config user.email "robot-femonoe@users.noreply.github.com"
+          git add propuestas redes.json
+          git commit -m "Fuentes propuestas y verificadas $(date +%F)" || echo "Sin novedades"
+          git pull --rebase -X theirs
+          git push
