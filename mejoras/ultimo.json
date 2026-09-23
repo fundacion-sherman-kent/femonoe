@@ -8,8 +8,8 @@
    "entorno informativo": 4,
    "seguridad": 1
   },
-  "veredicto": "Se está desbordando.",
-  "propuesta": "Subir el umbral de las señales que más aportan. Salen 8.8 por semana contra las 5 previstas: a ese ritmo el juicio humano no llega."
+  "veredicto": "Sin juicio todavía: 4 días de corrida. Hacen falta 21.",
+  "propuesta": null
  },
  "fuentes": [
   {
@@ -84,29 +84,29 @@
   },
   {
    "serie": "redes_coordinado",
-   "estado": "viva",
-   "detalle": "39 en 30 días, 15 Estados",
+   "estado": "nueva",
+   "detalle": "sólo 0 días con dato en el mes previo: está arrancando, no se puede comparar",
    "atraso_dias": 0,
    "estados_30d": 15
   },
   {
    "serie": "redes_gobernabilidad",
-   "estado": "desbordada",
-   "detalle": "1078 contra 13 el mes previo",
+   "estado": "nueva",
+   "detalle": "sólo 9 días con dato en el mes previo: está arrancando, no se puede comparar",
    "atraso_dias": 0,
    "estados_30d": 31
   },
   {
    "serie": "redes_informativo",
-   "estado": "desbordada",
-   "detalle": "297 contra 7 el mes previo",
+   "estado": "nueva",
+   "detalle": "sólo 6 días con dato en el mes previo: está arrancando, no se puede comparar",
    "atraso_dias": 0,
    "estados_30d": 32
   },
   {
    "serie": "redes_seguridad",
-   "estado": "desbordada",
-   "detalle": "1846 contra 13 el mes previo",
+   "estado": "nueva",
+   "detalle": "sólo 8 días con dato en el mes previo: está arrancando, no se puede comparar",
    "atraso_dias": 0,
    "estados_30d": 32
   }

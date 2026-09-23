@@ -95,6 +95,12 @@ def pulso():
         return {"dias": 0, "por_semana": 0, "veredicto": "El detector todavía no corrió.",
                 "propuesta": None, "por_eje": {}}
     por_semana = len(senales) / dias * 7
+    if dias < 21:
+        return {"dias": dias, "senales": len(senales), "por_semana": round(por_semana, 1),
+                "por_eje": {s["eje"]: sum(1 for x in senales if x["eje"] == s["eje"])
+                            for s in senales},
+                "veredicto": f"Sin juicio todavía: {dias} días de corrida. Hacen falta 21.",
+                "propuesta": None}
     por_eje = {}
     for s in senales:
         por_eje[s["eje"]] = por_eje.get(s["eje"], 0) + 1
@@ -142,7 +148,15 @@ def fuentes():
         previa = sum(f[2] for f in filas
                      if hoy - timedelta(days=60) <= f[0] < hoy - timedelta(days=30))
         estados = len({f[1] for f in filas if f[0] >= hoy - timedelta(days=30) and f[2] > 0})
-        if atraso is None or atraso > DIAS_FUENTE_MUERTA:
+        # «Nueva» no es tener pocos días desde el primer dato: es no haber estado
+        # midiendo. Una serie que el mes pasado sólo trajo dato tres días no se
+        # disparó, arrancó. Compararla contra ese mes sería inventar una anomalía.
+        dias_previos = len({f[0] for f in con_valor
+                            if hoy - timedelta(days=60) <= f[0] < hoy - timedelta(days=30)})
+        if dias_previos < 10 and atraso is not None and atraso <= DIAS_FUENTE_MUERTA:
+            estado, detalle = "nueva", (f"sólo {dias_previos} días con dato en el mes previo: "
+                                        f"está arrancando, no se puede comparar")
+        elif atraso is None or atraso > DIAS_FUENTE_MUERTA:
             estado, detalle = "muerta", f"último dato hace {atraso} días" if atraso else "nunca trajo dato"
         elif previa and ventana < previa * 0.4:
             estado, detalle = "encogiendo", f"{ventana:.0f} contra {previa:.0f} el mes previo"
