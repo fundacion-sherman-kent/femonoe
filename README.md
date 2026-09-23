@@ -15,6 +15,25 @@ Gobierno y decisiones: `ClaudeGral/direccion/ideas/I-08-alerta-temprana.md` y
    país según `umbrales.json` y deja en `senales/` lo que pasó el umbral.
 3. **Una persona** decide si una señal se convierte en alerta. La máquina nunca
    alerta sola.
+4. **Alertas** (`alerta.py`) lleva el ciclo de vida de cada una y hace cumplir
+   los candados: borrador → dictamen del décimo hombre → curaduría de la
+   dirección → publicada → vencida.
+
+## El ciclo de una alerta
+
+    python alerta.py abrir 2026-09-20 1   abre el borrador de la señal n.º 1
+    python alerta.py tablero              en qué anda cada alerta
+    python alerta.py revisar <id>         qué le falta para pasar de estado
+    python alerta.py curar <id>           la dirección la aprueba
+    python alerta.py publicar <id>        sale al tablero
+    python alerta.py vencer <id> ocurrio|no_ocurrio|sin_evidencia
+    python alerta.py marcador             aciertos sobre alertas vencidas
+
+Las firma el **Equipo de Análisis · Fundación Sherman Kent**, sin nombres
+propios. Ninguna se publica sin el dictamen del décimo hombre al lado ni sin la
+curaduría de la dirección: `publicar` se niega si falta cualquiera de los dos.
+Paso a paso para la dirección en
+`ClaudeGral/direccion/instructivos/femonoe-alertas-curaduria.md`.
 
 ## Secretos que necesita (los carga la dirección)
 

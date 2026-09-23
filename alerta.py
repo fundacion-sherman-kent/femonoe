@@ -1,0 +1,284 @@
+# -*- coding: utf-8 -*-
+"""Ciclo de vida de una alerta de FEMÓNOE. Sin tokens: sólo ordena y controla.
+
+La máquina detecta señales (detector.py). La alerta la escribe una persona, la
+impugna el décimo hombre y la cura la dirección antes de publicarse.
+
+  borrador  ->  con dictamen  ->  curada  ->  publicada  ->  vencida
+
+  python alerta.py abrir 2026-09-20 1      abre el borrador de la señal n.º 1
+  python alerta.py tablero                 en qué anda cada alerta
+  python alerta.py revisar <id>            qué le falta para pasar de estado
+  python alerta.py curar <id>              la dirección la aprueba
+  python alerta.py publicar <id>           sale al tablero
+  python alerta.py vencer <id> ocurrio|no_ocurrio|sin_evidencia
+  python alerta.py marcador                aciertos sobre alertas vencidas
+"""
+import json
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / "colectores"))
+from comun import RAIZ, padron  # noqa: E402
+
+ALERTAS = RAIZ / "alertas"
+CONF = json.loads((RAIZ / "umbrales.json").read_text(encoding="utf-8"))
+NOMBRE = {p["iso3"]: p["nombre"] for p in padron()}
+FIRMA = "Equipo de Análisis · Fundación Sherman Kent"
+BANDAS = ["casi con certeza no", "muy improbable", "improbable", "posible",
+          "probable", "muy probable", "casi con certeza"]
+RESULTADOS = {"ocurrio": "ocurrió", "no_ocurrio": "no ocurrió",
+              "sin_evidencia": "vencida sin evidencia suficiente"}
+FALTA = "COMPLETAR"
+
+
+def _sigla(eje):
+    return {"gobernabilidad": "G", "seguridad": "S", "entorno informativo": "I"}[eje]
+
+
+def _cargar(ident):
+    f = ALERTAS / f"{ident}.json"
+    if not f.exists():
+        sys.exit(f"No existe la alerta {ident}")
+    return json.loads(f.read_text(encoding="utf-8"))
+
+
+def _guardar(a):
+    ALERTAS.mkdir(exist_ok=True)
+    (ALERTAS / f"{a['id']}.json").write_text(
+        json.dumps(a, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ALERTAS / f"{a['id']}.md").write_text(tarjeta(a), encoding="utf-8")
+
+
+def _todas():
+    ALERTAS.mkdir(exist_ok=True)
+    return sorted((json.loads(f.read_text(encoding="utf-8"))
+                   for f in ALERTAS.glob("*.json")), key=lambda a: a["nace"])
+
+
+def _nuevas_en_la_semana(hoy):
+    """Tope de la dirección (22/9/2026): 5 alertas NUEVAS cada siete días.
+    No limita cuántas pueden estar vigentes a la vez."""
+    desde = hoy - timedelta(days=7)
+    return [a for a in _todas() if desde < date.fromisoformat(a["nace"]) <= hoy]
+
+
+def abrir(fecha, n):
+    registro = json.loads((RAIZ / "senales" / f"{fecha}.json").read_text(encoding="utf-8"))
+    senales = registro["senales"]
+    if not 1 <= n <= len(senales):
+        sys.exit(f"El {fecha} hubo {len(senales)} señales; pediste la {n}")
+    s = senales[n - 1]
+    hoy = date.today()
+    previas = _nuevas_en_la_semana(hoy)
+    tope = CONF.get("tope_semanal", 5)
+    if len(previas) >= tope:
+        sys.exit(f"Tope alcanzado: {len(previas)} alertas nuevas en los últimos siete días "
+                 f"(el tope es {tope}). Para abrir otra, algo tiene que esperar.")
+    ident = f"{fecha}-{s['iso3']}-{_sigla(s['eje'])}"
+    if (ALERTAS / f"{ident}.json").exists():
+        sys.exit(f"Ya existe {ident}")
+    a = {
+        "id": ident, "estado": "borrador", "nace": hoy.isoformat(),
+        "firma": FIRMA,
+        "iso3": s["iso3"], "pais": s.get("pais") or NOMBRE.get(s["iso3"], s["iso3"]),
+        "eje": s["eje"],
+        # Capas 1 y 2: lo que trae la máquina. No se toca a mano.
+        "senal": {"fecha": fecha, "orden": n, "hecho_duro": s["hecho_duro"],
+                  "familias": s["familias"], "fuente_unica": s["fuente_unica"],
+                  "umbrales_version": registro["umbrales_version"],
+                  "umbrales_huella": registro["umbrales_huella"],
+                  "detalle": [{"codigo": x.get("codigo"), "senal": x["senal"],
+                               "familia": x["familia"], "valor": x.get("valor"),
+                               "mediana": x.get("mediana"),
+                               "detalle": x.get("detalle")} for x in s["senales"]]},
+        # Capa 3: el juicio. Lo escribe el equipo de análisis.
+        "juicio": {"hecho_anunciado": FALTA, "probabilidad": FALTA,
+                   "confianza": FALTA, "plazo_dias": FALTA, "vence": FALTA,
+                   "fundamento": FALTA},
+        # Se fija al nacer, antes de saber el resultado. La capa 4 se calcula sola.
+        "criterio_de_resolucion": FALTA,
+        "dictamen": None,          # lo carga el décimo hombre
+        "respuesta_de_la_oficina": FALTA,
+        "curaduria": None,         # la dirección, antes de publicar
+        "resultado": None,
+    }
+    if s["fuente_unica"]:
+        a["rotulo"] = ("Fuente única: una sola familia de fuentes sostiene esta señal. "
+                       "La credibilidad desciende y no sostiene confianza alta.")
+    _guardar(a)
+    print(f"Abierta {ident} (borrador). Quedan {tope - len(previas) - 1} alertas nuevas "
+          f"disponibles en la semana.")
+    print(f"  {ALERTAS / (ident + '.md')}")
+
+
+def _pendientes(a):
+    falta = []
+    j = a["juicio"]
+    for campo in ("hecho_anunciado", "probabilidad", "confianza", "plazo_dias", "fundamento"):
+        if str(j.get(campo)).startswith(FALTA):
+            falta.append(f"juicio.{campo}")
+    if j.get("probabilidad") not in BANDAS and not str(j.get("probabilidad")).startswith(FALTA):
+        falta.append("juicio.probabilidad no es una banda de Kent: " + " · ".join(BANDAS))
+    if str(a["criterio_de_resolucion"]).startswith(FALTA):
+        falta.append("criterio_de_resolucion (se fija al nacer, no al vencer)")
+    if not a.get("dictamen"):
+        falta.append("dictamen del décimo hombre")
+    elif str(a["respuesta_de_la_oficina"]).startswith(FALTA):
+        falta.append("respuesta_de_la_oficina al dictamen, objeción por objeción")
+    return falta
+
+
+def revisar(ident):
+    a = _cargar(ident)
+    falta = _pendientes(a)
+    print(f"{ident} · {a['estado']}")
+    if not falta:
+        print("  Completa. Lista para la curaduría de la dirección.")
+    for f in falta:
+        print(f"  falta: {f}")
+    return falta
+
+
+def curar(ident):
+    a = _cargar(ident)
+    if _pendientes(a):
+        sys.exit("No está lista para curar:\n  " + "\n  ".join(_pendientes(a)))
+    a["curaduria"] = {"por": "dirección", "fecha": date.today().isoformat()}
+    a["estado"] = "curada"
+    _guardar(a)
+    print(f"{ident}: curada por la dirección. Ya puede publicarse.")
+
+
+def publicar(ident):
+    a = _cargar(ident)
+    if a["estado"] != "curada":
+        sys.exit(f"{ident} está en «{a['estado']}». Sin curaduría de la dirección no se publica.")
+    vence = date.today() + timedelta(days=int(a["juicio"]["plazo_dias"]))
+    a["juicio"]["vence"] = vence.isoformat()
+    a["estado"] = "publicada"
+    a["publicada"] = date.today().isoformat()
+    _guardar(a)
+    print(f"{ident}: publicada. Vence el {vence}.")
+
+
+def vencer(ident, resultado):
+    if resultado not in RESULTADOS:
+        sys.exit("El resultado es ocurrio, no_ocurrio o sin_evidencia")
+    a = _cargar(ident)
+    if a["estado"] != "publicada":
+        sys.exit(f"{ident} está en «{a['estado']}»")
+    a["resultado"] = {"valor": resultado, "leyenda": RESULTADOS[resultado],
+                      "cerrada": date.today().isoformat(),
+                      "criterio": a["criterio_de_resolucion"]}
+    a["estado"] = "vencida"
+    _guardar(a)
+    print(f"{ident}: {RESULTADOS[resultado]}.")
+
+
+def marcador():
+    vencidas = [a for a in _todas() if a["estado"] == "vencida"]
+    m = CONF.get("marcador", {})
+    if not vencidas:
+        print("Todavía no venció ninguna alerta.")
+        return
+    acertadas = [a for a in vencidas if a["resultado"]["valor"] == "ocurrio"]
+    naranjas = [a for a in vencidas if a["resultado"]["valor"] == "sin_evidencia"]
+    leyenda = f" · {m.get('leyenda')}" if len(vencidas) < 20 else ""
+    print(f"Marcador: {len(acertadas)} de {len(vencidas)} alertas vencidas ocurrieron{leyenda}")
+    print(f"  sin evidencia suficiente para calificar (naranja): {len(naranjas)}")
+    for banda in BANDAS:
+        de_la_banda = [a for a in vencidas if a["juicio"]["probabilidad"] == banda]
+        if de_la_banda:
+            ok = sum(1 for a in de_la_banda if a["resultado"]["valor"] == "ocurrio")
+            print(f"  {banda:20s} {ok}/{len(de_la_banda)}")
+
+
+def tablero():
+    todas = _todas()
+    if not todas:
+        print("Sin alertas todavía.")
+        return
+    hoy = date.today()
+    nuevas = len(_nuevas_en_la_semana(hoy))
+    print(f"FEMÓNOE · {len(todas)} {'alerta' if len(todas) == 1 else 'alertas'} · "
+          f"{nuevas} {'nueva' if nuevas == 1 else 'nuevas'} en los últimos siete días "
+          f"(tope {CONF.get('tope_semanal', 5)})")
+    print("")
+    for a in todas:
+        cola = ""
+        if a["estado"] == "publicada":
+            dias = (date.fromisoformat(a["juicio"]["vence"]) - hoy).days
+            cola = f" · vence en {dias} días" if dias >= 0 else f" · VENCIDA hace {-dias} días"
+        elif a["estado"] == "vencida":
+            cola = " · " + a["resultado"]["leyenda"]
+        elif a["estado"] == "borrador":
+            cola = " · falta: " + ", ".join(_pendientes(a)[:2])
+        print(f"  {a['id']:22s} {a['pais']:22s} {a['estado']:12s}{cola}")
+
+
+def tarjeta(a):
+    j, d = a["juicio"], a.get("dictamen")
+    L = [f"# {a['pais']} · {a['eje']}", "",
+         f"**{j['hecho_anunciado']}**", "",
+         f"- Probabilidad: **{j['probabilidad']}** · confianza {j['confianza']}",
+         f"- Plazo: {j['plazo_dias']} días · vence {j.get('vence')}",
+         f"- Nace: {a['nace']} · estado: **{a['estado']}**", ""]
+    if a.get("rotulo"):
+        L += [f"> {a['rotulo']}", ""]
+    L += ["## El dato que la disparó", ""]
+    for x in a["senal"]["detalle"]:
+        det = x["detalle"] or f"valor {x['valor']} contra mediana {x['mediana']}"
+        L.append(f"- `{x['senal']}` ({x['familia']}): {det}")
+    L += ["", f"Familias de fuentes: {', '.join(a['senal']['familias'])}. "
+              f"Umbrales {a['senal']['umbrales_version']} "
+              f"(huella {a['senal']['umbrales_huella']}).",
+          "", "## Fundamento", "", j["fundamento"], "",
+          "## Criterio de resolución", "",
+          f"Fijado al nacer la alerta: {a['criterio_de_resolucion']}", ""]
+    L += ["## El décimo hombre", ""]
+    if not d:
+        L.append("*Pendiente. Sin dictamen, esta alerta no pasa a la dirección.*")
+    else:
+        L += [f"El décimo hombre sostiene que {d['tesis']}", ""]
+        for r in d.get("razones", []):
+            L.append(f"- {r}")
+        alternativa = f" ({d['probabilidad_alternativa']})" if d.get("probabilidad_alternativa") else ""
+        L += ["", f"Tasa base: {d.get('tasa_base')}",
+              f"Veredicto: **{d.get('veredicto')}**" + alternativa,
+              f"Lo que lo daría por refutado: {d.get('que_me_haria_cambiar')}", "",
+              "### Respuesta de la Oficina", "", a["respuesta_de_la_oficina"], ""]
+    if a.get("resultado"):
+        L += ["## Resultado", "",
+              f"{a['resultado']['leyenda']} · cerrada el {a['resultado']['cerrada']}", ""]
+    L += ["---", "", a["firma"]]
+    if a.get("curaduria"):
+        L.append(f"Curada por la dirección el {a['curaduria']['fecha']}.")
+    return "\n".join(L) + "\n"
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    orden, resto = sys.argv[1], sys.argv[2:]
+    if orden == "abrir":
+        abrir(resto[0], int(resto[1]))
+    elif orden == "tablero":
+        tablero()
+    elif orden == "revisar":
+        revisar(resto[0])
+    elif orden == "curar":
+        curar(resto[0])
+    elif orden == "publicar":
+        publicar(resto[0])
+    elif orden == "vencer":
+        vencer(resto[0], resto[1])
+    elif orden == "marcador":
+        marcador()
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()
