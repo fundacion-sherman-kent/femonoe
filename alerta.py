@@ -14,6 +14,7 @@ plazo más corto.
   python alerta.py abrir 2026-09-20 1      abre el borrador de la señal n.º 1
   python alerta.py tablero                 en qué anda cada alerta
   python alerta.py panel <id>              junta las dos lecturas en un juicio
+  python alerta.py reservar <id> <motivo>  protege la identidad de la fuente
   python alerta.py revisar <id>            qué le falta para pasar de estado
   python alerta.py curar <id> [motivo]     la dirección la aprueba
   python alerta.py descartar <id> <motivo> la alerta no sale, y se anota por qué
@@ -110,6 +111,9 @@ def abrir(fecha, n):
         "panel": {"indicadores": None, "contexto": None, "divergencia": None},
         "dictamen": None,          # lo carga el décimo hombre
         "respuesta_de_la_oficina": FALTA,
+        # Protección de fuente (dirección, 23/9/2026). La traza interna nunca se
+        # borra: lo que se reserva es lo que sale publicado.
+        "reserva": None,
         "curaduria": None,         # la dirección, antes de publicar
         "resultado": None,
     }
@@ -244,6 +248,22 @@ def _registrar(a, accion, motivo):
     with (carpeta / "registro.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(registro, ensure_ascii=False) + chr(10))
     return cambios
+
+
+def reservar(ident, motivo):
+    """Reserva la identidad de la fuente en lo publicado. **No borra la traza**:
+    el expediente sigue nombrándola y por eso la alerta sigue siendo auditable
+    puertas adentro. Lo que cambia es la tarjeta pública, que dice «fuente
+    reservada» y el motivo, con su calificación a la vista.
+
+    No afecta la regla de las dos fuentes: una fuente reservada sigue necesitando
+    corroboración, y si es la única, la alerta se rotula igual."""
+    a = _cargar(ident)
+    a["reserva"] = {"aplicada": True, "motivo": motivo,
+                    "autorizada_por": "dirección", "fecha": date.today().isoformat()}
+    _guardar(a)
+    print(f"{ident}: fuente reservada en lo publicado. Motivo: {motivo}")
+    print("  La traza interna queda intacta; la corroboración sigue exigiéndose igual.")
 
 
 def revisar(ident):
@@ -394,6 +414,10 @@ def main():
         consolidar(resto[0])
     elif orden == "revisar":
         revisar(resto[0])
+    elif orden == "reservar":
+        if len(resto) < 2:
+            sys.exit("Hace falta el motivo: python alerta.py reservar <id> <motivo>")
+        reservar(resto[0], " ".join(resto[1:]))
     elif orden == "curar":
         curar(resto[0], " ".join(resto[1:]) or None)
     elif orden == "descartar":

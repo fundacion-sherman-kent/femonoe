@@ -324,6 +324,10 @@ def _tarjeta(a):
     divergencia = (a.get("panel") or {}).get("divergencia")
     panel = (f'<p class="panel">{_escapar(divergencia)}</p>'
              if divergencia and "difirieron" in divergencia else "")
+    reserva = a.get("reserva") or {}
+    aviso_reserva = (f'<p class="reserva"><b>Fuente reservada.</b> '
+                     f'{_escapar(reserva.get("motivo", ""))} La Oficina conserva el registro '
+                     f'completo.</p>') if reserva.get("aplicada") else ""
     primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
     valores = _serie(primera.get("senal", ""), a["iso3"], date.fromisoformat(a["senal"]["fecha"]))
     chispa = _chispa(valores, primera.get("mediana"))
@@ -336,7 +340,7 @@ def _tarjeta(a):
             f'<p class="meta">Probabilidad <b>{_escapar(prob)}</b> · plazo {_escapar(plazo)} días '
             f'· {_escapar(a["estado"])}</p>'
             + (f'<figure class="grafico">{chispa}{pie}</figure>' if chispa else "")
-            + _plazo(a) + panel + disenso + '</article>')
+            + _plazo(a) + aviso_reserva + panel + disenso + '</article>')
 
 
 # --------------------------------------------------------------------------
@@ -628,6 +632,8 @@ PLANTILLA = """<!doctype html>
   }
   .disenso.falta { border-left-color: var(--linea); }
   .panel { font-size: .78rem; color: var(--texto2); margin: 0 0 8px; }
+  .reserva { font-size: .78rem; color: var(--azul); margin: 0 0 8px;
+    border-left: 3px solid var(--acero); padding-left: 10px; }
 
   ul.bandas { list-style: none; margin: 0; padding: 0; }
   ul.bandas li {
