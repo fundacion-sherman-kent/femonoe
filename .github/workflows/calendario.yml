@@ -33,6 +33,12 @@ jobs:
       - name: Elecciones y fechas institucionales de los 33
         run: python colectores/calendario.py
         working-directory: .
+      # La fecha de Wikidata es el punto de partida; la que vale es la del
+      # organismo electoral del país.
+      - name: Confirmar contra la autoridad electoral
+        run: python confirmar.py
+        continue-on-error: true
+
       - name: Guardar
         run: |
           git config user.name "robot-femonoe"
