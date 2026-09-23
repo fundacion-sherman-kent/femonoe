@@ -1,33 +1,46 @@
 # -*- coding: utf-8 -*-
 """Arma el tablero de FEMÓNOE: una sola página, sin servidor y sin tokens.
 
-Lee lo que ya hay en el depósito —padrón, alertas, señales y calendario— y
-escribe `tablero/index.html` con los datos adentro, para que abra con doble clic
-y para que el robot la pueda regenerar todos los días.
+Lee lo que ya hay en el depósito —padrón, series, alertas, señales y calendario—
+y escribe `tablero/index.html` con los datos adentro, para que abra con doble
+clic y para que el robot la pueda regenerar todos los días.
 
-Identidad: manual de la casa, sin un solo color de fuera.
+Qué muestra, y por qué en ese orden:
 
-- **Fondo claro por defecto** (`#F9F9F7`, el fondo de las 16 láminas del manual),
-  superficies en blanco y texto en azul profundo `#00121E`.
-- **Franja de arriba como la de SIWA**: blanca, con el logotipo de la Fundación
-  enlazado a fundacionkent.org, el filete separador y el nombre.
-- **El naranja está reservado** a la alerta vencida sin evidencia suficiente. En
-  ningún otro lado: si aparece, significa eso.
-- Banderas: copia propia de flag-icons (MIT), sin recolorear, como los logos
-  ajenos.
+1. **El mosaico de los 33 y el mapa al lado**, que son la entrada.
+2. **Las alertas**, cada una con la chispa de 30 días de la serie que la disparó
+   —con su umbral punteado— y la barra de plazo.
+3. **El marcador por banda de Kent**: de las que la casa dijo «probable»,
+   cuántas ocurrieron.
+4. **El calendario institucional.**
+5. **La ficha de cada Estado**, que se abre al tocar su celda o su país en el
+   mapa.
+
+Identidad: manual de la casa, sin un solo color de fuera. Fondo claro, franja
+blanca con el logotipo enlazado y la línea violeta, y **el naranja reservado** a
+la alerta vencida sin evidencia suficiente.
 
   python tablero.py          escribe tablero/index.html
 """
+import csv
 import json
-from datetime import date
+import unicodedata
+from datetime import date, timedelta
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
+SALIDA = RAIZ / "tablero"
+SERIES = RAIZ / "datos" / "series"
+GEO = SALIDA / "geo" / "paises-alc.geojson"
 PADRON = json.loads((RAIZ / "padron.json").read_text(encoding="utf-8"))["estados"]
 CONF = json.loads((RAIZ / "umbrales.json").read_text(encoding="utf-8"))
 EJES = [("gobernabilidad", "G"), ("seguridad", "S"), ("entorno informativo", "I")]
 FUNDACION = ("https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral"
              "&amp;utm_campaign=tablero")
+SIWA = "https://siwa.fundacionkent.org/sitio/pais/{slug}.html"
+BANDAS = ["casi con certeza", "muy probable", "probable", "posible",
+          "improbable", "muy improbable", "casi con certeza no"]
+FALTA = "COMPLETAR"
 
 # Paleta del manual. Ningún valor de fuera.
 COLORES = {
@@ -36,14 +49,17 @@ COLORES = {
     "superficie": "#FFFFFF",     # tarjetas y franja, como la web institucional
     "linea": "#DDE2E5",          # neutro de líneas
     "violeta": "#8C00E0",        # acento sobre claro (6,6:1)
-    "violeta_claro": "#BA66EC",  # relleno y filetes, nunca texto chico
-    "violeta_profundo": "#460070",
+    "violeta-claro": "#BA66EC",  # relleno y filetes, nunca texto chico
+    "violeta-profundo": "#460070",
     "acero": "#667B89",          # filetes y texto grande
     "texto2": "#5A6E7B",         # texto chico sobre claro (5,3:1)
     "naranja": "#FB6500",        # RESERVADO: vencida sin evidencia suficiente
 }
 
 
+# --------------------------------------------------------------------------
+# Lo que hay en el depósito
+# --------------------------------------------------------------------------
 def _alertas():
     carpeta = RAIZ / "alertas"
     if not carpeta.exists():
@@ -52,14 +68,32 @@ def _alertas():
                   key=lambda a: a["nace"], reverse=True)
 
 
-def _calendario():
+def _calendario(tope=12):
     f = RAIZ / "calendario.json"
     if not f.exists():
         return []
     hoy = date.today()
-    tope = hoy.replace(year=hoy.year + 1).isoformat()
+    limite = hoy.replace(year=hoy.year + 1).isoformat()
     return [e for e in json.loads(f.read_text(encoding="utf-8"))
-            if hoy.isoformat() <= e["fecha"] <= tope][:12]
+            if hoy.isoformat() <= e["fecha"] <= limite][:tope]
+
+
+def _senales_recientes(dias=14):
+    """Lo que el robot marcó en los últimos días, por país. Una señal no es una
+    alerta: en la ficha se muestra como lo que es, materia prima."""
+    salida = {}
+    for archivo in sorted((RAIZ / "senales").glob("2*.json"))[-dias:]:
+        registro = json.loads(archivo.read_text(encoding="utf-8"))
+        for s in registro["senales"]:
+            detalle = "; ".join(
+                x.get("detalle") or f"valor {x.get('valor')} contra mediana {x.get('mediana')}"
+                for x in s["senales"])
+            salida.setdefault(s["iso3"], []).append(
+                {"fecha": registro["fecha"], "eje": s["eje"], "detalle": detalle,
+                 "familias": s["familias"]})
+    for lista in salida.values():
+        lista.sort(key=lambda x: x["fecha"], reverse=True)
+    return salida
 
 
 def _ultima_corrida():
@@ -67,20 +101,179 @@ def _ultima_corrida():
     return senales[-1].stem if senales else "sin corridas"
 
 
-def _marcador(alertas):
-    vencidas = [a for a in alertas if a["estado"] == "vencida"]
-    if not vencidas:
-        return None
-    ocurrieron = sum(1 for a in vencidas if a["resultado"]["valor"] == "ocurrio")
-    m = CONF.get("marcador", {})
-    leyenda = m.get("leyenda", "en calibración") if len(vencidas) < 20 else ""
-    return {"de": len(vencidas), "ocurrieron": ocurrieron, "leyenda": leyenda}
+def _serie(senal, iso3, hasta, dias=30):
+    """Los últimos 30 días de una serie, con los huecos en cero: la serie es
+    diaria y un día sin dato es un día sin novedad."""
+    archivo = SERIES / f"{senal}.csv"
+    if not archivo.exists():
+        return []
+    desde = hasta - timedelta(days=dias)
+    valores = {}
+    with archivo.open(encoding="utf-8") as fh:
+        for fila in csv.DictReader(fh):
+            if fila.get("iso3") != iso3:
+                continue
+            try:
+                d = date.fromisoformat(fila["fecha"])
+            except (ValueError, KeyError):
+                continue
+            if desde <= d <= hasta:
+                valores[d] = float(fila["valor"] or 0)
+    return [valores.get(desde + timedelta(days=k), 0.0) for k in range(dias + 1)]
 
 
 def _escapar(t):
     return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def _slug(nombre):
+    base = unicodedata.normalize("NFD", nombre).encode("ascii", "ignore").decode()
+    return base.lower().replace(" ", "-")
+
+
+# --------------------------------------------------------------------------
+# 1 · La chispa: la serie que disparó la alerta, con su umbral
+# --------------------------------------------------------------------------
+def _chispa(valores, mediana=None, ancho=250, alto=48):
+    if not valores or max(valores) <= 0:
+        return ""
+    margen, tope = 5, max(valores)
+    paso = (ancho - 2 * margen) / max(len(valores) - 1, 1)
+    alto_util = alto - 2 * margen
+
+    def y(v):
+        return margen + alto_util - (v / tope) * alto_util
+
+    puntos = " ".join(f"{margen + i * paso:.1f},{y(v):.1f}" for i, v in enumerate(valores))
+    partes = [f'<svg class="chispa" viewBox="0 0 {ancho} {alto}" role="img" '
+              f'aria-label="Los últimos {len(valores)} días de la serie">']
+    if mediana is not None and tope > 0:
+        yu = y(min(float(mediana), tope))
+        partes.append(f'<line x1="{margen}" y1="{yu:.1f}" x2="{ancho - margen}" y2="{yu:.1f}" '
+                      f'stroke="var(--acero)" stroke-width="1" stroke-dasharray="3 3"/>')
+    partes.append(f'<polyline points="{puntos}" fill="none" stroke="var(--violeta)" '
+                  f'stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>')
+    partes.append(f'<circle cx="{margen + (len(valores) - 1) * paso:.1f}" '
+                  f'cy="{y(valores[-1]):.1f}" r="3.2" fill="var(--violeta)"/>')
+    partes.append("</svg>")
+    return "".join(partes)
+
+
+# --------------------------------------------------------------------------
+# 2 · La barra de plazo: cuánto le queda a la alerta
+# --------------------------------------------------------------------------
+def _plazo(a):
+    j = a["juicio"]
+    if a["estado"] == "vencida":
+        valor = a["resultado"]["valor"]
+        clase = {"ocurrio": "ocurrio", "no_ocurrio": "no-ocurrio",
+                 "sin_evidencia": "sin-evidencia"}[valor]
+        return (f'<div class="plazo"><div class="riel"><span class="lleno {clase}" '
+                f'style="width:100%"></span></div>'
+                f'<small>{_escapar(a["resultado"]["leyenda"])} · '
+                f'cerrada el {a["resultado"]["cerrada"]}</small></div>')
+    if a["estado"] != "publicada" or str(j.get("vence", "")).startswith(FALTA):
+        return ""
+    nace = date.fromisoformat(a.get("publicada", a["nace"]))
+    vence = date.fromisoformat(j["vence"])
+    total = max((vence - nace).days, 1)
+    corridos = min(max((date.today() - nace).days, 0), total)
+    quedan = (vence - date.today()).days
+    return (f'<div class="plazo"><div class="riel">'
+            f'<span class="lleno" style="width:{corridos / total * 100:.0f}%"></span></div>'
+            f'<small>{corridos} de {total} días · '
+            f'{"vence hoy" if quedan == 0 else f"quedan {quedan} días"}</small></div>')
+
+
+# --------------------------------------------------------------------------
+# 3 · El marcador por banda del léxico de Kent
+# --------------------------------------------------------------------------
+def _marcador(alertas):
+    vencidas = [a for a in alertas if a["estado"] == "vencida"]
+    if not vencidas:
+        return None
+    ocurrieron = sum(1 for a in vencidas if a["resultado"]["valor"] == "ocurrio")
+    m = CONF.get("marcador", {})
+    return {"de": len(vencidas), "ocurrieron": ocurrieron,
+            "leyenda": m.get("leyenda", "en calibración") if len(vencidas) < 20 else ""}
+
+
+def _bandas(alertas):
+    vencidas = [a for a in alertas if a["estado"] == "vencida"]
+    if not vencidas:
+        return ('<p class="vacio">Todavía no venció ninguna alerta. Acá va a verse, banda por '
+                'banda del léxico de Kent, cuántas de las que la casa anunció ocurrieron —y el '
+                'marcador se muestra desde la Beta con la leyenda «en calibración» hasta reunir '
+                '20 alertas vencidas.</p>')
+    filas = []
+    for banda in BANDAS:
+        de_la_banda = [a for a in vencidas if a["juicio"]["probabilidad"] == banda]
+        if not de_la_banda:
+            continue
+        ok = sum(1 for a in de_la_banda if a["resultado"]["valor"] == "ocurrio")
+        naranjas = sum(1 for a in de_la_banda if a["resultado"]["valor"] == "sin_evidencia")
+        pct = ok / len(de_la_banda) * 100
+        filas.append(
+            f'<li><span class="banda">{banda}</span>'
+            f'<span class="riel"><span class="lleno ocurrio" style="width:{pct:.0f}%"></span></span>'
+            f'<span class="cuenta">{ok} de {len(de_la_banda)}'
+            + (f' · {naranjas} sin calificar' if naranjas else "") + '</span></li>')
+    return '<ul class="bandas">' + "".join(filas) + "</ul>"
+
+
+# --------------------------------------------------------------------------
+# 4 · El mapa de la región
+# --------------------------------------------------------------------------
+def _proyectar(lon, lat, caja, ancho, alto):
+    x0, y0, x1, y1 = caja
+    return ((lon - x0) / (x1 - x0) * ancho, (y1 - lat) / (y1 - y0) * alto)
+
+
+def _anillos(geometria):
+    if geometria["type"] == "Polygon":
+        return [geometria["coordinates"][0]]
+    return [poligono[0] for poligono in geometria["coordinates"]]
+
+
+def _mapa(con_alerta):
+    """Contornos de Natural Earth 1:50 m (dominio público), la misma copia que
+    usa SIWA, traída al depósito de FEMÓNOE. Se dibuja acá, al generar la
+    página: el navegador no descarga ni calcula nada."""
+    if not GEO.exists():
+        return '<p class="vacio">Faltan los contornos del mapa.</p>'
+    datos = json.loads(GEO.read_text(encoding="utf-8"))
+    caja, ancho, alto = (-118.0, -56.0, -34.0, 33.0), 420, 560
+    piezas = []
+    for f in datos["features"]:
+        iso = f["properties"].get("iso")
+        nombre = f["properties"].get("pais", iso)
+        trazos = []
+        for anillo in _anillos(f["geometry"]):
+            # Se redondea a dos decimales —un kilómetro— y se quitan los puntos
+            # repetidos: el mapa es de lectura, no de medición.
+            puntos, previo = [], None
+            for lon, lat in anillo:
+                p = _proyectar(round(lon, 2), round(lat, 2), caja, ancho, alto)
+                p = (round(p[0], 1), round(p[1], 1))
+                if p != previo:
+                    puntos.append(p)
+                    previo = p
+            if len(puntos) < 4:
+                continue
+            trazos.append("M" + "L".join(f"{x},{y}" for x, y in puntos) + "Z")
+        if not trazos:
+            continue
+        clase = "pais viva" if iso in con_alerta else "pais"
+        piezas.append(f'<a href="#pais-{iso}" class="{clase}" data-iso="{iso}">'
+                      f'<title>{_escapar(nombre)}</title>'
+                      f'<path d="{"".join(trazos)}"/></a>')
+    return (f'<svg class="mapa" viewBox="0 0 {ancho} {alto}" role="img" '
+            f'aria-label="Mapa de los 33 Estados">{"".join(piezas)}</svg>')
+
+
+# --------------------------------------------------------------------------
+# El mosaico y las alertas
+# --------------------------------------------------------------------------
 def _celda(p, suyas):
     ejes = {a["eje"] for a in suyas if a["estado"] in ("publicada", "curada")}
     naranja = any(a["estado"] == "vencida" and a["resultado"]["valor"] == "sin_evidencia"
@@ -90,7 +283,9 @@ def _celda(p, suyas):
         for nombre, sigla in EJES)
     aviso = ('<span class="naranja" title="alerta vencida sin evidencia suficiente '
              'para calificar"></span>') if naranja else ""
-    return (f'<article class="celda{" viva" if ejes else ""}" id="pais-{p["iso3"]}">'
+    return (f'<article class="celda{" viva" if ejes else ""}" id="pais-{p["iso3"]}" '
+            f'data-iso="{p["iso3"]}" tabindex="0" role="button" '
+            f'aria-label="Abrir la ficha de {_escapar(p["nombre"])}">'
             f'<img src="banderas/{p["iso3"]}.png" alt="" width="30" height="22" loading="lazy">'
             f'<div class="quien"><b>{_escapar(p["nombre"])}</b>'
             f'<small>{p["iso3"]} · {_escapar(p["bloque"])}</small></div>'
@@ -99,8 +294,7 @@ def _celda(p, suyas):
 
 def _tarjeta(a):
     j, d = a["juicio"], a.get("dictamen")
-    falta = "COMPLETAR"
-    hecho = (_escapar(j["hecho_anunciado"]) if not str(j["hecho_anunciado"]).startswith(falta)
+    hecho = (_escapar(j["hecho_anunciado"]) if not str(j["hecho_anunciado"]).startswith(FALTA)
              else '<i class="pendiente">Borrador: el juicio todavía no está escrito.</i>')
     if d:
         disenso = ('<p class="disenso"><b>El décimo hombre</b> sostiene que '
@@ -108,20 +302,52 @@ def _tarjeta(a):
     else:
         disenso = ('<p class="disenso falta">Sin dictamen del décimo hombre: '
                    'esta alerta no puede publicarse.</p>')
-    prob = j["probabilidad"] if not str(j["probabilidad"]).startswith(falta) else "—"
-    plazo = j["plazo_dias"] if not str(j["plazo_dias"]).startswith(falta) else "—"
+    prob = j["probabilidad"] if not str(j["probabilidad"]).startswith(FALTA) else "—"
+    plazo = j["plazo_dias"] if not str(j["plazo_dias"]).startswith(FALTA) else "—"
+    primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
+    valores = _serie(primera.get("senal", ""), a["iso3"], date.fromisoformat(a["senal"]["fecha"]))
+    chispa = _chispa(valores, primera.get("mediana"))
+    pie = (f'<figcaption>{_escapar(primera.get("senal", ""))} · '
+           f'30 días hasta el {a["senal"]["fecha"]}; la línea punteada es lo habitual '
+           f'en {_escapar(a["pais"])}</figcaption>') if chispa else ""
     return (f'<article class="alerta"><header><b>{_escapar(a["pais"])}</b>'
             f'<span>{_escapar(a["eje"])}</span></header>'
             f'<p class="hecho">{hecho}</p>'
             f'<p class="meta">Probabilidad <b>{_escapar(prob)}</b> · plazo {_escapar(plazo)} días '
-            f'· {_escapar(a["estado"])}</p>{disenso}</article>')
+            f'· {_escapar(a["estado"])}</p>'
+            + (f'<figure class="grafico">{chispa}{pie}</figure>' if chispa else "")
+            + _plazo(a) + disenso + '</article>')
 
 
-# ---------------------------------------------------------------------------
-# Catálogo de la guía. Lo refresca este mismo programa, como el de SIWA: los 33
-# salen del padrón, y las respuestas son las de la casa. La guía corre entera en
-# el navegador, sin gastar un token y sin consultar ninguna IA paga.
-# ---------------------------------------------------------------------------
+# --------------------------------------------------------------------------
+# 5 · La ficha de cada Estado
+# --------------------------------------------------------------------------
+def _fichas(por_pais, calendario, senales):
+    fichas = {}
+    for p in PADRON:
+        suyas = por_pais.get(p["iso3"], [])
+        fichas[p["iso3"]] = {
+            "nombre": p["nombre"], "bloque": p["bloque"],
+            "siwa": SIWA.format(slug=_slug(p["nombre"])),
+            "alertas": [{
+                "eje": a["eje"], "estado": a["estado"],
+                "hecho": (a["juicio"]["hecho_anunciado"]
+                          if not str(a["juicio"]["hecho_anunciado"]).startswith(FALTA)
+                          else "Borrador: el juicio todavía no está escrito."),
+                "probabilidad": (a["juicio"]["probabilidad"]
+                                 if not str(a["juicio"]["probabilidad"]).startswith(FALTA) else ""),
+                "vence": a["juicio"].get("vence", ""),
+                "resultado": (a["resultado"] or {}).get("leyenda", ""),
+            } for a in suyas],
+            "senales": senales.get(p["iso3"], [])[:6],
+            "fechas": [e for e in calendario if e["iso3"] == p["iso3"]][:3],
+        }
+    return fichas
+
+
+# --------------------------------------------------------------------------
+# El catálogo de la guía
+# --------------------------------------------------------------------------
 PREGUNTAS = [
     {"q": "que es femonoe que es esto para que sirve plataforma",
      "r": "FEMÓNOE es la plataforma de alerta temprana de la Fundación Sherman Kent para los "
@@ -135,7 +361,7 @@ PREGUNTAS = [
           "de análisis escribe el juicio, y el décimo hombre lo impugna. 4) Al vencer el plazo "
           "se marca el resultado. La máquina nunca alerta sola, y la Oficina nunca publica "
           "sola: la dirección cura cada alerta antes de que salga."},
-    {"q": "decimo hombre disenso quien discute la alerta",
+    {"q": "decimo hombre disenso quien discute impugna",
      "r": "El décimo hombre es el disenso obligatorio de la casa: si la Oficina anuncia que "
           "algo va a pasar, él construye el mejor caso posible para que no pase, con su propia "
           "evidencia. No tiene que estar convencido: ese es el punto. Su dictamen se publica al "
@@ -147,8 +373,8 @@ PREGUNTAS = [
     {"q": "aciertan marcador acierto calibracion tasa miden resultado",
      "r": "El criterio con que se va a dar por cumplida o fallada se fija cuando nace la "
           "alerta, antes de saber el resultado. Por eso el marcador no se puede acomodar "
-          "después. Hasta reunir 20 alertas vencidas se muestra con la leyenda «en "
-          "calibración», y siempre con los números reales."},
+          "después. El tablero lo muestra banda por banda del léxico de Kent, y hasta reunir "
+          "20 alertas vencidas lleva la leyenda «en calibración»."},
     {"q": "de donde salen los datos fuentes fuente",
      "r": "De fuentes públicas y abiertas: mediciones de bloqueo y de cortes de conectividad, "
           "registros de hechos de protesta y violencia, prensa y canales públicos leídos por "
@@ -159,22 +385,29 @@ PREGUNTAS = [
           "costumbre, no contra un promedio de la región. Un país sin alertas es un país que "
           "no se salió de lo suyo. Además hay un tope de 5 alertas nuevas por semana, para que "
           "el juicio humano no se desborde."},
+    {"q": "chispa grafico linea punteada que es ese dibujo",
+     "r": "Es la serie de los últimos 30 días que disparó la alerta, y la línea punteada es lo "
+          "habitual en ese país. Así se ve de dónde salió la alerta, sin tener que creer en el "
+          "número."},
     {"q": "cada cuanto se actualiza frecuencia robot",
      "r": "El robot corre todos los días y deja sus señales fechadas. El calendario "
           "institucional se actualiza una vez por semana."},
     {"q": "diferencia con siwa observatorio",
      "r": "SIWA dice cómo está cada país, con cifras calificadas. FEMÓNOE dice qué está por "
-          "pasar, con probabilidad y plazo. Son dos registros distintos de la misma casa."},
+          "pasar, con probabilidad y plazo. Son dos registros distintos de la misma casa, y "
+          "la ficha de cada Estado enlaza a su página en SIWA."},
     {"q": "quien firma responsable autor",
      "r": "Las firma el Equipo de Análisis de la Fundación Sherman Kent, sin nombres propios: "
           "las alertas hablan de indicadores y de hechos, nunca de personas."},
 ]
 
 SECCIONES = [
-    {"archivo": "mosaico", "rotulo": "El mosaico de los 33 Estados",
-     "s": "mapa paises estados mosaico banderas ejes letras"},
+    {"archivo": "mosaico", "rotulo": "El mosaico de los 33 y el mapa",
+     "s": "mapa paises estados mosaico banderas ejes letras region"},
     {"archivo": "alertas", "rotulo": "Las alertas, con el disenso al lado",
-     "s": "alerta vigente probabilidad plazo decimo hombre"},
+     "s": "alerta vigente probabilidad plazo decimo hombre chispa"},
+    {"archivo": "marcador", "rotulo": "El marcador de aciertos",
+     "s": "marcador acierto calibracion kent banda"},
     {"archivo": "calendario", "rotulo": "El calendario institucional",
      "s": "elecciones calendario fechas comicios referendum"},
 ]
@@ -184,7 +417,8 @@ def _catalogo():
     # Los genéricos van primero: si la consulta no nombra un eje, la guía lleva a
     # la sección entera en vez de elegir un eje al azar.
     temas = [{"slug": "alertas", "eje": "General", "rotulo": "Las alertas vigentes"},
-             {"slug": "mosaico", "eje": "General", "rotulo": "Los 33 Estados"},
+             {"slug": "mosaico", "eje": "General", "rotulo": "Los 33 Estados y el mapa"},
+             {"slug": "marcador", "eje": "General", "rotulo": "El marcador de aciertos"},
              {"slug": "calendario", "eje": "General", "rotulo": "El calendario institucional"}]
     for nombre, _ in EJES:
         temas.append({"slug": "mosaico", "eje": nombre.capitalize(),
@@ -202,13 +436,16 @@ def _catalogo():
     }
 
 
+# --------------------------------------------------------------------------
 def construir():
     alertas = _alertas()
     vigentes = [a for a in alertas if a["estado"] in ("publicada", "curada")]
     por_pais = {}
     for a in alertas:
         por_pais.setdefault(a["iso3"], []).append(a)
+    calendario, senales = _calendario(), _senales_recientes()
     marcador = _marcador(alertas)
+    con_alerta = {a["iso3"] for a in vigentes}
 
     celdas = "".join(_celda(p, por_pais.get(p["iso3"], [])) for p in PADRON)
     tarjetas = "".join(_tarjeta(a) for a in alertas[:6]) or (
@@ -219,25 +456,32 @@ def construir():
         f'<span class="que">{_escapar(e["titulo"])[:78]}</span>'
         f'<span class="sello {"ok" if e.get("confirmado") else "porconf"}">'
         f'{"confirmada" if e.get("confirmado") else "sin confirmar"}</span></li>'
-        for e in _calendario()) or '<li class="vacio">Calendario sin fechas cargadas.</li>'
+        for e in calendario) or '<li class="vacio">Calendario sin fechas cargadas.</li>'
     marca = ((f'{marcador["ocurrieron"]} de {marcador["de"]} alertas vencidas ocurrieron'
               + (f' · <i>{marcador["leyenda"]}</i>' if marcador["leyenda"] else ""))
              if marcador else "Todavía no venció ninguna alerta")
 
-    html = PLANTILLA.format(
-        **COLORES, fundacion=FUNDACION, celdas=celdas, tarjetas=tarjetas,
-        fechas=fechas, marca=marca, vigentes=len(vigentes), corrida=_ultima_corrida(),
-        version=CONF["version"], hoy=date.today().isoformat(),
-        tope=CONF.get("tope_semanal", 5))
-    salida = RAIZ / "tablero"
-    salida.mkdir(exist_ok=True)
-    (salida / "index.html").write_text(html, encoding="utf-8")
-    comun = salida / "_comun"
-    comun.mkdir(exist_ok=True)
-    (comun / "guia-femonoe.json").write_text(
+    html = PLANTILLA
+    for clave, valor in COLORES.items():
+        html = html.replace("@@color-" + clave + "@@", valor)
+    for clave, valor in {
+        "fundacion": FUNDACION, "celdas": celdas, "mapa": _mapa(con_alerta),
+        "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
+        "marca": marca, "vigentes": str(len(vigentes)), "corrida": _ultima_corrida(),
+        "version": CONF["version"], "hoy": date.today().isoformat(),
+        "tope": str(CONF.get("tope_semanal", 5)),
+        "fichas": json.dumps(_fichas(por_pais, calendario, senales), ensure_ascii=False),
+    }.items():
+        html = html.replace("@@" + clave + "@@", valor)
+
+    SALIDA.mkdir(exist_ok=True)
+    (SALIDA / "index.html").write_text(html, encoding="utf-8")
+    guia = SALIDA / "guia"
+    guia.mkdir(exist_ok=True)
+    (guia / "guia-femonoe.json").write_text(
         json.dumps(_catalogo(), ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Tablero escrito: {salida / 'index.html'} · {len(PADRON)} Estados · "
-          f"{len(vigentes)} alertas vigentes")
+    print(f"Tablero escrito: {SALIDA / 'index.html'} · {len(PADRON)} Estados · "
+          f"{len(vigentes)} alertas vigentes · mapa y fichas incluidos")
 
 
 PLANTILLA = """<!doctype html>
@@ -245,138 +489,195 @@ PLANTILLA = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FEMÓNOE · alerta temprana para América Latina y el Caribe</title>
+<title>FEMÓNOE · alerta temprana</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
 <style>
-  :root {{
-    --azul: {azul}; --fondo: {fondo}; --superficie: {superficie}; --linea: {linea};
-    --violeta: {violeta}; --violeta-claro: {violeta_claro};
-    --violeta-profundo: {violeta_profundo}; --acero: {acero}; --texto2: {texto2};
-    --naranja: {naranja};
-  }}
-  * {{ box-sizing: border-box; }}
-  body {{
+  :root {
+    --azul: @@color-azul@@; --fondo: @@color-fondo@@; --superficie: @@color-superficie@@;
+    --linea: @@color-linea@@; --violeta: @@color-violeta@@;
+    --violeta-claro: @@color-violeta-claro@@; --violeta-profundo: @@color-violeta-profundo@@;
+    --acero: @@color-acero@@; --texto2: @@color-texto2@@; --naranja: @@color-naranja@@;
+  }
+  * { box-sizing: border-box; }
+  body {
     margin: 0; background: var(--fondo); color: var(--azul);
-    font-family: Inter, "Segoe UI", system-ui, sans-serif; font-weight: 500;
-    line-height: 1.5;
-  }}
+    font-family: Inter, "Segoe UI", system-ui, sans-serif; font-weight: 500; line-height: 1.5;
+  }
 
-  /* Franja institucional, como la de SIWA: blanca, con el logotipo enlazado. */
-  .franja {{
+  /* Franja institucional, como la de SIWA, cerrada por la línea violeta. */
+  .franja {
     display: flex; align-items: center; justify-content: space-between;
     flex-wrap: wrap; gap: 16px; padding: 12px 20px;
     background: var(--superficie); border-bottom: 3px solid var(--violeta);
-  }}
-  .marca {{ display: flex; align-items: center; gap: 18px; }}
-  .marca a {{ display: block; line-height: 0; }}
-  .marca .logo {{ height: 54px; width: auto; }}
-  .sep {{ width: 1px; height: 44px; background: rgba(0,18,30,.22); }}
-  .nombre {{ display: flex; align-items: center; gap: 10px; }}
-  .nombre .icono {{ width: 34px; height: 34px; }}
-  .franja h1 {{
-    font-size: 17px; margin: 0; font-weight: 700; letter-spacing: 2px; color: var(--azul);
-  }}
-  .franja small {{
+  }
+  .marca { display: flex; align-items: center; gap: 18px; }
+  .marca a { display: block; line-height: 0; }
+  .marca .logo { height: 54px; width: auto; }
+  .sep { width: 1px; height: 44px; background: rgba(0,18,30,.22); }
+  .nombre { display: flex; align-items: center; gap: 10px; }
+  .nombre .icono { width: 34px; height: 34px; }
+  .franja h1 {
+    font-size: 17px; margin: 0; font-weight: 700; letter-spacing: 2px; color: var(--violeta);
+  }
+  .franja small {
     display: block; color: var(--texto2); font-size: 10.5px; font-weight: 500;
     letter-spacing: .6px; text-transform: uppercase;
-  }}
-  .franja-derecha {{
+  }
+  .franja-derecha {
     display: flex; align-items: center; gap: 18px; font-size: .8rem; color: var(--texto2);
-  }}
-  .franja-derecha b {{ color: var(--azul); }}
-  .interno {{
+  }
+  .franja-derecha b { color: var(--azul); }
+  .interno {
     border: 1px solid var(--linea); padding: 4px 10px; letter-spacing: .06em;
     text-transform: uppercase; font-size: .66rem;
-  }}
+  }
 
-  main {{ max-width: 1180px; margin: 0 auto; padding: 0 16px 56px; }}
-  .bajada {{
+  main { max-width: 1180px; margin: 0 auto; padding: 0 16px 56px; }
+  .bajada {
     font-size: 1.02rem; max-width: 62ch; margin: 26px 0 0;
     border-left: 3px solid var(--violeta); padding-left: 14px;
-  }}
-  .estado {{
+  }
+  .estado {
     display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 18px 0 0;
     color: var(--texto2); font-size: .84rem;
-  }}
-  .estado b {{ color: var(--azul); }}
-  h2 {{
+  }
+  .estado b { color: var(--azul); }
+  h2 {
     font-weight: 700; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--texto2); margin: 36px 0 14px;
-  }}
+    color: var(--texto2); margin: 36px 0 14px; scroll-margin-top: 80px;
+  }
 
-  .mosaico {{ display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(222px, 1fr)); }}
-  .celda {{
-    display: flex; align-items: center; gap: 10px; min-height: 64px;
+  /* El mosaico entra primero; el mapa acompaña al costado. */
+  .region { display: grid; gap: 18px; grid-template-columns: 1fr 340px; align-items: start; }
+  .mosaico { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(222px, 1fr)); }
+  .celda {
+    display: flex; align-items: center; gap: 10px; min-height: 64px; cursor: pointer;
     background: var(--superficie); border: 1px solid var(--linea); padding: 10px 12px;
-  }}
-  .celda.viva {{ border-color: var(--violeta); }}
-  .celda:target {{
-    border-color: var(--violeta); box-shadow: 0 0 0 3px rgba(140,0,224,.18);
-    scroll-margin-top: 90px;
-  }}
-  h2 {{ scroll-margin-top: 80px; }}
-  .celda img {{ flex: none; border: 1px solid var(--linea); object-fit: cover; }}
-  .quien {{ min-width: 0; }}
-  .quien b {{ display: block; font-size: .9rem; line-height: 1.25; }}
-  /* El bloque nunca parte la celda en tres líneas: se recorta. */
-  .quien small {{
+  }
+  .celda:hover, .celda:focus-visible { border-color: var(--violeta-claro); outline: none; }
+  .celda.viva { border-color: var(--violeta); }
+  .celda:target { border-color: var(--violeta); box-shadow: 0 0 0 3px rgba(140,0,224,.18);
+    scroll-margin-top: 90px; }
+  .celda img { flex: none; border: 1px solid var(--linea); object-fit: cover; }
+  .quien { min-width: 0; }
+  .quien b { display: block; font-size: .9rem; line-height: 1.25; }
+  .quien small {
     display: block; color: var(--texto2); font-size: .72rem;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }}
-  .luces {{ margin-left: auto; display: flex; gap: 4px; align-items: center; }}
-  .eje {{
+  }
+  .luces { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+  .eje {
     width: 20px; height: 20px; display: grid; place-items: center; font-size: .66rem;
     font-weight: 700; color: var(--texto2); border: 1px solid var(--linea);
-  }}
-  .eje.viva {{ color: #fff; background: var(--violeta); border-color: var(--violeta); }}
-  .naranja {{
-    width: 9px; height: 9px; border-radius: 50%; background: var(--naranja); margin-left: 3px;
-  }}
+  }
+  .eje.viva { color: #fff; background: var(--violeta); border-color: var(--violeta); }
+  .naranja { width: 9px; height: 9px; border-radius: 50%; background: var(--naranja); margin-left: 3px; }
 
-  .alertas {{ display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }}
-  .alerta {{ background: var(--superficie); border: 1px solid var(--linea); padding: 14px 16px; }}
-  .alerta header {{ display: flex; justify-content: space-between; gap: 12px; font-size: .82rem; }}
-  .alerta header span {{ color: var(--texto2); }}
-  .hecho {{ margin: 10px 0 6px; }}
-  .pendiente {{ color: var(--texto2); }}
-  .meta {{ color: var(--texto2); font-size: .82rem; margin: 0 0 10px; }}
-  .disenso {{
+  .caja-mapa {
+    background: var(--superficie); border: 1px solid var(--linea); padding: 12px;
+    position: sticky; top: 16px;
+  }
+  svg.mapa { width: 100%; height: auto; display: block; }
+  svg.mapa .pais path { fill: #EEF1F3; stroke: var(--superficie); stroke-width: .6; }
+  svg.mapa .pais:hover path { fill: var(--violeta-claro); }
+  svg.mapa .pais.viva path { fill: var(--violeta); }
+  .caja-mapa figcaption { color: var(--texto2); font-size: .72rem; margin-top: 8px; }
+
+  .alertas { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+  .alerta { background: var(--superficie); border: 1px solid var(--linea); padding: 14px 16px; }
+  .alerta header { display: flex; justify-content: space-between; gap: 12px; font-size: .82rem; }
+  .alerta header span { color: var(--texto2); }
+  .hecho { margin: 10px 0 6px; }
+  .pendiente { color: var(--texto2); }
+  .meta { color: var(--texto2); font-size: .82rem; margin: 0 0 10px; }
+  .grafico { margin: 0 0 10px; }
+  svg.chispa { width: 100%; height: auto; display: block; }
+  .grafico figcaption { color: var(--texto2); font-size: .72rem; margin-top: 4px; }
+  .plazo { margin: 0 0 10px; }
+  .riel { display: block; height: 6px; background: var(--linea); overflow: hidden; }
+  .riel .lleno { display: block; height: 100%; background: var(--violeta); }
+  .lleno.ocurrio { background: var(--violeta); }
+  .lleno.no-ocurrio { background: var(--acero); }
+  .lleno.sin-evidencia { background: var(--naranja); }
+  .plazo small { display: block; color: var(--texto2); font-size: .74rem; margin-top: 4px; }
+  .disenso {
     border-left: 3px solid var(--violeta-claro); padding-left: 10px; margin: 0;
     font-size: .82rem; color: var(--texto2);
-  }}
-  .disenso.falta {{ border-left-color: var(--linea); }}
+  }
+  .disenso.falta { border-left-color: var(--linea); }
 
-  ul.calendario {{ list-style: none; margin: 0; padding: 0; font-size: .86rem; }}
-  ul.calendario li {{
+  ul.bandas { list-style: none; margin: 0; padding: 0; }
+  ul.bandas li {
+    display: grid; grid-template-columns: 160px 1fr 140px; gap: 12px; align-items: center;
+    padding: 7px 0; font-size: .84rem;
+  }
+  ul.bandas .banda { font-weight: 700; }
+  ul.bandas .cuenta { color: var(--texto2); text-align: right; font-variant-numeric: tabular-nums; }
+
+  ul.calendario { list-style: none; margin: 0; padding: 0; font-size: .86rem; }
+  ul.calendario li {
     display: flex; gap: 12px; align-items: baseline; padding: 8px 0;
     border-bottom: 1px solid var(--linea);
-  }}
-  ul.calendario .pais {{ color: var(--violeta); font-weight: 700; font-size: .78rem; }}
-  ul.calendario .que {{ color: var(--texto2); }}
-  .sello {{ margin-left: auto; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }}
-  .sello.ok {{ color: var(--violeta); }}
-  .sello.porconf {{ color: var(--texto2); }}
-  .vacio {{ color: var(--texto2); }}
+  }
+  ul.calendario .pais { color: var(--violeta); font-weight: 700; font-size: .78rem; }
+  ul.calendario .que { color: var(--texto2); }
+  .sello { margin-left: auto; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
+  .sello.ok { color: var(--violeta); }
+  .sello.porconf { color: var(--texto2); }
+  .vacio { color: var(--texto2); }
 
-  footer {{
+  /* La ficha del Estado */
+  #ficha {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 390px; max-width: 100%;
+    background: var(--superficie); border-left: 3px solid var(--violeta); z-index: 8000;
+    overflow-y: auto; padding: 18px 20px 40px; box-shadow: -18px 0 40px rgba(0,18,30,.14);
+  }
+  #ficha[hidden] { display: none; }
+  #ficha h3 { margin: 0; font-size: 1.1rem; }
+  #ficha .bloque { color: var(--texto2); font-size: .78rem; text-transform: uppercase;
+    letter-spacing: .06em; }
+  #ficha h4 { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--texto2); margin: 22px 0 8px; }
+  #ficha .item { border-left: 3px solid var(--linea); padding-left: 10px; margin-bottom: 10px;
+    font-size: .86rem; }
+  #ficha .item.viva { border-left-color: var(--violeta); }
+  #ficha .item small { display: block; color: var(--texto2); font-size: .76rem; }
+  #ficha .cerrar {
+    position: absolute; top: 12px; right: 14px; background: transparent; border: 0;
+    font-size: 24px; line-height: 1; color: var(--texto2); cursor: pointer; font-family: inherit;
+  }
+  #ficha .aSiwa { display: inline-block; margin-top: 16px; color: var(--violeta);
+    font-size: .84rem; }
+
+  footer {
     max-width: 1180px; margin: 0 auto; padding: 18px 16px 48px; font-size: .78rem;
     color: var(--texto2); border-top: 1px solid var(--linea);
-  }}
-  footer a {{ color: var(--violeta); }}
-  @media (max-width: 560px) {{
-    .marca .logo {{ height: 40px; }}
-    .sep {{ display: none; }}
-    .franja {{ padding: 10px 14px; gap: 10px; }}
-  }}
+  }
+  footer a { color: var(--violeta); }
+
+  @media (max-width: 900px) {
+    .region { grid-template-columns: 1fr; }
+    .caja-mapa { position: static; }
+    svg.mapa { max-height: 420px; }
+  }
+  @media (max-width: 560px) {
+    .marca .logo { height: 40px; }
+    .sep { display: none; }
+    .franja { padding: 10px 14px; gap: 10px; }
+    ul.bandas li { grid-template-columns: 1fr; gap: 4px; }
+    ul.bandas .cuenta { text-align: left; }
+  }
+  @media print { #ficha, .gf-lanzador, .gf-globo, .gf-pop { display: none !important; } }
 </style>
 </head>
 <body>
 
 <div class="franja">
   <div class="marca">
-    <a href="{fundacion}" target="_blank" rel="noopener"
+    <a href="@@fundacion@@" target="_blank" rel="noopener"
        title="Ir a la web de la Fundación Sherman Kent">
-      <img class="logo" src="marca/fusk-lockup-color.svg"
-           alt="Fundación Sherman Kent"></a>
+      <img class="logo" src="marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent"></a>
     <div class="sep"></div>
     <div class="nombre">
       <img class="icono" src="marca/femonoe-marca.svg" alt="">
@@ -387,8 +688,8 @@ PLANTILLA = """<!doctype html>
     </div>
   </div>
   <div class="franja-derecha">
-    <span><b>{vigentes}</b> alertas vigentes</span>
-    <span>Última corrida <b>{corrida}</b></span>
+    <span><b>@@vigentes@@</b> alertas vigentes</span>
+    <span>Última corrida <b>@@corrida@@</b></span>
     <span class="interno">Uso interno</span>
   </div>
 </div>
@@ -398,30 +699,121 @@ PLANTILLA = """<!doctype html>
      con probabilidad declarada, disenso publicado y registro público de aciertos.</p>
 
   <div class="estado">
-    <span>Tope de <b>{tope}</b> alertas nuevas por semana</span>
-    <span>Marcador: {marca}</span>
-    <span>Umbrales <b>v{version}</b></span>
+    <span>Tope de <b>@@tope@@</b> alertas nuevas por semana</span>
+    <span>Marcador: @@marca@@</span>
+    <span>Umbrales <b>v@@version@@</b></span>
   </div>
 
   <h2 id="mosaico">Los 33 Estados</h2>
-  <div class="mosaico">{celdas}</div>
+  <div class="region">
+    <div class="mosaico">@@celdas@@</div>
+    <figure class="caja-mapa">
+      @@mapa@@
+      <figcaption>Tocá un Estado para abrir su ficha. En violeta, los que tienen alerta
+        vigente. Contornos de Natural Earth 1:50 m, de dominio público.</figcaption>
+    </figure>
+  </div>
 
   <h2 id="alertas">Alertas</h2>
-  <div class="alertas">{tarjetas}</div>
+  <div class="alertas">@@tarjetas@@</div>
+
+  <h2 id="marcador">Marcador de aciertos</h2>
+  @@bandas@@
 
   <h2 id="calendario">Calendario institucional</h2>
-  <ul class="calendario">{fechas}</ul>
+  <ul class="calendario">@@fechas@@</ul>
 </main>
 
-<script defer src="_comun/guia-femonoe.js"></script>
+<aside id="ficha" hidden aria-label="Ficha del Estado"></aside>
+
+<script>
+  /* La ficha de cada Estado. Los datos ya vienen en la página: no se pide nada
+     a ningún servidor, y la ficha abre igual con el archivo en el escritorio. */
+  window.FEMONOE = @@fichas@@;
+  (function () {
+    var panel = document.getElementById("ficha");
+    var esc = function (s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    };
+    function abrir(iso) {
+      var f = window.FEMONOE[iso];
+      if (!f) return;
+      var h = '<button class="cerrar" aria-label="Cerrar la ficha">&times;</button>' +
+        '<h3>' + esc(f.nombre) + '</h3><div class="bloque">' + esc(f.bloque) + '</div>';
+      h += '<h4>Alertas</h4>';
+      if (!f.alertas.length) {
+        h += '<p class="vacio">Sin alertas. Este Estado no se salió de lo suyo.</p>';
+      } else {
+        f.alertas.forEach(function (a) {
+          var viva = (a.estado === "publicada" || a.estado === "curada");
+          h += '<div class="item' + (viva ? ' viva' : '') + '"><b>' + esc(a.eje) + '</b> — ' +
+            esc(a.hecho) + '<small>' + esc(a.estado) +
+            (a.probabilidad ? ' · ' + esc(a.probabilidad) : '') +
+            (a.vence ? ' · vence ' + esc(a.vence) : '') +
+            (a.resultado ? ' · ' + esc(a.resultado) : '') + '</small></div>';
+        });
+      }
+      h += '<h4>Señales de los últimos días</h4>';
+      if (!f.senales.length) {
+        h += '<p class="vacio">Ninguna señal pasó el umbral. Una señal no es una alerta: ' +
+          'es lo que el robot deja para que una persona lo mire.</p>';
+      } else {
+        f.senales.forEach(function (s) {
+          h += '<div class="item"><b>' + esc(s.fecha) + '</b> · ' + esc(s.eje) +
+            '<small>' + esc(s.detalle) + ' — fuentes: ' + esc((s.familias || []).join(", ")) +
+            '</small></div>';
+        });
+      }
+      if (f.fechas.length) {
+        h += '<h4>Calendario</h4>';
+        f.fechas.forEach(function (e) {
+          h += '<div class="item"><b>' + esc(e.fecha) + '</b> · ' + esc(e.titulo) +
+            '<small>' + (e.confirmado ? 'confirmada' : 'sin confirmar') + '</small></div>';
+        });
+      }
+      h += '<a class="aSiwa" href="' + esc(f.siwa) + '" target="_blank" rel="noopener">' +
+        'Cómo está hoy ' + esc(f.nombre) + ', en SIWA &nearr;</a>';
+      panel.innerHTML = h;
+      panel.hidden = false;
+      panel.querySelector(".cerrar").onclick = cerrar;
+      panel.scrollTop = 0;
+    }
+    function cerrar() { panel.hidden = true; }
+    document.addEventListener("click", function (ev) {
+      var celda = ev.target.closest(".celda");
+      if (celda) { abrir(celda.dataset.iso); return; }
+      var pais = ev.target.closest("svg.mapa .pais");
+      if (pais) { abrir(pais.dataset.iso); return; }
+      if (!panel.hidden && !ev.target.closest("#ficha")) cerrar();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") cerrar();
+      if ((ev.key === "Enter" || ev.key === " ") && document.activeElement &&
+          document.activeElement.classList.contains("celda")) {
+        ev.preventDefault();
+        abrir(document.activeElement.dataset.iso);
+      }
+    });
+    /* La guía lleva a #pais-XXX: ahí también se abre la ficha. */
+    function porAncla() {
+      var m = /^#pais-([A-Z]{3})$/.exec(location.hash || "");
+      if (m) abrir(m[1]);
+    }
+    window.addEventListener("hashchange", porAncla);
+    porAncla();
+  })();
+</script>
+
+<script defer src="guia/guia-femonoe.js"></script>
 
 <footer>
   <b>Equipo de Análisis · Fundación Sherman Kent.</b>
-  Página generada el {hoy}. Uso interno hasta la Beta del 20 de octubre de 2026.
+  Página generada el @@hoy@@. Uso interno hasta la Beta del 20 de octubre de 2026.
   Ninguna alerta se publica sin el dictamen del décimo hombre al lado ni sin la
   curaduría de la dirección. El naranja señala una sola cosa: alerta vencida sin
   evidencia suficiente para calificar.
-  <a href="{fundacion}" target="_blank" rel="noopener">fundacionkent.org</a>
+  <a href="@@fundacion@@" target="_blank" rel="noopener">fundacionkent.org</a>
 </footer>
 </body>
 </html>

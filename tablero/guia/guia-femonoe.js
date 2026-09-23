@@ -6,15 +6,15 @@
    cruza contra el catálogo real y lo lleva a la página que existe. Corre ENTERO
    en el navegador: no gasta un solo token, no consulta ninguna IA paga, no manda
    datos a ningún lado. Nunca inventa: si no encuentra, lo dice.
-   Se carga con <script defer src="_comun/guia-femonoe.js"></script>. */
+   Se carga con <script defer src="guia/guia-femonoe.js"></script>. */
 (function () {
   if (window.__guiaFemonoe) return;            // una sola vez por página
   window.__guiaFemonoe = true;
 
   var script = document.currentScript ||
     (function () { var s = document.getElementsByTagName("script"); return s[s.length - 1]; })();
-  var base = script.src.replace(/_comun\/[^\/]*$/, "");   // carpeta del tablero
-  var datosUrl = base + "_comun/guia-femonoe.json";
+  var base = script.src.replace(/guia\/[^\/]*$/, "");   // carpeta del tablero
+  var datosUrl = base + "guia/guia-femonoe.json";
 
   var norm = function (s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")

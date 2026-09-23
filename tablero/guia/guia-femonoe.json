@@ -14,7 +14,12 @@
   {
    "slug": "mosaico",
    "eje": "General",
-   "rotulo": "Los 33 Estados"
+   "rotulo": "Los 33 Estados y el mapa"
+  },
+  {
+   "slug": "marcador",
+   "eje": "General",
+   "rotulo": "El marcador de aciertos"
   },
   {
    "slug": "calendario",
@@ -189,13 +194,18 @@
  "herramientas": [
   {
    "archivo": "mosaico",
-   "rotulo": "El mosaico de los 33 Estados",
-   "s": "mapa paises estados mosaico banderas ejes letras"
+   "rotulo": "El mosaico de los 33 y el mapa",
+   "s": "mapa paises estados mosaico banderas ejes letras region"
   },
   {
    "archivo": "alertas",
    "rotulo": "Las alertas, con el disenso al lado",
-   "s": "alerta vigente probabilidad plazo decimo hombre"
+   "s": "alerta vigente probabilidad plazo decimo hombre chispa"
+  },
+  {
+   "archivo": "marcador",
+   "rotulo": "El marcador de aciertos",
+   "s": "marcador acierto calibracion kent banda"
   },
   {
    "archivo": "calendario",
@@ -213,7 +223,7 @@
    "r": "En cuatro pasos. 1) El robot compara cada país con su propia línea de base y deja las señales que se salen de lo habitual. 2) Se exige corroboración: dos familias de fuentes independientes, o la credibilidad desciende y queda rotulado. 3) El equipo de análisis escribe el juicio, y el décimo hombre lo impugna. 4) Al vencer el plazo se marca el resultado. La máquina nunca alerta sola, y la Oficina nunca publica sola: la dirección cura cada alerta antes de que salga."
   },
   {
-   "q": "decimo hombre disenso quien discute la alerta",
+   "q": "decimo hombre disenso quien discute impugna",
    "r": "El décimo hombre es el disenso obligatorio de la casa: si la Oficina anuncia que algo va a pasar, él construye el mejor caso posible para que no pase, con su propia evidencia. No tiene que estar convencido: ese es el punto. Su dictamen se publica al lado de la alerta, con la respuesta de la Oficina. Sin dictamen, la alerta no sale."
   },
   {
@@ -222,7 +232,7 @@
   },
   {
    "q": "aciertan marcador acierto calibracion tasa miden resultado",
-   "r": "El criterio con que se va a dar por cumplida o fallada se fija cuando nace la alerta, antes de saber el resultado. Por eso el marcador no se puede acomodar después. Hasta reunir 20 alertas vencidas se muestra con la leyenda «en calibración», y siempre con los números reales."
+   "r": "El criterio con que se va a dar por cumplida o fallada se fija cuando nace la alerta, antes de saber el resultado. Por eso el marcador no se puede acomodar después. El tablero lo muestra banda por banda del léxico de Kent, y hasta reunir 20 alertas vencidas lleva la leyenda «en calibración»."
   },
   {
    "q": "de donde salen los datos fuentes fuente",
@@ -233,12 +243,16 @@
    "r": "El umbral es relativo a cada país: se compara contra lo que ese país tiene por costumbre, no contra un promedio de la región. Un país sin alertas es un país que no se salió de lo suyo. Además hay un tope de 5 alertas nuevas por semana, para que el juicio humano no se desborde."
   },
   {
+   "q": "chispa grafico linea punteada que es ese dibujo",
+   "r": "Es la serie de los últimos 30 días que disparó la alerta, y la línea punteada es lo habitual en ese país. Así se ve de dónde salió la alerta, sin tener que creer en el número."
+  },
+  {
    "q": "cada cuanto se actualiza frecuencia robot",
    "r": "El robot corre todos los días y deja sus señales fechadas. El calendario institucional se actualiza una vez por semana."
   },
   {
    "q": "diferencia con siwa observatorio",
-   "r": "SIWA dice cómo está cada país, con cifras calificadas. FEMÓNOE dice qué está por pasar, con probabilidad y plazo. Son dos registros distintos de la misma casa."
+   "r": "SIWA dice cómo está cada país, con cifras calificadas. FEMÓNOE dice qué está por pasar, con probabilidad y plazo. Son dos registros distintos de la misma casa, y la ficha de cada Estado enlaza a su página en SIWA."
   },
   {
    "q": "quien firma responsable autor",
