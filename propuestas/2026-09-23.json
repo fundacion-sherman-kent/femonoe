@@ -1,14 +1,1822 @@
 [
  {
-  "nombre": "The Daily Observer",
-  "dominio": "thedailyobserver.com",
+  "nombre": "La Nación",
+  "dominio": "lanacion.com",
+  "tipo": "prensa",
+  "iso3": "ARG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/",
+  "estado": "viva",
+  "atribucion": "el sitio se nombra en Argentina",
+  "ultima": "2026-09-23",
+  "declarado": true
+ },
+ {
+  "nombre": "Página/12",
+  "dominio": "pagina12.com",
+  "tipo": "prensa",
+  "iso3": "ARG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Radio Mitre",
+  "dominio": "mitreonline.com",
+  "tipo": "prensa",
+  "iso3": "ARG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Ministerio del Interior",
+  "dominio": "interior.gob.ar",
+  "tipo": "oficial",
+  "iso3": "ARG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Ministerio de Seguridad",
+  "dominio": "seguridad.gob.ar",
+  "tipo": "oficial",
+  "iso3": "ARG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Presidencia de la Nación",
+  "dominio": "presidencia.gob.ar",
+  "tipo": "oficial",
+  "iso3": "ARG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Autoridad Nacional Electoral",
+  "dominio": "autoridad.gob.ar",
+  "tipo": "oficial",
+  "iso3": "ARG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Defensoría del Pueblo",
+  "dominio": "defensoriapueblo.gob.ar",
+  "tipo": "oficial",
+  "iso3": "ARG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "O Globo",
+  "dominio": "globo.com",
+  "tipo": "prensa",
+  "iso3": "BRA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Brasil"
+ },
+ {
+  "nombre": "Folha de S.Paulo",
+  "dominio": "folha.uol.com.br",
+  "tipo": "prensa",
+  "iso3": "BRA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "CBN Radio",
+  "dominio": "cbn.com.br",
+  "tipo": "prensa",
+  "iso3": "BRA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://cbn.globo.com/rss/cbn/",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-23",
+  "declarado": true
+ },
+ {
+  "nombre": "Presidência da República",
+  "dominio": "presidencia.gov.br",
+  "tipo": "oficial",
+  "iso3": "BRA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (RemoteDisconnected)"
+ },
+ {
+  "nombre": "Polícia Federal",
+  "dominio": "pf.gov.br",
+  "tipo": "oficial",
+  "iso3": "BRA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Tribunal Superior Eleitoral",
+  "dominio": "tse.jus.br",
+  "tipo": "oficial",
+  "iso3": "BRA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "Instituto de Segurança Pública",
+  "dominio": "isp.org.br",
+  "tipo": "analisis",
+  "iso3": "BRA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Instituto Sou da Paz",
+  "dominio": "soudapaz.org.br",
+  "tipo": "sociedad civil",
+  "iso3": "BRA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "El Mercurio",
+  "dominio": "elmercurio.com",
+  "tipo": "prensa",
+  "iso3": "CHL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Diario Financiero",
+  "dominio": "df.cl",
+  "tipo": "prensa",
+  "iso3": "CHL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Radio Cooperativa",
+  "dominio": "cooperativa.cl",
+  "tipo": "prensa",
+  "iso3": "CHL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "TVN",
+  "dominio": "tvn.cl",
+  "tipo": "prensa",
+  "iso3": "CHL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Presidencia de la República",
+  "dominio": "presidencia.cl",
+  "tipo": "oficial",
+  "iso3": "CHL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Ministerio del Interior y Seguridad Pública",
+  "dominio": "interior.gob.cl",
+  "tipo": "oficial",
+  "iso3": "CHL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Policía de Investigaciones (PDI)",
+  "dominio": "pdi.cl",
+  "tipo": "oficial",
+  "iso3": "CHL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Servicio Electoral (SERVEL)",
+  "dominio": "servel.cl",
+  "tipo": "oficial",
+  "iso3": "CHL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://www.servel.cl/feed/",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-21",
+  "declarado": true
+ },
+ {
+  "nombre": "Centro de Estudios Públicos (CEP)",
+  "dominio": "cep.cl",
+  "tipo": "analisis",
+  "iso3": "CHL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://cep.cl/feed/",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-23",
+  "declarado": false
+ },
+ {
+  "nombre": "Última Hora",
+  "dominio": "ultimahora.com",
+  "tipo": "prensa",
+  "iso3": "PRY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Presidencia de la República",
+  "dominio": "presidencia.gov.py",
+  "tipo": "oficial",
+  "iso3": "PRY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Ministerio del Interior",
+  "dominio": "mti.gov.py",
+  "tipo": "oficial",
+  "iso3": "PRY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Autoridad Nacional Electoral",
+  "dominio": "elecciones.gov.py",
+  "tipo": "oficial",
+  "iso3": "PRY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Defensoría del Pueblo",
+  "dominio": "defensoria.gov.py",
+  "tipo": "oficial",
+  "iso3": "PRY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Transparencia Paraguay",
+  "dominio": "transparencia.org.py",
+  "tipo": "sociedad civil",
+  "iso3": "PRY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Fundación Tekoha",
+  "dominio": "tekoha.org.py",
+  "tipo": "sociedad civil",
+  "iso3": "PRY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Radio Nacional del Paraguay",
+  "dominio": "radio.gov.py",
+  "tipo": "prensa",
+  "iso3": "PRY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "El País",
+  "dominio": "elpais.com.uy",
+  "tipo": "prensa",
+  "iso3": "URY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "La República",
+  "dominio": "larepublica.com.uy",
+  "tipo": "prensa",
+  "iso3": "URY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Radio Carve",
+  "dominio": "carve.com.uy",
+  "tipo": "prensa",
+  "iso3": "URY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Canal 10",
+  "dominio": "canal10.com.uy",
+  "tipo": "prensa",
+  "iso3": "URY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Presidencia de Uruguay",
+  "dominio": "presidencia.gub.uy",
+  "tipo": "oficial",
+  "iso3": "URY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Ministerio del Interior",
+  "dominio": "interior.gub.uy",
+  "tipo": "oficial",
+  "iso3": "URY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Policía Nacional",
+  "dominio": "policia.gub.uy",
+  "tipo": "oficial",
+  "iso3": "URY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Corte Electoral",
+  "dominio": "corteelectoral.gub.uy",
+  "tipo": "oficial",
+  "iso3": "URY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Universidad de la República",
+  "dominio": "udelar.edu.uy",
+  "tipo": "analisis",
+  "iso3": "URY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://udelar.edu.uy/rss.xml",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-16",
+  "declarado": false
+ },
+ {
+  "nombre": "Los Tiempos",
+  "dominio": "lostiempos.com.bo",
+  "tipo": "prensa",
+  "iso3": "BOL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "La Diaria",
+  "dominio": "ladiaria.com",
+  "tipo": "prensa",
+  "iso3": "BOL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Bolivia"
+ },
+ {
+  "nombre": "Página Siete",
+  "dominio": "paginasiete.bo",
+  "tipo": "prensa",
+  "iso3": "BOL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "ATB",
+  "dominio": "atb.com.bo",
+  "tipo": "prensa",
+  "iso3": "BOL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Unitel",
+  "dominio": "unitel.tv",
+  "tipo": "prensa",
+  "iso3": "BOL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Tribunal Supremo Electoral",
+  "dominio": "tse.gob.bo",
+  "tipo": "oficial",
+  "iso3": "BOL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Defensoría del Pueblo",
+  "dominio": "defensoria.gob.bo",
+  "tipo": "oficial",
+  "iso3": "BOL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Universidad Mayor de San Andrés",
+  "dominio": "umas.edu.bo",
+  "tipo": "analisis",
+  "iso3": "BOL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "La República",
+  "dominio": "larepublica.co",
+  "tipo": "prensa",
+  "iso3": "COL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://larepublica.co/rss",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-23",
+  "declarado": false
+ },
+ {
+  "nombre": "Caracol Radio",
+  "dominio": "caracol.com.co",
+  "tipo": "prensa",
+  "iso3": "COL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Presidencia de la República",
+  "dominio": "presidencia.gov.co",
+  "tipo": "oficial",
+  "iso3": "COL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Ministerio del Interior",
+  "dominio": "mininterior.gov.co",
+  "tipo": "oficial",
+  "iso3": "COL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Registraduría Nacional del Estado Civil",
+  "dominio": "registraduria.gov.co",
+  "tipo": "oficial",
+  "iso3": "COL",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "La Hora",
+  "dominio": "lahora.com.ec",
+  "tipo": "prensa",
+  "iso3": "ECU",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "Teleamazonas",
+  "dominio": "teleamazonas.com",
+  "tipo": "prensa",
+  "iso3": "ECU",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://www.teleamazonas.com/rss/home.xml",
+  "estado": "viva",
+  "atribucion": "el sitio se nombra en Ecuador",
+  "ultima": "2026-09-23",
+  "declarado": true
+ },
+ {
+  "nombre": "Ministerio del Interior",
+  "dominio": "interior.gob.ec",
+  "tipo": "oficial",
+  "iso3": "ECU",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Policía Nacional del Ecuador",
+  "dominio": "policianacional.gob.ec",
+  "tipo": "oficial",
+  "iso3": "ECU",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Consejo Nacional Electoral",
+  "dominio": "cne.gob.ec",
+  "tipo": "oficial",
+  "iso3": "ECU",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Transparencia Ecuador",
+  "dominio": "transparencia.org.ec",
+  "tipo": "sociedad civil",
+  "iso3": "ECU",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Perú21",
+  "dominio": "peru21.pe",
+  "tipo": "prensa",
+  "iso3": "PER",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "TV Perú",
+  "dominio": "tvperu.gob.pe",
+  "tipo": "oficial",
+  "iso3": "PER",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "Presidencia de la República",
+  "dominio": "presidencia.gob.pe",
+  "tipo": "oficial",
+  "iso3": "PER",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Ministerio del Interior",
+  "dominio": "mininter.gob.pe",
+  "tipo": "oficial",
+  "iso3": "PER",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Policía Nacional del Perú",
+  "dominio": "pn.gob.pe",
+  "tipo": "oficial",
+  "iso3": "PER",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Jurado Nacional de Elecciones",
+  "dominio": "jne.gob.pe",
+  "tipo": "oficial",
+  "iso3": "PER",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "Defensoría del Pueblo",
+  "dominio": "defensoria.gob.pe",
+  "tipo": "oficial",
+  "iso3": "PER",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "El Nacional",
+  "dominio": "el-nacional.com",
+  "tipo": "prensa",
+  "iso3": "VEN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://el-nacional.com/feed/",
+  "estado": "viva",
+  "atribucion": "el sitio se nombra en Venezuela",
+  "ultima": "2026-09-23",
+  "declarado": false
+ },
+ {
+  "nombre": "Últimas Noticias",
+  "dominio": "ultimasnoticias.com",
+  "tipo": "prensa",
+  "iso3": "VEN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Venezuela"
+ },
+ {
+  "nombre": "El Universal",
+  "dominio": "eluniversal.com",
+  "tipo": "prensa",
+  "iso3": "VEN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Globovisión",
+  "dominio": "globovision.com",
+  "tipo": "prensa",
+  "iso3": "VEN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://globovision.com/rss.xml",
+  "estado": "viva",
+  "atribucion": "el sitio se nombra en Venezuela",
+  "ultima": null,
+  "declarado": false
+ },
+ {
+  "nombre": "TeleSUR",
+  "dominio": "telesur.tv",
+  "tipo": "prensa",
+  "iso3": "VEN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Venezuela"
+ },
+ {
+  "nombre": "Presidencia de la República",
+  "dominio": "presidencia.gob.ve",
+  "tipo": "oficial",
+  "iso3": "VEN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Ministerio del Poder Popular para el Interior, Justicia y Paz",
+  "dominio": "interior.gob.ve",
+  "tipo": "oficial",
+  "iso3": "VEN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Consejo Nacional Electoral",
+  "dominio": "cne.gob.ve",
+  "tipo": "oficial",
+  "iso3": "VEN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Universidad Central de Venezuela",
+  "dominio": "ucv.ve",
+  "tipo": "sociedad civil",
+  "iso3": "VEN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Provea",
+  "dominio": "provea.org.ve",
+  "tipo": "sociedad civil",
+  "iso3": "VEN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Stabroek News",
+  "dominio": "stabroeknews.com",
+  "tipo": "prensa",
+  "iso3": "GUY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "GTV (Guyana Television)",
+  "dominio": "gtv.gy",
+  "tipo": "prensa",
+  "iso3": "GUY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "President of Guyana",
+  "dominio": "president.gov.gy",
+  "tipo": "oficial",
+  "iso3": "GUY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Guyana Police Force",
+  "dominio": "police.gov.gy",
+  "tipo": "oficial",
+  "iso3": "GUY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Electoral Commission of Guyana",
+  "dominio": "ece.gov.gy",
+  "tipo": "oficial",
+  "iso3": "GUY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Office of the Ombudsman",
+  "dominio": "ombudsman.gov.gy",
+  "tipo": "oficial",
+  "iso3": "GUY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "University of Guyana",
+  "dominio": "ug.edu.gy",
+  "tipo": "analisis",
+  "iso3": "GUY",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "De Ware Tijd",
+  "dominio": "dewatijd.com",
+  "tipo": "prensa",
+  "iso3": "SUR",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "De West",
+  "dominio": "dewest.com",
+  "tipo": "prensa",
+  "iso3": "SUR",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Times of Suriname",
+  "dominio": "timesofsuriname.com",
+  "tipo": "prensa",
+  "iso3": "SUR",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "ABC Radio",
+  "dominio": "abcnews.sr",
+  "tipo": "prensa",
+  "iso3": "SUR",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Radio 10",
+  "dominio": "radio10.sr",
+  "tipo": "prensa",
+  "iso3": "SUR",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "STVS",
+  "dominio": "stvs.sr",
+  "tipo": "prensa",
+  "iso3": "SUR",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://stvs.sr/feed/",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-23",
+  "declarado": true
+ },
+ {
+  "nombre": "Presidencia de Surinam",
+  "dominio": "president.sr",
+  "tipo": "oficial",
+  "iso3": "SUR",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Consejo Electoral de Surinam (EER)",
+  "dominio": "eer.sr",
+  "tipo": "oficial",
+  "iso3": "SUR",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Reforma",
+  "dominio": "reforma.com.mx",
+  "tipo": "prensa",
+  "iso3": "MEX",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://reforma.com.mx/rss/portada.xml",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-23",
+  "declarado": true
+ },
+ {
+  "nombre": "Milenio",
+  "dominio": "milenio.com",
+  "tipo": "prensa",
+  "iso3": "MEX",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "Proceso",
+  "dominio": "proceso.com.mx",
+  "tipo": "prensa",
+  "iso3": "MEX",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Secretaría de Gobernación",
+  "dominio": "segob.gob.mx",
+  "tipo": "oficial",
+  "iso3": "MEX",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Instituto Nacional Electoral",
+  "dominio": "ine.mx",
+  "tipo": "oficial",
+  "iso3": "MEX",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://ine.mx/feed/",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-20",
+  "declarado": true
+ },
+ {
+  "nombre": "Centro de Investigación y Docencia Económicas",
+  "dominio": "cide.edu.mx",
+  "tipo": "analisis",
+  "iso3": "MEX",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Universidad Nacional Autónoma de México",
+  "dominio": "unam.mx",
+  "tipo": "analisis",
+  "iso3": "MEX",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Transparencia Mexicana",
+  "dominio": "transparencia.org.mx",
+  "tipo": "sociedad civil",
+  "iso3": "MEX",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Fundación para la Libertad de Prensa",
+  "dominio": "flip.org.mx",
+  "tipo": "sociedad civil",
+  "iso3": "MEX",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "The Belize Times",
+  "dominio": "belizetimes.com",
+  "tipo": "prensa",
+  "iso3": "BLZ",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "San Pedro Sun",
+  "dominio": "sanpedrosun.com",
+  "tipo": "prensa",
+  "iso3": "BLZ",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Belice"
+ },
+ {
+  "nombre": "Channel 5",
+  "dominio": "channel5belize.com",
+  "tipo": "prensa",
+  "iso3": "BLZ",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "7 News Belize",
+  "dominio": "7newsbelize.com",
+  "tipo": "prensa",
+  "iso3": "BLZ",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Love FM",
+  "dominio": "lovefm.com",
+  "tipo": "prensa",
+  "iso3": "BLZ",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://lovefm.com/feed/",
+  "estado": "viva",
+  "atribucion": "el sitio se nombra en Belize",
+  "ultima": "2026-09-23",
+  "declarado": true
+ },
+ {
+  "nombre": "Government of Belize",
+  "dominio": "gov.bz",
+  "tipo": "oficial",
+  "iso3": "BLZ",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Belize Elections and Boundaries Commission",
+  "dominio": "bec.gov.bz",
+  "tipo": "oficial",
+  "iso3": "BLZ",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "University of Belize",
+  "dominio": "ub.edu.bz",
+  "tipo": "analisis",
+  "iso3": "BLZ",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Belize Audubon Society",
+  "dominio": "belizeaudubon.org",
+  "tipo": "sociedad civil",
+  "iso3": "BLZ",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Diario Extra",
+  "dominio": "diarioextra.com",
+  "tipo": "prensa",
+  "iso3": "CRI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://diarioextra.com/feed/",
+  "estado": "viva",
+  "atribucion": "el sitio se nombra en Costa Rica",
+  "ultima": "2026-09-23",
+  "declarado": false
+ },
+ {
+  "nombre": "La República",
+  "dominio": "larepublica.net",
+  "tipo": "prensa",
+  "iso3": "CRI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://larepublica.net/feeds/feed.rss",
+  "estado": "viva",
+  "atribucion": "el sitio se nombra en Costa Rica",
+  "ultima": "2026-09-23",
+  "declarado": true
+ },
+ {
+  "nombre": "Teletica",
+  "dominio": "teletica.com",
+  "tipo": "prensa",
+  "iso3": "CRI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Repretel",
+  "dominio": "repretel.com",
+  "tipo": "prensa",
+  "iso3": "CRI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Ministerio del Interior y Policía",
+  "dominio": "ministeriointerior.go.cr",
+  "tipo": "oficial",
+  "iso3": "CRI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Policía Nacional",
+  "dominio": "policia.go.cr",
+  "tipo": "oficial",
+  "iso3": "CRI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Tribunal Supremo de Elecciones",
+  "dominio": "tse.go.cr",
+  "tipo": "oficial",
+  "iso3": "CRI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Defensoría de los Habitantes",
+  "dominio": "defensoria.go.cr",
+  "tipo": "oficial",
+  "iso3": "CRI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "La Prensa Gráfica",
+  "dominio": "laprensagrafica.com",
+  "tipo": "prensa",
+  "iso3": "SLV",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "El Diario de Hoy",
+  "dominio": "diariodehoy.com",
+  "tipo": "prensa",
+  "iso3": "SLV",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a El Salvador"
+ },
+ {
+  "nombre": "El Mundo",
+  "dominio": "elmundo.sv",
+  "tipo": "prensa",
+  "iso3": "SLV",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Canal 12",
+  "dominio": "canal12.com.sv",
+  "tipo": "prensa",
+  "iso3": "SLV",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Tribunal Supremo Electoral",
+  "dominio": "tse.gob.sv",
+  "tipo": "oficial",
+  "iso3": "SLV",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Ministerio de Gobernación",
+  "dominio": "gobernacion.gob.sv",
+  "tipo": "oficial",
+  "iso3": "SLV",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://gobernacion.gob.sv/feed/",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-22",
+  "declarado": false
+ },
+ {
+  "nombre": "Policía Nacional Civil",
+  "dominio": "policia.gob.sv",
+  "tipo": "oficial",
+  "iso3": "SLV",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Universidad de El Salvador",
+  "dominio": "ues.edu.sv",
+  "tipo": "analisis",
+  "iso3": "SLV",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Universidad Centroamericana José Simeón Cañas",
+  "dominio": "uca.edu.sv",
+  "tipo": "analisis",
+  "iso3": "SLV",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "El Periódico",
+  "dominio": "elperiodico.com.gt",
+  "tipo": "prensa",
+  "iso3": "GTM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Diario de Centro América",
+  "dominio": "diariodecentroamerica.com",
+  "tipo": "prensa",
+  "iso3": "GTM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Presidencia de Guatemala",
+  "dominio": "presidencia.gob.gt",
+  "tipo": "oficial",
+  "iso3": "GTM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://bernardoarevalo.presidencia.gob.gt/feed/",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-21",
+  "declarado": true
+ },
+ {
+  "nombre": "Ministerio de Gobernación",
+  "dominio": "gobernacion.gob.gt",
+  "tipo": "oficial",
+  "iso3": "GTM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Policía Nacional Civil",
+  "dominio": "pnc.gob.gt",
+  "tipo": "oficial",
+  "iso3": "GTM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://pnc.gob.gt/feed/",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-21",
+  "declarado": true
+ },
+ {
+  "nombre": "Tribunal Supremo Electoral",
+  "dominio": "tse.org.gt",
+  "tipo": "oficial",
+  "iso3": "GTM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Universidad de San Carlos de Guatemala",
+  "dominio": "usac.edu.gt",
+  "tipo": "analisis",
+  "iso3": "GTM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Universidad del Valle de Guatemala",
+  "dominio": "uvg.edu.gt",
+  "tipo": "analisis",
+  "iso3": "GTM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "La Tribuna",
+  "dominio": "latribuna.hn",
+  "tipo": "prensa",
+  "iso3": "HND",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Presidencia de la República de Honduras",
+  "dominio": "presidencia.gob.hn",
+  "tipo": "oficial",
+  "iso3": "HND",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "Tribunal Supremo Electoral",
+  "dominio": "tse.hn",
+  "tipo": "oficial",
+  "iso3": "HND",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Policía Nacional de Honduras",
+  "dominio": "policia.gob.hn",
+  "tipo": "oficial",
+  "iso3": "HND",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Universidad Nacional Autónoma de Honduras (UNAH)",
+  "dominio": "unah.edu.hn",
+  "tipo": "analisis",
+  "iso3": "HND",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Universidad Tecnológica de Honduras (UTH)",
+  "dominio": "uth.edu.hn",
+  "tipo": "analisis",
+  "iso3": "HND",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Transparencia Honduras",
+  "dominio": "transparencia.org.hn",
+  "tipo": "sociedad civil",
+  "iso3": "HND",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Centro de Investigación y Promoción de los Derechos Humanos (CIPDH)",
+  "dominio": "cipdh.org.hn",
+  "tipo": "sociedad civil",
+  "iso3": "HND",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "La Prensa",
+  "dominio": "laprensa.com.ni",
+  "tipo": "prensa",
+  "iso3": "NIC",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Confidencial",
+  "dominio": "confidencial.com.ni",
+  "tipo": "prensa",
+  "iso3": "NIC",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "El Nuevo Diario",
+  "dominio": "elnuevodiario.com",
+  "tipo": "prensa",
+  "iso3": "NIC",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Canal 10",
+  "dominio": "canal10.com.ni",
+  "tipo": "prensa",
+  "iso3": "NIC",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Presidencia de la República",
+  "dominio": "presidencia.gob.ni",
+  "tipo": "oficial",
+  "iso3": "NIC",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Consejo Supremo Electoral",
+  "dominio": "cse.gob.ni",
+  "tipo": "oficial",
+  "iso3": "NIC",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Policía Nacional",
+  "dominio": "policianacional.gob.ni",
+  "tipo": "oficial",
+  "iso3": "NIC",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Universidad Nacional Autónoma de Nicaragua (UNAN)",
+  "dominio": "unan.edu.ni",
+  "tipo": "analisis",
+  "iso3": "NIC",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Fundación para la Libertad de Prensa",
+  "dominio": "flp.org.ni",
+  "tipo": "sociedad civil",
+  "iso3": "NIC",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Centro Nicaragüense de Derechos Humanos",
+  "dominio": "cenidh.org.ni",
+  "tipo": "sociedad civil",
+  "iso3": "NIC",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "La Prensa",
+  "dominio": "la-prensa.com",
+  "tipo": "prensa",
+  "iso3": "PAN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Panamá"
+ },
+ {
+  "nombre": "Panamá América",
+  "dominio": "panamaamerica.com.pa",
+  "tipo": "prensa",
+  "iso3": "PAN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://www.panamaamerica.com.pa/rss/recent/index.xml",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": null,
+  "declarado": true
+ },
+ {
+  "nombre": "El Siglo",
+  "dominio": "elsiglo.com.pa",
+  "tipo": "prensa",
+  "iso3": "PAN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "RPC",
+  "dominio": "rpc.com.pa",
+  "tipo": "prensa",
+  "iso3": "PAN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Presidencia de la República",
+  "dominio": "presidencia.gob.pa",
+  "tipo": "oficial",
+  "iso3": "PAN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Autoridad Nacional Electoral",
+  "dominio": "ane.gob.pa",
+  "tipo": "oficial",
+  "iso3": "PAN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Policía Nacional de Panamá",
+  "dominio": "pnp.gob.pa",
+  "tipo": "oficial",
+  "iso3": "PAN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Universidad de Panamá",
+  "dominio": "up.ac.pa",
+  "tipo": "sociedad civil",
+  "iso3": "PAN",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://up.ac.pa/rss.xml",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-08-24",
+  "declarado": false
+ },
+ {
+  "nombre": "Juventud Rebelde",
+  "dominio": "juventudrebelde.cu",
+  "tipo": "prensa",
+  "iso3": "CUB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Radio Rebelde",
+  "dominio": "radiorebelde.cu",
+  "tipo": "prensa",
+  "iso3": "CUB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://www.radiorebelde.cu/feed/",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-23",
+  "declarado": true
+ },
+ {
+  "nombre": "Cubavisión",
+  "dominio": "cubavision.cu",
+  "tipo": "prensa",
+  "iso3": "CUB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Radio Habana Cuba",
+  "dominio": "radiohabana.cu",
+  "tipo": "prensa",
+  "iso3": "CUB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Ministerio del Interior",
+  "dominio": "interior.gob.cu",
+  "tipo": "oficial",
+  "iso3": "CUB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Consejo Nacional Electoral",
+  "dominio": "cne.cu",
+  "tipo": "oficial",
+  "iso3": "CUB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Defensoría del Pueblo",
+  "dominio": "defensoria.gob.cu",
+  "tipo": "oficial",
+  "iso3": "CUB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Universidad de La Habana",
+  "dominio": "ulh.cu",
+  "tipo": "sociedad civil",
+  "iso3": "CUB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Listín Diario",
+  "dominio": "listin.com.do",
+  "tipo": "prensa",
+  "iso3": "DOM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "El Caribe",
+  "dominio": "elcaribe.com.do",
+  "tipo": "prensa",
+  "iso3": "DOM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "Primera Hora",
+  "dominio": "primerahora.com.do",
+  "tipo": "prensa",
+  "iso3": "DOM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Junta Central Electoral",
+  "dominio": "jce.gob.do",
+  "tipo": "oficial",
+  "iso3": "DOM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Policía Nacional",
+  "dominio": "policia.gob.do",
+  "tipo": "oficial",
+  "iso3": "DOM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://www.policianacional.gob.do/feed/",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-23",
+  "declarado": true
+ },
+ {
+  "nombre": "Universidad Autónoma de Santo Domingo",
+  "dominio": "uasd.edu.do",
+  "tipo": "analisis",
+  "iso3": "DOM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://uasd.edu.do/feed/",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-23",
+  "declarado": false
+ },
+ {
+  "nombre": "Fundación Global Democracia y Desarrollo",
+  "dominio": "funglode.org",
+  "tipo": "sociedad civil",
+  "iso3": "DOM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://funglode.org/feed/",
+  "estado": "viva",
+  "atribucion": "el sitio se nombra en República Dominicana",
+  "ultima": "2026-09-23",
+  "declarado": true
+ },
+ {
+  "nombre": "Radio Télévision Caraïbes (RTVC)",
+  "dominio": "rtvc.ht",
+  "tipo": "prensa",
+  "iso3": "HTI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Radio Métropole",
+  "dominio": "radiometropole.com",
+  "tipo": "prensa",
+  "iso3": "HTI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Haití"
+ },
+ {
+  "nombre": "Ministère de l'Intérieur et des Collectivités Territoriales",
+  "dominio": "interieur.gouv.ht",
+  "tipo": "oficial",
+  "iso3": "HTI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Présidence de la République d'Haïti",
+  "dominio": "presidence.gouv.ht",
+  "tipo": "oficial",
+  "iso3": "HTI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Police Nationale d'Haïti",
+  "dominio": "police.gouv.ht",
+  "tipo": "oficial",
+  "iso3": "HTI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Conseil Électoral Provisoire",
+  "dominio": "cep.gouv.ht",
+  "tipo": "oficial",
+  "iso3": "HTI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Université d'État d'Haïti",
+  "dominio": "ueh.edu.ht",
+  "tipo": "sociedad civil",
+  "iso3": "HTI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Université Quisqueya",
+  "dominio": "uq.edu.ht",
+  "tipo": "sociedad civil",
+  "iso3": "HTI",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Radio Jamaica (RJR)",
+  "dominio": "rjr.com",
+  "tipo": "prensa",
+  "iso3": "JAM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Television Jamaica (TVJ)",
+  "dominio": "tvj.com",
+  "tipo": "prensa",
+  "iso3": "JAM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Ministry of National Security",
+  "dominio": "mns.gov.jm",
+  "tipo": "oficial",
+  "iso3": "JAM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Electoral Commission of Jamaica",
+  "dominio": "ejc.gov.jm",
+  "tipo": "oficial",
+  "iso3": "JAM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "University of the West Indies (UWI)",
+  "dominio": "uwi.edu",
+  "tipo": "analisis",
+  "iso3": "JAM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Caribbean Policy Development Centre",
+  "dominio": "cpdc.org",
+  "tipo": "analisis",
+  "iso3": "JAM",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Jamaica"
+ },
+ {
+  "nombre": "Guardian",
+  "dominio": "guardian.co.tt",
+  "tipo": "prensa",
+  "iso3": "TTO",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Newsday",
+  "dominio": "newsday.co.tt",
+  "tipo": "prensa",
+  "iso3": "TTO",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "TV6",
+  "dominio": "tv6.co.tt",
+  "tipo": "prensa",
+  "iso3": "TTO",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Presidencia de Trinidad y Tobago",
+  "dominio": "president.gov.tt",
+  "tipo": "oficial",
+  "iso3": "TTO",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Policía de Trinidad y Tobago",
+  "dominio": "police.gov.tt",
+  "tipo": "oficial",
+  "iso3": "TTO",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Comisión Electoral y de Delimitación",
+  "dominio": "ebc.org.tt",
+  "tipo": "oficial",
+  "iso3": "TTO",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Defensor del Pueblo",
+  "dominio": "ombudsman.gov.tt",
+  "tipo": "oficial",
+  "iso3": "TTO",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Universidad de las Indias Occidentales – Campus St. Augustine",
+  "dominio": "uwi.edu",
+  "tipo": "analisis",
+  "iso3": "TTO",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "The Nassau Guardian",
+  "dominio": "guardian.bahamas",
+  "tipo": "prensa",
+  "iso3": "BHS",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Bahamas Press",
+  "dominio": "bahamaspress.com",
+  "tipo": "prensa",
+  "iso3": "BHS",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Government of The Bahamas",
+  "dominio": "bahamas.gov.bs",
+  "tipo": "oficial",
+  "iso3": "BHS",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "Royal Bahamas Police Force",
+  "dominio": "rbpf.gov.bs",
+  "tipo": "oficial",
+  "iso3": "BHS",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "University of The Bahamas",
+  "dominio": "unbahamas.edu.bs",
+  "tipo": "analisis",
+  "iso3": "BHS",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Bahamas Human Rights Commission",
+  "dominio": "bhrc.org",
+  "tipo": "sociedad civil",
+  "iso3": "BHS",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Bahamas"
+ },
+ {
+  "nombre": "Transparency Bahamas",
+  "dominio": "transparencybahamas.org",
+  "tipo": "sociedad civil",
+  "iso3": "BHS",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "The Nation Newspaper",
+  "dominio": "nationnews.com",
+  "tipo": "prensa",
+  "iso3": "BRB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (HTTPError)"
+ },
+ {
+  "nombre": "Voice of Barbados",
+  "dominio": "voiceofbarbados.com",
+  "tipo": "prensa",
+  "iso3": "BRB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Government of Barbados",
+  "dominio": "gov.bb",
+  "tipo": "oficial",
+  "iso3": "BRB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Barbados Police Service",
+  "dominio": "police.gov.bb",
+  "tipo": "oficial",
+  "iso3": "BRB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Electoral and Boundaries Commission",
+  "dominio": "ebc.gov.bb",
+  "tipo": "oficial",
+  "iso3": "BRB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "University of the West Indies – Cave Hill Campus",
+  "dominio": "uwi.edu",
+  "tipo": "analisis",
+  "iso3": "BRB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Barbados"
+ },
+ {
+  "nombre": "Barbados Community College",
+  "dominio": "bcc.edu.bb",
+  "tipo": "analisis",
+  "iso3": "BRB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Barbados Transparency Initiative",
+  "dominio": "bti.org.bb",
+  "tipo": "sociedad civil",
+  "iso3": "BRB",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Antigua News Room",
+  "dominio": "antiguanewsroom.com",
   "tipo": "prensa",
   "iso3": "ATG",
   "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "no se pudo atribuir a Antigua y Barbuda"
+  "estado": "sin feed verificable"
  },
  {
-  "nombre": "Gobierno de Antigua y Barbuda",
+  "nombre": "Government of Antigua and Barbuda",
   "dominio": "gov.ag",
   "tipo": "oficial",
   "iso3": "ATG",
@@ -16,20 +1824,68 @@
   "estado": "el sitio no responde (URLError)"
  },
  {
-  "nombre": "Royal Police Force of Antigua and Barbuda",
-  "dominio": "police.gov.ag",
-  "tipo": "oficial",
-  "iso3": "ATG",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "sin feed verificable"
- },
- {
-  "nombre": "Ministerio de Relaciones Exteriores de Antigua y Barbuda",
-  "dominio": "mfa.gov.ag",
+  "nombre": "Antigua and Barbuda Electoral Commission",
+  "dominio": "aec.gov.ag",
   "tipo": "oficial",
   "iso3": "ATG",
   "propuesta_por": "openai/gpt-oss-120b",
   "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "University of the West Indies Open Campus",
+  "dominio": "open.uwi.edu",
+  "tipo": "analisis",
+  "iso3": "ATG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Antigua y Barbuda"
+ },
+ {
+  "nombre": "Caribbean Policy Development Centre",
+  "dominio": "cpdc.org",
+  "tipo": "analisis",
+  "iso3": "ATG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Antigua y Barbuda"
+ },
+ {
+  "nombre": "Caribbean Media Monitoring Centre",
+  "dominio": "cmmc.org",
+  "tipo": "sociedad civil",
+  "iso3": "ATG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "The Chronicle",
+  "dominio": "chronicle.co.dm",
+  "tipo": "prensa",
+  "iso3": "DMA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "The Sun",
+  "dominio": "thesun.dm",
+  "tipo": "prensa",
+  "iso3": "DMA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Government of Dominica",
+  "dominio": "gov.dm",
+  "tipo": "oficial",
+  "iso3": "DMA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "University of the West Indies – Open Campus (Dominica)",
+  "dominio": "uwi.edu",
+  "tipo": "analisis",
+  "iso3": "DMA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a Dominica"
  },
  {
   "nombre": "The Grenada Informer",
@@ -72,7 +1928,15 @@
   "estado": "sin feed verificable"
  },
  {
-  "nombre": "Grenada Police Force",
+  "nombre": "Electoral Commission of Grenada",
+  "dominio": "electoral.gov.gd",
+  "tipo": "oficial",
+  "iso3": "GRD",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Grenada Police Service",
   "dominio": "police.gov.gd",
   "tipo": "oficial",
   "iso3": "GRD",
@@ -80,43 +1944,23 @@
   "estado": "el sitio no responde (URLError)"
  },
  {
-  "nombre": "Grenada Electoral Office",
-  "dominio": "elections.gov.gd",
-  "tipo": "oficial",
-  "iso3": "GRD",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "el sitio no responde (URLError)"
- },
- {
-  "nombre": "Grenada Ombudsman",
-  "dominio": "ombudsman.gov.gd",
-  "tipo": "oficial",
-  "iso3": "GRD",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "el sitio no responde (URLError)"
- },
- {
-  "nombre": "St. George's University",
-  "dominio": "sgu.edu",
+  "nombre": "University of the West Indies Open Campus",
+  "dominio": "open.uwi.edu",
   "tipo": "analisis",
   "iso3": "GRD",
   "propuesta_por": "openai/gpt-oss-120b",
-  "url_rss": "https://www.sgu.edu/feed/",
-  "estado": "viva",
-  "atribucion": "el sitio se nombra en Grenada",
-  "ultima": "2026-09-18",
-  "declarado": true
+  "estado": "sin feed verificable"
  },
  {
-  "nombre": "Nevis Pages",
-  "dominio": "nevispages.com",
-  "tipo": "prensa",
-  "iso3": "KNA",
+  "nombre": "Caribbean Policy Development Centre",
+  "dominio": "cpdc.org",
+  "tipo": "analisis",
+  "iso3": "GRD",
   "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "no se pudo atribuir a San Cristóbal y Nieves"
+  "estado": "no se pudo atribuir a Granada"
  },
  {
-  "nombre": "Government of St. Kitts and Nevis",
+  "nombre": "Gobierno de San Cristóbal y Nieves",
   "dominio": "gov.kn",
   "tipo": "oficial",
   "iso3": "KNA",
@@ -124,7 +1968,7 @@
   "estado": "el sitio no responde (URLError)"
  },
  {
-  "nombre": "Police Service of St. Kitts and Nevis",
+  "nombre": "St. Kitts and Nevis Police Service",
   "dominio": "police.gov.kn",
   "tipo": "oficial",
   "iso3": "KNA",
@@ -132,7 +1976,7 @@
   "estado": "el sitio no responde (URLError)"
  },
  {
-  "nombre": "Electoral Commission of St. Kitts and Nevis",
+  "nombre": "St. Kitts and Nevis Electoral Commission",
   "dominio": "electoral.gov.kn",
   "tipo": "oficial",
   "iso3": "KNA",
@@ -140,9 +1984,33 @@
   "estado": "el sitio no responde (URLError)"
  },
  {
-  "nombre": "Ministry of the Interior",
-  "dominio": "interior.gov.kn",
+  "nombre": "Office of the Ombudsman",
+  "dominio": "ombudsman.gov.kn",
   "tipo": "oficial",
+  "iso3": "KNA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Ministry of Foreign Affairs",
+  "dominio": "mfa.gov.kn",
+  "tipo": "oficial",
+  "iso3": "KNA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "University of the West Indies Open Campus (St. Kitts)",
+  "dominio": "open.uwi.edu",
+  "tipo": "analisis",
+  "iso3": "KNA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "no se pudo atribuir a San Cristóbal y Nieves"
+ },
+ {
+  "nombre": "St. Kitts and Nevis Red Cross Society",
+  "dominio": "redcross.org.kn",
+  "tipo": "sociedad civil",
   "iso3": "KNA",
   "propuesta_por": "openai/gpt-oss-120b",
   "estado": "el sitio no responde (URLError)"
@@ -156,15 +2024,15 @@
   "estado": "sin feed verificable"
  },
  {
-  "nombre": "Prime Minister's Office",
-  "dominio": "prime-minister.gov.lc",
-  "tipo": "oficial",
+  "nombre": "Radio St. Lucia",
+  "dominio": "radiostlucia.com",
+  "tipo": "prensa",
   "iso3": "LCA",
   "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "el sitio no responde (URLError)"
+  "estado": "no se pudo atribuir a Santa Lucía"
  },
  {
-  "nombre": "Ministry of Home Affairs and National Security",
+  "nombre": "Ministerio de Asuntos Internos y Seguridad Nacional",
   "dominio": "homeaffairs.gov.lc",
   "tipo": "oficial",
   "iso3": "LCA",
@@ -172,7 +2040,7 @@
   "estado": "el sitio no responde (URLError)"
  },
  {
-  "nombre": "Royal Saint Lucia Police Force",
+  "nombre": "Policía de Santa Lucía",
   "dominio": "police.gov.lc",
   "tipo": "oficial",
   "iso3": "LCA",
@@ -180,7 +2048,7 @@
   "estado": "el sitio no responde (URLError)"
  },
  {
-  "nombre": "Electoral Department",
+  "nombre": "Departamento Electoral",
   "dominio": "electoral.gov.lc",
   "tipo": "oficial",
   "iso3": "LCA",
@@ -188,16 +2056,24 @@
   "estado": "el sitio no responde (URLError)"
  },
  {
-  "nombre": "Sir Arthur Lewis Community College",
-  "dominio": "salcc.edu.lc",
+  "nombre": "Defensor del Pueblo",
+  "dominio": "ombudsman.gov.lc",
+  "tipo": "oficial",
+  "iso3": "LCA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Universidad de las Indias Occidentales – Campus Santa Lucía",
+  "dominio": "uwi.edu",
   "tipo": "analisis",
   "iso3": "LCA",
   "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "sin feed verificable"
+  "estado": "no se pudo atribuir a Santa Lucía"
  },
  {
-  "nombre": "National Trust of St. Lucia",
-  "dominio": "nationaltrust.org.lc",
+  "nombre": "National Trust de Santa Lucía",
+  "dominio": "nationaltrustsl.org",
   "tipo": "sociedad civil",
   "iso3": "LCA",
   "propuesta_por": "openai/gpt-oss-120b",
@@ -212,14 +2088,6 @@
   "estado": "no se pudo atribuir a San Vicente y las Granadinas"
  },
  {
-  "nombre": "Radio Caribbean FM",
-  "dominio": "rcfm.vc",
-  "tipo": "prensa",
-  "iso3": "VCT",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "el sitio no responde (URLError)"
- },
- {
   "nombre": "Gobierno de San Vicente y las Granadinas",
   "dominio": "gov.vc",
   "tipo": "oficial",
@@ -228,24 +2096,28 @@
   "estado": "el sitio no responde (URLError)"
  },
  {
-  "nombre": "Royal Saint Vincent and the Grenadines Police Force",
-  "dominio": "police.gov.vc",
+  "nombre": "Oficina Electoral de San Vicente y las Granadinas",
+  "dominio": "electoral.gov.vc",
+  "tipo": "oficial",
+  "iso3": "VCT",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://electoral.gov.vc/electoral/index.php?format=feed&amp;type=atom",
+  "estado": "viva",
+  "atribucion": "dominio nacional",
+  "ultima": "2026-09-23",
+  "declarado": true
+ },
+ {
+  "nombre": "Policía de San Vicente y las Granadinas",
+  "dominio": "svgpolice.gov.vc",
   "tipo": "oficial",
   "iso3": "VCT",
   "propuesta_por": "openai/gpt-oss-120b",
   "estado": "el sitio no responde (URLError)"
  },
  {
-  "nombre": "Autoridad Electoral",
-  "dominio": "elections.gov.vc",
-  "tipo": "oficial",
-  "iso3": "VCT",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "el sitio no responde (URLError)"
- },
- {
-  "nombre": "Defensor del Pueblo",
-  "dominio": "ombudsman.gov.vc",
+  "nombre": "Ministerio del Interior de San Vicente y las Granadinas",
+  "dominio": "interior.gov.vc",
   "tipo": "oficial",
   "iso3": "VCT",
   "propuesta_por": "openai/gpt-oss-120b",
@@ -253,105 +2125,9 @@
  },
  {
   "nombre": "St. Vincent and the Grenadines Community College",
-  "dominio": "svgcc.edu.vc",
+  "dominio": "svc.edu.vc",
   "tipo": "analisis",
   "iso3": "VCT",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "el sitio no responde (URLError)"
- },
- {
-  "nombre": "Caribbean Policy Development Centre",
-  "dominio": "cpdc.org",
-  "tipo": "sociedad civil",
-  "iso3": "VCT",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "no se pudo atribuir a San Vicente y las Granadinas"
- },
- {
-  "nombre": "UWI Open Campus",
-  "dominio": "open.uwi.edu",
-  "tipo": "analisis",
-  "iso3": "VCT",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "no se pudo atribuir a San Vicente y las Granadinas"
- },
- {
-  "nombre": "The Chronicle",
-  "dominio": "chronicle.dm",
-  "tipo": "prensa",
-  "iso3": "DMA",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "el sitio no responde (URLError)"
- },
- {
-  "nombre": "The Sun",
-  "dominio": "thesun.dm",
-  "tipo": "prensa",
-  "iso3": "DMA",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "el sitio no responde (URLError)"
- },
- {
-  "nombre": "Dominica News Online",
-  "dominio": "dominicanews.dm",
-  "tipo": "prensa",
-  "iso3": "DMA",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "url_rss": "https://www.dominicanews.dm/rss.xml",
-  "estado": "viva",
-  "atribucion": "dominio nacional",
-  "ultima": "2026-09-23",
-  "declarado": true
- },
- {
-  "nombre": "DBC Radio",
-  "dominio": "dbcradio.com",
-  "tipo": "prensa",
-  "iso3": "DMA",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "no se pudo atribuir a Dominica"
- },
- {
-  "nombre": "Government of Dominica",
-  "dominio": "dominica.gov.dm",
-  "tipo": "oficial",
-  "iso3": "DMA",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "sin feed verificable"
- },
- {
-  "nombre": "Dominica Police Force",
-  "dominio": "police.gov.dm",
-  "tipo": "oficial",
-  "iso3": "DMA",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "el sitio no responde (URLError)"
- },
- {
-  "nombre": "Electoral Office of Dominica",
-  "dominio": "electoral.gov.dm",
-  "tipo": "oficial",
-  "iso3": "DMA",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "estado": "el sitio no responde (URLError)"
- },
- {
-  "nombre": "Dominica State College",
-  "dominio": "dsc.edu.dm",
-  "tipo": "analisis",
-  "iso3": "DMA",
-  "propuesta_por": "openai/gpt-oss-120b",
-  "url_rss": "https://dsc.edu.dm/feed/",
-  "estado": "viva",
-  "atribucion": "dominio nacional",
-  "ultima": "2026-09-16",
-  "declarado": true
- },
- {
-  "nombre": "Transparency International Dominica",
-  "dominio": "ti-dominica.org",
-  "tipo": "sociedad civil",
-  "iso3": "DMA",
   "propuesta_por": "openai/gpt-oss-120b",
   "estado": "el sitio no responde (URLError)"
  }

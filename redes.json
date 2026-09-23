@@ -3024,6 +3024,249 @@
    "url_rss": "https://nemo.gov.vc/nemo/index.php?format=feed&type=rss",
    "activo": true,
    "nota": "National Emergency Management Organisation (Joomla; 4 ítems)"
+  },
+  {
+   "nombre": "La Nación",
+   "iso3": "ARG",
+   "tipo": "prensa",
+   "url_rss": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Argentina y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "CBN Radio",
+   "iso3": "BRA",
+   "tipo": "prensa",
+   "url_rss": "https://cbn.globo.com/rss/cbn/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Servicio Electoral (SERVEL)",
+   "iso3": "CHL",
+   "tipo": "oficial",
+   "url_rss": "https://www.servel.cl/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Centro de Estudios Públicos (CEP)",
+   "iso3": "CHL",
+   "tipo": "analisis",
+   "url_rss": "https://cep.cl/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Universidad de la República",
+   "iso3": "URY",
+   "tipo": "analisis",
+   "url_rss": "https://udelar.edu.uy/rss.xml",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "La República",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "url_rss": "https://larepublica.co/rss",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Teleamazonas",
+   "iso3": "ECU",
+   "tipo": "prensa",
+   "url_rss": "https://www.teleamazonas.com/rss/home.xml",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Ecuador y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "El Nacional",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://el-nacional.com/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Venezuela y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Globovisión",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://globovision.com/rss.xml",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Venezuela y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "STVS",
+   "iso3": "SUR",
+   "tipo": "prensa",
+   "url_rss": "https://stvs.sr/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Reforma",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://reforma.com.mx/rss/portada.xml",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Instituto Nacional Electoral",
+   "iso3": "MEX",
+   "tipo": "oficial",
+   "url_rss": "https://ine.mx/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Love FM",
+   "iso3": "BLZ",
+   "tipo": "prensa",
+   "url_rss": "https://lovefm.com/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Belize y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Diario Extra",
+   "iso3": "CRI",
+   "tipo": "prensa",
+   "url_rss": "https://diarioextra.com/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Costa Rica y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "La República",
+   "iso3": "CRI",
+   "tipo": "prensa",
+   "url_rss": "https://larepublica.net/feeds/feed.rss",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Costa Rica y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Ministerio de Gobernación",
+   "iso3": "SLV",
+   "tipo": "oficial",
+   "url_rss": "https://gobernacion.gob.sv/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Presidencia de Guatemala",
+   "iso3": "GTM",
+   "tipo": "oficial",
+   "url_rss": "https://bernardoarevalo.presidencia.gob.gt/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Policía Nacional Civil",
+   "iso3": "GTM",
+   "tipo": "oficial",
+   "url_rss": "https://pnc.gob.gt/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Panamá América",
+   "iso3": "PAN",
+   "tipo": "prensa",
+   "url_rss": "https://www.panamaamerica.com.pa/rss/recent/index.xml",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Universidad de Panamá",
+   "iso3": "PAN",
+   "tipo": "sociedad civil",
+   "url_rss": "https://up.ac.pa/rss.xml",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Radio Rebelde",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "https://www.radiorebelde.cu/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Policía Nacional",
+   "iso3": "DOM",
+   "tipo": "oficial",
+   "url_rss": "https://www.policianacional.gob.do/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Universidad Autónoma de Santo Domingo",
+   "iso3": "DOM",
+   "tipo": "analisis",
+   "url_rss": "https://uasd.edu.do/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Fundación Global Democracia y Desarrollo",
+   "iso3": "DOM",
+   "tipo": "sociedad civil",
+   "url_rss": "https://funglode.org/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en República Dominicana y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "The Grenada Informer",
+   "iso3": "GRD",
+   "tipo": "prensa",
+   "url_rss": "https://thegrenadainformer.com/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Grenada y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "The New Today",
+   "iso3": "GRD",
+   "tipo": "prensa",
+   "url_rss": "https://www.thenewtodaygrenada.com/feed/",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Grenada y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+  },
+  {
+   "nombre": "Oficina Electoral de San Vicente y las Granadinas",
+   "iso3": "VCT",
+   "tipo": "oficial",
+   "url_rss": "https://electoral.gov.vc/electoral/index.php?format=feed&amp;type=atom",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
   }
  ]
 }
