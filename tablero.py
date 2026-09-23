@@ -238,7 +238,17 @@ def _anillos(geometria):
 def _mapa(con_alerta):
     """Contornos de Natural Earth 1:50 m (dominio público), la misma copia que
     usa SIWA, traída al depósito de FEMÓNOE. Se dibuja acá, al generar la
-    página: el navegador no descarga ni calcula nada."""
+    página: el navegador no descarga ni calcula nada.
+
+    **Las Islas Malvinas van en la Argentina.** La Fundación tiene sede en la
+    Argentina y sigue la posición argentina; el contorno no se dibuja a mano, sale
+    de la misma fuente que los otros 33. Ningún mapa es neutral en un territorio
+    en disputa —dibujarlo de un lado, del otro, u omitirlo son tres posiciones—,
+    así que la que toma este queda escrita al pie de la página.
+
+    A esta escala, un Estado del Caribe oriental mide dos píxeles. Cuando el
+    contorno no llega a verse se le agrega una marca redonda en su centro: es un
+    señalador, no una geometría inventada."""
     if not GEO.exists():
         return '<p class="vacio">Faltan los contornos del mapa.</p>'
     datos = json.loads(GEO.read_text(encoding="utf-8"))
@@ -247,26 +257,32 @@ def _mapa(con_alerta):
     for f in datos["features"]:
         iso = f["properties"].get("iso")
         nombre = f["properties"].get("pais", iso)
-        trazos = []
+        trazos, xs, ys = [], [], []
         for anillo in _anillos(f["geometry"]):
             # Se redondea a dos decimales —un kilómetro— y se quitan los puntos
             # repetidos: el mapa es de lectura, no de medición.
             puntos, previo = [], None
             for lon, lat in anillo:
-                p = _proyectar(round(lon, 2), round(lat, 2), caja, ancho, alto)
-                p = (round(p[0], 1), round(p[1], 1))
-                if p != previo:
-                    puntos.append(p)
-                    previo = p
+                punto = _proyectar(round(lon, 2), round(lat, 2), caja, ancho, alto)
+                punto = (round(punto[0], 1), round(punto[1], 1))
+                if punto != previo:
+                    puntos.append(punto)
+                    previo = punto
             if len(puntos) < 4:
                 continue
             trazos.append("M" + "L".join(f"{x},{y}" for x, y in puntos) + "Z")
+            xs += [x for x, _ in puntos]
+            ys += [y for _, y in puntos]
         if not trazos:
             continue
         clase = "pais viva" if iso in con_alerta else "pais"
+        marca = ""
+        if max(max(xs) - min(xs), max(ys) - min(ys)) < 7:
+            marca = (f'<circle class="marca" cx="{(min(xs) + max(xs)) / 2:.1f}" '
+                     f'cy="{(min(ys) + max(ys)) / 2:.1f}" r="3.4"/>')
         piezas.append(f'<a href="#pais-{iso}" class="{clase}" data-iso="{iso}">'
                       f'<title>{_escapar(nombre)}</title>'
-                      f'<path d="{"".join(trazos)}"/></a>')
+                      f'<path d="{"".join(trazos)}"/>{marca}</a>')
     return (f'<svg class="mapa" viewBox="0 0 {ancho} {alto}" role="img" '
             f'aria-label="Mapa de los 33 Estados">{"".join(piezas)}</svg>')
 
@@ -579,9 +595,11 @@ PLANTILLA = """<!doctype html>
     position: sticky; top: 16px;
   }
   svg.mapa { width: 100%; height: auto; display: block; }
-  svg.mapa .pais path { fill: #EEF1F3; stroke: var(--superficie); stroke-width: .6; }
-  svg.mapa .pais:hover path { fill: var(--violeta-claro); }
-  svg.mapa .pais.viva path { fill: var(--violeta); }
+  svg.mapa .pais path { fill: #E6EBEE; stroke: var(--acero); stroke-width: .5;
+    vector-effect: non-scaling-stroke; }
+  svg.mapa .pais .marca { fill: #E6EBEE; stroke: var(--acero); stroke-width: .8; }
+  svg.mapa .pais:hover path, svg.mapa .pais:hover .marca { fill: var(--violeta-claro); }
+  svg.mapa .pais.viva path, svg.mapa .pais.viva .marca { fill: var(--violeta); }
   .caja-mapa figcaption { color: var(--texto2); font-size: .72rem; margin-top: 8px; }
 
   .alertas { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
@@ -710,7 +728,10 @@ PLANTILLA = """<!doctype html>
     <figure class="caja-mapa">
       @@mapa@@
       <figcaption>Tocá un Estado para abrir su ficha. En violeta, los que tienen alerta
-        vigente. Contornos de Natural Earth 1:50 m, de dominio público.</figcaption>
+        vigente; el círculo marca a los que, a esta escala, no llegan a dibujarse.
+        Contornos de Natural Earth 1:50 m, de dominio público.
+        <b>Las Islas Malvinas integran la Argentina</b>, conforme la posición argentina que
+        sigue la Fundación; el detalle, al pie.</figcaption>
     </figure>
   </div>
 
@@ -813,6 +834,14 @@ PLANTILLA = """<!doctype html>
   Ninguna alerta se publica sin el dictamen del décimo hombre al lado ni sin la
   curaduría de la dirección. El naranja señala una sola cosa: alerta vencida sin
   evidencia suficiente para calificar.
+  <p><b>Sobre el mapa.</b> Las Islas Malvinas se dibujan como parte de la Argentina:
+  la Fundación tiene sede en la Argentina y sigue la posición argentina. Natural Earth
+  —la fuente de todos estos contornos— clasifica al archipiélago como territorio en
+  disputa administrado por el Reino Unido, y las Naciones Unidas lo tienen inscripto
+  como territorio no autónomo con una disputa de soberanía pendiente de negociación
+  entre ambos Estados. Ningún mapa es neutral en un territorio en disputa: dibujarlo de
+  un lado, del otro u omitirlo son tres posiciones. Esta es la que toma este registro, y
+  queda dicha.</p>
   <a href="@@fundacion@@" target="_blank" rel="noopener">fundacionkent.org</a>
 </footer>
 </body>
