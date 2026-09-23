@@ -1525,8 +1525,8 @@
    "iso3": "BRA",
    "tipo": "oficial",
    "url_rss": "https://www.gov.br/defesa/pt-br/centrais-de-conteudo/noticias/RSS",
-   "activo": true,
-   "nota": "Ministerio de Defensa (gov.br)"
+   "activo": false,
+   "nota": "Apagada el 2026-09-23: quieta hace 247 días. Ministerio de Defensa (gov.br)"
   },
   {
    "nombre": "Agência Senado",
@@ -1726,7 +1726,8 @@
    "tipo": "oficial",
    "url_rss": "https://parlamento.gub.uy/rss.xml",
    "activo": true,
-   "nota": "Parlamento del Uruguay"
+   "nota": "Sin acceso el 2026-09-23: no responde (RemoteDisconnected). Parlamento del Uruguay",
+   "fallos": 1
   },
   {
    "nombre": "El Deber",
@@ -1742,7 +1743,8 @@
    "tipo": "prensa",
    "url_rss": "https://www.la-razon.com/feed/",
    "activo": true,
-   "nota": "La Paz, generalista"
+   "nota": "Sin acceso el 2026-09-23: HTTP 403. La Paz, generalista",
+   "fallos": 1
   },
   {
    "nombre": "Opinión",
@@ -1757,8 +1759,8 @@
    "iso3": "BOL",
    "tipo": "prensa",
    "url_rss": "https://www.brujuladigital.net/rss.xml",
-   "activo": true,
-   "nota": "Digital independiente, crítico"
+   "activo": false,
+   "nota": "Apagada el 2026-09-23: quieta hace 1694 días. Digital independiente, crítico"
   },
   {
    "nombre": "El Diario",
@@ -1774,7 +1776,8 @@
    "tipo": "oficial",
    "url_rss": "https://abi.bo/feed/",
    "activo": true,
-   "nota": "Agencia Boliviana de Información (estatal)"
+   "nota": "Sin acceso el 2026-09-23: no responde (URLError). Agencia Boliviana de Información (estatal)",
+   "fallos": 1
   },
   {
    "nombre": "Presidencia BO",
@@ -1845,8 +1848,8 @@
    "iso3": "COL",
    "tipo": "oficial",
    "url_rss": "https://www.cancilleria.gov.co/rss.xml",
-   "activo": true,
-   "nota": "Ministerio de Relaciones Exteriores"
+   "activo": false,
+   "nota": "Apagada el 2026-09-23: quieta hace 1668 días. Ministerio de Relaciones Exteriores"
   },
   {
    "nombre": "El Universo",
@@ -2014,7 +2017,8 @@
    "tipo": "oficial",
    "url_rss": "https://www.radiomundial.com.ve/feed",
    "activo": true,
-   "nota": "Emisora del Estado venezolano (RNV). Sustituto: ningún portal .gob.ve respondió (VTV, MinCI, Cancillería, Mindefensa, Ministerio Público)"
+   "nota": "Sin acceso el 2026-09-23: no responde (URLError). Emisora del Estado venezolano (RNV). Sustituto: ningún portal .gob.ve respondió (VTV, MinCI, Cancillería, Mindefensa, Ministerio Público)",
+   "fallos": 1
   },
   {
    "nombre": "Kaieteur News",
@@ -2022,7 +2026,8 @@
    "tipo": "prensa",
    "url_rss": "https://www.kaieteurnewsonline.com/feed/",
    "activo": true,
-   "nota": "Privado, crítico"
+   "nota": "Sin acceso el 2026-09-23: HTTP 403. Privado, crítico",
+   "fallos": 1
   },
   {
    "nombre": "Demerara Waves",
@@ -2198,7 +2203,8 @@
    "tipo": "prensa",
    "url_rss": "https://edition.channel5belize.com/feed/",
    "activo": true,
-   "nota": "Televisión, generalista"
+   "nota": "Sin acceso el 2026-09-23: no responde (URLError). Televisión, generalista",
+   "fallos": 1
   },
   {
    "nombre": "Belize Press Office",
@@ -2501,8 +2507,8 @@
    "iso3": "PAN",
    "tipo": "prensa",
    "url_rss": "https://www.critica.com.pa/rss.xml",
-   "activo": true,
-   "nota": "Popular, grupo Epasa"
+   "activo": false,
+   "nota": "Apagada el 2026-09-23: quieta hace 515 días. Popular, grupo Epasa"
   },
   {
    "nombre": "Ministerio de Seguridad PA",
@@ -2590,7 +2596,8 @@
    "tipo": "oficial",
    "url_rss": "http://www.cubadebate.cu/feed/",
    "activo": true,
-   "nota": "Portal estatal de la Unión de Periodistas / ICRT; portavoz oficioso"
+   "nota": "Sin acceso el 2026-09-23: HTTP 403. Portal estatal de la Unión de Periodistas / ICRT; portavoz oficioso",
+   "fallos": 1
   },
   {
    "nombre": "Diario Libre",
@@ -2718,7 +2725,8 @@
    "tipo": "prensa",
    "url_rss": "https://jamaica-star.com/rss.xml",
    "activo": true,
-   "nota": "Popular, mismo grupo que The Gleaner"
+   "nota": "Sin acceso el 2026-09-23: no responde (URLError). Popular, mismo grupo que The Gleaner",
+   "fallos": 1
   },
   {
    "nombre": "JIS",
@@ -2782,7 +2790,8 @@
    "tipo": "prensa",
    "url_rss": "https://thenassauguardian.com/search/?f=rss&t=article&l=50&s=start_time&sd=desc",
    "activo": true,
-   "nota": "Diario de referencia (canal de búsqueda BLOX)"
+   "nota": "Sin acceso el 2026-09-23: HTTP 429. Diario de referencia (canal de búsqueda BLOX)",
+   "fallos": 1
   },
   {
    "nombre": "Eye Witness News",

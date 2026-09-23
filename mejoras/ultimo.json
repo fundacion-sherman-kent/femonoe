@@ -235,7 +235,7 @@
    "iso3": "PAN",
    "pais": "Panamá",
    "series": 8,
-   "fuentes": 11,
+   "fuentes": 10,
    "puntaje": 26
   },
   {
@@ -256,14 +256,14 @@
    "iso3": "BRA",
    "pais": "Brasil",
    "series": 9,
-   "fuentes": 33,
+   "fuentes": 32,
    "puntaje": 28
   },
   {
    "iso3": "COL",
    "pais": "Colombia",
    "series": 9,
-   "fuentes": 18,
+   "fuentes": 17,
    "puntaje": 28
   },
   {
@@ -312,7 +312,7 @@
    "iso3": "BOL",
    "pais": "Bolivia",
    "series": 10,
-   "fuentes": 13,
+   "fuentes": 12,
    "puntaje": 30
   },
   {
@@ -350,7 +350,7 @@
   "propuesta": null
  },
  "candidatas": {
-  "modelo": "openai/gpt-oss-120b",
-  "texto": "**Fuentes de prensa nacionales (publicaciones diarias con sitio web propio)**  \n\n| Nº | Medio / Boletín oficial | País | ¿Tiene RSS? (según lo que se ve en el sitio) |\n|---|--------------------------|------|---------------------------------------------|\n| 1 | **The Daily Observer** (también llamado *Observer*) | Antigua y Barbuda | Sí, ofrece RSS de la portada y de secciones (buscar “RSS” en la página). |\n| 2 | **The Daily Herald** | Granada (Grenada) | Sí, dispone de RSS para noticias y para la sección de economía. |\n| 3 | **St. Kitts and Nevis Observer** | San Cristóbal y Nieves | Sí, tiene un botón de RSS en el pie de página (general y por categorías). |\n| 4 | **The Nassau Guardian** | Bahamas | Sí, el sitio muestra un ícono de RSS para “Latest News”. |\n| 5 | **The Tribune (Bahamas)** | Bahamas | No se visualiza RSS de forma clara; se recomienda usar la suscripción por email o el feed de “News”. |\n| 6 | **St. Lucia News Online** (SLNO) | Santa Lucía | Sí, cuenta con RSS de la portada y de secciones como “Politics”. |\n| 7 | **The Vincentian** (también “St. Vincent & the Grenadines News”) | San Vicente y las Granadinas | Sí, el sitio incluye un enlace a RSS para “All Articles”. |\n| 8 | **Government Gazette** (Boletín Oficial del Gobierno) – versión digital | Cada uno de los países (ex.: *Antigua & Barbuda Gazette*, *Grenada Gazette*, *St. Kitts & Nevis Gazette*, *Bahamas Gazette*, *St. Lucia Gazette*, *St. Vincent & the Grenadines Gazette*) | Normalmente **no** tiene RSS; se publica en PDF y se puede seguir mediante suscripciones por email o alertas de cambios en la página. |\n\n> **Tip:** Si no encontrás la URL exacta del RSS, buscá el nombre del medio + “RSS” en Google; la mayoría de los sitios los ubican en el pie de página o en la sección “Syndication”. Todas estas fuentes son públicas, verificables y actualizan sus contenidos a diario."
+  "modelo": "sin clave",
+  "texto": ""
  }
 }
