@@ -44,8 +44,22 @@ from verificar import UA, verificar  # noqa: E402
 
 PADRON = RAIZ / "redes.json"
 PROPUESTAS = RAIZ / "propuestas"
-ESTADOS = {p["iso3"]: p["nombre"]
-           for p in json.loads((RAIZ / "padron.json").read_text(encoding="utf-8"))["estados"]}
+_PADRON = json.loads((RAIZ / "padron.json").read_text(encoding="utf-8"))["estados"]
+ESTADOS = {p["iso3"]: p["nombre"] for p in _PADRON}
+INGLES = {p["iso3"]: p.get("nombre_en", p["nombre"]) for p in _PADRON}
+CCTLD = {p["iso3"]: "." + p["iso2"].lower() for p in _PADRON}
+# Nombres que se confunden con ciudades o países ajenos. Verificado el 23/9/2026:
+# el modelo propuso Granada Hoy y la Universidad de Granada —España— para Granada
+# del Caribe, y los tres feeds funcionaban.
+AMBIGUOS = {
+    "GRD": "Grenada, el Estado insular del Caribe oriental, NO la ciudad española de Granada",
+    "DMA": "Dominica, el Estado insular, NO la República Dominicana",
+    "DOM": "la República Dominicana, NO la isla de Dominica",
+    "LCA": "Saint Lucia, el Estado insular del Caribe, NO una ciudad homónima",
+    "KNA": "Saint Kitts and Nevis, el Estado insular del Caribe",
+    "VCT": "Saint Vincent and the Grenadines, el Estado insular del Caribe",
+    "ATG": "Antigua and Barbuda, el Estado insular del Caribe, NO Antigua Guatemala",
+}
 CAMINOS = ("/feed/", "/rss", "/rss.xml", "/feed", "/feeds/posts/default?alt=rss",
            "/index.xml", "/atom.xml", "/?feed=rss2")
 TIPOS = ("prensa", "oficial", "analisis", "sociedad civil")
@@ -70,12 +84,16 @@ def _ya_estan():
 def proponer(iso3, cuantas=10):
     """El modelo nombra; nada de lo que diga entra sin verificarse."""
     pais = ESTADOS.get(iso3, iso3)
+    ingles = INGLES.get(iso3, pais)
+    aclaracion = AMBIGUOS.get(iso3, "")
     sistema = ("Sos documentalista de una fundación de análisis. Devolvés SOLO un arreglo "
                "JSON, sin texto alrededor, con objetos {\"nombre\", \"dominio\", \"tipo\"}. "
                "El dominio va sin https:// ni barra final. El tipo es uno de: prensa, "
                "oficial, analisis, sociedad civil. No inventes dominios: si no estás "
                "seguro de uno, no lo incluyas.")
-    pregunta = (f"Fuentes de {pais} que publiquen seguido sobre gobernabilidad, seguridad o "
+    pregunta = (f"País: {pais} ({ingles}), código {iso3}"
+                + (f". ATENCIÓN: se trata de {aclaracion}. " if aclaracion else ". ")
+                + f"Fuentes de ese país que publiquen seguido sobre gobernabilidad, seguridad o "
                 f"entorno informativo: diarios nacionales y regionales, radios y canales con "
                 f"sitio web, boletines y organismos oficiales —presidencia, interior, policía, "
                 f"autoridad electoral, defensoría—, centros de estudio, universidades y "
@@ -110,6 +128,21 @@ def _pedir(url, limite=400_000):
         return r.read(limite).decode("utf-8", "replace")
 
 
+def _pertenece(candidata, html):
+    """Que un feed funcione no prueba que sea del país. Se exige una de dos: el
+    dominio nacional, o que el sitio se nombre a sí mismo en ese país. Sin una de
+    las dos, la candidata no entra: es preferible un padrón chico a uno con
+    fuentes atribuidas a un país que no les corresponde."""
+    iso = candidata["iso3"]
+    if candidata["dominio"].endswith(CCTLD.get(iso, "@")):
+        return "dominio nacional"
+    texto = re.sub(r"<[^>]+>", " ", html[:400_000]).lower()
+    for nombre in {ESTADOS.get(iso, ""), INGLES.get(iso, "")}:
+        if nombre and nombre.lower() in texto:
+            return f"el sitio se nombra en {nombre}"
+    return ""
+
+
 def buscar_feed(candidata):
     """Primero se le pregunta al sitio —los feeds se declaran en la portada—; sólo
     después se prueban las direcciones habituales."""
@@ -118,6 +151,9 @@ def buscar_feed(candidata):
         html = _pedir(base, 900_000)
     except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError) as e:
         return {**candidata, "estado": f"el sitio no responde ({type(e).__name__})"}
+    atribucion = _pertenece(candidata, html)
+    if not atribucion:
+        return {**candidata, "estado": f"no se pudo atribuir a {ESTADOS.get(candidata['iso3'])}"}
     declarados = []
     for etiqueta in re.findall(r"<link[^>]+>", html, re.I):
         baja = etiqueta.lower()
@@ -133,7 +169,7 @@ def buscar_feed(candidata):
     for url in declarados + [base + c for c in CAMINOS]:
         r = verificar({**candidata, "url_rss": url})
         if r["estado"] == "viva":
-            return {**candidata, "url_rss": url, "estado": "viva",
+            return {**candidata, "url_rss": url, "estado": "viva", "atribucion": atribucion,
                     "ultima": r.get("ultima"), "declarado": url in declarados}
     return {**candidata, "estado": "sin feed verificable"}
 
@@ -158,7 +194,8 @@ def main():
         nuevas += vivas
         print(f"  {iso} · {len(candidatas)} propuestas · {len(vivas)} con feed verificado")
         for v in vivas:
-            print(f"      {v['nombre'][:38]:40s} {v['url_rss'][:56]}  última {v.get('ultima')}")
+            print(f"      {v['nombre'][:34]:36s} {v['url_rss'][:46]:48s} "
+                  f"{v.get('atribucion', '')}")
 
     PROPUESTAS.mkdir(exist_ok=True)
     (PROPUESTAS / f"{date.today()}.json").write_text(
@@ -171,7 +208,8 @@ def main():
             d["rss"].append({"nombre": v["nombre"], "iso3": v["iso3"], "tipo": v["tipo"],
                              "url_rss": v["url_rss"], "activo": True,
                              "calidad": "sin calificar",
-                             "nota": f"Propuesta por {v['propuesta_por']} y verificada el "
+                             "nota": f"Propuesta por {v['propuesta_por']}, atribuida por "
+                                     f"{v.get('atribucion')} y verificada el "
                                      f"{date.today()}. Corrobora, pero no cuenta como familia "
                                      f"independiente hasta que se la califique."})
         PADRON.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
