@@ -144,6 +144,13 @@ def _pertenece(candidata, html):
 
 
 def buscar_feed(candidata):
+    try:
+        return _buscar_feed(candidata)
+    except Exception as e:                      # noqa: BLE001 — un sitio roto no
+        return {**candidata, "estado": f"error al revisar ({type(e).__name__}: {e})"}
+
+
+def _buscar_feed(candidata):
     """Primero se le pregunta al sitio —los feeds se declaran en la portada—; sólo
     después se prueban las direcciones habituales."""
     base = f"https://{candidata['dominio']}"
@@ -160,12 +167,7 @@ def buscar_feed(candidata):
         if "alternate" in baja and ("rss" in baja or "atom" in baja):
             m = re.search(r"href=[\"']([^\"']+)[\"']", etiqueta, re.I)
             if m:
-                destino = m.group(1)
-                if destino.startswith("//"):
-                    destino = "https:" + destino
-                elif destino.startswith("/"):
-                    destino = base + destino
-                declarados.append(destino)
+                declarados.append(urllib.parse.urljoin(base + "/", m.group(1)))
     for url in declarados + [base + c for c in CAMINOS]:
         r = verificar({**candidata, "url_rss": url})
         if r["estado"] == "viva":
@@ -193,6 +195,9 @@ def main():
         todas += resultados
         nuevas += vivas
         print(f"  {iso} · {len(candidatas)} propuestas · {len(vivas)} con feed verificado")
+        PROPUESTAS.mkdir(exist_ok=True)
+        (PROPUESTAS / f"{date.today()}.json").write_text(
+            json.dumps(todas, ensure_ascii=False, indent=1), encoding="utf-8")
         for v in vivas:
             print(f"      {v['nombre'][:34]:36s} {v['url_rss'][:46]:48s} "
                   f"{v.get('atribucion', '')}")
