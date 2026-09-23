@@ -558,6 +558,14 @@
    "canal": "france24_es",
    "iso3": "REG",
    "tipo": "prensa"
+  },
+  {
+   "canal": "MontevideoPortal",
+   "iso3": "URY",
+   "tipo": "prensa",
+   "idioma": "es",
+   "calidad": "sin calificar",
+   "nota": "Propuesto por el modelo gratuito y verificado el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta calificarlo."
   }
  ],
  "youtube": [
@@ -1246,6 +1254,33 @@
    "nombre": "StarNieuws",
    "tipo": "prensa",
    "activo": true
+  },
+  {
+   "iso3": "BRA",
+   "canal_id": "UCthbIFAxbXTTQEC7EcQvP1Q",
+   "nombre": "BBC Brasil",
+   "tipo": "prensa",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesto por el modelo gratuito y verificado el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta calificarlo."
+  },
+  {
+   "iso3": "PRY",
+   "canal_id": "UCl5L42qcd8Iyht8TUHXItBw",
+   "nombre": "Paraguay TV",
+   "tipo": "oficial",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesto por el modelo gratuito y verificado el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta calificarlo."
+  },
+  {
+   "iso3": "COL",
+   "canal_id": "UCYe3X5iZTP--bwHF3VA32Mw",
+   "nombre": "Ministerio de Defensa Nacional",
+   "tipo": "oficial",
+   "activo": true,
+   "calidad": "sin calificar",
+   "nota": "Propuesto por el modelo gratuito y verificado el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta calificarlo."
   }
  ],
  "mastodon": [
