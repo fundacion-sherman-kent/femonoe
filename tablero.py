@@ -320,6 +320,11 @@ def _tarjeta(a):
                    'esta alerta no puede publicarse.</p>')
     prob = j["probabilidad"] if not str(j["probabilidad"]).startswith(FALTA) else "—"
     plazo = j["plazo_dias"] if not str(j["plazo_dias"]).startswith(FALTA) else "—"
+    # Si los dos analistas del panel difirieron, se dice: la casa muestra su
+    # discusión interna en vez de esconderla.
+    divergencia = (a.get("panel") or {}).get("divergencia")
+    panel = (f'<p class="panel">{_escapar(divergencia)}</p>'
+             if divergencia and "difirieron" in divergencia else "")
     primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
     valores = _serie(primera.get("senal", ""), a["iso3"], date.fromisoformat(a["senal"]["fecha"]))
     chispa = _chispa(valores, primera.get("mediana"))
@@ -332,7 +337,7 @@ def _tarjeta(a):
             f'<p class="meta">Probabilidad <b>{_escapar(prob)}</b> · plazo {_escapar(plazo)} días '
             f'· {_escapar(a["estado"])}</p>'
             + (f'<figure class="grafico">{chispa}{pie}</figure>' if chispa else "")
-            + _plazo(a) + disenso + '</article>')
+            + _plazo(a) + panel + disenso + '</article>')
 
 
 # --------------------------------------------------------------------------
@@ -624,6 +629,7 @@ PLANTILLA = """<!doctype html>
     font-size: .82rem; color: var(--texto2);
   }
   .disenso.falta { border-left-color: var(--linea); }
+  .panel { font-size: .78rem; color: var(--texto2); margin: 0 0 8px; }
 
   ul.bandas { list-style: none; margin: 0; padding: 0; }
   ul.bandas li {

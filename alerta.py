@@ -4,10 +4,16 @@
 La máquina detecta señales (detector.py). La alerta la escribe una persona, la
 impugna el décimo hombre y la cura la dirección antes de publicarse.
 
-  borrador  ->  con dictamen  ->  curada  ->  publicada  ->  vencida
+  borrador  ->  panel ciego  ->  dictamen  ->  curada  ->  publicada  ->  vencida
+
+Dos analistas leen la misma señal sin verse —analista-indicadores-femonoe y
+analista-contexto-femonoe—, el décimo hombre impugna el resultado y la dirección
+cura antes de publicar. Al consolidar el panel manda la banda más baja y el
+plazo más corto.
 
   python alerta.py abrir 2026-09-20 1      abre el borrador de la señal n.º 1
   python alerta.py tablero                 en qué anda cada alerta
+  python alerta.py panel <id>              junta las dos lecturas en un juicio
   python alerta.py revisar <id>            qué le falta para pasar de estado
   python alerta.py curar <id>              la dirección la aprueba
   python alerta.py publicar <id>           sale al tablero
@@ -99,6 +105,8 @@ def abrir(fecha, n):
                    "fundamento": FALTA},
         # Se fija al nacer, antes de saber el resultado. La capa 4 se calcula sola.
         "criterio_de_resolucion": FALTA,
+        # Panel ciego: dos analistas leen la misma señal sin verse entre ellos.
+        "panel": {"indicadores": None, "contexto": None, "divergencia": None},
         "dictamen": None,          # lo carga el décimo hombre
         "respuesta_de_la_oficina": FALTA,
         "curaduria": None,         # la dirección, antes de publicar
@@ -123,11 +131,57 @@ def _pendientes(a):
         falta.append("juicio.probabilidad no es una banda de Kent: " + " · ".join(BANDAS))
     if str(a["criterio_de_resolucion"]).startswith(FALTA):
         falta.append("criterio_de_resolucion (se fija al nacer, no al vencer)")
+    panel = a.get("panel") or {}
+    for quien in ("indicadores", "contexto"):
+        if not panel.get(quien):
+            falta.append(f"lectura del analista de {quien} (panel ciego)")
     if not a.get("dictamen"):
         falta.append("dictamen del décimo hombre")
     elif str(a["respuesta_de_la_oficina"]).startswith(FALTA):
         falta.append("respuesta_de_la_oficina al dictamen, objeción por objeción")
     return falta
+
+
+def consolidar(ident):
+    """Junta las dos lecturas del panel en un solo juicio, con una regla fija y
+    escrita: **manda la banda más baja y el plazo más corto.** La más baja porque
+    la casa no infla lo que anuncia; el más corto porque es el más exigente para
+    ella misma. La diferencia no se esconde: queda anotada y se publica."""
+    a = _cargar(ident)
+    panel = a.get("panel") or {}
+    uno, dos = panel.get("indicadores"), panel.get("contexto")
+    if not uno or not dos:
+        sys.exit("Faltan lecturas del panel: se necesitan las dos, escritas a ciegas.")
+    for lectura in (uno, dos):
+        if lectura.get("probabilidad") not in BANDAS:
+            sys.exit(f"«{lectura.get('probabilidad')}» no es una banda de Kent: "
+                     + " · ".join(BANDAS))
+    menor = min(uno, dos, key=lambda x: BANDAS.index(x["probabilidad"]))
+    confianzas = ["baja", "media", "alta"]
+    j = a["juicio"]
+    j["probabilidad"] = menor["probabilidad"]
+    j["plazo_dias"] = min(int(uno["plazo_dias"]), int(dos["plazo_dias"]))
+    j["confianza"] = min([uno.get("confianza", "baja"), dos.get("confianza", "baja")],
+                         key=lambda c: confianzas.index(c) if c in confianzas else 0)
+    for campo, clave in (("hecho_anunciado", "hecho_anunciado"),
+                         ("fundamento", "fundamento")):
+        if uno.get(clave) == dos.get(clave):
+            j[campo] = uno.get(clave)
+    if uno.get("criterio_de_resolucion") == dos.get("criterio_de_resolucion"):
+        a["criterio_de_resolucion"] = uno.get("criterio_de_resolucion")
+    if uno["probabilidad"] != dos["probabilidad"]:
+        a["panel"]["divergencia"] = (
+            f"Los dos analistas difirieron: indicadores dijo «{uno['probabilidad']}» y "
+            f"contexto, «{dos['probabilidad']}». Rige la banda más baja.")
+    else:
+        a["panel"]["divergencia"] = "Las dos lecturas coincidieron en la banda."
+    _guardar(a)
+    print(f"{ident}: panel consolidado · {j['probabilidad']} · confianza {j['confianza']} "
+          f"· {j['plazo_dias']} días")
+    print("  " + a["panel"]["divergencia"])
+    falta = _pendientes(a)
+    for f in falta:
+        print(f"  falta: {f}")
 
 
 def revisar(ident):
@@ -237,6 +291,14 @@ def tarjeta(a):
           "", "## Fundamento", "", j["fundamento"], "",
           "## Criterio de resolución", "",
           f"Fijado al nacer la alerta: {a['criterio_de_resolucion']}", ""]
+    panel = a.get("panel") or {}
+    if panel.get("indicadores") and panel.get("contexto"):
+        L += ["## El panel", "",
+              f"Dos analistas leyeron la señal sin verse. {panel.get('divergencia', '')}",
+              f"- Indicadores: {panel['indicadores'].get('probabilidad')} · "
+              f"{panel['indicadores'].get('fundamento', '')}",
+              f"- Contexto: {panel['contexto'].get('probabilidad')} · "
+              f"{panel['contexto'].get('fundamento', '')}", ""]
     L += ["## El décimo hombre", ""]
     if not d:
         L.append("*Pendiente. Sin dictamen, esta alerta no pasa a la dirección.*")
@@ -266,6 +328,8 @@ def main():
         abrir(resto[0], int(resto[1]))
     elif orden == "tablero":
         tablero()
+    elif orden == "panel":
+        consolidar(resto[0])
     elif orden == "revisar":
         revisar(resto[0])
     elif orden == "curar":
