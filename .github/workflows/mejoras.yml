@@ -35,6 +35,7 @@ jobs:
         run: python mejoras.py
         env:
           GROQ_CLAVE: ${{ secrets.GROQ_CLAVE }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 
       - name: Aprendiz de curaduría
         run: python aprendiz.py
