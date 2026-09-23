@@ -205,7 +205,8 @@ def escribir(dia: date, senales: list):
     (carpeta / f"{dia}.json").write_text(json.dumps(registro, ensure_ascii=False, indent=1), encoding="utf-8")
     lineas = [f"# FEMÓNOE · señales del {dia}", "",
               f"Umbrales versión {CONF['version']} (huella {HUELLA}). "
-              f"**{len(senales)} señales** pasaron el umbral. Ninguna es una alerta todavía: "
+              f"**{len(senales)} {'señal' if len(senales) == 1 else 'señales'}** "
+              f"{'pasó' if len(senales) == 1 else 'pasaron'} el umbral. Ninguna es una alerta todavía: "
               "la alerta la escribe una persona.", ""]
     if not senales:
         lineas.append("Sin señales. Ningún país de los 33 se salió de lo habitual.")
