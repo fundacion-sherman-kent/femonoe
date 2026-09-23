@@ -573,6 +573,12 @@ PLANTILLA = """<!doctype html>
 
   /* El mosaico entra primero; el mapa acompaña al costado. */
   .region { display: grid; gap: 18px; grid-template-columns: 1fr 340px; align-items: start; }
+  .referencia {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    font-size: .82rem; color: var(--texto2); margin: -6px 0 14px;
+  }
+  .referencia .eje { display: inline-grid; width: 18px; height: 18px; }
+  .referencia .naranja { display: inline-block; }
   .mosaico { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(222px, 1fr)); }
   .celda {
     display: flex; align-items: center; gap: 10px; min-height: 64px; cursor: pointer;
@@ -733,6 +739,13 @@ PLANTILLA = """<!doctype html>
   </div>
 
   <h2 id="mosaico">Los 33 Estados</h2>
+  <p class="referencia">
+    <span class="eje viva">G</span> gobernabilidad ·
+    <span class="eje viva">S</span> seguridad ·
+    <span class="eje viva">I</span> entorno informativo.
+    La letra se enciende cuando el Estado tiene alerta vigente en ese eje;
+    <span class="naranja"></span> señala una alerta vencida sin evidencia suficiente
+    para calificar. Cada Estado abre su ficha.</p>
   <div class="region">
     <div class="mosaico">@@celdas@@</div>
     <figure class="caja-mapa">
