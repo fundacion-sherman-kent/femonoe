@@ -1,0 +1,211 @@
+[
+ {
+  "nombre": "Antigua Sun",
+  "dominio": "antiguasun.com",
+  "tipo": "prensa",
+  "iso3": "ATG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Caribbean News Now",
+  "dominio": "caribbeannewsnow.com",
+  "tipo": "prensa",
+  "iso3": "ATG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Gobierno de Antigua y Barbuda",
+  "dominio": "ab.gov.ag",
+  "tipo": "oficial",
+  "iso3": "ATG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Comisión Electoral de Antigua y Barbuda",
+  "dominio": "abec.gov.ag",
+  "tipo": "oficial",
+  "iso3": "ATG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Policía de Antigua y Barbuda",
+  "dominio": "police.gov.ag",
+  "tipo": "oficial",
+  "iso3": "ATG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "UWI Open Campus – Antigua",
+  "dominio": "open.uwi.edu",
+  "tipo": "analisis",
+  "iso3": "ATG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Caribbean Policy Development Centre",
+  "dominio": "cpdc.org",
+  "tipo": "analisis",
+  "iso3": "ATG",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Granada Hoy",
+  "dominio": "granadahoy.com",
+  "tipo": "prensa",
+  "iso3": "GRD",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://www.granadahoy.com/rss/",
+  "estado": "viva",
+  "ultima": null,
+  "declarado": true
+ },
+ {
+  "nombre": "La Voz de Granada",
+  "dominio": "lavozdegranada.com",
+  "tipo": "prensa",
+  "iso3": "GRD",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Radio Granada",
+  "dominio": "radiogranada.com",
+  "tipo": "prensa",
+  "iso3": "GRD",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Canal Sur Granada",
+  "dominio": "canalsur.es",
+  "tipo": "prensa",
+  "iso3": "GRD",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://www.canalsur.es/rss/",
+  "estado": "viva",
+  "ultima": null,
+  "declarado": true
+ },
+ {
+  "nombre": "Ayuntamiento de Granada",
+  "dominio": "granada.org",
+  "tipo": "oficial",
+  "iso3": "GRD",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Universidad de Granada",
+  "dominio": "ugr.es",
+  "tipo": "analisis",
+  "iso3": "GRD",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "url_rss": "https://ugr.es/rss.xml",
+  "estado": "viva",
+  "ultima": "2026-09-22",
+  "declarado": false
+ },
+ {
+  "nombre": "Junta de Andalucía",
+  "dominio": "juntadeandalucia.es",
+  "tipo": "oficial",
+  "iso3": "GRD",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "The St. Kitts‑Nevis Observer",
+  "dominio": "observer.com.kn",
+  "tipo": "prensa",
+  "iso3": "KNA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Government of St. Kitts and Nevis",
+  "dominio": "gov.kn",
+  "tipo": "oficial",
+  "iso3": "KNA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "St. Kitts & Nevis Red Cross Society",
+  "dominio": "redcross.org.kn",
+  "tipo": "sociedad civil",
+  "iso3": "KNA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "University of the West Indies Open Campus",
+  "dominio": "open.uwi.edu",
+  "tipo": "analisis",
+  "iso3": "KNA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "St. Lucia News Online",
+  "dominio": "stlucianewsonline.com",
+  "tipo": "prensa",
+  "iso3": "LCA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Radio St. Lucia",
+  "dominio": "radiostlucia.com",
+  "tipo": "prensa",
+  "iso3": "LCA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Royal Saint Lucia Police Force",
+  "dominio": "rslpf.gov.lc",
+  "tipo": "oficial",
+  "iso3": "LCA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "Electoral Department",
+  "dominio": "electoral.govt.lc",
+  "tipo": "oficial",
+  "iso3": "LCA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "St. Lucia National Trust",
+  "dominio": "stlucianationaltrust.org",
+  "tipo": "sociedad civil",
+  "iso3": "LCA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "el sitio no responde (URLError)"
+ },
+ {
+  "nombre": "University of the West Indies Open Campus",
+  "dominio": "open.uwi.edu",
+  "tipo": "analisis",
+  "iso3": "LCA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ },
+ {
+  "nombre": "Caribbean Policy Development Centre",
+  "dominio": "cpdc.org",
+  "tipo": "sociedad civil",
+  "iso3": "LCA",
+  "propuesta_por": "openai/gpt-oss-120b",
+  "estado": "sin feed verificable"
+ }
+]
