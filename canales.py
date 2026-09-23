@@ -43,16 +43,43 @@ from verificar import verificar  # noqa: E402
 DIAS_QUIETO = 45      # un canal que no publica hace mes y medio no sirve para alertar
 
 
-def _atribuye(iso3, texto):
+def _normalizar(s):
+    s = re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+    return s
+
+
+def _medios_del_pais(iso3):
+    """Los medios que ya están en el padrón atribuidos a ese Estado. Si un canal
+    se llama como uno de ellos, la atribución está hecha: el país ya fue
+    verificado cuando entró el sitio."""
+    d = _padron()
+    salida = {}
+    for clave in ("rss", "youtube", "telegram"):
+        for e in d.get(clave, []):
+            if e.get("iso3") != iso3:
+                continue
+            nombre = e.get("nombre") or e.get("canal")
+            if nombre:
+                salida[_normalizar(nombre)] = nombre
+    return salida
+
+
+def _atribuye(iso3, texto, nombre_canal=""):
     bajo = texto.lower()
     for nombre in {ESTADOS.get(iso3, ""), INGLES.get(iso3, "")}:
         if nombre and nombre.lower() in bajo:
             return f"se nombra en {nombre}"
+    # Segundo camino: coincide con un medio ya atribuido a ese Estado.
+    canal = _normalizar(nombre_canal)
+    if len(canal) >= 4:
+        for clave, propio in _medios_del_pais(iso3).items():
+            if len(clave) >= 4 and (clave in canal or canal in clave):
+                return f"coincide con {propio}, ya atribuido en el padrón"
     return ""
 
 
 # --------------------------------------------------------------------------
-def resolver_youtube(identificador, iso3):
+def resolver_youtube(identificador, iso3, nombre=""):
     """El feed de un canal se arma con su identificador, no con su nombre. La
     página del canal lo declara; se lo toma de ahí y no se adivina."""
     limpio = identificador.strip().lstrip("@")
@@ -73,7 +100,8 @@ def resolver_youtube(identificador, iso3):
         if not m:
             continue
         canal = m.group(1)
-        atribucion = _atribuye(iso3, re.sub(r"<[^>]+>", " ", html[:200_000]))
+        atribucion = _atribuye(iso3, re.sub(r"<[^>]+>", " ", html[:200_000]),
+                               nombre or identificador)
         feed = f"https://www.youtube.com/feeds/videos.xml?channel_id={canal}"
         r = verificar({"url_rss": feed})
         if r["estado"] != "viva":
@@ -84,7 +112,7 @@ def resolver_youtube(identificador, iso3):
     return {"estado": "no se encontró el canal"}
 
 
-def verificar_telegram(canal, iso3):
+def verificar_telegram(canal, iso3, nombre_propuesto=""):
     """Sólo la vista pública, que es la que se puede leer sin cuenta."""
     nombre = canal.strip().lstrip("@").replace("https://t.me/", "").replace("s/", "")
     try:
@@ -102,7 +130,8 @@ def verificar_telegram(canal, iso3):
             ultima = None
     if ultima and (datetime.now(timezone.utc) - ultima).days > DIAS_QUIETO:
         return {"estado": f"quieto hace {(datetime.now(timezone.utc) - ultima).days} días"}
-    atribucion = _atribuye(iso3, re.sub(r"<[^>]+>", " ", html[:200_000]))
+    atribucion = _atribuye(iso3, re.sub(r"<[^>]+>", " ", html[:200_000]),
+                           nombre_propuesto or canal)
     return {"estado": "viva" if atribucion else "viva, sin atribuir", "canal": nombre,
             "atribucion": atribucion or "sin comprobar",
             "ultima": ultima.date().isoformat() if ultima else None}
@@ -170,9 +199,9 @@ def proponer(iso3, cuantas=12):
 def revisar(c):
     try:
         if c["plataforma"] == "youtube":
-            r = resolver_youtube(c["identificador"], c["iso3"])
+            r = resolver_youtube(c["identificador"], c["iso3"], c.get("nombre", ""))
         elif c["plataforma"] == "telegram":
-            r = verificar_telegram(c["identificador"], c["iso3"])
+            r = verificar_telegram(c["identificador"], c["iso3"], c.get("nombre", ""))
         else:
             r = verificar_mastodon(c["identificador"], c["iso3"])
         return {**c, **r}
