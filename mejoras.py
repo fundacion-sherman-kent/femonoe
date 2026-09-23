@@ -318,11 +318,22 @@ def escribir(datos):
           "| Estado | Series con dato (30 d) | Fuentes en el padrón |", "|---|---|---|"]
     for fila in c[:8]:
         L.append(f"| {fila['pais']} | {fila['series']} | {fila['fuentes']} |")
-    flojos = [fila for fila in c if fila["series"] <= 1]
-    if flojos:
-        L += ["", f"> **Propuesta.** {len(flojos)} Estados tienen una serie con dato o menos "
-                  f"en los últimos 30 días. Sin fuente propia, la alerta sobre ellos no puede "
-                  f"alcanzar confianza alta, y conviene decirlo antes de que se note."]
+    sin_prensa = [f for f in c if f["fuentes"] <= 2]
+    # Verificado el 23/9/2026: el Caribe oriental tiene prensa viva en el padrón y
+    # pocas series con dato. El faltante no es prensa: es medición automática.
+    solo_prensa = [f for f in c if f["fuentes"] >= 3 and f["series"] <= 4]
+    if sin_prensa:
+        L += ["", f"> **Propuesta.** {len(sin_prensa)} Estados tienen dos fuentes de prensa o "
+                  f"menos en el padrón: {', '.join(f['pais'] for f in sin_prensa[:6])}. "
+                  f"Conviene sumar medios nacionales antes de la Beta."]
+    if solo_prensa:
+        L += ["", f"> **Límite declarado.** {len(solo_prensa)} Estados —"
+                  f"{', '.join(f['pais'] for f in solo_prensa[:6])}— tienen prensa en el padrón "
+                  f"pero pocas series de medición: las familias automáticas (mediciones de "
+                  f"bloqueo, cortes de conectividad y registros de hechos) casi no los "
+                  f"alcanzan. **Una alerta sobre ellos se apoya en una sola familia de "
+                  f"fuentes y no puede declarar confianza alta.** No se arregla sumando "
+                  f"diarios: se declara."]
     L += ["", "## 4 · Calibración", ""]
     if not k["total"]:
         L.append("Todavía no venció ninguna alerta. Sin alertas cumplidas no hay nada que calibrar.")
