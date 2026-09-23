@@ -24,7 +24,11 @@
   "titulo": "2026 Bahamian parliamentary election",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q110160162",
-  "confirmado": false
+  "confirmado": false,
+  "confirmacion": {
+   "estado": "sin autoridad electoral en el padrón",
+   "revisado": "2026-09-23"
+  }
  },
  {
   "iso3": "BRA",
@@ -33,7 +37,11 @@
   "titulo": "2026 Brazilian parliamentary election · Elecciones generales de Brasil de 2026",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q115632184",
-  "confirmado": false
+  "confirmado": false,
+  "confirmacion": {
+   "estado": "sin autoridad electoral en el padrón",
+   "revisado": "2026-09-23"
+  }
  },
  {
   "iso3": "PER",
@@ -42,7 +50,11 @@
   "titulo": "Elecciones regionales y municipales de Perú de 2026",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q130469531",
-  "confirmado": false
+  "confirmado": false,
+  "confirmacion": {
+   "estado": "sin autoridad electoral en el padrón",
+   "revisado": "2026-09-23"
+  }
  },
  {
   "iso3": "BRA",
@@ -51,7 +63,11 @@
   "titulo": "Elecciones generales de Brasil de 2026",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q115632178",
-  "confirmado": false
+  "confirmado": false,
+  "confirmacion": {
+   "estado": "sin autoridad electoral en el padrón",
+   "revisado": "2026-09-23"
+  }
  },
  {
   "iso3": "SLV",
@@ -60,7 +76,11 @@
   "titulo": "Elecciones legislativas de El Salvador de 2027",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q134540736",
-  "confirmado": false
+  "confirmado": false,
+  "confirmacion": {
+   "estado": "sin autoridad electoral en el padrón",
+   "revisado": "2026-09-23"
+  }
  },
  {
   "iso3": "MEX",
@@ -69,7 +89,14 @@
   "titulo": "Elecciones estatales de Chihuahua de 2027",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q140155791",
-  "confirmado": false
+  "confirmado": false,
+  "confirmacion": {
+   "estado": "buscada y no hallada",
+   "revisado": "2026-09-23",
+   "organismos": [
+    "Instituto Nacional Electoral"
+   ]
+  }
  },
  {
   "iso3": "GRD",
@@ -78,7 +105,11 @@
   "titulo": "2027 Grenadian general election",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q115632342",
-  "confirmado": false
+  "confirmado": false,
+  "confirmacion": {
+   "estado": "sin autoridad electoral en el padrón",
+   "revisado": "2026-09-23"
+  }
  },
  {
   "iso3": "ARG",
@@ -87,6 +118,10 @@
   "titulo": "2027 Argentine general election",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q135654575",
-  "confirmado": false
+  "confirmado": false,
+  "confirmacion": {
+   "estado": "sin autoridad electoral en el padrón",
+   "revisado": "2026-09-23"
+  }
  }
 ]

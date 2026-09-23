@@ -19,7 +19,7 @@ on:
         description: "Qué se expande"
         type: choice
         default: todo
-        options: [todo, sitios, canales]
+        options: [todo, sitios, canales, instituciones]
 
 permissions:
   contents: write
@@ -42,6 +42,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+
+      - name: Instituciones · autoridad electoral, boletín oficial, policía, defensoría
+        if: inputs.vector == 'instituciones'
+        run: python expandir.py ${{ inputs.estados }} --instituciones ${{ inputs.incorporar && '--incorporar' || '' }}
+        env:
+          GROQ_CLAVE: ${{ secrets.GROQ_CLAVE }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 
       - name: Sitios · proponer, descubrir y verificar
         if: inputs.vector == 'sitios' || inputs.vector == 'todo'

@@ -81,7 +81,20 @@ def _ya_estan():
     return vistos
 
 
-def proponer(iso3, cuantas=10):
+INSTITUCIONES = (
+    "la autoridad electoral nacional (tribunal, consejo, junta o instituto electoral)",
+    "el boletín o diario oficial del Estado",
+    "la presidencia o jefatura de gobierno",
+    "el ministerio del interior o de gobierno",
+    "la policía nacional",
+    "la defensoría del pueblo o procuraduría de derechos humanos",
+    "el poder judicial o corte suprema",
+    "el parlamento o asamblea nacional",
+    "el organismo de protección civil o gestión de desastres",
+)
+
+
+def proponer(iso3, cuantas=10, foco=""):
     """El modelo nombra; nada de lo que diga entra sin verificarse."""
     pais = ESTADOS.get(iso3, iso3)
     ingles = INGLES.get(iso3, pais)
@@ -91,6 +104,15 @@ def proponer(iso3, cuantas=10):
                "El dominio va sin https:// ni barra final. El tipo es uno de: prensa, "
                "oficial, analisis, sociedad civil. No inventes dominios: si no estás "
                "seguro de uno, no lo incluyas.")
+    if foco == "instituciones":
+        listado = "; ".join(INSTITUCIONES)
+        pregunta = (f"País: {pais} ({ingles}), código {iso3}"
+                    + (f". ATENCIÓN: se trata de {aclaracion}. " if aclaracion else ". ")
+                    + f"Necesito el sitio web oficial de cada uno de estos organismos de ese "
+                    f"país: {listado}. Devolvé el dominio oficial de cada uno, con tipo "
+                    f"\"oficial\". Si no sabés el dominio de alguno con certeza, omitilo.")
+        r = _llama(pregunta, sistema)
+        return _leer_propuestas(r, iso3)
     pregunta = (f"País: {pais} ({ingles}), código {iso3}"
                 + (f". ATENCIÓN: se trata de {aclaracion}. " if aclaracion else ". ")
                 + f"Fuentes de ese país que publiquen seguido sobre gobernabilidad, seguridad o "
@@ -99,12 +121,14 @@ def proponer(iso3, cuantas=10):
                 f"autoridad electoral, defensoría—, centros de estudio, universidades y "
                 f"organizaciones de la sociedad civil que publiquen informes, y blogs de "
                 f"analistas. Hasta {cuantas}.")
-    r = _llama(pregunta, sistema)
+    return _leer_propuestas(_llama(pregunta, sistema), iso3)
+
+
+def _leer_propuestas(r, iso3):
     if not r or r["modelo"] in ("sin clave", "sin modelo", "error"):
         print(f"  {iso3}: el modelo no respondió ({r['modelo'] if r else 'sin clave'})")
         return []
-    texto = r["texto"]
-    m = re.search(r"\[.*\]", texto, re.S)
+    m = re.search(r"\[.*\]", r["texto"], re.S)
     if not m:
         return []
     try:
@@ -185,7 +209,8 @@ def main():
     ya = _ya_estan()
     todas, nuevas = [], []
     for iso in isos:
-        candidatas = [c for c in proponer(iso) if c["dominio"] not in ya]
+        foco = "instituciones" if "--instituciones" in sys.argv else ""
+        candidatas = [c for c in proponer(iso, foco=foco) if c["dominio"] not in ya]
         if not candidatas:
             print(f"  {iso}: sin candidatas nuevas")
             continue
