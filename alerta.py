@@ -276,21 +276,32 @@ def revisar(ident):
     falta = _pendientes(a)
     print(f"{ident} · {a['estado']}")
     if not falta:
+        if not a.get("entregada"):
+            j = a["juicio"]
+            a["entregada"] = date.today().isoformat()
+            a["juicio_propuesto"] = {
+                "probabilidad": j["probabilidad"], "plazo_dias": j["plazo_dias"],
+                "confianza": j["confianza"], "hecho_anunciado": j.get("hecho_anunciado"),
+                "criterio_de_resolucion": a.get("criterio_de_resolucion")}
+            _guardar(a)
         print("  Completa. Lista para la curaduría de la dirección.")
     for f in falta:
         print(f"  falta: {f}")
     return falta
 
 
-def curar(ident):
+def curar(ident, motivo=None):
     a = _cargar(ident)
     if _pendientes(a):
-        sys.exit("No está lista para curar:\n  " + "\n  ".join(_pendientes(a)))
-    a["curaduria"] = {"por": "dirección", "fecha": date.today().isoformat()}
+        sys.exit("No esta lista para curar:" + chr(10) + "  " +
+                 (chr(10) + "  ").join(_pendientes(a)))
+    cambios = _registrar(a, "curada", motivo)
+    a["curaduria"] = {"por": "direccion", "fecha": date.today().isoformat(),
+                      "motivo": motivo, "cambios": cambios}
     a["estado"] = "curada"
     _guardar(a)
-    print(f"{ident}: curada por la dirección. Ya puede publicarse.")
-
+    print(f"{ident}: curada por la direccion. Ya puede publicarse.")
+    print("  sin correcciones" if not cambios else f"  corregido: {', '.join(cambios)}")
 
 def publicar(ident):
     a = _cargar(ident)

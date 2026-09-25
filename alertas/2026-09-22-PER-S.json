@@ -1,6 +1,6 @@
 {
  "id": "2026-09-22-PER-S",
- "estado": "borrador",
+ "estado": "publicada",
  "nace": "2026-09-23",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "PER",
@@ -47,7 +47,7 @@
   "probabilidad": "improbable",
   "confianza": "baja",
   "plazo_dias": 15,
-  "vence": "COMPLETAR",
+  "vence": "2026-10-09",
   "fundamento": "La moción de censura contra el titular del Interior se presentó el 24 de septiembre, tras el asesinato de una candidata a gobierno regional que había denunciado amenazas, y el plazo constitucional para debatirla cae dentro de la ventana, que abraza la elección del 4 de octubre. Las tres bancadas firmantes suman 64 de los 66 votos necesarios: la censura depende de votos de Fuerza Popular o Renovación Popular, que respaldaron al titular en la interpelación de mediados de septiembre. La semana de representación y el debate de facultades legislativas comprimen las ocasiones de votar. De 16 mociones presentadas contra ministros entre 2016 y 2025 el ministro salió en 10, pero las dos aprobadas en esta cartera se votaron con doce votos de margen y bajo Ejecutivos sin bancada propia, que no es el caso. La serie de hechos de violencia está elevada —18 contra una mediana de 4— con persistencia histórica débil, y la familia de redes que figura corroborando arrancó el 20 de septiembre en los 33 Estados a la vez: es puesta en marcha del recolector, no un hecho peruano. **El juicio se apoya, en los hechos, en una sola familia de fuentes.** Las cifras de firmas publicadas discrepan —29 y 35 contra un umbral de 33— y la discrepancia no se dirimió."
  },
  "criterio_de_resolucion": "Se cierra ACERTADA si al 9 de octubre de 2026 inclusive ocurre cualquiera de estos dos hechos: (a) el diario oficial El Peruano publica la resolución suprema que acepta la renuncia del titular del Ministerio del Interior o que designa a un nuevo titular del sector; o (b) el acta de votación de la Cámara de Diputados, publicada en el portal del Congreso de la República, registra la aprobación de la moción de censura contra el titular de esa cartera. Se cierra ERRADA si a esa fecha el mismo titular sigue en funciones, sea porque la moción fue rechazada, retirada, declarada inadmisible o no sometida a votación. Fecha de corte de la recolección: 24 de septiembre de 2026.",
@@ -94,15 +94,22 @@
  },
  "respuesta_de_la_oficina": "**Primera objeción, la aritmética: aceptada, y corrige el juicio.** La Oficina afirmó que las tres bancadas firmantes formaban la única combinación capaz de reunir 66 de 130 votos. Con las bancas publicadas suman 64. El dato era falso y sostenía la banda: la censura necesita votos de Fuerza Popular o de Renovación Popular, que son las dos bancadas que respaldaron al titular en la interpelación del 17 al 19 de septiembre. **La banda baja de «probable» a «improbable» y la confianza, de media a baja.**\n\n**Segunda objeción, quién decide: aceptada.** Buen Gobierno está dividido, no volcado; la Presidencia del Consejo de Ministros cuestionó la censura el 24 de septiembre y la Presidencia había descartado cambios de gabinete el 11. La segunda vía anunciada —el relevo por decisión del Ejecutivo— no tiene hoy evidencia a favor y se retira del fundamento.\n\n**Tercera objeción, la explicación aburrida: aceptada en parte.** Del 21 al 27 de septiembre corre semana de representación y el pleno del 28 está tomado por el pedido de facultades legislativas: la ventana hábil se comprime a los días previos a la elección. No la cierra —el plazo constitucional sigue corriendo—, pero reduce las ocasiones de votar.\n\n**Sobre la tasa base: el décimo hombre declaró que lo favorece a la Oficina y aun así la acotó.** De 16 mociones presentadas entre 2016 y 2025, el ministro salió en 10. La acotación es la que pesa: las dos censuras aprobadas en esta misma cartera se votaron con 78 votos, doce por encima del umbral, bajo Ejecutivos sin bancada propia. No hay en la serie una censura aprobada contra un ministro cuyo partido es la primera minoría de la cámara. La Oficina toma esa diferencia estructural como buena.\n\n**Lo que la Oficina no concede.** La moción está formalmente presentada y admitida, el plazo constitucional corre dentro de la ventana y el detonante —el asesinato de una candidata a gobierno regional que había denunciado amenazas— sigue activo en plena campaña. Por eso la alerta **nace**, con probabilidad baja y el disenso publicado al lado, en lugar de no nacer.\n\n**Y una corrección de método que la Oficina se hace a sí misma:** la discrepancia de firmas —29 según dos diarios, 35 según un tercero, contra un umbral de 33— debió declararse en el fundamento desde el principio. Estaba en los vacíos del analista y no subió al juicio.",
  "reserva": null,
- "curaduria": null,
+ "curaduria": {
+  "por": "direccion",
+  "fecha": "2026-09-24",
+  "motivo": "Aprobada sin cambios: el disenso ya habia corregido la banda antes de llegar a la direccion",
+  "cambios": []
+ },
  "resultado": null,
  "reglas_aplicadas": [],
  "juicio_propuesto": {
-  "probabilidad": "probable",
+  "probabilidad": "improbable",
   "plazo_dias": 15,
-  "confianza": "media",
+  "confianza": "baja",
   "hecho_anunciado": "El Ministerio del Interior del Perú tendría un titular distinto del que ocupaba el cargo el 24 de septiembre de 2026.",
   "criterio_de_resolucion": "Se cierra ACERTADA si al 9 de octubre de 2026 inclusive ocurre cualquiera de estos dos hechos: (a) el diario oficial El Peruano publica la resolución suprema que acepta la renuncia del titular del Ministerio del Interior o que designa a un nuevo titular del sector; o (b) el acta de votación de la Cámara de Diputados, publicada en el portal del Congreso de la República, registra la aprobación de la moción de censura contra el titular de esa cartera. Se cierra ERRADA si a esa fecha el mismo titular sigue en funciones, sea porque la moción fue rechazada, retirada, declarada inadmisible o no sometida a votación. Fecha de corte de la recolección: 24 de septiembre de 2026."
  },
- "rotulo": "Fuente única: la familia de redes arrancó el 20 de septiembre y todavía no tiene línea de base, así que no corrobora. La credibilidad desciende y no sostiene confianza alta."
+ "rotulo": "Fuente única: la familia de redes arrancó el 20 de septiembre y todavía no tiene línea de base, así que no corrobora. La credibilidad desciende y no sostiene confianza alta.",
+ "entregada": "2026-09-24",
+ "publicada": "2026-09-24"
 }
