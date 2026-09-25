@@ -1,0 +1,132 @@
+{
+ "fecha": "2026-09-24",
+ "umbrales_version": "0.6",
+ "umbrales_huella": "970c69f89ed1",
+ "cantidad": 3,
+ "senales": [
+  {
+   "iso3": "VEN",
+   "pais": "Venezuela",
+   "eje": "entorno informativo",
+   "hecho_duro": true,
+   "dos_ejes": true,
+   "familias": [
+    "ioda",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [
+    "redes"
+   ],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "iso3": "VEN",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-09-24",
+     "valor": 3.0,
+     "detalle": "3 alertas críticas de corte en el día"
+    }
+   ],
+   "redes_por_presencia": 11
+  },
+  {
+   "iso3": "CUB",
+   "pais": "Cuba",
+   "eje": "entorno informativo",
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "ooni",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "ooni"
+   ],
+   "familias_en_puesta_en_marcha": [
+    "redes"
+   ],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "iso3": "CUB",
+     "senal": "ooni_confirmados",
+     "clase": "desvio",
+     "eje": "entorno informativo",
+     "codigo": "I-2b",
+     "familia": "ooni",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "valor": 127.0,
+     "mediana": 0.0,
+     "p_poisson": 0.0,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "redes_informativo",
+     "clase": "desvio",
+     "eje": "entorno informativo",
+     "codigo": "I-6r",
+     "familia": "redes",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 5.0,
+     "mediana": 0.0,
+     "p_poisson": 0.000538,
+     "sensible": false
+    }
+   ]
+  },
+  {
+   "iso3": "JAM",
+   "pais": "Jamaica",
+   "eje": "gobernabilidad",
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt"
+   ],
+   "familias_en_puesta_en_marcha": [
+    "redes"
+   ],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "iso3": "JAM",
+     "senal": "eventos_protesta",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "valor": 7.0,
+     "mediana": 0.0,
+     "p_poisson": 2e-06,
+     "sensible": false
+    }
+   ],
+   "redes_por_presencia": 9
+  }
+ ]
+}
