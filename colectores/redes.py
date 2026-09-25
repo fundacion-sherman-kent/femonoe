@@ -23,6 +23,7 @@ import time
 import unicodedata
 import urllib.parse
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree
 
 from comun import RAIZ, guardar_serie, padron, pedir, pedir_json
@@ -167,14 +168,35 @@ def rss(url: str) -> list:
         fecha = ""
         for k in ("pubDate", "updated", "published", "date", "valueDate"):
             if campos.get(k) is not None and campos[k].text:
-                crudo = campos[k].text.strip()
-                try:
-                    fecha = parsedate_to_datetime(crudo).isoformat() if k == "pubDate" else crudo
-                except (TypeError, ValueError):
-                    fecha = crudo
-                break
+                fecha = _fecha_iso(campos[k].text.strip())
+                if fecha:
+                    break
         salida.append({"fecha": fecha, "texto": f"{titulo}. {resumen}".strip(), "enlace": enlace.strip(), "cuenta": url})
     return salida
+
+
+def _fecha_iso(crudo: str) -> str:
+    """Toda fecha se guarda en el mismo formato, y la que no se entiende no se
+    guarda.
+
+    Por qué existe esto. Hasta el 24/9/2026 la fecha del feed se guardaba como
+    venía cuando no era del formato de correo: un diario que publica
+    «23/09/2026» quedaba en la serie con esa clave, que el detector nunca lee
+    —espera año, mes y día—. Resultado: **parte de los mensajes de un día se
+    contaban en una fecha inexistente y el valor del día quedaba corto**. Eran
+    198 filas por serie."""
+    for intento in (
+        lambda s: parsedate_to_datetime(s).date().isoformat(),
+        lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).date().isoformat(),
+        lambda s: datetime.strptime(s[:10], "%d/%m/%Y").date().isoformat(),
+        lambda s: datetime.strptime(s[:10], "%m/%d/%Y").date().isoformat(),
+        lambda s: datetime.strptime(s[:10], "%Y/%m/%d").date().isoformat(),
+    ):
+        try:
+            return intento(crudo)
+        except (TypeError, ValueError, IndexError):
+            continue
+    return ""
 
 
 def _clasificar(m: dict) -> None:
@@ -243,7 +265,9 @@ def main():
     cuenta = {}
     grupos = {}
     for m in todos:
-        dia = str(m["fecha"])[:10]
+        dia = _fecha_iso(str(m.get("fecha") or ""))
+        if not dia:
+            continue
         for iso in m.get("paises", []):
             for eje in m.get("ejes", []):
                 cuenta[(eje, dia, iso)] = cuenta.get((eje, dia, iso), 0) + 1

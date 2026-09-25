@@ -141,6 +141,33 @@ def _hechos_duros(dia):
     return salida
 
 
+DIAS_PARA_CORROBORAR = 60
+
+
+def _madura(familia: str, dia: date) -> bool:
+    """¿Esta familia lleva midiendo lo suficiente como para corroborar?
+
+    Por qué existe. El 22/9/2026 la primera alerta de la casa figuraba sostenida
+    por dos familias y en sustancia la sostenía una: la familia de redes había
+    arrancado el 20/9 y saltó de casi nada a cientos de mensajes diarios **en los
+    33 Estados a la vez**. Eso no es un hecho de un país: es la puesta en marcha
+    del recolector, y una familia sin línea de base no puede decir si algo se
+    salió de lo normal.
+
+    No se deduce de la serie —un feed leído hoy trae notas de hace meses y simula
+    una historia que el recolector no tuvo—: se declara en `umbrales.json`,
+    familia por familia, con la fecha en que empezó a medir."""
+    conf = CONF.get("familias", {})
+    ficha = conf.get(familia)
+    if not isinstance(ficha, dict) or not ficha.get("desde"):
+        return True          # familia sin declaración: se asume con historia
+    try:
+        desde = date.fromisoformat(ficha["desde"])
+    except ValueError:
+        return True
+    return (dia - desde).days >= conf.get("dias_para_corroborar", 60)
+
+
 def evaluar(dia: date) -> list:
     sensibles = _sensibles(dia)
     crudas = _hechos_duros(dia)
@@ -159,6 +186,8 @@ def evaluar(dia: date) -> list:
         for eje in ejes:
             del_eje = [s for s in lista if s["eje"] == eje]
             familias = sorted({s["familia"] for s in del_eje})
+            maduras = sorted({s["familia"] for s in del_eje if _madura(s["familia"], dia)})
+            nuevas = [f for f in familias if f not in maduras]
             abre = [s for s in del_eje if s.get("abre", True)]
             if not abre:  # sólo GDELT: corrobora pero no abre
                 continue
@@ -167,7 +196,9 @@ def evaluar(dia: date) -> list:
                 "hecho_duro": any(s["clase"] == "hecho_duro" for s in del_eje),
                 "dos_ejes": len(ejes) > 1,
                 "familias": familias,
-                "fuente_unica": len(familias) < 2,
+                "familias_que_corroboran": maduras,
+                "familias_en_puesta_en_marcha": nuevas,
+                "fuente_unica": len(maduras) < 2,
                 "tamano": max((s.get("veces") or 0) for s in del_eje),
                 "senales": del_eje,
             })
@@ -193,8 +224,16 @@ def _corroborar_por_presencia(salida, dia):
         total = sum(serie.get((dia - timedelta(days=k)).isoformat(), 0) for k in range(ventana))
         if reglas and total >= reglas["piso"]:
             s["familias"] = sorted(s["familias"] + ["redes"])
-            s["fuente_unica"] = len(s["familias"]) < 2
             s["redes_por_presencia"] = int(total)
+            # Sólo suma como segunda fuente si la serie de redes de ese país ya
+            # tiene historia. Mientras arranca, es evidencia, no corroboración.
+            if _madura("redes", dia):
+                s["familias_que_corroboran"] = sorted(
+                    s.get("familias_que_corroboran", []) + ["redes"])
+            else:
+                s["familias_en_puesta_en_marcha"] = sorted(
+                    s.get("familias_en_puesta_en_marcha", []) + ["redes"])
+            s["fuente_unica"] = len(s.get("familias_que_corroboran", [])) < 2
 
 
 def escribir(dia: date, senales: list):

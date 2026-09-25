@@ -1,5 +1,5 @@
 {
- "version": "0.5",
+ "version": "0.6",
  "fecha": "2026-09-21",
  "cambios": [
   "0.2 · I-2b: el bloqueo de sitios se mide contra lo habitual del país. En Venezuela, Colombia y México hay bloqueos confirmados casi todos los días (295, 283 y 234 de 400).",
@@ -7,7 +7,8 @@
   "0.3 · ACLED baja a corroboración: su cuenta sólo entrega hechos de más de doce meses (date_recency, corte 21/9/2025). Vuelve a ser disparador si ACLED levanta la restricción.",
   "0.3 · Cortes de internet: hacen falta 3 alertas críticas en el día. Con 1 sola disparaban 10 veces por semana; con 3, 1,3.",
   "0.4 · Bloqueo nuevo: hacen falta 5 sitios bloqueados, no 1. Con 1, Venezuela disparaba por un solo sitio tras 28 días quietos (6 avisos en 90 días contra 2).",
-  "0.5 · Nueva familia «redes»: Telegram, Mastodon, Bluesky y YouTube, clasificados por país y eje. Confirma, no dispara. Suma I-5, difusión coordinada: el mismo texto el mismo día en tres cuentas o más."
+  "0.5 · Nueva familia «redes»: Telegram, Mastodon, Bluesky y YouTube, clasificados por país y eje. Confirma, no dispara. Suma I-5, difusión coordinada: el mismo texto el mismo día en tres cuentas o más.",
+  "0.6 · 24/9/2026 · Una familia no corrobora hasta tener 60 días de recolección propia (familias.desde). Lo encontró el analista de indicadores en la primera alerta: la familia de redes figuraba como segunda fuente tres días después de arrancar."
  ],
  "estado": "PROPUESTA de la Oficina (direccion/ideas/I-08-umbrales.md). No se mueve durante la prueba salvo una corrección declarada.",
  "comun": {
@@ -158,5 +159,29 @@
   "leyenda": "en calibración",
   "hasta": "20 alertas vencidas",
   "decision": "dirección, 22/9/2026"
+ },
+ "familias": {
+  "_nota": "Desde cuándo mide cada familia. Una familia con menos de dias_para_corroborar días de recolección propia aparece como evidencia pero NO cuenta como segunda fuente: sin línea de base no puede decir si algo se salió de lo normal. Las fechas de las notas que trae un feed no sirven para deducirlo, porque un feed leído hoy devuelve material viejo.",
+  "dias_para_corroborar": 60,
+  "ooni": {
+   "desde": "2025-08-16",
+   "nota": "400 días de relleno"
+  },
+  "ioda": {
+   "desde": "2025-08-16",
+   "nota": "400 días de relleno"
+  },
+  "hechos_gdelt": {
+   "desde": "2025-08-16",
+   "nota": "archivos diarios, 400 días"
+  },
+  "acled": {
+   "desde": "2025-08-16",
+   "nota": "atrasada 12 meses en origen"
+  },
+  "redes": {
+   "desde": "2026-09-20",
+   "nota": "arrancó el 20/9/2026 y saltó en los 33 Estados a la vez; el 24/9 se corrigió además la lectura de fechas, que descartaba en silencio la mayoría de los feeds"
+  }
  }
 }
