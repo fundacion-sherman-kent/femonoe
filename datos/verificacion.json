@@ -1,0 +1,88 @@
+{
+ "fecha": "2026-09-24",
+ "revisadas": 241,
+ "vivas": 225,
+ "con_problema": 16,
+ "detalle": [
+  {
+   "iso3": "BRA",
+   "nombre": "Ministério da Defesa",
+   "estado": "quieta hace 248 días"
+  },
+  {
+   "iso3": "URY",
+   "nombre": "Parlamento UY",
+   "estado": "no responde (RemoteDisconnected)"
+  },
+  {
+   "iso3": "BOL",
+   "nombre": "La Razón",
+   "estado": "HTTP 403"
+  },
+  {
+   "iso3": "BOL",
+   "nombre": "Brújula Digital",
+   "estado": "quieta hace 1695 días"
+  },
+  {
+   "iso3": "BOL",
+   "nombre": "ABI",
+   "estado": "no responde (URLError)"
+  },
+  {
+   "iso3": "COL",
+   "nombre": "Cancillería CO",
+   "estado": "quieta hace 1669 días"
+  },
+  {
+   "iso3": "VEN",
+   "nombre": "Radio Mundial",
+   "estado": "no responde (URLError)"
+  },
+  {
+   "iso3": "BLZ",
+   "nombre": "Channel 5 Belize",
+   "estado": "no responde (URLError)"
+  },
+  {
+   "iso3": "PAN",
+   "nombre": "Crítica",
+   "estado": "quieta hace 516 días"
+  },
+  {
+   "iso3": "CUB",
+   "nombre": "ACN",
+   "estado": "no responde (URLError)"
+  },
+  {
+   "iso3": "CUB",
+   "nombre": "Cubadebate",
+   "estado": "HTTP 403"
+  },
+  {
+   "iso3": "JAM",
+   "nombre": "The Star JM",
+   "estado": "no responde (URLError)"
+  },
+  {
+   "iso3": "TTO",
+   "nombre": "Trinidad Express",
+   "estado": "HTTP 429"
+  },
+  {
+   "iso3": "BHS",
+   "nombre": "Nassau Guardian",
+   "estado": "HTTP 429"
+  },
+  {
+   "iso3": "CHL",
+   "nombre": "Servicio Electoral (SERVEL)",
+   "estado": "no responde (URLError)"
+  },
+  {
+   "iso3": "PAN",
+   "nombre": "Universidad de Panamá",
+   "estado": "quieta hace 31 días"
+  }
+ ]
+}

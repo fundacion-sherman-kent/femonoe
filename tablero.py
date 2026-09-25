@@ -96,6 +96,22 @@ def _senales_recientes(dias=14):
     return salida
 
 
+def _estado_fuentes():
+    """Cuántas fuentes del padrón respondieron en la última verificación. Es la
+    barra honesta: el lector tiene que poder ver si el tablero está mirando con
+    todos los ojos o con la mitad."""
+    f = RAIZ / "datos" / "verificacion.json"
+    padron = json.loads((RAIZ / "redes.json").read_text(encoding="utf-8"))
+    total = sum(len(padron.get(k, [])) for k in ("rss", "youtube", "telegram", "mastodon"))
+    if not f.exists():
+        return {"texto": f"{total} fuentes en el padrón · sin verificar todavía",
+                "alerta": True}
+    d = json.loads(f.read_text(encoding="utf-8"))
+    return {"texto": f"{d['vivas']} de {d['revisadas']} sitios respondieron el "
+                     f"{d['fecha']} · {total} fuentes en el padrón",
+            "alerta": d.get("con_problema", 0) > d.get("revisadas", 1) * 0.15}
+
+
 def _ultima_corrida():
     senales = sorted((RAIZ / "senales").glob("2*.json"))
     return senales[-1].stem if senales else "sin corridas"
@@ -469,6 +485,7 @@ def construir():
         por_pais.setdefault(a["iso3"], []).append(a)
     calendario, senales = _calendario(), _senales_recientes()
     marcador = _marcador(alertas)
+    estado_fuentes = _estado_fuentes()
     con_alerta = {a["iso3"] for a in vigentes}
 
     celdas = "".join(_celda(p, por_pais.get(p["iso3"], [])) for p in PADRON)
@@ -492,6 +509,8 @@ def construir():
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
         "marca": marca, "vigentes": str(len(vigentes)), "corrida": _ultima_corrida(),
         "version": CONF["version"], "hoy": date.today().isoformat(),
+        "estado_fuentes": estado_fuentes["texto"],
+        "alerta_fuentes": " floja" if estado_fuentes["alerta"] else "",
         "tope": str(CONF.get("tope_semanal", 5)),
         "fichas": json.dumps(_fichas(por_pais, calendario, senales), ensure_ascii=False),
     }.items():
@@ -566,6 +585,8 @@ PLANTILLA = """<!doctype html>
     color: var(--texto2); font-size: .84rem;
   }
   .estado b { color: var(--azul); }
+  .estado .fuentes { border-left: 3px solid var(--violeta); padding-left: 8px; }
+  .estado .fuentes.floja { border-left-color: var(--naranja); }
   h2 {
     font-weight: 700; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase;
     color: var(--texto2); margin: 36px 0 14px; scroll-margin-top: 80px;
@@ -733,6 +754,7 @@ PLANTILLA = """<!doctype html>
      con probabilidad declarada, disenso publicado y registro público de aciertos.</p>
 
   <div class="estado">
+    <span class="fuentes@@alerta_fuentes@@">@@estado_fuentes@@</span>
     <span>Tope de <b>@@tope@@</b> alertas nuevas por semana</span>
     <span>Marcador: @@marca@@</span>
     <span>Umbrales <b>v@@version@@</b></span>

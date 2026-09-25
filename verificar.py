@@ -125,6 +125,17 @@ def main():
         print(f"  {marca}{r.get('iso3')} · {r.get('nombre', '')[:34]:36s} {r['estado']}"
               + (f" · última {r['ultima']}" if r.get("ultima") else ""))
     print(f"\n{len(vivas)} vivas · {len(problemas)} con problema")
+    # El recuento queda escrito: la barra de estado del tablero se arma con esto y
+    # así puede decir cuántas respondieron de cuántas, en vez de sugerir que todas.
+    if not argumentos:
+        (RAIZ / "datos").mkdir(exist_ok=True)
+        (RAIZ / "datos" / "verificacion.json").write_text(json.dumps({
+            "fecha": datetime.now().date().isoformat(),
+            "revisadas": len(resultados), "vivas": len(vivas),
+            "con_problema": len(problemas),
+            "detalle": [{"iso3": r.get("iso3"), "nombre": r.get("nombre"),
+                         "estado": r["estado"]} for r in problemas],
+        }, ensure_ascii=False, indent=1), encoding="utf-8")
     if buscar:
         for r in problemas:
             print(chr(10) + f"{r.get('nombre')} ({r.get('iso3')}) · feeds que declara el sitio:")
