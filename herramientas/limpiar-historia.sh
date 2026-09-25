@@ -25,11 +25,8 @@ echo "== 1 · Copia de seguridad completa en $RESPALDO"
 cp -r . "$RESPALDO"
 echo "   hecha. Si algo sale mal, se restaura desde ahí."
 
-echo "== 2 · Los valores se guardan antes de sacarlos"
-if [ -f buzon.json ]; then
-  echo "   buzon.json actual (cargalo como secreto BUZON_REMITENTES antes de seguir):"
-  cat buzon.json
-fi
+echo "== 2 · El secreto BUZON_REMITENTES ya está cargado en el depósito"
+echo "   (se cargó el 25/9/2026 con 'gh secret set', sin que el valor se mostrara)"
 
 echo "== 3 · Se saca de toda la historia"
 for f in "${ARCHIVOS[@]}"; do
