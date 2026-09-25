@@ -395,7 +395,9 @@ def _tarjeta(a):
             + (f'<p class="meta">plazo {_escapar(plazo)} días · confianza '
                f'{_escapar(j.get("confianza", ""))} · {_escapar(a["estado"])}</p>')
             + (f'<figure class="grafico">{chispa}{pie}</figure>' if chispa else "")
-            + _plazo(a) + aviso_reserva + panel + disenso + '</article>')
+            + _plazo(a) + aviso_reserva + panel + disenso
+            + f'<a class="leer" href="alerta/{a["id"]}.html">Leer el dictamen &rarr;</a>'
+            + '</article>')
 
 
 # --------------------------------------------------------------------------
@@ -516,6 +518,75 @@ def _catalogo():
 
 
 # --------------------------------------------------------------------------
+def _tira(iso3):
+    return "".join(
+        f'<img src="../banderas/{x["iso3"]}.png" alt="{_escapar(x["nombre"])}"'
+        + (' class="viva"' if x["iso3"] == iso3 else "") + ">"
+        for x in PADRON)
+
+
+def _pagina_alerta(a):
+    """La alerta con su propia página: ruta A, el dictamen. Se lee como un
+    documento publicado y firmado, no como una tarjeta de panel."""
+    j = a["juicio"]
+    hecho = (_escapar(j["hecho_anunciado"])
+             if not str(j["hecho_anunciado"]).startswith(FALTA)
+             else "Borrador: el juicio todavía no está escrito.")
+    prob = j["probabilidad"] if not str(j["probabilidad"]).startswith(FALTA) else ""
+    plazo = j["plazo_dias"] if not str(j["plazo_dias"]).startswith(FALTA) else "—"
+    vence = j.get("vence") or ""
+    resumen = (f"Confianza {_escapar(j.get('confianza', ''))} · plazo {_escapar(plazo)} días"
+               + (f" · vence el {vence}" if vence and not str(vence).startswith(FALTA) else "")
+               + (" · <b>fuente única</b>" if a["senal"].get("fuente_unica") else ""))
+    primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
+    valores = _serie(primera.get("senal", ""), a["iso3"], date.fromisoformat(a["senal"]["fecha"]))
+    chispa = _chispa(valores, primera.get("mediana"))
+    pie = (f'<figcaption>{_escapar(primera.get("senal", ""))}, 30 días al '
+           f'{a["senal"]["fecha"]}. La línea punteada marca la mediana de '
+           f'{_escapar(a["pais"])}.</figcaption>') if chispa else ""
+    fundamento = "".join(f"<p>{_escapar(x.strip())}</p>"
+                         for x in (j.get("fundamento") or "").split(chr(10)) if x.strip())
+    d = a.get("dictamen")
+    if d:
+        tesis = re.sub(r"^El décimo hombre sostiene que\s*", "", (d.get("tesis") or "").strip())
+        prosa = re.sub(r"[*#]+", "", a.get("respuesta_de_la_oficina") or "")
+        prosa = re.sub(r"\s+", " ", prosa).strip()
+        resumida = " ".join(re.split(r"(?<=\.)\s", prosa)[:3])[:520]
+        disenso = ('<div class="dos-voces">'
+                   '<div><h4>El décimo hombre</h4>'
+                   f'<p>Sostiene que {_escapar(tesis)}</p>'
+                   f'<p><b>{_escapar(str(d.get("veredicto", "")).replace("_", " "))}</b></p></div>'
+                   '<div><h4>La Oficina responde</h4>'
+                   f'<p>{_escapar(resumida)}</p></div></div>')
+    else:
+        disenso = ('<p class="disenso falta">Sin dictamen del décimo hombre: '
+                   'esta alerta no puede publicarse.</p>')
+    reserva = a.get("reserva") or {}
+    if reserva.get("aplicada"):
+        disenso = (f'<p class="reserva"><b>Fuente reservada.</b> '
+                   f'{_escapar(reserva.get("motivo", ""))}</p>') + disenso
+    html = PLANTILLA_ALERTA
+    for clave, valor in {
+        "pais": _escapar(a["pais"]), "eje": _escapar(a["eje"]), "id": a["id"],
+        "estado": _escapar(a["estado"]), "nace": a["nace"], "hecho": hecho,
+        "banda": _banda(prob), "resumen": resumen, "fundamento": fundamento,
+        "chispa": chispa, "pie": pie, "plazo": _plazo(a),
+        "criterio": _escapar(a.get("criterio_de_resolucion", "")),
+        "disenso": disenso, "tira": _tira(a["iso3"]),
+        "estilos": "../estilos.css", "base": "../", "fundacion": FUNDACION,
+        "hoy": date.today().isoformat(),
+    }.items():
+        html = html.replace("@@" + clave + "@@", valor)
+    return html
+
+
+def _estilos():
+    hoja = ESTILOS
+    for clave, valor in COLORES.items():
+        hoja = hoja.replace("@@color-" + clave + "@@", valor)
+    return hoja
+
+
 def construir():
     alertas = _alertas()
     vigentes = [a for a in alertas if a["estado"] in ("publicada", "curada")]
@@ -540,9 +611,7 @@ def construir():
               + (f' · <i>{marcador["leyenda"]}</i>' if marcador["leyenda"] else ""))
              if marcador else "Todavía no venció ninguna alerta")
 
-    html = PLANTILLA
-    for clave, valor in COLORES.items():
-        html = html.replace("@@color-" + clave + "@@", valor)
+    html = PLANTILLA.replace("@@estilos@@", "estilos.css")
     for clave, valor in {
         "fundacion": FUNDACION, "celdas": celdas, "mapa": _mapa(con_alerta),
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
@@ -556,7 +625,12 @@ def construir():
         html = html.replace("@@" + clave + "@@", valor)
 
     SALIDA.mkdir(exist_ok=True)
+    (SALIDA / "estilos.css").write_text(_estilos(), encoding="utf-8")
     (SALIDA / "index.html").write_text(html, encoding="utf-8")
+    carpeta = SALIDA / "alerta"
+    carpeta.mkdir(exist_ok=True)
+    for una in alertas:
+        (carpeta / f"{una['id']}.html").write_text(_pagina_alerta(una), encoding="utf-8")
     guia = SALIDA / "guia"
     guia.mkdir(exist_ok=True)
     (guia / "guia-femonoe.json").write_text(
@@ -565,15 +639,7 @@ def construir():
           f"{len(vigentes)} alertas vigentes · mapa y fichas incluidos")
 
 
-PLANTILLA = """<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FEMÓNOE · alerta temprana</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
-<style>
+ESTILOS = """
   :root {
     --azul: @@color-azul@@; --fondo: @@color-fondo@@; --superficie: @@color-superficie@@;
     --linea: @@color-linea@@; --violeta: @@color-violeta@@;
@@ -812,7 +878,52 @@ PLANTILLA = """<!doctype html>
     ul.bandas .cuenta { text-align: left; }
   }
   @media print { #ficha, .gf-lanzador, .gf-globo, .gf-pop { display: none !important; } }
-</style>
+
+  /* ---- Página de alerta · ruta A: el dictamen ---- */
+  .dictamen { max-width: 860px; margin: 0 auto; padding: 34px 16px 60px; }
+  .dictamen .sello {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .68rem;
+    text-transform: uppercase; letter-spacing: .14em; color: var(--texto2);
+  }
+  .dictamen .sello b { color: var(--violeta); }
+  .dictamen h2 {
+    font-size: clamp(1.5rem, 4.2vw, 2.1rem); line-height: 1.2; margin: 14px 0 18px;
+    font-weight: 700; max-width: 24ch; text-wrap: balance; color: var(--azul);
+    letter-spacing: 0; text-transform: none;
+  }
+  .dictamen .kent { max-width: 580px; }
+  .dictamen .resumen { color: var(--texto2); font-size: .84rem; margin: 10px 0 24px; }
+  .dictamen .cuerpo {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: start;
+    border-top: 1px solid var(--linea); padding-top: 22px;
+  }
+  .dictamen .cuerpo p { margin: 0 0 12px; font-size: .94rem; }
+  .dictamen .criterio {
+    border-left: 3px solid var(--violeta-claro); padding-left: 12px; margin: 22px 0 0;
+    font-size: .86rem; color: var(--texto2);
+  }
+  .dictamen .volver { display: inline-block; margin-bottom: 18px; color: var(--violeta);
+    font-size: .82rem; text-decoration: none; }
+  .tira { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 26px;
+    border-top: 1px solid var(--linea); padding-top: 18px; }
+  .tira img { width: 22px; border: 1px solid var(--linea); opacity: .4; }
+  .tira img.viva { opacity: 1; outline: 2px solid var(--violeta); }
+  .leer { display: inline-block; margin-top: 4px; color: var(--violeta); font-size: .8rem;
+    font-weight: 700; text-decoration: none; }
+  @media (max-width: 720px) { .dictamen .cuerpo { grid-template-columns: 1fr; gap: 18px; } }
+
+"""
+
+
+PLANTILLA = """<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEMÓNOE · alerta temprana</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="@@estilos@@">
 </head>
 <body>
 
@@ -1004,6 +1115,93 @@ PLANTILLA = """<!doctype html>
   <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"
   rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.
   Banderas de flag-icons (MIT); contornos de Natural Earth (dominio público).</p>
+</footer>
+</body>
+</html>
+"""
+
+
+
+
+PLANTILLA_ALERTA = """<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@pais@@ · @@eje@@ · FEMÓNOE</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="@@estilos@@">
+</head>
+<body>
+
+<div class="franja">
+  <div class="marca">
+    <a href="@@fundacion@@" target="_blank" rel="noopener"
+       title="Ir a la web de la Fundación Sherman Kent">
+      <img class="logo claro" src="@@base@@marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
+      <img class="logo oscuro" src="@@base@@marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
+    <div class="sep"></div>
+    <div class="nombre">
+      <img class="icono" src="@@base@@marca/femonoe-marca.svg" alt="">
+      <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
+    </div>
+  </div>
+  <div class="franja-derecha">
+    <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
+    <span class="interno">Uso interno</span>
+  </div>
+</div>
+
+<main class="dictamen">
+  <a class="volver" href="@@base@@index.html">&larr; Los 33 Estados</a>
+  <div class="sello"><span>@@pais@@</span> · <span>@@eje@@</span> ·
+    <b>@@estado@@</b> · <span>@@nace@@</span></div>
+  <h2>@@hecho@@</h2>
+  @@banda@@
+  <p class="resumen">@@resumen@@</p>
+
+  <div class="cuerpo">
+    <div>@@fundamento@@</div>
+    <figure style="margin:0">@@chispa@@@@pie@@</figure>
+  </div>
+
+  @@plazo@@
+
+  <p class="criterio"><b>Criterio de resolución, fijado al nacer la alerta.</b>
+    @@criterio@@</p>
+
+  @@disenso@@
+
+  <div class="tira" title="Los 33 Estados; en violeta, el de esta alerta">@@tira@@</div>
+</main>
+
+<script>
+  (function () {
+    var raiz = document.documentElement, boton = document.getElementById("tema");
+    function poner(modo) {
+      raiz.setAttribute("data-tema", modo);
+      boton.textContent = modo === "oscuro" ? "Fondo claro" : "Fondo oscuro";
+      boton.setAttribute("aria-pressed", modo === "oscuro" ? "true" : "false");
+    }
+    var guardado = null;
+    try { guardado = localStorage.getItem("femonoe-tema"); } catch (e) { guardado = null; }
+    poner(guardado === "oscuro" ? "oscuro" : "claro");
+    boton.onclick = function () {
+      var nuevo = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+      poner(nuevo);
+      try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
+    };
+  })();
+</script>
+
+<footer>
+  <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta @@id@@, página generada el @@hoy@@.
+  Uso interno hasta la Beta del 20 de octubre de 2026.
+  <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+  rel="noopener">AGPL-3.0</a> · código en
+  <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"
+  rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.</p>
 </footer>
 </body>
 </html>
