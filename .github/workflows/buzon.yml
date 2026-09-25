@@ -24,6 +24,7 @@ jobs:
         run: python colectores/buzon.py
         continue-on-error: true
         env:
+          BUZON_REMITENTES: ${{ secrets.BUZON_REMITENTES }}
           PYTHONIOENCODING: utf-8
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       - name: Leer el buzón de WhatsApp

@@ -31,7 +31,8 @@ def main():
                                  headers={"Authorization": f"Bearer {clave}", "User-Agent": UA})
     with urllib.request.urlopen(req, timeout=60) as r:
         mensajes = json.load(r).get("mensajes", [])
-    autorizados = set(json.loads((RAIZ / "buzon.json").read_text(encoding="utf-8")).get("whatsapp", []))
+    from buzon import remitentes
+    autorizados = set(remitentes().get("whatsapp", []))
     MENSAJES.mkdir(parents=True, exist_ok=True)
     hoy = datetime.now(timezone.utc).date()
     entraron = aparte = 0

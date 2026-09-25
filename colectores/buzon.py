@@ -23,6 +23,26 @@ sys.path.insert(0, os.path.dirname(__file__))
 from redes import MENSAJES, _clasificar  # noqa: E402
 
 CONF = RAIZ / "buzon.json"
+
+def remitentes():
+    """Quiénes pueden escribirle al buzón.
+
+    Se lee del secreto BUZON_REMITENTES —un JSON igual al que tenía
+    `buzon.json`— y, si no está, del archivo local. **El archivo no se versiona**:
+    guarda números de teléfono, y el depósito va a ser público. Es protección de
+    fuente, no un recorte de la recolección: entra exactamente lo mismo que antes.
+    """
+    crudo = os.environ.get("BUZON_REMITENTES")
+    if crudo:
+        try:
+            return json.loads(crudo)
+        except ValueError:
+            print("BUZON_REMITENTES no es un JSON válido; se ignora")
+    archivo = RAIZ / "buzon.json"
+    if archivo.exists():
+        return json.loads(archivo.read_text(encoding="utf-8"))
+    return {"remitentes": [], "whatsapp": []}
+
 ESTADO = RAIZ / "datos" / "buzon_estado.json"
 PENDIENTES = RAIZ / "datos" / "buzon_pendientes.jsonl"
 
