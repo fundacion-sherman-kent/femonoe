@@ -63,3 +63,26 @@ cubiertos. Sin ella el motor corre igual y lo declara en su informe.
 
 Correr la acción a mano con «Traer la historia larga» y después
 `python detector.py --ensayo 90`.
+
+## Licencia
+
+**GNU Affero General Public License v3.0** (`LICENSE`).
+Copyright © 2026 Fundación Sherman Kent.
+
+Decisión de la dirección del 25/9/2026. Cualquiera puede usar, estudiar y
+modificar este programa. **Quien lo ofrezca a terceros por internet está obligado
+a publicar su versión del código**, que es lo que impide que alguien cierre lo
+que esta casa abre. La Fundación, como titular, no queda alcanzada por esa
+obligación respecto de sí misma.
+
+**Consecuencia que hay que cumplir antes de la Beta:** el artículo 13 de la AGPL
+exige ofrecer el código a quien use el servicio. Mientras FEMÓNOE es de uso
+interno no aplica; **el día que el tablero sea público, este depósito tiene que
+ser público** y la página tiene que enlazarlo.
+
+**Lo que la licencia no toca:** los datos y las alertas son gratis y públicos por
+decisión de la dirección, y lo que la Fundación cobra —anticipación, alcance,
+profundidad, juicio aplicado y atención— no depende del código.
+
+**Material de terceros:** las banderas son de flag-icons (MIT) y los contornos
+del mapa, de Natural Earth (dominio público); cada carpeta lleva su nota.
