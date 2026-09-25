@@ -1,0 +1,41 @@
+name: FEMÓNOE · publicar el tablero
+
+# Publica la carpeta tablero/ en GitHub Pages, que es donde vive
+# femonoe.fundacionkent.org. Mismo patrón que SIWA: gratis, sin tarjeta y sin
+# tocar el hosting compartido.
+#
+# REQUISITOS, que no se hacen desde acá:
+#   1. El depósito tiene que ser PÚBLICO (Pages gratuito + artículo 13 de la AGPL).
+#   2. Antes de abrirlo hay que sacar los datos personales, historia incluida.
+#   3. En SiteGround, un registro CNAME: femonoe -> fundacion-sherman-kent.github.io
+#      **Se agrega uno nuevo; no se toca ninguno de los existentes.**
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["FEMÓNOE · corrida diaria"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: femonoe-pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.desplegar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: tablero
+      - id: desplegar
+        uses: actions/deploy-pages@v4

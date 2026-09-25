@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+
+# Datos personales: no se versionan. El depósito va a ser público (AGPL) y la
+# licencia obliga a ofrecer el CÓDIGO, no los datos operativos de la casa.
+datos/buzon_pendientes.jsonl
+datos/buzon_estado.json
