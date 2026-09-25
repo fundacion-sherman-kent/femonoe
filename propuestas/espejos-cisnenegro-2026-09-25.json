@@ -1,0 +1,99 @@
+{
+ "canal": "0029VadZflaJ93wX7c5bim0j",
+ "tarjeta": {
+  "nombre": "Cisne Negro",
+  "descripcion": "Channel • 280 followers • Canal de difusión (preferentemente prolija) de cualquier situación relevante."
+ },
+ "hallazgos": [
+  {
+   "plataforma": "telegram",
+   "url": "https://t.me/s/cisne",
+   "variante": "cisne",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "sitio",
+   "url": "https://cisne.com",
+   "variante": "cisne",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "sitio",
+   "url": "https://cisne.com.ar",
+   "variante": "cisne",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "sitio",
+   "url": "https://cisne.org",
+   "variante": "cisne",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "instagram",
+   "url": "https://www.instagram.com/cisne/",
+   "variante": "cisne",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "telegram",
+   "url": "https://t.me/s/cisne-negro",
+   "variante": "cisne-negro",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "instagram",
+   "url": "https://www.instagram.com/cisne-negro/",
+   "variante": "cisne-negro",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "telegram",
+   "url": "https://t.me/s/cisne_negro",
+   "variante": "cisne_negro",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "youtube",
+   "url": "https://www.youtube.com/@cisne_negro",
+   "variante": "cisne_negro",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "instagram",
+   "url": "https://www.instagram.com/cisne_negro/",
+   "variante": "cisne_negro",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "telegram",
+   "url": "https://t.me/s/cisnenegro",
+   "variante": "cisnenegro",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "youtube",
+   "url": "https://www.youtube.com/@cisnenegro",
+   "variante": "cisnenegro",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "sitio",
+   "url": "https://cisnenegro.com",
+   "variante": "cisnenegro",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "sitio",
+   "url": "https://cisnenegro.com.ar",
+   "variante": "cisnenegro",
+   "prueba": "sin confirmar"
+  },
+  {
+   "plataforma": "instagram",
+   "url": "https://www.instagram.com/cisnenegro/",
+   "variante": "cisnenegro",
+   "prueba": "sin confirmar"
+  }
+ ]
+}
