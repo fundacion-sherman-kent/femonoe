@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEMÓNOE · tres rutas de diseño</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<style>
+  :root {
+    --azul: #00121E; --fondo: #F9F9F7; --superficie: #FFFFFF; --linea: #DDE2E5;
+    --violeta: #8C00E0; --violeta-claro: #BA66EC; --violeta-profundo: #460070;
+    --acero: #667B89; --texto2: #5A6E7B; --naranja: #FB6500;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--azul);
+    font-family: Inter, "Segoe UI", system-ui, sans-serif; font-weight: 500; line-height: 1.5;
+  }
+  .marco { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
+
+  /* Encabezado del cuadernillo */
+  .portada { background: var(--superficie); border-bottom: 3px solid var(--violeta);
+    padding: 26px 16px; }
+  .portada .centro { max-width: 1180px; margin: 0 auto; }
+  .portada h1 { font-size: 17px; margin: 0; font-weight: 700; letter-spacing: 2px;
+    color: var(--violeta); }
+  .portada p { margin: 8px 0 0; color: var(--texto2); font-size: .9rem; max-width: 70ch; }
+
+  .ruta { margin: 44px 0 0; }
+  .ruta > header { border-left: 3px solid var(--violeta); padding-left: 14px; margin-bottom: 18px; }
+  .ruta h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .ruta .tesis { margin: 4px 0 0; color: var(--texto2); font-size: .88rem; max-width: 74ch; }
+  .lienzo { background: var(--superficie); border: 1px solid var(--linea); overflow: hidden; }
+
+  /* Piezas compartidas */
+  .kent { display: flex; align-items: center; gap: 4px; font-size: .62rem; color: var(--texto2); }
+  .kent .paso { flex: 1; height: 10px; background: var(--linea); }
+  .kent .paso.aqui { flex: 3.2; height: 18px; background: var(--violeta); color: #fff;
+    font-weight: 700; font-size: .66rem; display: grid; place-items: center; white-space: nowrap; }
+  .chispa { width: 100%; height: auto; display: block; }
+  .eje { width: 19px; height: 19px; display: inline-grid; place-items: center; font-size: .62rem;
+    font-weight: 700; color: var(--texto2); border: 1px solid var(--linea); }
+  .eje.viva { color: #fff; background: var(--violeta); border-color: var(--violeta); }
+
+  /* ---------- RUTA A · El dictamen ---------- */
+  .a { padding: 38px 40px 32px; }
+  .a .sello { display: flex; gap: 10px; align-items: center; font-size: .68rem;
+    text-transform: uppercase; letter-spacing: .14em; color: var(--texto2); }
+  .a .sello b { color: var(--violeta); }
+  .a h3 { font-size: 2rem; line-height: 1.22; margin: 14px 0 18px; font-weight: 700;
+    max-width: 22ch; text-wrap: balance; }
+  .a .kent { max-width: 560px; }
+  .a .meta { color: var(--texto2); font-size: .82rem; margin: 10px 0 26px; }
+  .a .cuerpo { display: grid; grid-template-columns: 1.15fr .85fr; gap: 34px; align-items: start;
+    border-top: 1px solid var(--linea); padding-top: 22px; }
+  .a .cuerpo p { margin: 0 0 12px; font-size: .92rem; }
+  .a figcaption { font-size: .7rem; color: var(--texto2); margin-top: 6px; }
+  .a .voces { border-top: 1px solid var(--linea); margin-top: 26px; padding-top: 18px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .a .voces h4 { margin: 0 0 6px; font-size: .62rem; letter-spacing: .14em;
+    text-transform: uppercase; }
+  .a .voces p { font-size: .84rem; color: var(--texto2); margin: 0; }
+  .a .tira { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 28px;
+    border-top: 1px solid var(--linea); padding-top: 18px; }
+  .a .tira img { width: 22px; border: 1px solid var(--linea); opacity: .45; }
+  .a .tira img.viva { opacity: 1; outline: 2px solid var(--violeta); }
+
+  /* ---------- RUTA B · El tablero de los 33 ---------- */
+  .b { display: grid; grid-template-columns: 1fr 300px; }
+  .b .izq { padding: 22px 24px; }
+  .b .barra { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: .76rem;
+    color: var(--texto2); border-bottom: 1px solid var(--linea); padding-bottom: 14px;
+    margin-bottom: 16px; }
+  .b .barra b { color: var(--azul); }
+  .b .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+  .b .celda { border: 1px solid var(--linea); padding: 8px 9px; display: flex; gap: 8px;
+    align-items: center; min-height: 54px; }
+  .b .celda.viva { border-color: var(--violeta); box-shadow: inset 3px 0 0 var(--violeta); }
+  .b .celda img { width: 24px; border: 1px solid var(--linea); }
+  .b .celda b { font-size: .8rem; display: block; }
+  .b .celda small { color: var(--texto2); font-size: .66rem; }
+  .b .celda .luces { margin-left: auto; display: flex; gap: 3px; }
+  .b .der { border-left: 1px solid var(--linea); padding: 22px 18px; background: #FCFCFB; }
+  .b .der h4 { margin: 0 0 10px; font-size: .62rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--texto2); }
+  .b .tarjeta { border: 1px solid var(--linea); padding: 12px; margin-bottom: 12px;
+    background: var(--superficie); }
+  .b .tarjeta .pais { font-size: .74rem; color: var(--texto2); display: flex;
+    justify-content: space-between; }
+  .b .tarjeta p { font-size: .84rem; margin: 6px 0 10px; }
+  .b svg.mapa { width: 100%; height: auto; }
+  .b svg.mapa path { fill: #E6EBEE; stroke: var(--acero); stroke-width: .5;
+    vector-effect: non-scaling-stroke; }
+  .b svg.mapa .viva path { fill: var(--violeta); }
+
+  /* ---------- RUTA C · El registro ---------- */
+  .c { padding: 26px 28px 30px; }
+  .c h4 { margin: 0 0 4px; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--texto2); }
+  .c .eje-tiempo { position: relative; border-left: 1px solid var(--linea);
+    border-right: 1px solid var(--linea); padding: 24px 0 8px; margin: 14px 0 26px; }
+  .c .hoy { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--violeta); }
+  .c .hoy span { position: absolute; top: -18px; left: -12px; font-size: .62rem;
+    color: var(--violeta); font-weight: 700; }
+  .c .barra-alerta { position: relative; height: 34px; margin-bottom: 8px; }
+  .c .barra-alerta .lomo { position: absolute; height: 22px; top: 6px; background: var(--violeta);
+    display: flex; align-items: center; padding: 0 9px; color: #fff; font-size: .7rem;
+    font-weight: 700; white-space: nowrap; }
+  .c .barra-alerta .lomo.vencida { background: var(--acero); }
+  .c .barra-alerta .lomo.naranja { background: var(--naranja); }
+  .c .marcador { display: grid; grid-template-columns: 150px 1fr 120px; gap: 10px;
+    align-items: center; font-size: .8rem; padding: 5px 0; }
+  .c .marcador .riel { height: 12px; background: var(--linea); }
+  .c .marcador .riel span { display: block; height: 100%; background: var(--violeta); }
+  .c .marcador .cuenta { text-align: right; color: var(--texto2);
+    font-variant-numeric: tabular-nums; }
+  .c .aviso { font-size: .78rem; color: var(--texto2); border-left: 3px solid var(--naranja);
+    padding-left: 10px; margin-top: 18px; }
+
+  .nota { font-size: .78rem; color: var(--texto2); margin: 12px 0 0; }
+  footer { border-top: 1px solid var(--linea); margin-top: 48px; padding-top: 16px;
+    font-size: .76rem; color: var(--texto2); }
+
+  @media (max-width: 860px) {
+    .a { padding: 24px 18px; }
+    .a h3 { font-size: 1.5rem; }
+    .a .cuerpo, .a .voces { grid-template-columns: 1fr; gap: 18px; }
+    .b { grid-template-columns: 1fr; }
+    .b .der { border-left: 0; border-top: 1px solid var(--linea); }
+    .c .marcador { grid-template-columns: 1fr; gap: 3px; }
+    .c .marcador .cuenta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <div class="centro">
+    <h1>FEMÓNOE · TRES RUTAS DE DISEÑO</h1>
+    <p>La misma alerta real —Perú, 25 de septiembre de 2026— resuelta de tres maneras.
+       Las tres usan la paleta del manual, Inter y el naranja reservado. Lo que cambia no es
+       el color: es <b>qué se pone en el centro</b>.</p>
+  </div>
+</div>
+
+<div class="marco">
+
+<!-- ============ RUTA A ============ -->
+<section class="ruta">
+  <header>
+    <h2>Ruta A · El dictamen</h2>
+    <p class="tesis">En el centro va <b>el juicio</b>. La página se lee como un documento
+      publicado y firmado, no como un panel: tipografía grande, márgenes anchos, silencio.
+      En un género donde todos gritan, distinguirse por callado.</p>
+  </header>
+  <div class="lienzo a">
+    <div class="sello"><span>Perú</span> · <span>Seguridad</span> · <b>Alerta vigente</b>
+      · <span>25 sep 2026</span></div>
+    <h3>El Ministerio del Interior del Perú tendría un titular distinto.</h3>
+    <div class="kent">
+      <small>menos probable</small>
+      <span class="paso"></span><span class="paso"></span>
+      <span class="paso aqui">improbable</span>
+      <span class="paso"></span><span class="paso"></span><span class="paso"></span>
+      <span class="paso"></span>
+      <small>más probable</small>
+    </div>
+    <p class="meta">Confianza baja · vence el 9 de octubre · quedan 14 días ·
+      <b>fuente única</b></p>
+
+    <div class="cuerpo">
+      <div>
+        <p>La moción de censura se presentó el 24 de septiembre, tras el asesinato de una
+          candidata a gobierno regional que había denunciado amenazas. El plazo constitucional
+          cae dentro de la ventana, que abraza la elección del 4 de octubre.</p>
+        <p>Las tres bancadas firmantes suman 64 de los 66 votos necesarios: la censura depende
+          de dos bancadas que respaldaron al ministro hace diez días.</p>
+      </div>
+      <figure style="margin:0">
+        <svg class="chispa" viewBox="0 0 240 52" role="img" aria-label="Serie de 30 días">
+          <line x1="4" y1="40" x2="236" y2="40" stroke="#667B89" stroke-width="1"
+                stroke-dasharray="3 3"/>
+          <polyline points="4,44 20,36 36,30 52,42 68,38 84,44 100,46 116,26 132,40 148,30
+                            164,38 180,40 196,22 212,14 228,10" fill="none" stroke="#8C00E0"
+                    stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="228" cy="10" r="4" fill="#8C00E0"/>
+        </svg>
+        <figcaption>Hechos de violencia, 30 días. La línea punteada marca la mediana de Perú.</figcaption>
+      </figure>
+    </div>
+
+    <div class="voces">
+      <div><h4>El décimo hombre</h4>
+        <p>Sostiene que el mismo titular seguiría en el cargo el 9 de octubre: la aritmética
+          no cierra y las dos bancadas decisivas lo respaldan. <b>Probabilidad menor.</b></p></div>
+      <div><h4>La Oficina responde</h4>
+        <p>Acepta las tres objeciones y baja la banda de «probable» a «improbable». No concede
+          que la alerta no deba nacer: la moción está admitida y el plazo corre.</p></div>
+    </div>
+
+    <div class="tira" title="Los 33 Estados; en violeta, el que tiene alerta">
+      <img src="../banderas/ARG.png" alt=""><img src="../banderas/BRA.png" alt="">
+      <img src="../banderas/CHL.png" alt=""><img src="../banderas/PRY.png" alt="">
+      <img src="../banderas/URY.png" alt=""><img src="../banderas/BOL.png" alt="">
+      <img src="../banderas/COL.png" alt=""><img src="../banderas/ECU.png" alt="">
+      <img class="viva" src="../banderas/PER.png" alt="Perú">
+      <img src="../banderas/VEN.png" alt=""><img src="../banderas/GUY.png" alt="">
+      <img src="../banderas/SUR.png" alt=""><img src="../banderas/MEX.png" alt="">
+      <img src="../banderas/BLZ.png" alt=""><img src="../banderas/CRI.png" alt="">
+      <img src="../banderas/SLV.png" alt=""><img src="../banderas/GTM.png" alt="">
+      <img src="../banderas/HND.png" alt=""><img src="../banderas/NIC.png" alt="">
+      <img src="../banderas/PAN.png" alt=""><img src="../banderas/CUB.png" alt="">
+      <img src="../banderas/DOM.png" alt=""><img src="../banderas/HTI.png" alt="">
+      <img src="../banderas/JAM.png" alt=""><img src="../banderas/TTO.png" alt="">
+      <img src="../banderas/BHS.png" alt=""><img src="../banderas/BRB.png" alt="">
+      <img src="../banderas/ATG.png" alt=""><img src="../banderas/DMA.png" alt="">
+      <img src="../banderas/GRD.png" alt=""><img src="../banderas/KNA.png" alt="">
+      <img src="../banderas/LCA.png" alt=""><img src="../banderas/VCT.png" alt="">
+    </div>
+  </div>
+  <p class="nota"><b>Gana:</b> autoridad, lectura en teléfono, se imprime bien, se cita.
+    <b>Pierde:</b> el estado de los 33 pasa a segundo plano y hay que entrar a cada alerta.</p>
+</section>
+
+<!-- ============ RUTA B ============ -->
+<section class="ruta">
+  <header>
+    <h2>Ruta B · El tablero de los 33</h2>
+    <p class="tesis">En el centro va <b>la región</b>. Mosaico y mapa como una sola pieza, y la
+      alerta al costado. Se responde de un vistazo la pregunta que trae el lector: ¿cómo está
+      mi país hoy?</p>
+  </header>
+  <div class="lienzo b">
+    <div class="izq">
+      <div class="barra">
+        <span><b>1</b> alerta vigente</span>
+        <span><b>225</b> de 241 sitios respondieron</span>
+        <span>Última corrida <b>2026-09-24</b></span>
+        <span>Umbrales <b>v0.6</b></span>
+      </div>
+      <div class="rejilla">
+        <article class="celda"><img src="../banderas/ARG.png" alt=""><div><b>Argentina</b>
+          <small>Cono Sur</small></div><div class="luces"><span class="eje">G</span>
+          <span class="eje">S</span><span class="eje">I</span></div></article>
+        <article class="celda"><img src="../banderas/BRA.png" alt=""><div><b>Brasil</b>
+          <small>Cono Sur</small></div><div class="luces"><span class="eje">G</span>
+          <span class="eje">S</span><span class="eje">I</span></div></article>
+        <article class="celda"><img src="../banderas/CHL.png" alt=""><div><b>Chile</b>
+          <small>Cono Sur</small></div><div class="luces"><span class="eje">G</span>
+          <span class="eje">S</span><span class="eje">I</span></div></article>
+        <article class="celda viva"><img src="../banderas/PER.png" alt=""><div><b>Perú</b>
+          <small>Andina</small></div><div class="luces"><span class="eje">G</span>
+          <span class="eje viva">S</span><span class="eje">I</span></div></article>
+        <article class="celda"><img src="../banderas/COL.png" alt=""><div><b>Colombia</b>
+          <small>Andina</small></div><div class="luces"><span class="eje">G</span>
+          <span class="eje">S</span><span class="eje">I</span></div></article>
+        <article class="celda"><img src="../banderas/MEX.png" alt=""><div><b>México</b>
+          <small>Norteamérica</small></div><div class="luces"><span class="eje">G</span>
+          <span class="eje">S</span><span class="eje">I</span></div></article>
+        <article class="celda"><img src="../banderas/CUB.png" alt=""><div><b>Cuba</b>
+          <small>Caribe</small></div><div class="luces"><span class="eje">G</span>
+          <span class="eje">S</span><span class="eje">I</span></div></article>
+        <article class="celda"><img src="../banderas/HTI.png" alt=""><div><b>Haití</b>
+          <small>Caribe</small></div><div class="luces"><span class="eje">G</span>
+          <span class="eje">S</span><span class="eje">I</span></div></article>
+      </div>
+      <p class="nota">…y los 25 restantes, con la misma celda.</p>
+    </div>
+    <aside class="der">
+      <h4>Alerta vigente</h4>
+      <div class="tarjeta">
+        <div class="pais"><b>Perú</b><span>seguridad</span></div>
+        <p>El Ministerio del Interior tendría un titular distinto.</p>
+        <div class="kent"><span class="paso"></span><span class="paso"></span>
+          <span class="paso aqui">improbable</span><span class="paso"></span>
+          <span class="paso"></span><span class="paso"></span><span class="paso"></span></div>
+        <p class="nota" style="margin-top:8px">Vence el 9 de octubre · confianza baja ·
+          con disenso publicado</p>
+      </div>
+      <h4>La región</h4>
+      <svg class="mapa" viewBox="0 0 150 210" role="img" aria-label="Mapa de la región">
+        <path d="M18,28L46,20L62,34L58,54L40,62L22,52Z"/>
+        <path d="M50,66L74,60L86,74L78,92L58,96L46,84Z"/>
+        <g class="viva"><path d="M62,104L76,100L84,116L74,138L62,134L56,118Z"/></g>
+        <path d="M86,102L118,108L124,140L104,168L84,160L80,130Z"/>
+        <path d="M70,144L80,166L76,192L64,186L62,160Z"/>
+      </svg>
+      <p class="nota">En violeta, los Estados con alerta vigente.</p>
+    </aside>
+  </div>
+  <p class="nota"><b>Gana:</b> el estado de los 33 se ve entero y de una vez; es el que mejor
+    sostiene la promesa de «los 33 Estados con la misma vara». <b>Pierde:</b> densidad alta,
+    y el juicio compite con el mapa por la atención.</p>
+</section>
+
+<!-- ============ RUTA C ============ -->
+<section class="ruta">
+  <header>
+    <h2>Ruta C · El registro</h2>
+    <p class="tesis">En el centro va <b>el tiempo y el acierto</b>. Cada alerta es una barra que
+      nace, corre y vence, y debajo está el marcador de calibración. Es la ruta que muestra lo
+      que casi nadie muestra: que la casa cierra lo que abre.</p>
+  </header>
+  <div class="lienzo c">
+    <h4>Alertas en curso · septiembre – octubre de 2026</h4>
+    <div class="eje-tiempo">
+      <div class="hoy" style="left:22%"><span>hoy</span></div>
+      <div class="barra-alerta">
+        <div class="lomo" style="left:6%;width:52%">Perú · seguridad · improbable</div>
+      </div>
+      <div class="barra-alerta">
+        <div class="lomo vencida" style="left:0;width:20%">Cuba · informativo · borrador</div>
+      </div>
+      <div class="barra-alerta">
+        <div class="lomo naranja" style="left:62%;width:26%">ejemplo: vencida sin evidencia</div>
+      </div>
+    </div>
+
+    <h4>Marcador de aciertos · en calibración</h4>
+    <div class="marcador"><span>muy probable</span>
+      <span class="riel"><span style="width:0%"></span></span>
+      <span class="cuenta">sin casos</span></div>
+    <div class="marcador"><span>probable</span>
+      <span class="riel"><span style="width:0%"></span></span>
+      <span class="cuenta">sin casos</span></div>
+    <div class="marcador"><span>improbable</span>
+      <span class="riel"><span style="width:0%"></span></span>
+      <span class="cuenta">1 en curso</span></div>
+    <p class="aviso">Sin alertas vencidas todavía. El marcador se publica desde la Beta con la
+      leyenda «en calibración» hasta reunir veinte casos, y con los números reales.</p>
+  </div>
+  <p class="nota"><b>Gana:</b> es la ruta que dice el diferencial sin explicarlo, y la única que
+    envejece a favor. <b>Pierde:</b> hoy está casi vacía —necesita meses de alertas vencidas
+    para verse bien— y no responde «¿cómo está mi país?».</p>
+</section>
+
+<footer>
+  Fundación Sherman Kent · propuesta de diseño, 25 de septiembre de 2026. Paleta y tipografía
+  del manual de identidad. Contenido real de la alerta 2026-09-22-PER-S.
+  Banderas de flag-icons (MIT).
+</footer>
+</div>
+</body>
+</html>
