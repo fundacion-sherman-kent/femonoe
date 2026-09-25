@@ -134,7 +134,21 @@
   .alerta { background: var(--superficie); border: 1px solid var(--linea); padding: 14px 16px; }
   .alerta header { display: flex; justify-content: space-between; gap: 12px; font-size: .82rem; }
   .alerta header span { color: var(--texto2); }
-  .hecho { margin: 10px 0 6px; }
+  .hecho { margin: 10px 0 8px; font-size: 1.02rem; line-height: 1.45; }
+  /* La escala de Kent, dibujada. Siete pasos; el juicio ocupa el suyo y se lee. */
+  .kent {
+    display: flex; align-items: center; gap: 4px; margin: 0 0 10px;
+    font-size: .64rem; color: var(--texto2);
+  }
+  .kent small { white-space: nowrap; letter-spacing: .04em; }
+  .kent .paso {
+    flex: 1; height: 12px; background: var(--linea); display: grid; place-items: center;
+  }
+  .kent .paso.aqui {
+    flex: 3.2; height: 20px; background: var(--violeta); color: #fff; font-weight: 700;
+    font-size: .68rem; letter-spacing: .02em; white-space: nowrap; padding: 0 6px;
+  }
+  :root[data-tema="oscuro"] .kent .paso.aqui { color: #00121E; }
   .pendiente { color: var(--texto2); }
   .meta { color: var(--texto2); font-size: .82rem; margin: 0 0 10px; }
   .grafico { margin: 0 0 10px; }
@@ -147,6 +161,19 @@
   .lleno.no-ocurrio { background: var(--acero); }
   .lleno.sin-evidencia { background: var(--naranja); }
   .plazo small { display: block; color: var(--texto2); font-size: .74rem; margin-top: 4px; }
+  .dos-voces { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 12px;
+    border-top: 1px solid var(--linea); }
+  .dos-voces > * { padding: 10px 12px 0; font-size: .82rem; color: var(--texto2); }
+  .dos-voces > *:first-child { border-right: 1px solid var(--linea); padding-left: 0; }
+  .dos-voces h4 {
+    margin: 0 0 4px; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--azul);
+  }
+  @media (max-width: 620px) {
+    .dos-voces { grid-template-columns: 1fr; }
+    .dos-voces > *:first-child { border-right: 0; border-bottom: 1px solid var(--linea);
+      padding-bottom: 10px; padding-left: 12px; }
+  }
   .disenso {
     border-left: 3px solid var(--violeta-claro); padding-left: 10px; margin: 0;
     font-size: .82rem; color: var(--texto2);
@@ -277,7 +304,7 @@
   </div>
 
   <h2 id="alertas">Alertas</h2>
-  <div class="alertas"><article class="alerta"><header><b>Perú</b><span>seguridad</span></header><p class="hecho">El Ministerio del Interior del Perú tendría un titular distinto del que ocupaba el cargo el 24 de septiembre de 2026.</p><p class="meta">Probabilidad <b>improbable</b> · plazo 15 días · publicada</p><figure class="grafico"><svg class="chispa" viewBox="0 0 250 48" role="img" aria-label="Los últimos 31 días de la serie"><line x1="5" y1="33.0" x2="245" y2="33.0" stroke="var(--acero)" stroke-width="1" stroke-dasharray="3 3"/><polyline points="5.0,35.0 13.0,39.0 21.0,29.0 29.0,23.0 37.0,37.0 45.0,31.0 53.0,39.0 61.0,41.0 69.0,17.0 77.0,33.0 85.0,21.0 93.0,31.0 101.0,33.0 109.0,43.0 117.0,41.0 125.0,33.0 133.0,41.0 141.0,37.0 149.0,17.0 157.0,27.0 165.0,43.0 173.0,43.0 181.0,25.0 189.0,33.0 197.0,23.0 205.0,39.0 213.0,31.0 221.0,39.0 229.0,31.0 237.0,5.0 245.0,7.0" fill="none" stroke="var(--violeta)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="245.0" cy="7.0" r="3.2" fill="var(--violeta)"/></svg><figcaption>eventos_violencia, 30 días al 2026-09-22. La línea punteada marca la mediana de Perú.</figcaption></figure><div class="plazo"><div class="riel"><span class="lleno" style="width:7%"></span></div><small>1 de 15 días · quedan 14 días</small></div><p class="panel">Los dos analistas no difirieron en la banda sino en el hecho. El analista de indicadores anunció que la propia serie de violencia volvería a cruzar su umbral —improbable, confianza baja—; el analista de contexto anunció un cambio de titular en el Ministerio del Interior —probable, confianza media—. La Oficina tomó el segundo: una alerta anuncia un hecho del país, no un movimiento del indicador propio. La lectura de indicadores no se descarta: es la que impide declarar confianza alta.</p><p class="disenso"><b>El décimo hombre</b> sostiene que El décimo hombre sostiene que el mismo titular del Ministerio del Interior seguiría en el cargo el 9 de octubre de 2026. · veredicto: probabilidad_menor</p></article><article class="alerta"><header><b>Cuba</b><span>entorno informativo</span></header><p class="hecho"><i class="pendiente">Borrador: el juicio todavía no está escrito.</i></p><p class="meta">Probabilidad <b>—</b> · plazo — días · borrador</p><figure class="grafico"><svg class="chispa" viewBox="0 0 250 48" role="img" aria-label="Los últimos 31 días de la serie"><line x1="5" y1="43.0" x2="245" y2="43.0" stroke="var(--acero)" stroke-width="1" stroke-dasharray="3 3"/><polyline points="5.0,43.0 13.0,43.0 21.0,43.0 29.0,43.0 37.0,43.0 45.0,43.0 53.0,43.0 61.0,43.0 69.0,43.0 77.0,43.0 85.0,43.0 93.0,43.0 101.0,43.0 109.0,43.0 117.0,43.0 125.0,43.0 133.0,43.0 141.0,43.0 149.0,42.9 157.0,43.0 165.0,43.0 173.0,43.0 181.0,42.7 189.0,43.0 197.0,42.9 205.0,43.0 213.0,43.0 221.0,43.0 229.0,29.9 237.0,29.9 245.0,5.0" fill="none" stroke="var(--violeta)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="245.0" cy="5.0" r="3.2" fill="var(--violeta)"/></svg><figcaption>ooni_confirmados, 30 días al 2026-09-20. La línea punteada marca la mediana de Cuba.</figcaption></figure><p class="disenso falta">Sin dictamen del décimo hombre: esta alerta no puede publicarse.</p></article></div>
+  <div class="alertas"><article class="alerta"><header><b>Cuba</b><span>entorno informativo</span></header><p class="hecho"><i class="pendiente">Borrador: el juicio todavía no está escrito.</i></p><p class="meta">plazo — días · confianza COMPLETAR · borrador</p><figure class="grafico"><svg class="chispa" viewBox="0 0 250 48" role="img" aria-label="Los últimos 31 días de la serie"><line x1="5" y1="43.0" x2="245" y2="43.0" stroke="var(--acero)" stroke-width="1" stroke-dasharray="3 3"/><polyline points="5.0,43.0 13.0,43.0 21.0,43.0 29.0,43.0 37.0,43.0 45.0,43.0 53.0,43.0 61.0,43.0 69.0,43.0 77.0,43.0 85.0,43.0 93.0,43.0 101.0,43.0 109.0,43.0 117.0,43.0 125.0,43.0 133.0,43.0 141.0,43.0 149.0,42.9 157.0,43.0 165.0,43.0 173.0,43.0 181.0,42.7 189.0,43.0 197.0,42.9 205.0,43.0 213.0,43.0 221.0,43.0 229.0,29.9 237.0,29.9 245.0,5.0" fill="none" stroke="var(--violeta)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="245.0" cy="5.0" r="3.2" fill="var(--violeta)"/></svg><figcaption>ooni_confirmados, 30 días al 2026-09-20. La línea punteada marca la mediana de Cuba.</figcaption></figure><p class="disenso falta">Sin dictamen del décimo hombre: esta alerta no puede publicarse.</p></article><article class="alerta"><header><b>Perú</b><span>seguridad</span></header><p class="hecho">El Ministerio del Interior del Perú tendría un titular distinto del que ocupaba el cargo el 24 de septiembre de 2026.</p><div class="kent" role="img" aria-label="Probabilidad: improbable"><small>menos probable</small><span class="paso" title="casi con certeza no"></span><span class="paso" title="muy improbable"></span><span class="paso aqui" title="improbable">improbable</span><span class="paso" title="posibilidades parejas"></span><span class="paso" title="probable"></span><span class="paso" title="muy probable"></span><span class="paso" title="casi con certeza"></span><small>más probable</small></div><p class="meta">plazo 15 días · confianza baja · publicada</p><figure class="grafico"><svg class="chispa" viewBox="0 0 250 48" role="img" aria-label="Los últimos 31 días de la serie"><line x1="5" y1="33.0" x2="245" y2="33.0" stroke="var(--acero)" stroke-width="1" stroke-dasharray="3 3"/><polyline points="5.0,35.0 13.0,39.0 21.0,29.0 29.0,23.0 37.0,37.0 45.0,31.0 53.0,39.0 61.0,41.0 69.0,17.0 77.0,33.0 85.0,21.0 93.0,31.0 101.0,33.0 109.0,43.0 117.0,41.0 125.0,33.0 133.0,41.0 141.0,37.0 149.0,17.0 157.0,27.0 165.0,43.0 173.0,43.0 181.0,25.0 189.0,33.0 197.0,23.0 205.0,39.0 213.0,31.0 221.0,39.0 229.0,31.0 237.0,5.0 245.0,7.0" fill="none" stroke="var(--violeta)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="245.0" cy="7.0" r="3.2" fill="var(--violeta)"/></svg><figcaption>eventos_violencia, 30 días al 2026-09-22. La línea punteada marca la mediana de Perú.</figcaption></figure><div class="plazo"><div class="riel"><span class="lleno" style="width:7%"></span></div><small>1 de 15 días · quedan 14 días</small></div><p class="panel">Los dos analistas no difirieron en la banda sino en el hecho. El analista de indicadores anunció que la propia serie de violencia volvería a cruzar su umbral —improbable, confianza baja—; el analista de contexto anunció un cambio de titular en el Ministerio del Interior —probable, confianza media—. La Oficina tomó el segundo: una alerta anuncia un hecho del país, no un movimiento del indicador propio. La lectura de indicadores no se descarta: es la que impide declarar confianza alta.</p><div class="dos-voces"><div><h4>El décimo hombre</h4><p>Sostiene que el mismo titular del Ministerio del Interior seguiría en el cargo el 9 de octubre de 2026.</p><p><b>probabilidad menor</b></p></div><div><h4>La Oficina responde</h4><p>Primera objeción, la aritmética: aceptada, y corrige el juicio. La Oficina afirmó que las tres bancadas firmantes formaban la única combinación capaz de reunir 66 de 130 votos.</p></div></div></article></div>
 
   <h2 id="marcador">Marcador de aciertos</h2>
   <p class="vacio">Sin alertas vencidas. El marcador informa, banda por banda del léxico de Kent, qué proporción de lo anunciado se cumplió; lleva la leyenda «en calibración» hasta reunir 20 casos.</p>

@@ -328,13 +328,46 @@ def _celda(p, suyas):
             f'<div class="luces">{luces}{aviso}</div></article>')
 
 
+ESCALA = ["casi con certeza no", "muy improbable", "improbable", "posibilidades parejas",
+          "probable", "muy probable", "casi con certeza"]
+CORTOS = ["casi seguro que no", "muy improbable", "improbable", "parejas",
+          "probable", "muy probable", "casi seguro"]
+
+
+def _banda(elegida):
+    """La escala de Kent entera, con el juicio marcado. Se ve la vara, no sólo el
+    resultado: es lo contrario de un número que finge precisión."""
+    if elegida not in ESCALA:
+        return ""
+    i = ESCALA.index(elegida)
+    celdas = "".join(
+        f'<span class="paso{" aqui" if n == i else ""}" title="{ESCALA[n]}">'
+        f'{CORTOS[n] if n == i else ""}</span>' for n in range(len(ESCALA)))
+    return (f'<div class="kent" role="img" aria-label="Probabilidad: {elegida}">'
+            f'<small>menos probable</small>{celdas}<small>más probable</small></div>')
+
+
 def _tarjeta(a):
     j, d = a["juicio"], a.get("dictamen")
     hecho = (_escapar(j["hecho_anunciado"]) if not str(j["hecho_anunciado"]).startswith(FALTA)
              else '<i class="pendiente">Borrador: el juicio todavía no está escrito.</i>')
     if d:
-        disenso = ('<p class="disenso"><b>El décimo hombre</b> sostiene que '
-                   f'{_escapar(d["tesis"])} · veredicto: {_escapar(d.get("veredicto"))}</p>')
+        # La tesis suele venir con «El décimo hombre sostiene que» adentro: el
+        # título de la columna ya lo dice, y repetirlo queda torpe.
+        tesis = re.sub(r"^El décimo hombre sostiene que\s*", "",
+                       (d.get("tesis") or "").strip())
+        # La respuesta se muestra en prosa: se le sacan las marcas de formato y se
+        # toman las dos primeras oraciones, que son las que cierran el asunto.
+        prosa = re.sub(r"[*#]+", "", a.get("respuesta_de_la_oficina") or "")
+        prosa = re.sub(r"\s+", " ", prosa).strip()
+        oraciones = re.split(r"(?<=\.)\s", prosa)
+        resumen = " ".join(oraciones[:2])[:340]
+        disenso = ('<div class="dos-voces">'
+                   '<div><h4>El décimo hombre</h4>'
+                   f'<p>Sostiene que {_escapar(tesis)}</p>'
+                   f'<p><b>{_escapar(d.get("veredicto", "").replace("_", " "))}</b></p></div>'
+                   '<div><h4>La Oficina responde</h4>'
+                   f'<p>{_escapar(resumen)}</p></div></div>')
     else:
         disenso = ('<p class="disenso falta">Sin dictamen del décimo hombre: '
                    'esta alerta no puede publicarse.</p>')
@@ -358,8 +391,9 @@ def _tarjeta(a):
     return (f'<article class="alerta"><header><b>{_escapar(a["pais"])}</b>'
             f'<span>{_escapar(a["eje"])}</span></header>'
             f'<p class="hecho">{hecho}</p>'
-            f'<p class="meta">Probabilidad <b>{_escapar(prob)}</b> · plazo {_escapar(plazo)} días '
-            f'· {_escapar(a["estado"])}</p>'
+            + _banda(prob)
+            + (f'<p class="meta">plazo {_escapar(plazo)} días · confianza '
+               f'{_escapar(j.get("confianza", ""))} · {_escapar(a["estado"])}</p>')
             + (f'<figure class="grafico">{chispa}{pie}</figure>' if chispa else "")
             + _plazo(a) + aviso_reserva + panel + disenso + '</article>')
 
@@ -667,7 +701,21 @@ PLANTILLA = """<!doctype html>
   .alerta { background: var(--superficie); border: 1px solid var(--linea); padding: 14px 16px; }
   .alerta header { display: flex; justify-content: space-between; gap: 12px; font-size: .82rem; }
   .alerta header span { color: var(--texto2); }
-  .hecho { margin: 10px 0 6px; }
+  .hecho { margin: 10px 0 8px; font-size: 1.02rem; line-height: 1.45; }
+  /* La escala de Kent, dibujada. Siete pasos; el juicio ocupa el suyo y se lee. */
+  .kent {
+    display: flex; align-items: center; gap: 4px; margin: 0 0 10px;
+    font-size: .64rem; color: var(--texto2);
+  }
+  .kent small { white-space: nowrap; letter-spacing: .04em; }
+  .kent .paso {
+    flex: 1; height: 12px; background: var(--linea); display: grid; place-items: center;
+  }
+  .kent .paso.aqui {
+    flex: 3.2; height: 20px; background: var(--violeta); color: #fff; font-weight: 700;
+    font-size: .68rem; letter-spacing: .02em; white-space: nowrap; padding: 0 6px;
+  }
+  :root[data-tema="oscuro"] .kent .paso.aqui { color: #00121E; }
   .pendiente { color: var(--texto2); }
   .meta { color: var(--texto2); font-size: .82rem; margin: 0 0 10px; }
   .grafico { margin: 0 0 10px; }
@@ -680,6 +728,19 @@ PLANTILLA = """<!doctype html>
   .lleno.no-ocurrio { background: var(--acero); }
   .lleno.sin-evidencia { background: var(--naranja); }
   .plazo small { display: block; color: var(--texto2); font-size: .74rem; margin-top: 4px; }
+  .dos-voces { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 12px;
+    border-top: 1px solid var(--linea); }
+  .dos-voces > * { padding: 10px 12px 0; font-size: .82rem; color: var(--texto2); }
+  .dos-voces > *:first-child { border-right: 1px solid var(--linea); padding-left: 0; }
+  .dos-voces h4 {
+    margin: 0 0 4px; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--azul);
+  }
+  @media (max-width: 620px) {
+    .dos-voces { grid-template-columns: 1fr; }
+    .dos-voces > *:first-child { border-right: 0; border-bottom: 1px solid var(--linea);
+      padding-bottom: 10px; padding-left: 12px; }
+  }
   .disenso {
     border-left: 3px solid var(--violeta-claro); padding-left: 10px; margin: 0;
     font-size: .82rem; color: var(--texto2);
