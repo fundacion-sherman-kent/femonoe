@@ -546,6 +546,19 @@ PLANTILLA = """<!doctype html>
     --violeta-claro: @@color-violeta-claro@@; --violeta-profundo: @@color-violeta-profundo@@;
     --acero: @@color-acero@@; --texto2: @@color-texto2@@; --naranja: @@color-naranja@@;
   }
+  /* Fondo claro por defecto. El oscuro lo elige quien mira y se recuerda en su
+     propio navegador: nunca se le impone. Misma paleta del manual, con el
+     violeta claro, que es el que contrasta sobre oscuro. */
+  :root[data-tema="oscuro"] {
+    --azul: #DFE6EB; --fondo: #00121E; --superficie: #0A1620;
+    --linea: rgba(198,198,197,.16); --violeta: #BA66EC; --violeta-claro: #8C00E0;
+    --texto2: #9FB0BC;
+    color-scheme: dark;
+  }
+  :root[data-tema="oscuro"] .eje.viva { color: #00121E; }
+  :root[data-tema="oscuro"] svg.mapa .pais path,
+  :root[data-tema="oscuro"] svg.mapa .pais .marca { fill: #13242F; }
+  :root[data-tema="oscuro"] .celda img { border-color: var(--linea); }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--fondo); color: var(--azul);
@@ -561,6 +574,9 @@ PLANTILLA = """<!doctype html>
   .marca { display: flex; align-items: center; gap: 18px; }
   .marca a { display: block; line-height: 0; }
   .marca .logo { height: 54px; width: auto; }
+  .marca .logo.oscuro { display: none; }
+  :root[data-tema="oscuro"] .marca .logo.claro { display: none; }
+  :root[data-tema="oscuro"] .marca .logo.oscuro { display: block; }
   .sep { width: 1px; height: 44px; background: rgba(0,18,30,.22); }
   .nombre { display: flex; align-items: center; gap: 10px; }
   .nombre .icono { width: 34px; height: 34px; }
@@ -575,6 +591,12 @@ PLANTILLA = """<!doctype html>
     display: flex; align-items: center; gap: 18px; font-size: .8rem; color: var(--texto2);
   }
   .franja-derecha b { color: var(--azul); }
+  .tema {
+    border: 1px solid var(--linea); background: transparent; color: var(--texto2);
+    font-family: inherit; font-size: .72rem; letter-spacing: .04em; padding: 5px 10px;
+    cursor: pointer;
+  }
+  .tema:hover { border-color: var(--violeta); color: var(--azul); }
   .interno {
     border: 1px solid var(--linea); padding: 4px 10px; letter-spacing: .06em;
     text-transform: uppercase; font-size: .66rem;
@@ -737,7 +759,8 @@ PLANTILLA = """<!doctype html>
   <div class="marca">
     <a href="@@fundacion@@" target="_blank" rel="noopener"
        title="Ir a la web de la Fundación Sherman Kent">
-      <img class="logo" src="marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent"></a>
+      <img class="logo claro" src="marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
+      <img class="logo oscuro" src="marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
     <div class="sep"></div>
     <div class="nombre">
       <img class="icono" src="marca/femonoe-marca.svg" alt="">
@@ -750,6 +773,7 @@ PLANTILLA = """<!doctype html>
   <div class="franja-derecha">
     <span><b>@@vigentes@@</b> alertas vigentes</span>
     <span>Última corrida <b>@@corrida@@</b></span>
+    <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
     <span class="interno">Uso interno</span>
   </div>
 </div>
@@ -875,6 +899,25 @@ PLANTILLA = """<!doctype html>
     }
     window.addEventListener("hashchange", porAncla);
     porAncla();
+  })();
+</script>
+
+<script>
+  (function () {
+    var raiz = document.documentElement, boton = document.getElementById("tema");
+    function poner(modo) {
+      raiz.setAttribute("data-tema", modo);
+      boton.textContent = modo === "oscuro" ? "Fondo claro" : "Fondo oscuro";
+      boton.setAttribute("aria-pressed", modo === "oscuro" ? "true" : "false");
+    }
+    var guardado = null;
+    try { guardado = localStorage.getItem("femonoe-tema"); } catch (e) { guardado = null; }
+    poner(guardado === "oscuro" ? "oscuro" : "claro");
+    boton.onclick = function () {
+      var nuevo = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+      poner(nuevo);
+      try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
+    };
   })();
 </script>
 
