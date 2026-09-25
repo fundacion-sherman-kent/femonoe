@@ -23,6 +23,7 @@ plazo más corto.
   python alerta.py marcador                aciertos sobre alertas vencidas
 """
 import json
+import re
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -39,6 +40,9 @@ BANDAS = ["casi con certeza no", "muy improbable", "improbable", "posibilidades 
 RESULTADOS = {"ocurrio": "ocurrió", "no_ocurrio": "no ocurrió",
               "sin_evidencia": "vencida sin evidencia suficiente"}
 FALTA = "COMPLETAR"
+
+
+ES_ALERTA = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Z]{3}-[GSI]$")
 
 
 def _sigla(eje):
@@ -62,7 +66,8 @@ def _guardar(a):
 def _todas():
     ALERTAS.mkdir(exist_ok=True)
     return sorted((json.loads(f.read_text(encoding="utf-8"))
-                   for f in ALERTAS.glob("*.json")), key=lambda a: a["nace"])
+                   for f in ALERTAS.glob("*.json") if ES_ALERTA.match(f.stem)),
+                  key=lambda a: a["nace"])
 
 
 def _nuevas_en_la_semana(hoy):

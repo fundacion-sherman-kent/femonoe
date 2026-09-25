@@ -24,6 +24,7 @@ la alerta vencida sin evidencia suficiente.
 """
 import csv
 import json
+import re
 import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
@@ -60,11 +61,15 @@ COLORES = {
 # --------------------------------------------------------------------------
 # Lo que hay en el depósito
 # --------------------------------------------------------------------------
+ES_ALERTA = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Z]{3}-[GSI]$")
+
+
 def _alertas():
     carpeta = RAIZ / "alertas"
     if not carpeta.exists():
         return []
-    return sorted((json.loads(f.read_text(encoding="utf-8")) for f in carpeta.glob("*.json")),
+    return sorted((json.loads(f.read_text(encoding="utf-8"))
+                   for f in carpeta.glob("*.json") if ES_ALERTA.match(f.stem)),
                   key=lambda a: a["nace"], reverse=True)
 
 

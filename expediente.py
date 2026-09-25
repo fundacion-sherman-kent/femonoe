@@ -43,6 +43,9 @@ TITULARES = 40
 DIAS_PRENSA = 5
 
 
+ES_ALERTA = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Z]{3}-[GSI]$")
+
+
 def _serie(senal, iso3, hasta, dias):
     archivo = SERIES / f"{senal}.csv"
     if not archivo.exists():
@@ -178,6 +181,8 @@ def armar(ident):
 
     previas = []
     for f in ALERTAS.glob("*.json"):
+        if not ES_ALERTA.match(f.stem):
+            continue
         otra = json.loads(f.read_text(encoding="utf-8"))
         if otra["iso3"] == iso3 and otra["id"] != ident:
             previas.append(otra)

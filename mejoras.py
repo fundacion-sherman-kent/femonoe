@@ -33,6 +33,7 @@ en SIWA y la que separa automatizar el proceso de automatizar el juicio.
 """
 import csv
 import json
+import re
 import os
 import statistics
 import sys
@@ -60,6 +61,9 @@ DIAS_FUENTE_MUERTA = 14
 
 
 # --------------------------------------------------------------------------
+ES_ALERTA = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Z]{3}-[GSI]$")
+
+
 def _senales(dias=90):
     salida = []
     desde = date.today() - timedelta(days=dias)
@@ -200,6 +204,8 @@ def calibracion():
     vencidas = []
     if carpeta.exists():
         for archivo in carpeta.glob("*.json"):
+            if not ES_ALERTA.match(archivo.stem):
+                continue
             a = json.loads(archivo.read_text(encoding="utf-8"))
             if a.get("estado") == "vencida":
                 vencidas.append(a)
