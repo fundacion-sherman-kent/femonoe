@@ -3,14 +3,6 @@
   "iso3": "MEX",
   "fuente": "GDACS",
   "nivel": "orange",
-  "fecha": "2026-09-21",
-  "titulo": "Orange notification for tropical cyclone POLO-26. Population affected by Category 1 (120 km/h) wind speeds or higher is 0.761 million .",
-  "url": "https://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001325"
- },
- {
-  "iso3": "MEX",
-  "fuente": "GDACS",
-  "nivel": "orange",
   "fecha": "2026-07-03",
   "titulo": "Drought is on going in The Bahamas, Belize, Cuba, Dominican Republic, Guatemala, Honduras, Haiti, Mexico, Nicaragua, El Salvador",
   "url": "https://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
