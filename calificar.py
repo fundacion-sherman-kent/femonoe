@@ -44,6 +44,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 import unicodedata
 import urllib.error
 import urllib.request
@@ -55,6 +56,7 @@ RAIZ = Path(__file__).resolve().parent
 PADRON = RAIZ / "redes.json"
 MENSAJES = RAIZ / "datos" / "mensajes"
 LEGAJOS = RAIZ / "legajos"
+ESPERA = 8          # segundos entre pedidos al modelo gratuito
 UA = ("Mozilla/5.0 (compatible; FEMONOE/0.1; Fundacion Sherman Kent; "
       "+https://fundacionkent.org)")
 
@@ -452,13 +454,28 @@ def proponer():
     salida = []
     for i, leg in enumerate(legs, 1):
         ficha = json.dumps(leg, ensure_ascii=False, indent=1)
-        r = _llama(f"Legajo de la fuente:\n{ficha}", SISTEMA)
+        # El cupo gratuito se agota: el 27/9 la primera corrida contestó doce
+        # fuentes y las trece restantes volvieron con «error», que el informe
+        # mostraba como si el modelo hubiera dudado. Duda y cupo agotado no son
+        # lo mismo, y confundirlos deja trece fuentes sin evaluar creyendo que
+        # se evaluaron. Se espera entre pedidos y se reintenta con paciencia.
+        for intento in range(4):
+            r = _llama("Legajo de la fuente:" + chr(10) + ficha, SISTEMA)
+            if r.get("modelo") != "error":
+                break
+            espera = ESPERA * (2 ** intento)
+            print(f"     (sin cupo o error: {r.get('texto', '')[:70]} — "
+                  f"espero {espera}s)")
+            time.sleep(espera)
+        time.sleep(ESPERA)
         try:
             p = json.loads(re.search(r"\{.*\}", r.get("texto", ""), re.S).group(0))
             if not isinstance(p, dict):
                 raise ValueError
         except (AttributeError, json.JSONDecodeError, ValueError):
-            p = {"fundamento": f"el modelo no devolvió JSON ({r.get('modelo')})"}
+            p = {"fundamento": (f"NO EVALUADA — {r.get('texto', '')[:120]}"
+                                if r.get("modelo") == "error"
+                                else f"el modelo no devolvió JSON ({r.get('modelo')})")}
         # Lo que vuelve de un modelo se valida antes de usarlo: el 27/9 devolvió
         # un objeto sin la clave «letra» y volteó la corrida entera. Todo lo que
         # no sea una letra de la tabla se trata como «no sé», que es lo que es.
