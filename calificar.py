@@ -400,9 +400,78 @@ def main():
         legajos(aplicar)
     elif "--tabla" in sys.argv:
         por_tabla(aplicar)
+    elif "--proponer" in sys.argv:
+        proponer()
     else:
         sys.exit(__doc__)
 
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------- capa 4
+
+TABLA = """A = Completamente fiable. Historial extenso sin fallos. Registro oficial,
+    filing regulatorio, documento primario.
+B = Habitualmente fiable. Medio de referencia con estándares editoriales,
+    informe de consultora seria.
+C = Bastante fiable. Fuente con historial mixto o sesgo conocido pero verificable.
+D = Habitualmente no fiable. Historial de errores o agenda evidente.
+E = No fiable. Desinformación documentada.
+F = Fiabilidad no evaluable. Fuente nueva o anónima."""
+
+SISTEMA = (
+    "Sos oficial de procesamiento de una fundación de análisis de inteligencia. "
+    "Calificás la FIABILIDAD DE LA FUENTE con el sistema Almirantazgo/OTAN, una "
+    "letra de la A a la F. No calificás la credibilidad del dato, que es otra "
+    "escala y no se te pide.\n\n" + TABLA + "\n\n"
+    "Reglas que no podés violar:\n"
+    "- Si el legajo no alcanza para decidir, respondé letra «?» y decí qué falta. "
+    "«No lo sé» es mejor respuesta que una conjetura presentada como hecho.\n"
+    "- No inventes historia, premios, antigüedad ni propietarios que el legajo no "
+    "diga. Fundamentá SOLO con lo que está en el legajo o con lo que sepas con "
+    "certeza sobre ese medio, y distinguí una cosa de la otra.\n"
+    "- Un medio con línea editorial marcada no es por eso poco fiable: si el sesgo "
+    "es conocido y verificable, es C.\n"
+    "- Respondé SOLO un objeto JSON: "
+    '{"letra":"A|B|C|D|E|F|?","fundamento":"una oración","seguro":true|false}')
+
+
+def proponer():
+    """El modelo gratuito propone la letra; la decide una persona.
+
+    Se le da el legajo medido y la tabla, y se le exige que conteste «?» cuando
+    no le alcance. Lo que vuelve **no se aplica**: se escribe al lado de cada
+    fuente para que la Oficina lo revise. La máquina propone, el juicio queda
+    donde estaba."""
+    sys.path.insert(0, str(RAIZ))
+    from mejoras import _llama  # noqa: PLC0415  — el mismo modelo gratuito de la casa
+
+    ultimo = sorted(LEGAJOS.glob("sin-calificar-*.json"))[-1]
+    legs = json.loads(ultimo.read_text(encoding="utf-8"))
+    print(f"FEMÓNOE · propuesta de letra para {len(legs)} fuentes\n"
+          f"Legajos: {ultimo.name}. Propone un modelo gratuito; decide una persona.\n")
+    salida = []
+    for i, leg in enumerate(legs, 1):
+        ficha = json.dumps(leg, ensure_ascii=False, indent=1)
+        r = _llama(f"Legajo de la fuente:\n{ficha}", SISTEMA)
+        try:
+            p = json.loads(re.search(r"\{.*\}", r.get("texto", ""), re.S).group(0))
+        except (AttributeError, json.JSONDecodeError):
+            p = {"letra": "?", "fundamento": f"el modelo no devolvió JSON ({r.get('modelo')})",
+                 "seguro": False}
+        p["fuente"] = leg["nombre"]; p["iso3"] = leg["iso3"]
+        p["modelo"] = r.get("modelo"); p["legajo"] = ultimo.name
+        salida.append(p)
+        marca = " " if p.get("seguro") and p["letra"] != "?" else "REVISAR"
+        print(f"{i:3d}. {p['letra']:2s} {marca:7s} {leg['nombre'][:34]:34s} "
+              f"{leg['iso3']}  {p.get('fundamento','')[:64]}")
+    f = LEGAJOS / f"propuesta-{date.today()}.json"
+    f.write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
+    dudosas = [p for p in salida if not p.get("seguro") or p["letra"] == "?"]
+    print(f"\nPropuesta escrita en {f.relative_to(RAIZ)}")
+    print(f"{len(salida) - len(dudosas)} el modelo las dio por seguras · "
+          f"**{len(dudosas)} pidió revisión**")
+    print("Nada se aplicó al padrón: esto es una propuesta, no una calificación.")
+    return salida
