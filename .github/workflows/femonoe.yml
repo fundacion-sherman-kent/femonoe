@@ -64,6 +64,10 @@ jobs:
       - name: OONI · bloqueos
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ooni'
         run: python colectores/ooni.py
+      - name: OONI · panel fijo de dominios
+        if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ooni'
+        run: python colectores/ooni_panel.py
+        continue-on-error: true
         continue-on-error: true
       - name: IODA · cortes de conectividad
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ioda'

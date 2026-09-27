@@ -202,6 +202,10 @@
   "redes": {
    "desde": "2026-09-20",
    "nota": "arrancó el 20/9/2026 y saltó en los 33 Estados a la vez; el 24/9 se corrigió además la lectura de fechas, que descartaba en silencio la mayoría de los feeds"
+  },
+  "ooni_panel_historia": {
+   "desde": "2026-06-01",
+   "nota": "La serie de panel fijo se rellenó el 27/9/2026 con historia real de OONI —119 días, 25 Estados—, no estimada: para cada mes se armó el panel con la referencia que le correspondía y se recalcularon sus días, con la misma regla del colector corrida hacia atrás. Línea de base medida en esos cuatro meses: **sólo Cuba** cruza el 2 %, y sólo durante el episodio en curso."
   }
  },
  "redes_coordinado_definicion": {
