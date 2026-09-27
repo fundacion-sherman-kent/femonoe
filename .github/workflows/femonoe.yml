@@ -64,10 +64,12 @@ jobs:
       - name: OONI · bloqueos
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ooni'
         run: python colectores/ooni.py
+        continue-on-error: true
       - name: OONI · panel fijo de dominios
+        # Compara lo comparable: sólo dominios con historia propia de medición.
+        # Tarda unos cuatro minutos, dos consultas por Estado.
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ooni'
         run: python colectores/ooni_panel.py
-        continue-on-error: true
         continue-on-error: true
       - name: IODA · cortes de conectividad
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ioda'
