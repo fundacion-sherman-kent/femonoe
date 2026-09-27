@@ -530,6 +530,27 @@ def _tira(iso3):
         for x in PADRON)
 
 
+def _salvedades(a):
+    """Las salvedades del décimo hombre, arriba y no en el anexo.
+
+    Cuando la dirección publica una alerta que el disenso objetó, lo que la
+    objeción dijo viaja **con** la alerta y a la vista. Una salvedad al pie es
+    una salvedad que nadie lee, y acá son la mitad del producto: dicen qué es
+    lo que el juicio no afirma."""
+    ss = a.get("salvedades") or []
+    if not ss:
+        return ""
+    filas = "".join(
+        f'<li><b>{_escapar(s.get("titulo", ""))}.</b> '
+        f'{_escapar(s.get("texto", ""))}</li>'
+        for s in sorted(ss, key=lambda x: x.get("orden", 0)))
+    ver = _escapar(str((a.get("dictamen") or {}).get("veredicto", "")).replace("_", " "))
+    return (f'<section class="salvedades"><h4>Lo que este juicio no afirma</h4>'
+            f'<p class="porque">El décimo hombre dictaminó <b>{ver}</b>. La dirección '
+            f'resolvió publicar igual, y estas son las salvedades con que se '
+            f'publica.</p><ul>{filas}</ul></section>')
+
+
 def _disarm(a):
     """La lectura DISARM de la señal, si la señal la habilita.
 
@@ -607,6 +628,7 @@ def _pagina_alerta(a):
         "chispa": chispa, "pie": pie, "plazo": _plazo(a),
         "criterio": _escapar(a.get("criterio_de_resolucion", "")),
         "disarm": _disarm(a),
+        "salvedades": _salvedades(a),
         "disenso": disenso, "tira": _tira(a["iso3"]),
         "estilos": "../estilos.css", "base": "../", "fundacion": FUNDACION,
         "hoy": date.today().isoformat(),
@@ -937,6 +959,14 @@ ESTILOS = """
     border-left: 3px solid var(--violeta-claro); padding-left: 12px; margin: 22px 0 0;
     font-size: .86rem; color: var(--texto2);
   }
+  .salvedades { margin: 22px 0 26px; padding: 16px 18px; border-radius: 6px;
+    background: color-mix(in srgb, var(--violeta) 6%, transparent);
+    border-left: 4px solid var(--violeta); }
+  .salvedades h4 { margin: 0 0 6px; font-size: .74rem; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--violeta); }
+  .salvedades .porque { margin: 0 0 10px; font-size: .8rem; color: var(--texto2); }
+  .salvedades ul { margin: 0; padding-left: 18px; }
+  .salvedades li { font-size: .84rem; margin-bottom: 8px; line-height: 1.5; }
   .disarm { margin: 26px 0 0; border-top: 1px solid var(--linea); padding-top: 18px; }
   .disarm h4 { margin: 0 0 10px; font-size: .74rem; letter-spacing: .09em;
     text-transform: uppercase; color: var(--texto2); }
@@ -1205,6 +1235,8 @@ PLANTILLA_ALERTA = """<!doctype html>
   <h2>@@hecho@@</h2>
   @@banda@@
   <p class="resumen">@@resumen@@</p>
+
+  @@salvedades@@
 
   <div class="cuerpo">
     <div>@@fundamento@@</div>

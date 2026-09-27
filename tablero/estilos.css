@@ -261,6 +261,14 @@
     border-left: 3px solid var(--violeta-claro); padding-left: 12px; margin: 22px 0 0;
     font-size: .86rem; color: var(--texto2);
   }
+  .salvedades { margin: 22px 0 26px; padding: 16px 18px; border-radius: 6px;
+    background: color-mix(in srgb, var(--violeta) 6%, transparent);
+    border-left: 4px solid var(--violeta); }
+  .salvedades h4 { margin: 0 0 6px; font-size: .74rem; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--violeta); }
+  .salvedades .porque { margin: 0 0 10px; font-size: .8rem; color: var(--texto2); }
+  .salvedades ul { margin: 0; padding-left: 18px; }
+  .salvedades li { font-size: .84rem; margin-bottom: 8px; line-height: 1.5; }
   .disarm { margin: 26px 0 0; border-top: 1px solid var(--linea); padding-top: 18px; }
   .disarm h4 { margin: 0 0 10px; font-size: .74rem; letter-spacing: .09em;
     text-transform: uppercase; color: var(--texto2); }

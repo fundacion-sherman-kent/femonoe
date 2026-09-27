@@ -1,6 +1,6 @@
 {
  "id": "2026-09-25-CUB-I",
- "estado": "borrador",
+ "estado": "publicada",
  "nace": "2026-09-27",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "CUB",
@@ -29,11 +29,11 @@
   ]
  },
  "juicio": {
-  "hecho_anunciado": "El episodio de bloqueo de sitios web en Cuba se sostendría: la tasa de bloqueos confirmados de OONI no volvería a su línea de base previa antes del 18 de octubre de 2026.",
-  "probabilidad": "probable",
+  "hecho_anunciado": "La tasa agregada de bloqueos confirmados que mide OONI en Cuba no volvería a su línea de base previa antes del 18 de octubre de 2026.",
+  "probabilidad": "posibilidades parejas",
   "confianza": "baja",
   "plazo_dias": 21,
-  "vence": "COMPLETAR",
+  "vence": "2026-10-18",
   "fundamento": "El entorno informativo cubano registra desde el 18 de septiembre un nivel de bloqueo de sitios web sin precedente en el año: diez jornadas corridas sin bajar de 9,1 %, con máximo de 22,6 % el 27, sobre una línea de base anual que rara vez superaba el 2 %. El salto es cubano: el resto de la región se mantuvo entre 0 y 13 bloqueos confirmados diarios en el mismo período.\n\nLo bloqueado compone un padrón de censura y no una caída técnica. Los ocho dominios que encabezan el episodio son prensa independiente y del exilio, organizaciones de derechos humanos y de la diáspora —entre ellas la Fundación Nacional Cubano Americana—, y se suman oas.org, freedomhouse.org y change.org. El disparador sería el octavo colapso eléctrico nacional del 18 de septiembre, pero el episodio no estaría atado a esa causa: el 24, con volumen de medición de línea de base, la tasa se mantuvo en 21,7 %.\n\nLa Oficina emite «probable» y no una banda mayor porque el criterio es asimétrico: le alcanza **una sola** ventana de siete días bajo el 2 % en veintiún días para cerrar el episodio como terminado, y el propio 2026 muestra que eso ocurre. Marzo tuvo picos de 13,5 %, 7,5 % y 3,7 % que cedieron en uno o dos días, y siete de las nueve ventanas móviles de ese mes habrían cerrado por debajo del umbral. Lo que distingue al episodio actual es la ausencia de cualquier respiro: en marzo la tasa caía a 0,04 % con volumen alto, y desde el 18 de septiembre ninguna jornada baja de 9,1 %."
  },
  "criterio_de_resolucion": "Se resuelve el 19 de octubre de 2026 o después. Se consulta la interfaz de agregación de OONI con probe_cc=CU, test_name=web_connectivity, axis_x=measurement_start_day, since=2026-09-28 y until=2026-10-18. Para cada ventana de siete días corridos íntegramente contenida en ese período se calcula la tasa agregada: suma de confirmed_count dividida por suma de measurement_count de la ventana. La alerta se cierra NO OCURRIDA —es decir, el episodio terminó— si alguna ventana arroja una tasa menor que 2 % con un mínimo de 700 mediciones en la ventana. Se cierra ACERTADA —el episodio se sostuvo— si ninguna ventana lo logra. Se cierra NO RESOLUBLE si menos de catorce de los veintiún días traen al menos cincuenta mediciones, y en ese caso no se estima el resultado.",
@@ -176,7 +176,15 @@
  },
  "respuesta_de_la_oficina": "La Oficina comprobó por su cuenta las dos objeciones que deciden, y las concede. De la tercera deja constancia de que no la verificó.\n\n**Objeción 3, concedida y es la que voltea el juicio.** El recuento de bloqueos confirmados cayó de 655 el 20 de septiembre a 90 el 26, último día completo: **86 % menos**. La tasa se mantuvo plana porque cayó también el denominador. Los dos analistas miraron la tasa, la vieron oscilar entre 9 % y 22 % y concluyeron que el episodio no decae. Decae. Y la Oficina llegó a ese mismo error por un camino propio: el 27 de septiembre cambió el umbral de OONI del recuento a la tasa, justamente para no confundir más bloqueo con más medición, y la tasa escondió una caída del 86 %. Ni el recuento ni la tasa alcanzan por separado.\n\n**Objeción 4, concedida.** El piso de 700 mediciones no ata. Verificado en vivo: la ventana del 1 al 7 de septiembre trae 2.438 mediciones con cero confirmados, y la del 8 al 14, 1.529 con diez. Las dos superan el piso y las dos habrían cerrado la alerta como episodio terminado. El argumento del analista de contexto —que una semana tranquila no reuniría volumen suficiente— es falso, y con él cae uno de los tres apoyos de la banda.\n\n**Objeción 1, no verificada por la Oficina.** El décimo hombre sostiene haber hallado la segunda familia de fuentes que el panel dio por inexistente: un informe de julio-septiembre de 2024 que habría encontrado 73 dominios censurados sobre 279 y que nombraría a los mismos que encabezan el episodio. Si es exacto, no hubo episodio nuevo el 18 de septiembre y todo el juicio se cae. **La Oficina no lo comprobó**, y el propio dictamen advierte que el índice del buscador puede hacer leer ese informe como de 2026. Queda como la primera verificación pendiente y como la que más pesa: no se le atribuye valor probatorio mientras no se lea la fuente.\n\n**Conclusión.** La Oficina acepta el veredicto: el criterio es defectuoso. No mide el hecho anunciado —la persistencia del bloqueo— sino la continuidad de una campaña de medición, y ningún cierre posible establece el estado real del bloqueo. Bajar la banda no lo arregla, porque el defecto es de validez y no de calibración. La alerta no se publica como está.\n\nLa Oficina hace suya la salida que propone el dictamen y que coincide con lo que había identificado por su cuenta: medir sobre un **conjunto fijo de dominios**, con piso por dominio, de modo que el retiro de las sondas cierre NO RESOLUBLE y nunca NO OCURRIDA. Comparar lo comparable. Eso cambia la pregunta, así que exige panel nuevo y decisión de la dirección.",
  "reserva": null,
- "curaduria": null,
+ "curaduria": {
+  "por": "direccion",
+  "fecha": "2026-09-27",
+  "motivo": "La dirección resuelve publicar con las cinco salvedades del décimo hombre, ampliadas a seis con el rótulo de fuente única",
+  "cambios": [
+   "probabilidad",
+   "hecho_anunciado"
+  ]
+ },
  "resultado": null,
  "rotulo": "Fuente única: una sola familia de fuentes sostiene esta señal. La credibilidad desciende y no sostiene confianza alta.",
  "juicio_propuesto": {
@@ -195,5 +203,46 @@
   "efecto": "la banda «muy probable» del analista de indicadores descansaba en una tasa base equivocada. Rige «probable», que es la del analista de contexto y la que la serie sostiene. La corrección se consigna acá y no se corrige el archivo del panelista: el panel se registra como fue.",
   "quien_lo_detecto": "la contradicción entre las dos lecturas ciegas. El analista de contexto trajo el precedente de marzo; la Oficina lo verificó contra la serie y le dio la razón."
  },
- "entregada": "2026-09-27"
+ "entregada": "2026-09-27",
+ "salvedades": [
+  {
+   "orden": 1,
+   "titulo": "Esto es un juicio sobre una medición, no sobre Cuba",
+   "texto": "El hecho anunciado dice lo que el criterio mide: la tasa que registra OONI. No afirma que el Estado cubano vaya a sostener el bloqueo. La diferencia no es de redacción."
+  },
+  {
+   "orden": 2,
+   "titulo": "El padrón ya estaría bloqueado desde antes",
+   "texto": "El décimo hombre sostiene haber hallado medición independiente de julio a septiembre de 2024 que halló 73 dominios censurados sobre 279 analizados, y que nombra a los mismos sitios que encabezan este episodio. De ser exacto, el salto del 18 de septiembre sería un cambio en qué se mide y no en qué se bloquea. La Oficina no verificó esa fuente y la consigna como pendiente, sin atribuirle valor probatorio."
+  },
+  {
+   "orden": 3,
+   "titulo": "Ningún cierre de esta alerta establece el estado del bloqueo",
+   "texto": "Si la campaña de medición se detiene, el criterio cierra «episodio terminado» sin que nadie haya desbloqueado nada. En el precedente de febrero y marzo de 2025 la regla no registró el final real del episodio anterior."
+  },
+  {
+   "orden": 4,
+   "titulo": "El recuento diario viene cayendo, y apunta en contra",
+   "texto": "Los bloqueos confirmados pasaron de 655 el 20 de septiembre a 90 el 26: 86 % menos. La tasa quedó plana porque cayó también el denominador. Ninguna de las dos lecturas del panel lo consignó; lo trajo el disenso y la Oficina lo verificó."
+  },
+  {
+   "orden": 5,
+   "titulo": "No hay tasa base, y el piso de volumen no protege",
+   "texto": "Para un episodio de esta clase hay un solo caso previo, y su final no habría sido detectado por esta misma regla. El piso de 700 mediciones no favorece al hecho anunciado: las ventanas del 1 al 7 y del 8 al 14 de septiembre lo superan —2.438 y 1.529 mediciones— y las dos habrían cerrado la alerta como terminada."
+  },
+  {
+   "orden": 6,
+   "titulo": "Fuente única, y en un sentido más fuerte que el habitual",
+   "texto": "OONI no es sólo la única familia que corrobora: es la fuente del fenómeno medido. No hay observación independiente de lo que se anuncia."
+  }
+ ],
+ "curaduria_pedida": {
+  "por": "dirección",
+  "que": "publicar con las salvedades del décimo hombre",
+  "cambios_de_la_oficina": [
+   "el hecho se reformuló para decir lo que el criterio mide",
+   "la banda bajó de «probable» a «posibilidades parejas»: la Oficina concedió las objeciones 3 y 4, que eran dos de los tres apoyos de «probable»"
+  ]
+ },
+ "publicada": "2026-09-27"
 }
