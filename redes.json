@@ -1253,8 +1253,14 @@
    "nombre": "BBC Brasil",
    "tipo": "prensa",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesto por el modelo gratuito y verificado el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta calificarlo."
+   "calidad": "B",
+   "nota": "Propuesto por el modelo gratuito y verificado el 2026-09-23. Calificada B el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Medio de referencia con estándares editoriales. El canal se confirmó el 27/9 leyendo su propia página: el id coincide y enlaza a bbc.com y bbcbrasil.com. No es A: la BBC no es un registro primario.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "iso3": "PRY",
@@ -1263,16 +1269,12 @@
    "tipo": "oficial",
    "activo": true,
    "calidad": "sin calificar",
-   "nota": "Propuesto por el modelo gratuito y verificado el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta calificarlo."
-  },
-  {
-   "iso3": "COL",
-   "canal_id": "UCYe3X5iZTP--bwHF3VA32Mw",
-   "nombre": "Ministerio de Defensa Nacional",
-   "tipo": "oficial",
-   "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesto por el modelo gratuito y verificado el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta calificarlo."
+   "nota": "Propuesto por el modelo gratuito y verificado el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta calificarlo.",
+   "revisada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina",
+    "falta": "El título del canal coincide con el nombre, pero la página no enlaza a ningún sitio de la emisora estatal. Falta confirmar que el canal es de Paraguay TV y no un homónimo."
+   }
   }
  ],
  "mastodon": [
@@ -3058,8 +3060,14 @@
    "tipo": "prensa",
    "url_rss": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Argentina y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "B",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Argentina y verificada el 2026-09-23. Calificada B el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Diario de referencia con estándares editoriales, dominio propio, director y redacción a la vista. Línea editorial marcada y conocida, que no es historial mixto.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "CBN Radio",
@@ -3067,8 +3075,14 @@
    "tipo": "prensa",
    "url_rss": "https://cbn.globo.com/rss/cbn/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "B",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada B el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Emisora informativa del Grupo Globo, con dominio propio y responsable editorial declarado. 154 mensajes en cuatro días, todos a dominio propio.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Servicio Electoral (SERVEL)",
@@ -3076,8 +3090,14 @@
    "tipo": "oficial",
    "url_rss": "https://www.servel.cl/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Autoridad electoral del Estado chileno: lo que publica es registro oficial. El sitio no se dejó leer desde el robot y el legajo lo dice; la letra no depende de eso sino de qué organismo es.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Centro de Estudios Públicos (CEP)",
@@ -3085,8 +3105,14 @@
    "tipo": "analisis",
    "url_rss": "https://cep.cl/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "B",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada B el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Centro de estudios con metodología publicada y serie de encuestas citada por terceros. No es registro oficial.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Universidad de la República",
@@ -3094,8 +3120,14 @@
    "tipo": "analisis",
    "url_rss": "https://udelar.edu.uy/rss.xml",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "B",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada B el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Institución académica pública con dominio propio. No es A: publica su propia comunicación, no un registro primario.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "La República",
@@ -3103,8 +3135,14 @@
    "tipo": "prensa",
    "url_rss": "https://larepublica.co/rss",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "B",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada B el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Diario costarricense de economía y negocios, con redacción y sección de quiénes somos.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Teleamazonas",
@@ -3112,8 +3150,14 @@
    "tipo": "prensa",
    "url_rss": "https://www.teleamazonas.com/rss/home.xml",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Ecuador y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "B",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Ecuador y verificada el 2026-09-23. Calificada B el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Canal ecuatoriano establecido, dominio propio, 37 mensajes en la ventana.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Globovisión",
@@ -3121,8 +3165,14 @@
    "tipo": "prensa",
    "url_rss": "https://globovision.com/rss.xml",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Venezuela y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "C",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Venezuela y verificada el 2026-09-23. Calificada C el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Línea editorial conocida tras el cambio de propiedad, verificable. Advertencia: cero mensajes recolectados en cinco días con el feed dado por verificado; hay que revisar si el feed sirve.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "STVS",
@@ -3130,8 +3180,14 @@
    "tipo": "prensa",
    "url_rss": "https://stvs.sr/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "C",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada C el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Emisora estatal de Surinam: línea conocida y verificable. La prueba de independencia la mostró reproduciendo a politie.sr; no corrobora a la policía.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Reforma",
@@ -3139,8 +3195,14 @@
    "tipo": "prensa",
    "url_rss": "https://reforma.com.mx/rss/portada.xml",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "B",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada B el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Diario mexicano de referencia con estándares editoriales. Advertencia: cero mensajes recolectados; el sitio es de muro pago y el feed puede no servir.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Instituto Nacional Electoral",
@@ -3148,8 +3210,14 @@
    "tipo": "oficial",
    "url_rss": "https://ine.mx/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Autoridad electoral del Estado mexicano. Lo que publica es registro oficial, aunque el dominio sea ine.mx y no .gob.mx.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Love FM",
@@ -3158,7 +3226,12 @@
    "url_rss": "https://lovefm.com/feed/",
    "activo": true,
    "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Belize y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Belize y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique.",
+   "revisada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina",
+    "falta": "Emisora beliceña con dominio propio y staff a la vista, 132 mensajes en la ventana. No tengo con qué juzgar su historial de precisión. Falta: revisar rectificaciones y quién la edita."
+   }
   },
   {
    "nombre": "Diario Extra",
@@ -3166,8 +3239,14 @@
    "tipo": "prensa",
    "url_rss": "https://diarioextra.com/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Costa Rica y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "C",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Costa Rica y verificada el 2026-09-23. Calificada C el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Diario costarricense de formato popular, con director a la vista. Sesgo de tratamiento conocido y verificable.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "La República",
@@ -3175,8 +3254,14 @@
    "tipo": "prensa",
    "url_rss": "https://larepublica.net/feeds/feed.rss",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Costa Rica y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "B",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Costa Rica y verificada el 2026-09-23. Calificada B el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Diario costarricense de economía y negocios, con redacción y sección de quiénes somos.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Ministerio de Gobernación",
@@ -3229,8 +3314,14 @@
    "tipo": "prensa",
    "url_rss": "https://www.panamaamerica.com.pa/rss/recent/index.xml",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "B",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada B el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Diario panameño establecido, dominio propio y director declarado.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Universidad de Panamá",
@@ -3238,8 +3329,14 @@
    "tipo": "sociedad civil",
    "url_rss": "https://up.ac.pa/rss.xml",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "B",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada B el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Institución académica pública con dominio propio. No es A por lo mismo que las otras universidades.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Radio Rebelde",
@@ -3247,8 +3344,14 @@
    "tipo": "prensa",
    "url_rss": "https://www.radiorebelde.cu/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "C",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada C el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Medio estatal cubano, línea editorial conocida y verificable. La prueba de independencia la mostró reproduciendo a Granma: no corrobora a la prensa oficial cubana.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Policía Nacional",
@@ -3271,8 +3374,14 @@
    "tipo": "analisis",
    "url_rss": "https://uasd.edu.do/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "B",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada B el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Institución académica pública con dominio propio. El modelo propuso A; corregido: una universidad publica su comunicación, no un registro primario.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "Fundación Global Democracia y Desarrollo",
@@ -3280,8 +3389,14 @@
    "tipo": "sociedad civil",
    "url_rss": "https://funglode.org/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en República Dominicana y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "C",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en República Dominicana y verificada el 2026-09-23. Calificada C el 2026-09-27.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
+    "fundamento": "Centro de estudios dominicano con afiliación política conocida y verificable. El modelo propuso F por «fuente reciente»: es un error de lectura, los 10 mensajes son nuestra ventana de cinco días y no la antigüedad de la casa.",
+    "reversible": "poner calidad en «sin calificar»"
+   }
   },
   {
    "nombre": "The Grenada Informer",
@@ -3290,7 +3405,12 @@
    "url_rss": "https://thegrenadainformer.com/feed/",
    "activo": true,
    "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Grenada y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Grenada y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique.",
+   "revisada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina",
+    "falta": "Dominio propio y 10 mensajes, sin responsable editorial a la vista. Falta: quién lo edita y desde cuándo publica."
+   }
   },
   {
    "nombre": "The New Today",
@@ -3299,7 +3419,12 @@
    "url_rss": "https://www.thenewtodaygrenada.com/feed/",
    "activo": true,
    "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Grenada y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Grenada y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique.",
+   "revisada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina",
+    "falta": "Tiene about-us y director a la vista. El modelo propuso F por «un solo mensaje»: es nuestra ventana, no su historia. Falta: antigüedad y quién responde."
+   }
   },
   {
    "nombre": "Oficina Electoral de San Vicente y las Granadinas",
@@ -3428,7 +3553,12 @@
    "url_rss": "https://ebctt.com/feed/",
    "activo": true,
    "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Trinidad and Tobago y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Trinidad and Tobago y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique.",
+   "revisada": {
+    "fecha": "2026-09-27",
+    "por": "Oficina",
+    "falta": "Sería A si se confirma que ebctt.com es el sitio de la comisión electoral de Trinidad y Tobago: es dominio .com y no de Estado, así que no lo resuelve la tabla. Falta esa confirmación."
+   }
   },
   {
    "nombre": "Oficina del Primer Ministro de Saint Vincent y las Granadinas",
@@ -3477,6 +3607,18 @@
      "iso3": "VEN",
      "identificador": "https://el-nacional.com/feed/",
      "motivo": "variante de puntuación, confirmada por 186 textos repetidos"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-09-27",
+   "quitadas": [
+    {
+     "plataforma": "youtube",
+     "nombre": "Ministerio de Defensa Nacional",
+     "iso3": "COL",
+     "identificador": "UCYe3X5iZTP--bwHF3VA32Mw",
+     "motivo": "mal atribuida: el canal se llama «David Jiménez», no es el Ministerio de Defensa de Colombia. Leído en su propia página el 2026-09-27."
     }
    ]
   }
