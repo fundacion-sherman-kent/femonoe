@@ -159,9 +159,20 @@ def consolidar(ident):
     ella misma. La diferencia no se esconde: queda anotada y se publica."""
     a = _cargar(ident)
     panel = a.get("panel") or {}
+    # Cada analista escribe su lectura en su propio archivo, sin ver la del otro.
+    # Acá se levantan las dos por primera y única vez: antes de este momento
+    # nadie las tuvo juntas, que es lo que hace ciego al panel.
+    for quien in ("indicadores", "contexto"):
+        f = ALERTAS / f"{ident}-{quien}.json"
+        if not panel.get(quien) and f.exists():
+            panel[quien] = json.loads(f.read_text(encoding="utf-8"))
+    a["panel"] = panel
     uno, dos = panel.get("indicadores"), panel.get("contexto")
     if not uno or not dos:
-        sys.exit("Faltan lecturas del panel: se necesitan las dos, escritas a ciegas.")
+        falta = [q for q in ("indicadores", "contexto") if not panel.get(q)]
+        sys.exit(f"Faltan lecturas del panel: {', '.join(falta)}. "
+                 f"Se esperan en {ALERTAS}\\{ident}-<analista>.json, "
+                 "escritas a ciegas.")
     for lectura in (uno, dos):
         if lectura.get("probabilidad") not in BANDAS:
             sys.exit(f"«{lectura.get('probabilidad')}» no es una banda de Kent: "
@@ -179,12 +190,28 @@ def consolidar(ident):
             j[campo] = uno.get(clave)
     if uno.get("criterio_de_resolucion") == dos.get("criterio_de_resolucion"):
         a["criterio_de_resolucion"] = uno.get("criterio_de_resolucion")
+    # La divergencia se mide en dos planos, y el segundo es el que importa.
+    # Coincidir en la banda no es coincidir: el 27/9/2026 los dos analistas de
+    # la alerta de Cuba dijeron «muy probable» sobre **hechos distintos** —uno,
+    # que la tasa de bloqueo se sostiene; el otro, que la mensajería sigue sin
+    # bloquearse—, y el tablero lo mostró como acuerdo. Dos respuestas seguras
+    # a dos preguntas distintas no son un acuerdo: son un panel sin pregunta.
+    partes = []
     if uno["probabilidad"] != dos["probabilidad"]:
-        a["panel"]["divergencia"] = (
-            f"Los dos analistas difirieron: indicadores dijo «{uno['probabilidad']}» y "
-            f"contexto, «{dos['probabilidad']}». Rige la banda más baja.")
+        partes.append(f"difirieron en la banda: indicadores dijo "
+                      f"«{uno['probabilidad']}» y contexto, «{dos['probabilidad']}». "
+                      "Rige la más baja")
     else:
-        a["panel"]["divergencia"] = "Las dos lecturas coincidieron en la banda."
+        partes.append(f"coincidieron en la banda «{uno['probabilidad']}»")
+    if uno.get("hecho_anunciado") != dos.get("hecho_anunciado"):
+        partes.append("**anunciaron hechos distintos**, así que la coincidencia de "
+                      "banda no es acuerdo. Indicadores anuncia: "
+                      f"«{str(uno.get('hecho_anunciado'))[:180]}». Contexto anuncia: "
+                      f"«{str(dos.get('hecho_anunciado'))[:180]}». La Oficina elige "
+                      "cuál se publica y por qué, y el décimo hombre impugna esa "
+                      "elección")
+    a["panel"]["divergencia"] = "Los dos analistas " + "; ".join(partes) + "."
+    a["panel"]["mismo_hecho"] = uno.get("hecho_anunciado") == dos.get("hecho_anunciado")
     # Foto de lo que propuso el panel, antes de que la dirección toque nada. Es
     # contra esta foto que se mide después qué corrige la curaduría.
     a["juicio_propuesto"] = {"probabilidad": j["probabilidad"], "plazo_dias": j["plazo_dias"],
