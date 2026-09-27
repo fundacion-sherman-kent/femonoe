@@ -1,0 +1,292 @@
+[
+ {
+  "letra": "A",
+  "fundamento": "BBC es una organización de prensa con larga trayectoria, estándares editoriales reconocidos y presencia oficial en YouTube, lo que garantiza alta fiabilidad.",
+  "seguro": true,
+  "fuente": "BBC Brasil",
+  "iso3": "BRA",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Faltan datos suficientes sobre la trayectoria, registro oficial y consistencia de publicaciones para evaluar la fiabilidad",
+  "seguro": false,
+  "fuente": "Paraguay TV",
+  "iso3": "PRY",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "letra": "A",
+  "fundamento": "Es una entidad oficial del gobierno (Ministerio de Defensa Nacional), por lo que constituye una fuente primaria institucional y altamente fiable.",
+  "seguro": true,
+  "fuente": "Ministerio de Defensa Nacional",
+  "iso3": "COL",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "letra": "B",
+  "fundamento": "La Nación es un diario argentino de larga trayectoria, con estándares editoriales y reconocimiento institucional.",
+  "seguro": true,
+  "fuente": "La Nación",
+  "iso3": "ARG",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "letra": "B",
+  "fundamento": "CBN Radio es un medio de prensa brasileño perteneciente al Grupo Globo, con trayectoria de décadas y estándares editoriales reconocidos",
+  "seguro": true,
+  "fuente": "CBN Radio",
+  "iso3": "BRA",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "letra": "A",
+  "fundamento": "Es una entidad oficial del Estado chileno, con dominio propio y registro regulatorio, lo que la convierte en una fuente primaria y altamente fiable",
+  "seguro": true,
+  "fuente": "Servicio Electoral (SERVEL)",
+  "iso3": "CHL",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "letra": "B",
+  "fundamento": "El Centro de Estudios Públicos (CEP) es un think tank chileno reconocido y citado frecuentemente en medios y academia, con historial de publicaciones de calidad.",
+  "seguro": true,
+  "fuente": "Centro de Estudios Públicos (CEP)",
+  "iso3": "CHL",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "letra": "B",
+  "fundamento": "Universidad de la República es una institución académica oficial con dominio .edu.uy y publicaciones propias, lo que indica estándares editoriales y fiabilidad habitual.",
+  "seguro": true,
+  "fuente": "Universidad de la República",
+  "iso3": "URY",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "letra": "B",
+  "fundamento": "La República es un medio de prensa reconocido en Colombia con trayectoria en economía y finanzas, cumpliendo estándares editoriales habituales",
+  "seguro": true,
+  "fuente": "La República",
+  "iso3": "COL",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "letra": "B",
+  "fundamento": "Teleamazonas es un medio de comunicación tradicional ecuatoriano con trayectoria y estándares editoriales reconocidos, aunque con línea editorial conocida.",
+  "seguro": true,
+  "fuente": "Teleamazonas",
+  "iso3": "ECU",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "letra": "C",
+  "fundamento": "Fuente de prensa venezolana con historial mixto y sesgo editorial conocido",
+  "seguro": true,
+  "fuente": "Globovisión",
+  "iso3": "VEN",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Falta información sobre el historial, estándares editoriales y reputación de STVS para poder asignar una calificación de fiabilidad.",
+  "seguro": false,
+  "fuente": "STVS",
+  "iso3": "SUR",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7631, Requested 772. Please try again in 3.0225s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "Reforma",
+  "iso3": "MEX",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7611, Requested 834. Please try again in 3.3375s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "Instituto Nacional Electoral",
+  "iso3": "MEX",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7593, Requested 817. Please try again in 3.074999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "Love FM",
+  "iso3": "BLZ",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7571, Requested 918. Please try again in 3.6675s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "Diario Extra",
+  "iso3": "CRI",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7551, Requested 846. Please try again in 2.9775s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "La República",
+  "iso3": "CRI",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7532, Requested 837. Please try again in 2.7675s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "Panamá América",
+  "iso3": "PAN",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7514, Requested 924. Please try again in 3.285s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "Universidad de Panamá",
+  "iso3": "PAN",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7496, Requested 844. Please try again in 2.55s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "Radio Rebelde",
+  "iso3": "CUB",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7477, Requested 887. Please try again in 2.73s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "Universidad Autónoma de Santo Domingo",
+  "iso3": "DOM",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7459, Requested 906. Please try again in 2.7375s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "Fundación Global Democracia y Desarrollo",
+  "iso3": "DOM",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7440, Requested 906. Please try again in 2.594999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "The Grenada Informer",
+  "iso3": "GRD",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7421, Requested 919. Please try again in 2.55s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "The New Today",
+  "iso3": "GRD",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ },
+ {
+  "error": {
+   "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2dvrxq8ed5axv3vhtmytwk9` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7402, Requested 942. Please try again in 2.579999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+   "type": "tokens",
+   "code": "rate_limit_exceeded"
+  },
+  "letra": "?",
+  "fundamento": "sin fundamento",
+  "seguro": false,
+  "fuente": "Elections and Boundaries Commission",
+  "iso3": "TTO",
+  "modelo": "error",
+  "legajo": "sin-calificar-2026-09-27.json"
+ }
+]
