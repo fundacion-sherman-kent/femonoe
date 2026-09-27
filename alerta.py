@@ -330,6 +330,33 @@ def curar(ident, motivo=None):
     print(f"{ident}: curada por la direccion. Ya puede publicarse.")
     print("  sin correcciones" if not cambios else f"  corregido: {', '.join(cambios)}")
 
+def descartar(ident, motivo):
+    """La alerta no sale, y **se anota por qué**.
+
+    Es un final legítimo del ciclo y no un fracaso: el disenso existe para
+    frenar una alerta antes de que se publique, y cuando lo consigue tiene que
+    quedar escrito. Descartar no borra nada —el expediente, las lecturas del
+    panel y el dictamen quedan donde estaban— y entra al registro de curaduría
+    como cualquier otra decisión, porque el aprendiz también aprende de lo que
+    la dirección decide no publicar."""
+    if not motivo or not motivo.strip():
+        sys.exit("Una alerta no se descarta sin motivo escrito.")
+    a = _cargar(ident)
+    if a["estado"] in ("publicada", "vencida"):
+        sys.exit(f"{ident} está en «{a['estado']}»: lo publicado no se descarta, "
+                 "se vence con su resultado.")
+    cambios = _registrar(a, "descartada", motivo)
+    a["descarte"] = {"por": "dirección", "fecha": date.today().isoformat(),
+                     "motivo": motivo,
+                     "veredicto_del_decimo_hombre": (a.get("dictamen") or {}).get("veredicto")}
+    a["estado"] = "descartada"
+    _guardar(a)
+    print(f"{ident}: descartada. No se publica.")
+    print(f"  motivo: {motivo[:160]}")
+    if cambios:
+        print(f"  la dirección había corregido: {', '.join(cambios)}")
+
+
 def publicar(ident):
     a = _cargar(ident)
     if a["estado"] != "curada":

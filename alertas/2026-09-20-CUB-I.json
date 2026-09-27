@@ -1,6 +1,6 @@
 {
  "id": "2026-09-20-CUB-I",
- "estado": "borrador",
+ "estado": "descartada",
  "nace": "2026-09-23",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "CUB",
@@ -221,5 +221,11 @@
   "como": "Se conserva el objeto medible del analista de contexto —los ensayos de mensajería de OONI— y se invierte el sentido: lo que se anuncia es el bloqueo, no su ausencia. La banda se deriva de esa inversión: si la continuidad era «muy probable» (80 a 95 %), su complemento cae en «muy improbable» (5 a 20 %).",
   "queda_a_impugnar": "si la inversión es legítima o si la Oficina fabricó una alerta donde el panel no vio ninguna."
  },
- "entregada": "2026-09-27"
+ "entregada": "2026-09-27",
+ "descarte": {
+  "por": "dirección",
+  "fecha": "2026-09-27",
+  "motivo": "Dictamen del décimo hombre: no_publicar, y la Oficina lo concede. Las dos lecturas del panel anunciaban continuidad, y el escalón que sí importaría —el bloqueo de la mensajería— tiene tasa base cero: doce meses, 6.435 mediciones en Cuba, 295 anomalías y ningún bloqueo confirmado. La Oficina además había escrito un criterio defectuoso, que nombraba un ensayo inexistente. El hallazgo cubano es real y queda en el registro; la alerta no sale. Se abre panel nuevo sobre si el episodio de bloqueo web termina o se instala.",
+  "veredicto_del_decimo_hombre": "no_publicar"
+ }
 }

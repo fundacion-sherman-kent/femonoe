@@ -1,0 +1,51 @@
+{
+ "id": "2026-09-25-CUB-I",
+ "estado": "borrador",
+ "nace": "2026-09-27",
+ "firma": "Equipo de Análisis · Fundación Sherman Kent",
+ "iso3": "CUB",
+ "pais": "Cuba",
+ "eje": "entorno informativo",
+ "senal": {
+  "fecha": "2026-09-25",
+  "orden": 1,
+  "hecho_duro": false,
+  "familias": [
+   "ooni",
+   "redes"
+  ],
+  "fuente_unica": true,
+  "umbrales_version": "0.6",
+  "umbrales_huella": "970c69f89ed1",
+  "detalle": [
+   {
+    "codigo": "I-2b",
+    "senal": "ooni_confirmados",
+    "familia": "ooni",
+    "valor": 127.0,
+    "mediana": 0.0,
+    "detalle": null
+   }
+  ]
+ },
+ "juicio": {
+  "hecho_anunciado": "COMPLETAR",
+  "probabilidad": "COMPLETAR",
+  "confianza": "COMPLETAR",
+  "plazo_dias": "COMPLETAR",
+  "vence": "COMPLETAR",
+  "fundamento": "COMPLETAR"
+ },
+ "criterio_de_resolucion": "COMPLETAR",
+ "panel": {
+  "indicadores": null,
+  "contexto": null,
+  "divergencia": null
+ },
+ "dictamen": null,
+ "respuesta_de_la_oficina": "COMPLETAR",
+ "reserva": null,
+ "curaduria": null,
+ "resultado": null,
+ "rotulo": "Fuente única: una sola familia de fuentes sostiene esta señal. La credibilidad desciende y no sostiene confianza alta."
+}
