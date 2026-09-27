@@ -28,6 +28,9 @@ from xml.etree import ElementTree
 
 from comun import RAIZ, guardar_serie, padron, pedir, pedir_json
 
+# Por debajo de esto no hay mensaje que compartir, sólo un enlace.
+TEXTO_MINIMO_COORDINACION = 40
+
 MENSAJES = RAIZ / "datos" / "mensajes"
 CONF = json.loads((RAIZ / "redes.json").read_text(encoding="utf-8"))
 
@@ -271,7 +274,16 @@ def main():
         for iso in m.get("paises", []):
             for eje in m.get("ejes", []):
                 cuenta[(eje, dia, iso)] = cuenta.get((eje, dia, iso), 0) + 1
-        huella = hashlib.sha1(re.sub(r"https?://\S+|[^a-z0-9 ]", "", _plano(m["texto"]))[:140].encode()).hexdigest()
+        # La huella se calcula sobre el texto SIN las direcciones. Un mensaje
+        # que es sólo un enlace queda en nada, y todos los que son sólo un
+        # enlace quedan en la misma nada: medido el 27/9/2026, **39 de las 43
+        # marcas de coordinación eran eso** —una de ellas, diez cuentas de
+        # once países que ese día habían publicado un link y nada más—.
+        # Compartir un enlace no es compartir un mensaje.
+        desnudo = re.sub(r"https?://\S+|[^a-z0-9 ]", "", _plano(m["texto"]))[:140]
+        if len(desnudo.strip()) < TEXTO_MINIMO_COORDINACION:
+            continue
+        huella = hashlib.sha1(desnudo.encode()).hexdigest()
         g = grupos.setdefault((huella, dia), {"cuentas": set(), "paises": set()})
         g["cuentas"].add(m.get("cuenta"))
         g["paises"] |= set(m.get("paises", []))
@@ -279,9 +291,20 @@ def main():
     for eje in EJES:
         filas = [(d, p["iso3"], cuenta.get((eje, d, p["iso3"]), 0)) for d in dias for p in padron()]
         guardar_serie(f"redes_{eje}", filas)
+    # Difusión coordinada: tres FUENTES INDEPENDIENTES, no tres cuentas.
+    # `doctrina/fuentes.md` §2: tres medios que citan el mismo cable son una
+    # fuente. Las que repiten texto de forma rutinaria vienen agrupadas en
+    # sindicacion.json; sin ese archivo se cuenta como antes.
+    familia = {}
+    f_sind = RAIZ / "sindicacion.json"
+    if f_sind.exists():
+        for i, g in enumerate(json.loads(f_sind.read_text(encoding="utf-8"))["grupos"]):
+            for c in g:
+                familia[c] = f"g{i}"
     coord = {}
     for (huella, dia), g in grupos.items():
-        if len(g["cuentas"]) >= 3:
+        independientes = {familia.get(c, c) for c in g["cuentas"]}
+        if len(independientes) >= 3:
             for iso in g["paises"]:
                 coord[(dia, iso)] = coord.get((dia, iso), 0) + 1
     guardar_serie("redes_coordinado", [(d, p["iso3"], coord.get((d, p["iso3"]), 0)) for d in dias for p in padron()])
