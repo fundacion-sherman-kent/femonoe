@@ -406,9 +406,6 @@ def main():
         sys.exit(__doc__)
 
 
-if __name__ == "__main__":
-    main()
-
 
 # ---------------------------------------------------------------- capa 4
 
@@ -475,3 +472,7 @@ def proponer():
           f"**{len(dudosas)} pidió revisión**")
     print("Nada se aplicó al padrón: esto es una propuesta, no una calificación.")
     return salida
+
+
+if __name__ == "__main__":
+    main()
