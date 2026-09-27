@@ -545,10 +545,16 @@ def _salvedades(a):
         f'{_escapar(s.get("texto", ""))}</li>'
         for s in sorted(ss, key=lambda x: x.get("orden", 0)))
     ver = _escapar(str((a.get("dictamen") or {}).get("veredicto", "")).replace("_", " "))
+    # Una corrección posterior a la publicación se muestra, con su fecha. Corregir
+    # en silencio una alerta ya publicada es reescribir lo que se dijo.
+    cs = a.get("correcciones_despues_de_publicar") or []
+    aviso = ("".join(
+        f'<p class="corregida"><b>Corregida el {_escapar(c.get("fecha", ""))}.</b> '
+        f'{_escapar(c.get("por_que", ""))}</p>' for c in cs))
     return (f'<section class="salvedades"><h4>Lo que este juicio no afirma</h4>'
             f'<p class="porque">El décimo hombre dictaminó <b>{ver}</b>. La dirección '
             f'resolvió publicar igual, y estas son las salvedades con que se '
-            f'publica.</p><ul>{filas}</ul></section>')
+            f'publica.</p><ul>{filas}</ul>{aviso}</section>')
 
 
 def _disarm(a):
@@ -966,6 +972,8 @@ ESTILOS = """
     text-transform: uppercase; color: var(--violeta); }
   .salvedades .porque { margin: 0 0 10px; font-size: .8rem; color: var(--texto2); }
   .salvedades ul { margin: 0; padding-left: 18px; }
+  .salvedades .corregida { margin: 12px 0 0; font-size: .78rem; color: var(--texto2);
+    border-top: 1px dashed var(--linea); padding-top: 10px; }
   .salvedades li { font-size: .84rem; margin-bottom: 8px; line-height: 1.5; }
   .disarm { margin: 26px 0 0; border-top: 1px solid var(--linea); padding-top: 18px; }
   .disarm h4 { margin: 0 0 10px; font-size: .74rem; letter-spacing: .09em;

@@ -1,5 +1,5 @@
 {
- "version": "0.8",
+ "version": "0.9",
  "fecha": "2026-09-21",
  "cambios": [
   "0.2 · I-2b: el bloqueo de sitios se mide contra lo habitual del país. En Venezuela, Colombia y México hay bloqueos confirmados casi todos los días (295, 283 y 234 de 400).",
@@ -52,7 +52,17 @@
    "veces_mediana": 3,
    "z_robusto": 3,
    "piso": 20,
-   "nota": "En partes por mil: 20 = 2 % de las mediciones del país dieron bloqueo confirmado. Se calcula sólo con 100 mediciones o más."
+   "nota": "En partes por mil: 20 = 2 % de las mediciones del país dieron bloqueo confirmado. Se calcula sólo con 100 mediciones o más.",
+   "abre": false
+  },
+  "ooni_panel": {
+   "eje": "entorno informativo",
+   "codigo": "I-2d",
+   "familia": "ooni",
+   "veces_mediana": 3,
+   "z_robusto": 3,
+   "piso": 20,
+   "nota": "Partes por mil, sobre los dominios que el país YA venía midiendo. Un sitio que aparece por primera vez en la lista de prueba no puede mover la señal."
   },
   "ioda_alertas": {
    "eje": "entorno informativo",
@@ -202,8 +212,12 @@
  },
  "ooni_definicion": {
   "desde": "2026-09-27",
-  "abre": "ooni_tasa",
-  "corrobora": "ooni_confirmados",
-  "por_que": "El conteo crudo de bloqueos sube por dos motivos distintos que desde afuera se ven igual: porque hay más bloqueo, o porque hay más voluntarios midiendo. Cuba pasó de 135 mediciones el 14/9 a 1.273 el 18/9. La tasa despeja la duda: pasó de 1,5 % a 17,8 %, así que el bloqueo creció de verdad y no es un artefacto de la medición. Desde ahora abre la tasa y el conteo corrobora."
+  "abre": "ooni_panel",
+  "corroboran": [
+   "ooni_tasa",
+   "ooni_confirmados"
+  ],
+  "por_que": "Tres formas de mirar lo mismo y dos cegueras, las dos pagadas el 27/9/2026. El RECUENTO sube cuando hay más bloqueo y también cuando hay más gente midiendo. La TASA arregla eso y crea la ceguera opuesta: en Cuba los confirmados cayeron 86 % entre el 20 y el 26 y la tasa quedó plana, porque cayó el denominador. Y ninguna de las dos resuelve el fondo: si cambia la lista de sitios que la sonda prueba, las dos se mueven sin que el Estado haya hecho nada —cinco de los ocho dominios del episodio cubano no se midieron ni una vez en agosto—. El PANEL FIJO compara lo comparable: sólo dominios con historia propia de medición. Probado contra el caso cubano, separó lo que las otras dos no podían: el padrón ya estaba censurado antes del 18 (9,6 %, no 0), y aun así hubo un aumento real (a 25,6 %), fuera del ruido de muestreo.",
+  "cobertura": "25 de los 33 Estados tienen panel utilizable. Los ocho que no —Guyana, Bahamas, Barbados, Dominica, Granada, San Cristóbal, Santa Lucía y San Vicente— no tienen sondas suficientes de OONI, y se declara en vez de estimarse."
  }
 }

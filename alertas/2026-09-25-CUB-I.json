@@ -212,8 +212,8 @@
   },
   {
    "orden": 2,
-   "titulo": "El padrón ya estaría bloqueado desde antes",
-   "texto": "El décimo hombre sostiene haber hallado medición independiente de julio a septiembre de 2024 que halló 73 dominios censurados sobre 279 analizados, y que nombra a los mismos sitios que encabezan este episodio. De ser exacto, el salto del 18 de septiembre sería un cambio en qué se mide y no en qué se bloquea. La Oficina no verificó esa fuente y la consigna como pendiente, sin atribuirle valor probatorio."
+   "titulo": "El padrón ya estaba censurado antes, y aun así hubo un aumento real",
+   "texto": "Medido el 27/9 sobre los veinticuatro dominios que hoy dan bloqueo y que ya se venían midiendo del 1 al 14 de septiembre: la tasa pasó de 9,6 % —intervalo de 5,3 a 16,8 %— a 25,6 %. De ahí se siguen dos cosas. La primera es que el padrón no estaba limpio antes del 18: el salto de 0 % a 18 % que muestra el indicador de país exagera enormemente el cambio, porque la mayor parte es una campaña de medición que empezó a probar sitios ya censurados. La segunda es que, aun descontando eso, sobre los mismos dominios y con el mismo instrumento el bloqueo aumentó, y el aumento queda fuera del ruido de muestreo. Las dos cosas a la vez."
   },
   {
    "orden": 3,
@@ -244,5 +244,13 @@
    "la banda bajó de «probable» a «posibilidades parejas»: la Oficina concedió las objeciones 3 y 4, que eran dos de los tres apoyos de «probable»"
   ]
  },
- "publicada": "2026-09-27"
+ "publicada": "2026-09-27",
+ "correcciones_despues_de_publicar": [
+  {
+   "fecha": "2026-09-27",
+   "autorizada_por": "dirección",
+   "que_decia": "El décimo hombre sostiene haber hallado medición independiente de julio a septiembre de 2024 que halló 73 dominios censurados sobre 279 analizados, y que nombra a los mismos sitios que encabezan este episodio. De ser exacto, el salto del 18 de septiembre sería un cambio en qué se mide y no en qué se bloquea. La Oficina no verificó esa fuente y la consigna como pendiente, sin atribuirle valor probatorio.",
+   "por_que": "La salvedad consignaba una afirmación del décimo hombre que la Oficina no había verificado. Se verificó el 27/9 con la señal de panel fijo, y resultó cierta a medias: la mitad que faltaba cambia el sentido."
+  }
+ ]
 }
