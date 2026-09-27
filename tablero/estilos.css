@@ -261,6 +261,16 @@
     border-left: 3px solid var(--violeta-claro); padding-left: 12px; margin: 22px 0 0;
     font-size: .86rem; color: var(--texto2);
   }
+  .disarm { margin: 26px 0 0; border-top: 1px solid var(--linea); padding-top: 18px; }
+  .disarm h4 { margin: 0 0 10px; font-size: .74rem; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--texto2); }
+  .disarm .observable { margin: 0 0 8px; font-size: .88rem; }
+  .disarm .tecnicas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .disarm .tecnica { font-size: .72rem; padding: 3px 8px; border-radius: 3px;
+    border: 1px solid var(--violeta-claro); color: var(--violeta); }
+  .disarm .salvedad { margin: 0 0 18px; font-size: .79rem; color: var(--texto2);
+    border-left: 3px solid var(--linea); padding-left: 12px; }
+  .disarm .credito { font-size: .7rem; color: var(--texto2); margin: 0; }
   .dictamen .volver { display: inline-block; margin-bottom: 18px; color: var(--violeta);
     font-size: .82rem; text-decoration: none; }
   .tira { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 26px;

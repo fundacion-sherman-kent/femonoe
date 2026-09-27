@@ -29,6 +29,11 @@ import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from disarm import lectura as lectura_disarm  # noqa: E402
+
 RAIZ = Path(__file__).resolve().parent
 SALIDA = RAIZ / "tablero"
 SERIES = RAIZ / "datos" / "series"
@@ -525,6 +530,35 @@ def _tira(iso3):
         for x in PADRON)
 
 
+def _disarm(a):
+    """La lectura DISARM de la señal, si la señal la habilita.
+
+    Va con la advertencia pegada: la técnica se declara **compatible**, nunca
+    afirmada, y debajo se dice qué haría falta para afirmarla. Sin eso, nombrar
+    la técnica le presta al hallazgo una certeza que la medición no tiene."""
+    try:
+        lecturas = lectura_disarm(a["senal"].get("detalle", []))
+    except SystemExit:
+        return ""          # sin copia local del marco, la página sale igual
+    if not lecturas:
+        return ""
+    bloques = []
+    for lec in lecturas:
+        chips = "".join(
+            f'<span class="tecnica" title="{_escapar(t["tactica"])}">'
+            f'{_escapar(t["id"])} · {_escapar(t["nombre"])}</span>'
+            for t in lec["tecnicas"])
+        bloques.append(
+            f'<p class="observable">{_escapar(lec["observable"])} — '
+            f'{_escapar(lec["se_mide_asi"])}.</p><div class="tecnicas">{chips}</div>'
+            f'<p class="salvedad"><b>No lo afirma:</b> {_escapar(lec["no_prueba"])}. '
+            f'<b>Haría falta</b> {_escapar(lec["haria_falta"])}.</p>')
+    return ('<section class="disarm"><h4>Lectura con el marco DISARM</h4>'
+            + "".join(bloques)
+            + '<p class="credito">Taxonomía DISARM · DISARM Foundation · CC BY 4.0. '
+              'FEMÓNOE la cita, no la modifica.</p></section>')
+
+
 def _pagina_alerta(a):
     """La alerta con su propia página: ruta A, el dictamen. Se lee como un
     documento publicado y firmado, no como una tarjeta de panel."""
@@ -572,6 +606,7 @@ def _pagina_alerta(a):
         "banda": _banda(prob), "resumen": resumen, "fundamento": fundamento,
         "chispa": chispa, "pie": pie, "plazo": _plazo(a),
         "criterio": _escapar(a.get("criterio_de_resolucion", "")),
+        "disarm": _disarm(a),
         "disenso": disenso, "tira": _tira(a["iso3"]),
         "estilos": "../estilos.css", "base": "../", "fundacion": FUNDACION,
         "hoy": date.today().isoformat(),
@@ -902,6 +937,16 @@ ESTILOS = """
     border-left: 3px solid var(--violeta-claro); padding-left: 12px; margin: 22px 0 0;
     font-size: .86rem; color: var(--texto2);
   }
+  .disarm { margin: 26px 0 0; border-top: 1px solid var(--linea); padding-top: 18px; }
+  .disarm h4 { margin: 0 0 10px; font-size: .74rem; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--texto2); }
+  .disarm .observable { margin: 0 0 8px; font-size: .88rem; }
+  .disarm .tecnicas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .disarm .tecnica { font-size: .72rem; padding: 3px 8px; border-radius: 3px;
+    border: 1px solid var(--violeta-claro); color: var(--violeta); }
+  .disarm .salvedad { margin: 0 0 18px; font-size: .79rem; color: var(--texto2);
+    border-left: 3px solid var(--linea); padding-left: 12px; }
+  .disarm .credito { font-size: .7rem; color: var(--texto2); margin: 0; }
   .dictamen .volver { display: inline-block; margin-bottom: 18px; color: var(--violeta);
     font-size: .82rem; text-decoration: none; }
   .tira { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 26px;
@@ -1170,6 +1215,8 @@ PLANTILLA_ALERTA = """<!doctype html>
 
   <p class="criterio"><b>Criterio de resolución, fijado al nacer la alerta.</b>
     @@criterio@@</p>
+
+  @@disarm@@
 
   @@disenso@@
 
