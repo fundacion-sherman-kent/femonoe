@@ -558,14 +558,6 @@
    "canal": "france24_es",
    "iso3": "REG",
    "tipo": "prensa"
-  },
-  {
-   "canal": "MontevideoPortal",
-   "iso3": "URY",
-   "tipo": "prensa",
-   "idioma": "es",
-   "calidad": "sin calificar",
-   "nota": "Propuesto por el modelo gratuito y verificado el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta calificarlo."
   }
  ],
  "youtube": [
@@ -3124,15 +3116,6 @@
    "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Ecuador y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
   },
   {
-   "nombre": "El Nacional",
-   "iso3": "VEN",
-   "tipo": "prensa",
-   "url_rss": "https://el-nacional.com/feed/",
-   "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Venezuela y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
-  },
-  {
    "nombre": "Globovisión",
    "iso3": "VEN",
    "tipo": "prensa",
@@ -3201,8 +3184,14 @@
    "tipo": "oficial",
    "url_rss": "https://gobernacion.gob.sv/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
   },
   {
    "nombre": "Presidencia de Guatemala",
@@ -3210,8 +3199,14 @@
    "tipo": "oficial",
    "url_rss": "https://bernardoarevalo.presidencia.gob.gt/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
   },
   {
    "nombre": "Policía Nacional Civil",
@@ -3219,8 +3214,14 @@
    "tipo": "oficial",
    "url_rss": "https://pnc.gob.gt/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
   },
   {
    "nombre": "Panamá América",
@@ -3255,8 +3256,14 @@
    "tipo": "oficial",
    "url_rss": "https://www.policianacional.gob.do/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
   },
   {
    "nombre": "Universidad Autónoma de Santo Domingo",
@@ -3300,8 +3307,14 @@
    "tipo": "oficial",
    "url_rss": "https://electoral.gov.vc/electoral/index.php?format=feed&amp;type=atom",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
   },
   {
    "nombre": "Corte Suprema de Justicia",
@@ -3309,8 +3322,14 @@
    "tipo": "oficial",
    "url_rss": "https://cortesuprema.gov.co/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
   },
   {
    "nombre": "Asamblea Nacional del Ecuador",
@@ -3318,8 +3337,14 @@
    "tipo": "oficial",
    "url_rss": "https://www.asambleanacional.gob.ec/es/rss.xml",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
   },
   {
    "nombre": "Suprema Corte de Justicia de la Nación",
@@ -3327,8 +3352,14 @@
    "tipo": "oficial",
    "url_rss": "https://scjn.gob.mx/rss.xml",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
   },
   {
    "nombre": "Defensoría del Pueblo",
@@ -3336,17 +3367,14 @@
    "tipo": "oficial",
    "url_rss": "https://defensoria.gob.sv/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
-  },
-  {
-   "nombre": "Presidencia de la República de Guatemala",
-   "iso3": "GTM",
-   "tipo": "oficial",
-   "url_rss": "https://bernardoarevalo.presidencia.gob.gt/feed/",
-   "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
   },
   {
    "nombre": "Ministerio de Gobierno",
@@ -3354,8 +3382,14 @@
    "tipo": "oficial",
    "url_rss": "https://www.mingob.gob.pa/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
   },
   {
    "nombre": "Defensoría del Pueblo",
@@ -3363,17 +3397,14 @@
    "tipo": "oficial",
    "url_rss": "https://www.defensoria.gob.pa/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
-  },
-  {
-   "nombre": "Policía Nacional",
-   "iso3": "DOM",
-   "tipo": "oficial",
-   "url_rss": "https://www.policianacional.gob.do/feed/",
-   "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
   },
   {
    "nombre": "Defensoría del Pueblo",
@@ -3381,8 +3412,14 @@
    "tipo": "oficial",
    "url_rss": "https://defensordelpueblo.gob.do/feed/",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
   },
   {
    "nombre": "Elections and Boundaries Commission",
@@ -3399,8 +3436,49 @@
    "tipo": "oficial",
    "url_rss": "https://pmoffice.gov.vc/pmoffice/index.php?format=feed&amp;type=atom",
    "activo": true,
-   "calidad": "sin calificar",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique."
+   "calidad": "A",
+   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "calificada": {
+    "fecha": "2026-09-27",
+    "por": "tabla de fiabilidad · dominio de Estado",
+    "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
+    "reversible": "poner calidad en «sin calificar» y borrar este bloque"
+   }
+  }
+ ],
+ "nota_duplicados": [
+  {
+   "fecha": "2026-09-27",
+   "quitadas": [
+    {
+     "plataforma": "telegram",
+     "nombre": "MontevideoPortal",
+     "iso3": "URY",
+     "identificador": "MontevideoPortal",
+     "motivo": "identificador idéntico"
+    },
+    {
+     "plataforma": "rss",
+     "nombre": "Presidencia de la República de Guatemala",
+     "iso3": "GTM",
+     "identificador": "https://bernardoarevalo.presidencia.gob.gt/feed/",
+     "motivo": "identificador idéntico"
+    },
+    {
+     "plataforma": "rss",
+     "nombre": "Policía Nacional",
+     "iso3": "DOM",
+     "identificador": "https://www.policianacional.gob.do/feed/",
+     "motivo": "identificador idéntico"
+    },
+    {
+     "plataforma": "rss",
+     "nombre": "El Nacional",
+     "iso3": "VEN",
+     "identificador": "https://el-nacional.com/feed/",
+     "motivo": "variante de puntuación, confirmada por 186 textos repetidos"
+    }
+   ]
   }
  ]
 }
