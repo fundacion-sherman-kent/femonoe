@@ -1,5 +1,5 @@
 {
- "version": "0.7",
+ "version": "0.8",
  "fecha": "2026-09-21",
  "cambios": [
   "0.2 · I-2b: el bloqueo de sitios se mide contra lo habitual del país. En Venezuela, Colombia y México hay bloqueos confirmados casi todos los días (295, 283 y 234 de 400).",
@@ -42,7 +42,17 @@
    "familia": "ooni",
    "veces_mediana": 3,
    "z_robusto": 3,
-   "piso": 5
+   "piso": 5,
+   "abre": false
+  },
+  "ooni_tasa": {
+   "eje": "entorno informativo",
+   "codigo": "I-2c",
+   "familia": "ooni",
+   "veces_mediana": 3,
+   "z_robusto": 3,
+   "piso": 20,
+   "nota": "En partes por mil: 20 = 2 % de las mediciones del país dieron bloqueo confirmado. Se calcula sólo con 100 mediciones o más."
   },
   "ioda_alertas": {
    "eje": "entorno informativo",
@@ -189,5 +199,11 @@
   "cuenta": "grupos de fuentes independientes, no cuentas",
   "texto_minimo": 40,
   "por_que": "Hasta el 27/9 la señal contaba tres CUENTAS con el mismo texto. Medido ese día sobre cinco días de material: de 43 marcas, 39 salían de mensajes que eran sólo un enlace —la huella se calcula sin las direcciones, así que todos los mensajes sin texto propio caían en la misma huella; una marca juntaba diez cuentas de once países—. Ahora se exige texto real (40 caracteres tras quitar las direcciones) y se cuentan fuentes independientes según sindicacion.json. La serie se rehizo entera con la definición nueva: quedó 1 marca donde había 52."
+ },
+ "ooni_definicion": {
+  "desde": "2026-09-27",
+  "abre": "ooni_tasa",
+  "corrobora": "ooni_confirmados",
+  "por_que": "El conteo crudo de bloqueos sube por dos motivos distintos que desde afuera se ven igual: porque hay más bloqueo, o porque hay más voluntarios midiendo. Cuba pasó de 135 mediciones el 14/9 a 1.273 el 18/9. La tasa despeja la duda: pasó de 1,5 % a 17,8 %, así que el bloqueo creció de verdad y no es un artefacto de la medición. Desde ahora abre la tasa y el conteo corrobora."
  }
 }
