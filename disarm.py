@@ -7,9 +7,16 @@ Sin vocabulario común, cada analista describía lo mismo con otras palabras y e
 lector no podía comparar una alerta de Venezuela con una de Nicaragua.
 
 **De dónde sale el vocabulario.** De DISARM (DISARM Foundation, CC BY 4.0), el
-marco abierto de técnicas de manipulación informativa que citan la UE, la OTAN
-y el sector. **No se inventa taxonomía propia**: se adopta la que ya usan los
-destinatarios. Copia local del índice en `disarm.json`, leída el 27/9/2026.
+marco abierto de técnicas de manipulación informativa. **No se inventa
+taxonomía propia**: se adopta la que ya usan los destinatarios.
+
+Quién la usa, verificado el 27/9/2026 contra las fuentes primarias y no contra
+la página del propio marco: el **Servicio Europeo de Acción Exterior** la aplica
+en sus informes de amenazas FIMI; **ENISA**, la agencia europea de
+ciberseguridad, en su panorama de amenazas FIMI y ciberseguridad; y el **Hybrid
+CoE** de Helsinki —centro de excelencia conjunto de la UE y la OTAN, que no es
+la OTAN— le dedicó su Informe de Investigación 7. Copia local del índice en
+`disarm.json`, leída el 27/9/2026.
 
 **La regla que gobierna este archivo, y no es negociable.**
 Observar amplificación **no prueba** una operación. Tres cuentas que repiten el
