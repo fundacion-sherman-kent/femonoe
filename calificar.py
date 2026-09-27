@@ -455,9 +455,17 @@ def proponer():
         r = _llama(f"Legajo de la fuente:\n{ficha}", SISTEMA)
         try:
             p = json.loads(re.search(r"\{.*\}", r.get("texto", ""), re.S).group(0))
-        except (AttributeError, json.JSONDecodeError):
-            p = {"letra": "?", "fundamento": f"el modelo no devolvió JSON ({r.get('modelo')})",
-                 "seguro": False}
+            if not isinstance(p, dict):
+                raise ValueError
+        except (AttributeError, json.JSONDecodeError, ValueError):
+            p = {"fundamento": f"el modelo no devolvió JSON ({r.get('modelo')})"}
+        # Lo que vuelve de un modelo se valida antes de usarlo: el 27/9 devolvió
+        # un objeto sin la clave «letra» y volteó la corrida entera. Todo lo que
+        # no sea una letra de la tabla se trata como «no sé», que es lo que es.
+        letra = str(p.get("letra", "?")).strip().upper()[:1]
+        p["letra"] = letra if letra in "ABCDEF" else "?"
+        p["fundamento"] = str(p.get("fundamento", "")).strip() or "sin fundamento"
+        p["seguro"] = bool(p.get("seguro")) and p["letra"] != "?"
         p["fuente"] = leg["nombre"]; p["iso3"] = leg["iso3"]
         p["modelo"] = r.get("modelo"); p["legajo"] = ultimo.name
         salida.append(p)
