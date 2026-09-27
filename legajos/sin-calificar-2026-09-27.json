@@ -250,8 +250,10 @@
   "dias_con_publicacion": 9,
   "enlaces_a_dominio_propio": "132/132",
   "parece_agregador": false,
-  "responsable_a_la_vista": [],
-  "titulo_del_sitio": ""
+  "responsable_a_la_vista": [
+   "staff"
+  ],
+  "titulo_del_sitio": "love fm belize | latest belize news &amp; live radio streaming"
  },
  {
   "nombre": "Diario Extra",
@@ -365,7 +367,9 @@
   "dias_con_publicacion": 8,
   "enlaces_a_dominio_propio": "26/26",
   "parece_agregador": false,
-  "responsable_a_la_vista": [],
+  "responsable_a_la_vista": [
+   "director"
+  ],
   "titulo_del_sitio": "inicio - uasd"
  },
  {
@@ -403,7 +407,7 @@
   "enlaces_a_dominio_propio": "10/10",
   "parece_agregador": false,
   "responsable_a_la_vista": [],
-  "titulo_del_sitio": ""
+  "titulo_del_sitio": "home - grenada informer"
  },
  {
   "nombre": "The New Today",
@@ -419,8 +423,11 @@
   "dias_con_publicacion": 1,
   "enlaces_a_dominio_propio": "1/1",
   "parece_agregador": false,
-  "responsable_a_la_vista": [],
-  "titulo_del_sitio": ""
+  "responsable_a_la_vista": [
+   "about-us",
+   "director"
+  ],
+  "titulo_del_sitio": "news, sports and opinion from grenada - the new today"
  },
  {
   "nombre": "Elections and Boundaries Commission",
