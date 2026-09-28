@@ -3,12 +3,13 @@
  "criterio": {
   "textos_minimos": 4,
   "dias_minimos": 2,
-  "ventana_dias": 7
+  "ventana_dias": 8
  },
  "nota": "Fuentes que repiten texto de forma rutinaria. El colector cuenta grupos y no cuentas al armar redes_coordinado. Agrupa de más antes que de menos: contar una fuente como dos inventa corroboración.",
  "grupos": [
   [
    "https://despacho505.com/feed/",
+   "https://gestion.pe/arc/outboundfeeds/rss/?outputType=xml",
    "https://proceso.hn/feed/",
    "https://www.prensa.com/arc/outboundfeeds/rss/?outputType=xml",
    "https://www.prensalibre.com/feed/"

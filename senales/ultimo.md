@@ -1,4 +1,4 @@
-# FEMÓNOE · señales del 2026-09-26
+# FEMÓNOE · señales del 2026-09-27
 
 Umbrales versión 0.9 (huella 3aba1248a06d). **0 señales** pasaron el umbral. Ninguna es una alerta todavía: la alerta la escribe una persona.
 
