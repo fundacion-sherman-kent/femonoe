@@ -1,0 +1,47 @@
+[
+ {
+  "letra": "?",
+  "fundamento": "El legajo muestra muy pocos mensajes (solo 4) y poca información sobre la trayectoria, procesos editoriales o verificaciones de la fuente; no es suficiente para determinar su fiabilidad.",
+  "seguro": false,
+  "fuente": "Paraguay TV",
+  "iso3": "PRY",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-28.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Falta información sobre historial, estándares editoriales y reputación de Love FM para evaluar su fiabilidad",
+  "seguro": false,
+  "fuente": "Love FM",
+  "iso3": "BLZ",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-28.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Falta información sobre historial, reputación y estándares editoriales de The Grenada Informer para evaluar su fiabilidad.",
+  "seguro": false,
+  "fuente": "The Grenada Informer",
+  "iso3": "GRD",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-28.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Faltan datos sobre historial, reputación y estándares editoriales de The New Today; con solo dos mensajes recopilados no se puede evaluar su fiabilidad.",
+  "seguro": false,
+  "fuente": "The New Today",
+  "iso3": "GRD",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-28.json"
+ },
+ {
+  "letra": "A",
+  "fundamento": "Es una comisión oficial de elecciones y límites de Trinidad y Tobago con registro oficial y publicaciones propias",
+  "seguro": true,
+  "fuente": "Elections and Boundaries Commission",
+  "iso3": "TTO",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-09-28.json"
+ }
+]

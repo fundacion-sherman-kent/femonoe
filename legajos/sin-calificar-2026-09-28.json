@@ -1,0 +1,91 @@
+[
+ {
+  "nombre": "Paraguay TV",
+  "iso3": "PRY",
+  "plataforma": "youtube",
+  "tipo_declarado": "oficial",
+  "dominio": "",
+  "dominio_de_estado": false,
+  "medido": "2026-09-28",
+  "mensajes_recolectados": 4,
+  "primer_mensaje": "2009-03-26",
+  "ultimo_mensaje": "2009-12-29",
+  "dias_con_publicacion": 3
+ },
+ {
+  "nombre": "Love FM",
+  "iso3": "BLZ",
+  "plataforma": "rss",
+  "tipo_declarado": "prensa",
+  "dominio": "lovefm.com",
+  "dominio_de_estado": false,
+  "medido": "2026-09-28",
+  "mensajes_recolectados": 132,
+  "primer_mensaje": "2026-09-15",
+  "ultimo_mensaje": "2026-09-26",
+  "dias_con_publicacion": 9,
+  "enlaces_a_dominio_propio": "132/132",
+  "parece_agregador": false,
+  "responsable_a_la_vista": [
+   "staff"
+  ],
+  "titulo_del_sitio": "love fm belize | latest belize news &amp; live radio streaming"
+ },
+ {
+  "nombre": "The Grenada Informer",
+  "iso3": "GRD",
+  "plataforma": "rss",
+  "tipo_declarado": "prensa",
+  "dominio": "thegrenadainformer.com",
+  "dominio_de_estado": false,
+  "medido": "2026-09-28",
+  "mensajes_recolectados": 10,
+  "primer_mensaje": "2026-06-05",
+  "ultimo_mensaje": "2026-09-04",
+  "dias_con_publicacion": 9,
+  "enlaces_a_dominio_propio": "10/10",
+  "parece_agregador": false,
+  "responsable_a_la_vista": [],
+  "titulo_del_sitio": "home - grenada informer"
+ },
+ {
+  "nombre": "The New Today",
+  "iso3": "GRD",
+  "plataforma": "rss",
+  "tipo_declarado": "prensa",
+  "dominio": "thenewtodaygrenada.com",
+  "dominio_de_estado": false,
+  "medido": "2026-09-28",
+  "mensajes_recolectados": 2,
+  "primer_mensaje": "2026-09-19",
+  "ultimo_mensaje": "2026-09-26",
+  "dias_con_publicacion": 2,
+  "enlaces_a_dominio_propio": "2/2",
+  "parece_agregador": false,
+  "responsable_a_la_vista": [
+   "about-us",
+   "director"
+  ],
+  "titulo_del_sitio": "news, sports and opinion from grenada - the new today"
+ },
+ {
+  "nombre": "Elections and Boundaries Commission",
+  "iso3": "TTO",
+  "plataforma": "rss",
+  "tipo_declarado": "oficial",
+  "dominio": "ebctt.com",
+  "dominio_de_estado": false,
+  "medido": "2026-09-28",
+  "mensajes_recolectados": 10,
+  "primer_mensaje": "2026-04-01",
+  "ultimo_mensaje": "2026-09-22",
+  "dias_con_publicacion": 10,
+  "enlaces_a_dominio_propio": "10/10",
+  "parece_agregador": false,
+  "responsable_a_la_vista": [
+   "about-us",
+   "staff"
+  ],
+  "titulo_del_sitio": "elections and boundaries commission &#124; partners in democracy"
+ }
+]
