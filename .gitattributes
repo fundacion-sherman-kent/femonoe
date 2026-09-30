@@ -1,0 +1,38 @@
+# FEMÓNOE · cómo se resuelve un choque entre dos corridas del robot.
+#
+# El arreglo principal NO está en este archivo: está en el grupo de
+# concurrencia compartido `femonoe-main`, que tienen los siete flujos que
+# empujan a main y que hace que nunca corran dos a la vez. Esto es la segunda
+# línea, por si algún flujo futuro se agrega sin grupo.
+#
+# ALCANCE ESTRICTO, y acá está la diferencia con la propuesta que llegó de
+# SIWA: **sólo archivos que una herramienta reescribe ENTEROS en cada corrida
+# y que no llevan ninguna decisión escrita a mano.**
+#
+# Lo que quedó AFUERA a propósito, y el motivo, porque es lo que importa:
+#
+#   alertas/**/*.json  — NO. Son los expedientes: las dos lecturas del panel
+#       ciego, el juicio, el dictamen del décimo hombre, la respuesta de la
+#       Oficina y la curaduría de la dirección. Nada de eso lo regenera un
+#       robot. `merge=ours` ahí significaría descartar en silencio el juicio
+#       de una alerta entera.
+#
+#   redes.json — NO, y es el más engañoso porque tres flujos lo escriben. No
+#       se regenera: se carga, se modifica y se guarda, y lleva acumuladas las
+#       treinta y dos calificaciones de fuentes puestas a mano el 27/9/2026.
+#       Para éste la protección es el grupo de concurrencia, no un driver.
+#
+#   curaduria/reglas.json — NO. Una regla del aprendiz entra al padrón sólo
+#       cuando una persona la aprueba. Eso es decisión, no cálculo.
+#
+#   disarm.json — NO hace falta: es una copia que se baja a mano, ningún
+#       robot la toca.
+#
+# Nota aparte, que NO se aplica acá: la propuesta traía `* text=auto`. En este
+# repositorio eso renormalizaría los finales de línea de todo el árbol en el
+# próximo checkout. Es una decisión separada y se toma sola, no colgada de
+# este arreglo.
+
+legajos/**/*.json merge=ours
+datos/**/*.json   merge=ours
+calendario.json   merge=ours
