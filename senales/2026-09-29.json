@@ -1,0 +1,79 @@
+{
+ "fecha": "2026-09-29",
+ "umbrales_version": "0.9",
+ "umbrales_huella": "3aba1248a06d",
+ "cantidad": 1,
+ "senales": [
+  {
+   "iso3": "CUB",
+   "pais": "Cuba",
+   "eje": "entorno informativo",
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "ooni",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "ooni"
+   ],
+   "familias_en_puesta_en_marcha": [
+    "redes"
+   ],
+   "fuente_unica": true,
+   "tamano": 60.5,
+   "senales": [
+    {
+     "iso3": "CUB",
+     "senal": "ooni_confirmados",
+     "clase": "desvio",
+     "eje": "entorno informativo",
+     "codigo": "I-2b",
+     "familia": "ooni",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 121.0,
+     "mediana": 2.0,
+     "veces": 60.5,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "ooni_tasa",
+     "clase": "desvio",
+     "eje": "entorno informativo",
+     "codigo": "I-2c",
+     "familia": "ooni",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 20,
+     "nota": "En partes por mil: 20 = 2 % de las mediciones del país dieron bloqueo confirmado. Se calcula sólo con 100 mediciones o más.",
+     "abre": false,
+     "valor": 213.0,
+     "mediana": 5.0,
+     "veces": 42.6,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "ooni_panel",
+     "clase": "desvio",
+     "eje": "entorno informativo",
+     "codigo": "I-2d",
+     "familia": "ooni",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 20,
+     "nota": "Partes por mil, sobre los dominios que el país YA venía midiendo. Un sitio que aparece por primera vez en la lista de prueba no puede mover la señal.",
+     "valor": 186.0,
+     "mediana": 15.0,
+     "veces": 12.4,
+     "sensible": false
+    }
+   ],
+   "redes_por_presencia": 7
+  }
+ ]
+}
