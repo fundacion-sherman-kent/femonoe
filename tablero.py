@@ -34,6 +34,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from disarm import lectura as lectura_disarm  # noqa: E402
+import zonas as _zonas  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent
 SALIDA = RAIZ / "tablero"
@@ -443,6 +444,38 @@ def _banda(elegida):
             f'<small>menos probable</small>{celdas}<small>más probable</small></div>')
 
 
+
+def _zona_celda(z, suyas):
+    """Una zona en la grilla. Lleva las banderas de sus Estados, porque lo
+    primero que hay que entender de una zona es a quiénes cruza."""
+    ejes = {a["eje"] for a in suyas if a["estado"] in ("publicada", "curada")}
+    luces = "".join(
+        f'<span class="eje{" viva" if nombre in ejes else ""}" title="{nombre}">{sigla}</span>'
+        for nombre, sigla in EJES)
+    banderas = "".join(
+        f'<img src="banderas/{iso}.png" alt="{iso}" width="22" height="16" loading="lazy">'
+        for iso in z["estados"])
+    return (f'<article class="celda zona{" viva" if ejes else ""}" '
+            f'data-zona="{z["codigo"]}" tabindex="0">'
+            f'<div class="banderas">{banderas}</div>'
+            f'<div class="quien"><b>{_escapar(z["nombre"])}</b>'
+            f'<small>{" · ".join(z["estados"])}</small></div>'
+            f'<div class="luces">{luces}</div></article>')
+
+
+def _zonas_seccion(por_pais):
+    celdas = "".join(
+        _zona_celda(z, por_pais.get(z["codigo"], [])) for z in _zonas.zonas())
+    return ('<p class="referencia">Diez zonas que cruzan la frontera de dos o más '
+            'Estados. Se miden <b>agregadas</b>: un hecho repartido entre tres países '
+            'no pasa ningún umbral por separado y sí lo pasa junto, porque es un solo '
+            'hecho. Para que cuente como zona, <b>ningún Estado puede aportar más de '
+            'tres cuartos</b> del total: un hecho de frontera se ve de los dos lados. '
+            'La frontera norte de México queda afuera porque su otro lado no está '
+            'entre los 33: es un hueco declarado, no un olvido.</p>'
+            f'<div class="mosaico zonas">{celdas}</div>')
+
+
 def _tarjeta(a):
     j, d = a["juicio"], a.get("dictamen")
     hecho = (_escapar(j["hecho_anunciado"]) if not str(j["hecho_anunciado"]).startswith(FALTA)
@@ -614,10 +647,13 @@ def _catalogo():
 
 
 # --------------------------------------------------------------------------
-def _tira(iso3):
+def _tira(iso3, estados=None):
+    """Los 33, con el de la alerta encendido. En una alerta de zona se encienden
+    **todos los Estados que la zona cruza**: ese es justamente el punto."""
+    vivos = set(estados or []) or {iso3}
     return "".join(
         f'<img src="../banderas/{x["iso3"]}.png" alt="{_escapar(x["nombre"])}"'
-        + (' class="viva"' if x["iso3"] == iso3 else "") + ">"
+        + (' class="viva"' if x["iso3"] in vivos else "") + ">"
         for x in PADRON)
 
 
@@ -677,6 +713,27 @@ def _disarm(a):
               'FEMÓNOE la cita, no la modifica.</p></section>')
 
 
+
+def _reparto(a):
+    """De qué lado de la frontera pesa el hecho. Una alerta de zona que no
+    muestra su reparto esconde justo lo que la hace distinta de una de país."""
+    r = a.get("reparto")
+    if not a.get("zona") or not r:
+        return ""
+    total = sum(r.values()) or 1
+    filas = "".join(
+        f'<li><span class="banda">{_escapar(NOMBRE.get(iso, iso))}</span>'
+        f'<span class="riel"><span class="lleno ocurrio" '
+        f'style="width:{100 * v / total:.0f}%"></span></span>'
+        f'<span class="cuenta">{v:g} · {100 * v / total:.0f} %</span></li>'
+        for iso, v in sorted(r.items(), key=lambda kv: -kv[1]))
+    return ('<section class="disarm"><h4>De qué lado pesa</h4>'
+            f'<ul class="bandas">{filas}</ul>'
+            '<p class="credito">Para que una señal cuente como de zona, ningún '
+            'Estado puede aportar más de tres cuartos del total. Un hecho de '
+            'frontera se ve de los dos lados.</p></section>')
+
+
 def _pagina_alerta(a):
     """La alerta con su propia página: ruta A, el dictamen. Se lee como un
     documento publicado y firmado, no como una tarjeta de panel."""
@@ -724,9 +781,9 @@ def _pagina_alerta(a):
         "banda": _banda(prob), "resumen": resumen, "fundamento": fundamento,
         "chispa": chispa, "pie": pie, "plazo": _plazo(a),
         "criterio": _escapar(a.get("criterio_de_resolucion", "")),
-        "disarm": _disarm(a),
+        "disarm": _disarm(a) + _reparto(a),
         "salvedades": _salvedades(a),
-        "disenso": disenso, "tira": _tira(a["iso3"]),
+        "disenso": disenso, "tira": _tira(a["iso3"], a.get("estados")),
         "estilos": "../estilos.css", "base": "../", "fundacion": FUNDACION,
         "hoy": date.today().isoformat(),
     }.items():
@@ -780,6 +837,7 @@ def construir():
     for clave, valor in {
         "fundacion": FUNDACION, "celdas": celdas, "mapa": _mapa(con_alerta),
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
+        "zonas": _zonas_seccion(por_pais),
         "marca": marca, "vigentes": str(len(vigentes)), "corrida": _ultima_corrida(),
         "version": CONF["version"], "hoy": date.today().isoformat(),
         "fuentes_cifra": estado_fuentes["cifra"],
@@ -1200,6 +1258,9 @@ PLANTILLA = """<!doctype html>
         sigue la Fundación; el detalle, al pie.</figcaption>
     </figure>
   </div>
+
+  <h2 id="zonas">Zonas transfronterizas</h2>
+  @@zonas@@
 
   <h2 id="alertas">Alertas</h2>
   <div class="alertas">@@tarjetas@@</div>

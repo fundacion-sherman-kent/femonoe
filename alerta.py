@@ -97,6 +97,14 @@ def abrir(fecha, n):
         "firma": FIRMA,
         "iso3": s["iso3"], "pais": s.get("pais") or NOMBRE.get(s["iso3"], s["iso3"]),
         "eje": s["eje"],
+        # Una alerta de zona nombra a la zona, y **no pierde de qué Estado salió
+        # cada dato**: el reparto queda en el expediente. La zona es la unidad
+        # de análisis, no una forma de borrar el origen.
+        "zona": bool(s.get("zona")),
+        "estados": s.get("estados"),
+        "reparto": next((x.get("reparto") for x in s["senales"] if x.get("reparto")), None),
+        "tambien_como_pais": s.get("tambien_como_pais"),
+        "tambien_como_zona": s.get("tambien_como_zona"),
         # Capas 1 y 2: lo que trae la máquina. No se toca a mano.
         "senal": {"fecha": fecha, "orden": n, "hecho_duro": s["hecho_duro"],
                   "familias": s["familias"], "fuente_unica": s["fuente_unica"],
@@ -126,6 +134,11 @@ def abrir(fecha, n):
         a["rotulo"] = ("Fuente única: una sola familia de fuentes sostiene esta señal. "
                        "La credibilidad desciende y no sostiene confianza alta.")
     _guardar(a)
+    otra = s.get("tambien_como_pais") or s.get("tambien_como_zona")
+    if otra:
+        print(f"  AVISO: esta señal también aparece como {', '.join(otra)} el mismo "
+              "día y eje. Casi siempre es un solo hecho visto de dos maneras: "
+              "**abrí una sola alerta**, la que mejor lo describa.")
     print(f"Abierta {ident} (borrador). Quedan {tope - len(previas) - 1} alertas nuevas "
           f"disponibles en la semana.")
     print(f"  {ALERTAS / (ident + '.md')}")

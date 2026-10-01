@@ -522,3 +522,15 @@ svg.mapa { max-height: 420px; }
 }
 .no-hace li > b { font-size: var(--t-chico); }
 .no-hace p { margin: 6px 0 0; font-size: var(--t-chico); color: var(--texto2); }
+
+/* --- Las zonas transfronterizas --------------------------------------------- */
+
+.mosaico.zonas { grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); }
+.celda.zona .banderas { display: flex; gap: 3px; flex: none; }
+.celda.zona .banderas img {
+  width: 22px; height: 16px; border-radius: 2px; object-fit: cover;
+  border: 1px solid var(--linea);
+}
+.celda.zona .quien b { line-height: 1.3; }
+.celda.zona { border-style: dashed; }
+.celda.zona.viva { border-style: solid; border-color: var(--violeta); }
