@@ -111,5 +111,15 @@
  },
  "rotulo": "Fuente única: la familia de redes arrancó el 20 de septiembre y todavía no tiene línea de base, así que no corrobora. La credibilidad desciende y no sostiene confianza alta.",
  "entregada": "2026-09-24",
- "publicada": "2026-09-24"
+ "publicada": "2026-09-24",
+ "seguimiento": [
+  {
+   "fecha": "2026-10-01",
+   "verificado_en_vivo": true,
+   "que": "La moción de censura contra el ministro del Interior, César Astudillo, **se cayó el 30 de septiembre de 2026**: tres diputados del Partido Cívico Obras retiraron sus firmas y la iniciativa quedó con 32 de las 33 requeridas. El pleno de la Cámara de Diputados del 1 de octubre, donde se iba a debatir, fue suspendido.",
+   "fuente": "https://gestion.pe/peru/politica/congreso-suspenden-pleno-de-la-camara-de-diputados-de-este-jueves-1-de-octubre-noticia/",
+   "efecto_sobre_el_criterio": "Cierra la vía (b) del criterio —el acta de votación de la censura—, porque no hubo votación. **No resuelve la alerta**: la vía (a) sigue abierta hasta el 9 de octubre, porque una resolución suprema que acepte la renuncia o designe un nuevo titular puede publicarse cualquier día del plazo. El criterio previó este caso y lo dice con todas las letras: la alerta cierra ERRADA si **a esa fecha** el mismo titular sigue en funciones, «sea porque la moción fue rechazada, retirada, declarada inadmisible o no sometida a votación».",
+   "estado": "sin resolver · el plazo sigue corriendo"
+  }
+ ]
 }
