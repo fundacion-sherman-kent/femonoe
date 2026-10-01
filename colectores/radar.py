@@ -100,17 +100,8 @@ def main():
         return
 
     crudas = (d.get("result") or {}).get("annotations") or []
-    if "--forma" in sys.argv:
-        # Diagnostico de un solo uso: la llave vive en el robot, asi que la
-        # unica forma de ver la forma real de la respuesta es preguntarsela.
-        import collections as _c
-        print("anotaciones:", len(crudas))
-        print("claves vistas:", dict(_c.Counter(k for a in crudas for k in a).most_common()))
-        for a in crudas[:2]:
-            print(json.dumps(a, ensure_ascii=False)[:700])
-        return
     iso2 = {p["iso2"]: p["iso3"] for p in padron()}
-    por_dia, expediente, sin_entender = defaultdict(int), [], 0
+    por_dia, expediente, sin_entender, fuera = defaultdict(int), [], 0, 0
     for a in crudas:
         lugares = _campo(a, "locations", "locationsDetails", "location") or []
         if isinstance(lugares, (str, dict)):
@@ -121,10 +112,20 @@ def main():
             if c and str(c).upper() in iso2:
                 codigos.append(iso2[str(c).upper()])
         inicio = str(_campo(a, "startDate", "startTime", "start") or "")[:10]
-        if not codigos or not inicio:
-            sin_entender += 1
+        if not inicio:
+            sin_entender += 1       # sin fecha no se puede usar: se declara
             continue
-        causa = str(_campo(a, "eventType", "cause", "outageCause") or "").upper()
+        if not codigos:
+            fuera += 1              # corte real, pero de otro Estado del mundo
+            continue
+        # La causa viene ANIDADA en `outage.outageCause`. `eventType` dice
+        # «OUTAGE» en todas, y leerlo como causa daba cero cortes deliberados
+        # en una serie donde los hay. Verificado el 1/10/2026 contra la
+        # respuesta real de la fuente, que hasta entonces no se habia podido
+        # ver porque la llave vive en el robot.
+        corte = a.get("outage") if isinstance(a.get("outage"), dict) else {}
+        causa = str(_campo(corte, "outageCause", "cause")
+                    or _campo(a, "cause", "outageCause") or "").upper()
         alcance = _campo(a, "scope", "asnsDetails", "asns")
         for iso3 in codigos:
             por_dia[(inicio, iso3)] += 1
@@ -159,9 +160,13 @@ def main():
         "anotaciones_sin_leer": sin_entender,
         "cortes": sorted(expediente, key=lambda e: e["fecha"], reverse=True)[:400],
     }, ensure_ascii=False, indent=1), encoding="utf-8")
+    from collections import Counter as _C
+    causas = _C(e["causa"] for e in expediente)
     print(f"Cloudflare Radar: {len(expediente)} cortes en los 33 Estados sobre "
-          f"{len(dias)} días · {len(deliberados)} atribuidos a decisión de gobierno"
-          + (f" · {sin_entender} anotaciones no se pudieron leer y quedan declaradas"
+          f"{len(dias)} días · {len(deliberados)} atribuidos a decisión de gobierno")
+    print(f"   causas: {dict(causas.most_common(8))}")
+    print(f"   {fuera} cortes de otros Estados del mundo, descartados por padrón"
+          + (f" · {sin_entender} anotaciones sin fecha legible, declaradas"
              if sin_entender else ""))
 
 
