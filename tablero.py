@@ -216,35 +216,116 @@ def _plazo(a):
 # 3 · El marcador por banda del léxico de Kent
 # --------------------------------------------------------------------------
 def _marcador(alertas):
-    vencidas = [a for a in alertas if a["estado"] == "vencida"]
-    if not vencidas:
-        return None
-    ocurrieron = sum(1 for a in vencidas if a["resultado"]["valor"] == "ocurrio")
-    m = CONF.get("marcador", {})
-    return {"de": len(vencidas), "ocurrieron": ocurrieron,
-            "leyenda": m.get("leyenda", "en calibración") if len(vencidas) < 20 else ""}
+    """El marcador, con la aritmética que exige un pronóstico y no una opinión.
 
+    **Qué se mide.** Cada banda de Kent es un rango, y su punto medio es la
+    probabilidad que la Oficina se compromete a sostener. Con eso se calcula el
+    **Brier**: el promedio del cuadrado del error entre lo anunciado y lo que
+    pasó. Cero es perfecto; **0,25 es el puntaje de quien dice siempre «mitad y
+    mitad»**, y por eso es la vara con que se lo compara. Un marcador que sólo
+    cuenta aciertos premia al que nunca se arriesga: anunciar «casi con certeza
+    no» quince veces y acertar las quince no es mérito, es no haber dicho nada.
 
-def _bandas(alertas):
+    **Qué NO se mide.** Las alertas que cerraron sin evidencia suficiente quedan
+    **fuera del puntaje** y se cuentan aparte. Puntuarlas sería inventar un
+    resultado que no hubo. Se muestran igual: un marcador que esconde sus
+    indecidibles miente por omisión."""
     vencidas = [a for a in alertas if a["estado"] == "vencida"]
-    if not vencidas:
-        return ('<p class="vacio">Sin alertas vencidas. El marcador informa, banda por banda '
-                'del léxico de Kent, qué proporción de lo anunciado se cumplió; lleva la leyenda '
-                '«en calibración» hasta reunir 20 casos.</p>')
-    filas = []
+    puntuables = [a for a in vencidas
+                  if a["resultado"]["valor"] in ("ocurrio", "no_ocurrio")
+                  and a["juicio"]["probabilidad"] in PUNTO_MEDIO]
+    sin_calificar = [a for a in vencidas if a["resultado"]["valor"] == "sin_evidencia"]
+    if not puntuables:
+        return {"de": 0, "ocurrieron": 0, "sin_calificar": len(sin_calificar),
+                "brier": None, "leyenda": "", "bandas": []}
+    pares = [(PUNTO_MEDIO[a["juicio"]["probabilidad"]],
+              1.0 if a["resultado"]["valor"] == "ocurrio" else 0.0)
+             for a in puntuables]
+    brier = sum((p - o) ** 2 for p, o in pares) / len(pares)
+    base = sum(o for _, o in pares) / len(pares)
+    brier_base = sum((base - o) ** 2 for _, o in pares) / len(pares)
+    bandas = []
     for banda in BANDAS:
-        de_la_banda = [a for a in vencidas if a["juicio"]["probabilidad"] == banda]
+        de_la_banda = [a for a in puntuables if a["juicio"]["probabilidad"] == banda]
         if not de_la_banda:
             continue
         ok = sum(1 for a in de_la_banda if a["resultado"]["valor"] == "ocurrio")
-        naranjas = sum(1 for a in de_la_banda if a["resultado"]["valor"] == "sin_evidencia")
-        pct = ok / len(de_la_banda) * 100
-        filas.append(
-            f'<li><span class="banda">{banda}</span>'
-            f'<span class="riel"><span class="lleno ocurrio" style="width:{pct:.0f}%"></span></span>'
-            f'<span class="cuenta">{ok} de {len(de_la_banda)}'
-            + (f' · {naranjas} sin calificar' if naranjas else "") + '</span></li>')
-    return '<ul class="bandas">' + "".join(filas) + "</ul>"
+        bandas.append({"banda": banda, "de": len(de_la_banda), "ocurrieron": ok,
+                       "anunciado": PUNTO_MEDIO[banda] * 100,
+                       "observado": ok / len(de_la_banda) * 100})
+    m = CONF.get("marcador", {})
+    return {"de": len(puntuables),
+            "ocurrieron": sum(1 for _, o in pares if o),
+            "sin_calificar": len(sin_calificar),
+            "brier": brier, "brier_base": brier_base,
+            "leyenda": m.get("leyenda", "en calibración") if len(puntuables) < 20 else "",
+            "bandas": bandas}
+
+
+def _bandas(alertas):
+    """El marcador dibujado. Vacío también se muestra: arranca en cero y se
+    llena en público, y eso es parte de lo que se promete."""
+    m = _marcador(alertas)
+    vence = _proxima_en_vencer(alertas)
+    if not m["de"]:
+        aviso = (f"La primera vence el <b>{vence}</b>." if vence
+                 else "Todavía no hay ninguna alerta publicada.")
+        return ('<div class="marcador vacio-honesto">'
+                '<p class="arranca"><b>El marcador arranca en cero y se llena en '
+                f'público.</b> {aviso} Cada alerta que vence se resuelve contra el '
+                'criterio que se fijó al nacer, antes de saber el resultado, y el '
+                'número que salga queda acá: acierte o no.</p>'
+                '<p class="como">Se puntúa con el <b>Brier</b>, el promedio del '
+                'cuadrado del error entre lo anunciado y lo ocurrido. Cero es '
+                'perfecto y <b>0,25 es el puntaje de quien dice siempre «mitad y '
+                'mitad»</b>. Contar aciertos sin más premiaría a quien nunca se '
+                'arriesga.</p>'
+                + _rieles_vacios() + '</div>')
+    comparacion = ("mejor que" if m["brier"] < m["brier_base"] else
+                   "igual que" if abs(m["brier"] - m["brier_base"]) < 1e-9 else "peor que")
+    filas = "".join(
+        f'<li><span class="banda">{b["banda"]}</span>'
+        f'<span class="riel">'
+        f'<span class="lleno ocurrio" style="width:{b["observado"]:.0f}%"></span>'
+        f'<span class="anuncio" style="left:{b["anunciado"]:.0f}%" '
+        f'title="anunciado: {b["anunciado"]:.0f} %"></span></span>'
+        f'<span class="cuenta">{b["ocurrieron"]} de {b["de"]} · '
+        f'anunciado {b["anunciado"]:.0f} %, ocurrió {b["observado"]:.0f} %</span></li>'
+        for b in m["bandas"])
+    extra = (f'<p class="aparte">{m["sin_calificar"]} alerta'
+             f'{"s" if m["sin_calificar"] != 1 else ""} cerró sin evidencia '
+             'suficiente y queda <b>fuera del puntaje</b>: puntuarla sería '
+             'inventar un resultado que no hubo.</p>') if m["sin_calificar"] else ""
+    return ('<div class="marcador">'
+            f'<div class="brier"><span class="rotulo">Brier</span>'
+            f'<span class="cifra">{m["brier"]:.3f}</span>'
+            f'<span class="nota">{comparacion} anunciar siempre la frecuencia base '
+            f'({m["brier_base"]:.3f}) · {m["de"]} alerta'
+            f'{"s" if m["de"] != 1 else ""} puntuada'
+            f'{"s" if m["de"] != 1 else ""}'
+            + (f' · <i>{m["leyenda"]}</i>' if m["leyenda"] else "") + '</span></div>'
+            f'<ul class="bandas">{filas}</ul>'
+            '<p class="como">La barra marca lo que ocurrió; el filete, lo que se '
+            'había anunciado. Cuanto más cerca, mejor calibrado el juicio.</p>'
+            + extra + '</div>')
+
+
+def _rieles_vacios():
+    """Las siete bandas dibujadas vacías. El lector ve la vara antes de que
+    haya nada que medir, que es la única forma de que la vara no se acomode
+    después a los resultados."""
+    return '<ul class="bandas vacias">' + "".join(
+        f'<li><span class="banda">{b}</span>'
+        f'<span class="riel"><span class="anuncio" '
+        f'style="left:{PUNTO_MEDIO[b] * 100:.0f}%"></span></span>'
+        f'<span class="cuenta">anunciado {PUNTO_MEDIO[b] * 100:.0f} % · sin casos</span>'
+        f'</li>' for b in BANDAS if b in PUNTO_MEDIO) + "</ul>"
+
+
+def _proxima_en_vencer(alertas):
+    fechas = sorted(a["juicio"].get("vence") for a in alertas
+                    if a["estado"] == "publicada" and a["juicio"].get("vence"))
+    return fechas[0] if fechas else ""
 
 
 # --------------------------------------------------------------------------
@@ -333,6 +414,15 @@ def _celda(p, suyas):
             f'<small>{p["iso3"]} · {_escapar(p["bloque"])}</small></div>'
             f'<div class="luces">{luces}{aviso}</div></article>')
 
+
+# El punto medio de cada rango de `doctrina/lexico.md` §1. Es la probabilidad
+# que la Oficina se compromete a sostener cuando usa esa banda, y la que se
+# puntúa. La doctrina prohíbe escribir 0 % y 100 %, así que ninguna llega ahí.
+PUNTO_MEDIO = {
+    "casi con certeza no": 0.03, "muy improbable": 0.125, "improbable": 0.30,
+    "posibilidades parejas": 0.50, "probable": 0.70, "muy probable": 0.875,
+    "casi con certeza": 0.97,
+}
 
 ESCALA = ["casi con certeza no", "muy improbable", "improbable", "posibilidades parejas",
           "probable", "muy probable", "casi con certeza"]
@@ -677,11 +767,14 @@ def construir():
         f'<span class="sello {"ok" if e.get("confirmado") else "porconf"}">'
         f'{"confirmada" if e.get("confirmado") else "sin confirmar"}</span></li>'
         for e in calendario) or '<li class="vacio">Calendario sin fechas cargadas.</li>'
-    marca_cifra = (f'{marcador["ocurrieron"]} de {marcador["de"]}'
-                   if marcador else "sin alertas vencidas")
-    marca = ((f'{marcador["ocurrieron"]} de {marcador["de"]} alertas vencidas ocurrieron'
+    # La tarjeta de estado muestra el Brier, que es el número que importa. Sin
+    # alertas puntuadas no se inventa un cero: se dice que arranca en cero.
+    marca_cifra = (f'{marcador["brier"]:.3f} <small>Brier · {marcador["de"]} '
+                   f'puntuada{"s" if marcador["de"] != 1 else ""}</small>'
+                   if marcador["de"] else "arranca en cero")
+    marca = ((f'{marcador["ocurrieron"]} de {marcador["de"]} alertas puntuadas ocurrieron'
               + (f' · <i>{marcador["leyenda"]}</i>' if marcador["leyenda"] else ""))
-             if marcador else "Todavía no venció ninguna alerta")
+             if marcador["de"] else "Todavía no venció ninguna alerta")
 
     html = PLANTILLA.replace("@@estilos@@", "estilos.css")
     for clave, valor in {

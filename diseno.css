@@ -437,3 +437,57 @@ svg.mapa { max-height: 420px; }
     text-transform: uppercase; letter-spacing: .14em; color: var(--texto2); }
 .dictamen .sello b { color: var(--violeta); }
 .dictamen .kent { max-width: 580px; }
+
+/* --- El marcador ------------------------------------------------------------
+   Vacío se muestra igual, con las siete bandas dibujadas. El lector ve la vara
+   antes de que haya nada que medir: es la única forma de que la vara no se
+   acomode después a los resultados. */
+
+.marcador { border: 1px solid var(--linea); border-radius: var(--radio);
+  background: var(--superficie); padding: 22px 24px; box-shadow: var(--sombra); }
+.marcador .arranca { margin: 0 0 var(--aire-2); font-size: var(--t-cuerpo); }
+.marcador .como, .marcador .aparte {
+  margin: var(--aire-2) 0 0; font-size: var(--t-chico); color: var(--texto2);
+}
+.marcador .aparte { border-left: 3px solid var(--naranja); padding-left: 12px; }
+
+.brier {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  padding-bottom: var(--aire-3); margin-bottom: var(--aire-3);
+  border-bottom: 1px solid var(--linea);
+}
+.brier .rotulo {
+  font-size: var(--t-micro); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--texto2);
+}
+.brier .cifra {
+  font-size: 2rem; font-weight: 700; line-height: 1; color: var(--violeta);
+  font-variant-numeric: tabular-nums;
+}
+.brier .nota { font-size: var(--t-chico); color: var(--texto2); }
+
+.bandas { list-style: none; padding: 0; margin: 0; }
+.bandas li {
+  display: grid; grid-template-columns: 170px 1fr auto; gap: 14px;
+  align-items: center; padding: 7px 0; font-size: var(--t-chico);
+}
+.bandas .banda { color: var(--texto2); }
+.bandas .riel {
+  position: relative; height: 9px; border-radius: 5px;
+  background: color-mix(in srgb, var(--acero) 16%, transparent);
+}
+.bandas .lleno { position: absolute; inset: 0 auto 0 0; border-radius: 5px;
+  background: var(--violeta); }
+/* El filete marca lo anunciado. Si la barra no llega, se prometió de más. */
+.bandas .anuncio {
+  position: absolute; top: -4px; bottom: -4px; width: 2px;
+  background: var(--azul); border-radius: 1px;
+}
+:root[data-tema="oscuro"] .bandas .anuncio { background: #EAF2F6; }
+.bandas .cuenta { color: var(--texto2); font-variant-numeric: tabular-nums; }
+.bandas.vacias .banda, .bandas.vacias .cuenta { opacity: .65; }
+
+@media (max-width: 620px) {
+  .bandas li { grid-template-columns: 1fr; gap: 4px; }
+  .bandas .riel { order: 3; }
+}
