@@ -100,6 +100,15 @@ def main():
         return
 
     crudas = (d.get("result") or {}).get("annotations") or []
+    if "--forma" in sys.argv:
+        # Diagnostico de un solo uso: la llave vive en el robot, asi que la
+        # unica forma de ver la forma real de la respuesta es preguntarsela.
+        import collections as _c
+        print("anotaciones:", len(crudas))
+        print("claves vistas:", dict(_c.Counter(k for a in crudas for k in a).most_common()))
+        for a in crudas[:2]:
+            print(json.dumps(a, ensure_ascii=False)[:700])
+        return
     iso2 = {p["iso2"]: p["iso3"] for p in padron()}
     por_dia, expediente, sin_entender = defaultdict(int), [], 0
     for a in crudas:
