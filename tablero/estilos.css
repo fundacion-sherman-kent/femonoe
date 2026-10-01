@@ -67,6 +67,7 @@
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--fondo);
   color: var(--texto);
   font-family: Inter, -apple-system, "Segoe UI", system-ui, sans-serif;
@@ -542,8 +543,15 @@ svg.mapa { max-height: 420px; }
 
 .apertura {
   position: relative; isolation: isolate;
-  margin: calc(var(--aire-5) * -1) -24px var(--aire-5);
-  padding: var(--aire-6) 24px;
+  /* De borde a borde de la pantalla, pero con el contenido alineado a la misma
+     columna que el resto del sitio. La banda es del ancho de la ventana; el
+     texto y el mapa siguen dentro de los 1180 px, porque si no se despegarían
+     de todo lo que viene abajo. */
+  margin-top: calc(var(--aire-5) * -1);
+  margin-bottom: var(--aire-5);
+  margin-inline: calc(50% - 50vw);
+  padding-block: var(--aire-6);
+  padding-inline: max(24px, calc(50vw - (var(--ancho) / 2)));
   background: var(--azul);
   color: #EAF2F6;
   display: grid; grid-template-columns: 1.05fr .95fr;
@@ -609,7 +617,7 @@ svg.mapa { max-height: 420px; }
   .apertura-mapa { max-width: 420px; }
 }
 @media (max-width: 560px) {
-  .apertura { margin-left: -16px; margin-right: -16px; padding: var(--aire-4) 16px; }
+  .apertura { padding-block: var(--aire-4); padding-inline: 16px; }
 }
 
 /* --- El pulso de la región --------------------------------------------------
