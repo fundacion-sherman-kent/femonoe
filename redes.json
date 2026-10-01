@@ -1271,9 +1271,9 @@
    "calidad": "sin calificar",
    "nota": "Propuesto por el modelo gratuito y verificado el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta calificarlo.",
    "revisada": {
-    "fecha": "2026-09-27",
+    "fecha": "2026-10-01",
     "por": "Oficina",
-    "falta": "El título del canal coincide con el nombre, pero la página no enlaza a ningún sitio de la emisora estatal. Falta confirmar que el canal es de Paraguay TV y no un homónimo."
+    "falta": "Verificado el 1/10/2026 leyendo el canal de YouTube: el título coincide con el nombre, pero el canal no tiene descripción ni enlaza a ningún sitio de la emisora estatal. Nada confirma que sea el canal oficial y no un homónimo. Falta: el enlace desde el sitio de Paraguay TV a su canal."
    }
   }
  ],
@@ -3225,12 +3225,18 @@
    "tipo": "prensa",
    "url_rss": "https://lovefm.com/feed/",
    "activo": true,
-   "calidad": "sin calificar",
+   "calidad": "B",
    "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Belize y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique.",
    "revisada": {
     "fecha": "2026-09-27",
     "por": "Oficina",
     "falta": "Emisora beliceña con dominio propio y staff a la vista, 132 mensajes en la ventana. No tengo con qué juzgar su historial de precisión. Falta: revisar rectificaciones y quién la edita."
+   },
+   "calificada": {
+    "fecha": "2026-10-01",
+    "por": "Oficina, verificado en vivo",
+    "fundamento": "Emisora privada de alcance nacional en Belice, fundada el 14 de febrero de 1993 y verificada el 1/10/2026 en su sitio, con domicilio en Belize City. Treinta y tres años de operación continua. Limitación consignada: no publica responsable editorial con nombre y atribuye sus notas a «Love Staff».",
+    "reversible": "poner calidad en «sin calificar»"
    }
   },
   {
@@ -3407,9 +3413,9 @@
    "calidad": "sin calificar",
    "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Grenada y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique.",
    "revisada": {
-    "fecha": "2026-09-27",
+    "fecha": "2026-10-01",
     "por": "Oficina",
-    "falta": "Dominio propio y 10 mensajes, sin responsable editorial a la vista. Falta: quién lo edita y desde cuándo publica."
+    "falta": "Dominio propio y publicación regular, pero el sitio no muestra responsable editorial, propiedad ni fecha de fundación. Falta: quién lo edita y desde cuándo publica."
    }
   },
   {
@@ -3418,12 +3424,18 @@
    "tipo": "prensa",
    "url_rss": "https://www.thenewtodaygrenada.com/feed/",
    "activo": true,
-   "calidad": "sin calificar",
+   "calidad": "B",
    "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Grenada y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique.",
    "revisada": {
     "fecha": "2026-09-27",
     "por": "Oficina",
     "falta": "Tiene about-us y director a la vista. El modelo propuso F por «un solo mensaje»: es nuestra ventana, no su historia. Falta: antigüedad y quién responde."
+   },
+   "calificada": {
+    "fecha": "2026-10-01",
+    "por": "Oficina, verificado en vivo",
+    "fundamento": "Semanario granadino publicado por Impact Printers G'da Ltd. desde el 30 de octubre de 2009, verificado el 1/10/2026 en su propia página. Declara independencia sin afiliación partidaria y la propiedad está a la vista. Diecisiete años de publicación continua y responsable identificable. Corrige la propuesta del modelo gratuito, que lo había puesto en F por «fuente reciente»: los pocos mensajes eran nuestra ventana, no su antigüedad.",
+    "reversible": "poner calidad en «sin calificar»"
    }
   },
   {
@@ -3552,12 +3564,18 @@
    "tipo": "oficial",
    "url_rss": "https://ebctt.com/feed/",
    "activo": true,
-   "calidad": "sin calificar",
+   "calidad": "A",
    "nota": "Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Trinidad and Tobago y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique.",
    "revisada": {
     "fecha": "2026-09-27",
     "por": "Oficina",
     "falta": "Sería A si se confirma que ebctt.com es el sitio de la comisión electoral de Trinidad y Tobago: es dominio .com y no de Estado, así que no lo resuelve la tabla. Falta esa confirmación."
+   },
+   "calificada": {
+    "fecha": "2026-10-01",
+    "por": "Oficina, verificado en vivo",
+    "fundamento": "Comisión electoral de Trinidad y Tobago, organismo del Estado: lo que publica es registro oficial. Verificado el 1/10/2026 en ebctt.com, que lleva su titularidad al pie y su domicilio en Scott House, Puerto España. El dominio es .com y no de Estado, por eso la tabla no lo resolvía sola; la letra no depende del dominio sino de qué organismo es.",
+    "reversible": "poner calidad en «sin calificar»"
    }
   },
   {
