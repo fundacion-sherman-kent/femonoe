@@ -76,6 +76,18 @@ jobs:
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ooni'
         run: python colectores/ooni_panel.py
         continue-on-error: true
+      - name: Cloudflare Radar · cortes anotados, con su causa
+        # Segunda familia para el eje informativo, con infraestructura propia:
+        # ni academica como IODA ni de voluntarios como OONI. Y anota la CAUSA,
+        # que es lo que faltaba para pasar de «hubo una caida» a «y esto la
+        # origino». Sin la llave se detiene declarandolo.
+        if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ooni'
+        run: python radar.py
+        working-directory: colectores
+        env:
+          CLOUDFLARE_RADAR: ${{ secrets.CLOUDFLARE_RADAR }}
+        timeout-minutes: 3
+        continue-on-error: true
       - name: IODA · cortes de conectividad
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ioda'
         run: python colectores/ioda.py

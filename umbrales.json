@@ -1,5 +1,5 @@
 {
- "version": "0.9",
+ "version": "1.0",
  "fecha": "2026-09-21",
  "cambios": [
   "0.2 · I-2b: el bloqueo de sitios se mide contra lo habitual del país. En Venezuela, Colombia y México hay bloqueos confirmados casi todos los días (295, 283 y 234 de 400).",
@@ -72,6 +72,24 @@
    "z_robusto": 3,
    "piso": 3,
    "abre": false
+  },
+  "cloudflare_cortes": {
+   "eje": "entorno informativo",
+   "codigo": "I-3b",
+   "familia": "cloudflare",
+   "veces_mediana": 3,
+   "z_robusto": 3,
+   "piso": 1,
+   "nota": "Cortes de internet anotados por Cloudflare. Familia distinta de IODA —académica— y de OONI —voluntarios—: corrobora de verdad y no por parentesco."
+  },
+  "cloudflare_deliberados": {
+   "eje": "entorno informativo",
+   "codigo": "I-3c",
+   "familia": "cloudflare",
+   "veces_mediana": 1,
+   "z_robusto": 1,
+   "piso": 1,
+   "nota": "Cortes que Cloudflare atribuye a una decisión de gobierno. Uno solo abre: no hace falta un desvío estadístico para que un apagón dispuesto sea noticia. La atribución es de Cloudflare, no de la casa, y así se cita."
   },
   "redes_gobernabilidad": {
    "eje": "gobernabilidad",
@@ -206,6 +224,10 @@
   "ooni_panel_historia": {
    "desde": "2026-06-01",
    "nota": "La serie de panel fijo se rellenó el 27/9/2026 con historia real de OONI —119 días, 25 Estados—, no estimada: para cada mes se armó el panel con la referencia que le correspondía y se recalcularon sus días, con la misma regla del colector corrida hacia atrás. Línea de base medida en esos cuatro meses: **sólo Cuba** cruza el 2 %, y sólo durante el episodio en curso."
+  },
+  "cloudflare": {
+   "desde": "2025-08-27",
+   "nota": "Nace madura: el colector pide 400 días de historia en su primera corrida, así que tiene línea de base propia desde el día uno. No es una excepción a la regla de los 60 días: es la regla cumplida con historia real en vez de esperada."
   }
  },
  "redes_coordinado_definicion": {
