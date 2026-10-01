@@ -836,6 +836,7 @@ def construir():
     html = PLANTILLA.replace("@@estilos@@", "estilos.css")
     for clave, valor in {
         "fundacion": FUNDACION, "celdas": celdas, "mapa": _mapa(con_alerta),
+        "mapa2": _mapa(con_alerta),
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
         "zonas": _zonas_seccion(por_pais),
         "marca": marca, "vigentes": str(len(vigentes)), "corrida": _ultima_corrida(),
@@ -1209,13 +1210,24 @@ PLANTILLA = """<!doctype html>
 </div>
 
 <main>
-  <div class="hero">
-    <h2>Alerta temprana para los 33 Estados de América Latina y el Caribe,
-      con <em>probabilidad declarada</em>, <em>disenso publicado</em> y
-      <em>registro público de aciertos</em>.</h2>
-    <p>Cada alerta dice qué anuncia, con qué probabilidad, hasta cuándo, y cómo
-      se va a resolver. El criterio se fija al nacer, antes de saber el resultado.</p>
-  </div>
+  <section class="apertura">
+    <div class="apertura-texto">
+      <p class="sobre">Alerta temprana · América Latina y el Caribe</p>
+      <h2>Los <em>33 Estados</em>, vigilados todos los días en
+        <em>tres ejes</em>.</h2>
+      <p class="bajada">Gobernabilidad, seguridad y entorno informativo. Cada
+        alerta dice qué anuncia, con qué probabilidad y hasta cuándo. <b>El
+        criterio con que se va a resolver se fija al nacer, antes de saber el
+        resultado.</b></p>
+      <div class="apertura-acciones">
+        <a class="boton" href="metodo.html">Cómo se produce una alerta</a>
+        <a class="boton hueco" href="#marcador">Ver el marcador</a>
+      </div>
+    </div>
+    <figure class="apertura-mapa">@@mapa@@
+      <figcaption>En violeta, los Estados con alerta vigente.</figcaption>
+    </figure>
+  </section>
 
   <ol class="recorrido">
     <li><b>La máquina señala</b> cuando una serie se sale de lo normal. No emite
@@ -1250,7 +1262,7 @@ PLANTILLA = """<!doctype html>
   <div class="region">
     <div class="mosaico">@@celdas@@</div>
     <figure class="caja-mapa">
-      @@mapa@@
+      @@mapa2@@
       <figcaption>En violeta, los Estados con alerta vigente. El círculo señala a los que
         no alcanzan tamaño de dibujo a esta escala. Cada Estado abre su ficha.
         Contornos de Natural Earth 1:50 m, de dominio público.

@@ -171,13 +171,13 @@ main { max-width: var(--ancho); margin: 0 auto; padding: var(--aire-5) 24px var(
 
 /* --- Secciones ------------------------------------------------------------- */
 
-main h2:not(.hero h2):not(.dictamen h2) {
+main h2:not(.apertura h2):not(.dictamen h2) {
   display: flex; align-items: center; gap: 14px;
   margin: var(--aire-6) 0 var(--aire-3);
   font-size: var(--t-seccion); font-weight: 700;
   letter-spacing: .13em; text-transform: uppercase; color: var(--texto2);
 }
-main h2:not(.hero h2):not(.dictamen h2)::after {
+main h2:not(.apertura h2):not(.dictamen h2)::after {
   content: ""; flex: 1; height: 1px; background: var(--linea);
 }
 .referencia {
@@ -534,3 +534,80 @@ svg.mapa { max-height: 420px; }
 .celda.zona .quien b { line-height: 1.3; }
 .celda.zona { border-style: dashed; }
 .celda.zona.viva { border-style: solid; border-color: var(--violeta); }
+
+/* --- La apertura -------------------------------------------------------------
+   Banda oscura con el mapa de protagonista. Es el dispositivo que usa SIWA, y
+   lo que la doctrina permite para análisis: el sitio sigue siendo de fondo
+   claro, y la apertura es la foto oscura. Impacto arriba, lectura abajo. */
+
+.apertura {
+  position: relative; isolation: isolate;
+  margin: calc(var(--aire-5) * -1) -24px var(--aire-5);
+  padding: var(--aire-6) 24px;
+  background: var(--azul);
+  color: #EAF2F6;
+  display: grid; grid-template-columns: 1.05fr .95fr;
+  gap: var(--aire-5); align-items: center;
+  overflow: hidden;
+}
+/* Un halo violeta detrás del mapa: da profundidad sin agregar una imagen que
+   después haya que licenciar, y el violeta es el de la casa. */
+.apertura::before {
+  content: ""; position: absolute; z-index: -1;
+  right: -8%; top: -30%; width: 70%; aspect-ratio: 1;
+  background: radial-gradient(circle,
+    color-mix(in srgb, var(--violeta-claro) 34%, transparent) 0%,
+    transparent 62%);
+}
+.apertura .sobre {
+  margin: 0 0 var(--aire-2); font-size: var(--t-micro);
+  letter-spacing: .16em; text-transform: uppercase;
+  color: color-mix(in srgb, #EAF2F6 62%, transparent);
+}
+.apertura h2 {
+  margin: 0 0 var(--aire-3); font-size: var(--t-display);
+  line-height: 1.08; font-weight: 700; letter-spacing: -.025em; color: #fff;
+}
+.apertura h2 em { font-style: normal; color: var(--violeta-claro); }
+.apertura .bajada {
+  margin: 0 0 var(--aire-4); font-size: 1.02rem; max-width: 46ch;
+  color: color-mix(in srgb, #EAF2F6 84%, transparent);
+}
+.apertura .bajada b { color: #fff; }
+.apertura-acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+.boton {
+  display: inline-block; padding: 11px 20px; border-radius: 999px;
+  background: var(--violeta-claro); color: var(--azul);
+  font-size: var(--t-chico); font-weight: 700; text-decoration: none;
+  border: 1px solid var(--violeta-claro);
+  transition: transform .12s ease, filter .12s ease;
+}
+.boton:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.boton.hueco { background: transparent; color: #EAF2F6;
+  border-color: color-mix(in srgb, #EAF2F6 38%, transparent); }
+.boton.hueco:hover { border-color: #EAF2F6; }
+.apertura-mapa { margin: 0; }
+.apertura-mapa svg { width: 100%; height: auto; display: block; }
+/* En la apertura oscura, los Estados sin alerta se dibujan en un azul apenas
+   mas claro que el fondo: se ve la region sin competir con lo que importa. */
+.apertura-mapa svg.mapa .pais path,
+.apertura-mapa svg.mapa .pais .marca { fill: #10293A; stroke: #21455A; }
+.apertura-mapa svg.mapa .pais.viva path,
+.apertura-mapa svg.mapa .pais.viva .marca {
+  fill: var(--violeta-claro); stroke: #fff; stroke-width: .7;
+}
+.apertura-mapa svg.mapa .pais:hover path,
+.apertura-mapa svg.mapa .pais:hover .marca { fill: var(--violeta); }
+.apertura-mapa figcaption {
+  margin-top: var(--aire-2); font-size: var(--t-micro);
+  color: color-mix(in srgb, #EAF2F6 58%, transparent);
+}
+
+@media (max-width: 900px) {
+  .apertura { grid-template-columns: 1fr; gap: var(--aire-3);
+    padding: var(--aire-5) 24px; }
+  .apertura-mapa { max-width: 420px; }
+}
+@media (max-width: 560px) {
+  .apertura { margin-left: -16px; margin-right: -16px; padding: var(--aire-4) 16px; }
+}
