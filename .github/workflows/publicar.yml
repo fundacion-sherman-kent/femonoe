@@ -41,6 +41,12 @@ jobs:
           mkdir -p sitio/codigo/colectores sitio/codigo/flujos
           cp -r tablero/. sitio/
           rm -rf sitio/propuestas
+          # El CNAME espera al DNS. Con el archivo puesto, Pages se muda al
+          # dominio propio y **deja de servir en github.io**: si el registro
+          # todavía no existe, el sitio queda inalcanzable. Pasó el 1/10/2026.
+          # Cuando el CNAME esté en SiteGround, se renombra y vuelve solo.
+          rm -f sitio/CNAME.cuando-el-dns-este
+          test -f tablero/CNAME && cp tablero/CNAME sitio/CNAME || true
           cp *.py sitio/codigo/
           cp colectores/*.py sitio/codigo/colectores/
           cp .github/workflows/*.yml sitio/codigo/flujos/
