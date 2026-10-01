@@ -809,6 +809,8 @@ def construir():
     carpeta.mkdir(exist_ok=True)
     for una in alertas:
         (carpeta / f"{una['id']}.html").write_text(_pagina_alerta(una), encoding="utf-8")
+    import metodo
+    metodo.construir(SALIDA, FUNDACION, PUNTO_MEDIO, BANDAS)
     guia = SALIDA / "guia"
     guia.mkdir(exist_ok=True)
     (guia / "guia-femonoe.json").write_text(

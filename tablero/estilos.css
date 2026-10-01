@@ -491,3 +491,34 @@ svg.mapa { max-height: 420px; }
   .bandas li { grid-template-columns: 1fr; gap: 4px; }
   .bandas .riel { order: 3; }
 }
+
+/* --- La página de método ---------------------------------------------------- */
+
+.ciclo { list-style: none; counter-reset: etapa; padding: 0; margin: 0; }
+.ciclo li {
+  position: relative; padding: 0 0 var(--aire-3) 46px;
+  border-left: 2px solid var(--linea); margin-left: 13px;
+}
+.ciclo li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.ciclo li::before {
+  counter-increment: etapa; content: counter(etapa);
+  position: absolute; left: -15px; top: -2px;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--violeta); color: #fff; font-size: var(--t-chico); font-weight: 700;
+}
+.ciclo li > b { font-size: var(--t-cuerpo); }
+.ciclo .etapa {
+  font-size: var(--t-micro); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--violeta); margin-left: 8px;
+}
+.ciclo p { margin: var(--aire-1) 0 0; font-size: var(--t-chico); color: var(--texto2); }
+
+.no-hace { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--aire-2);
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.no-hace li {
+  border: 1px solid var(--linea); border-radius: var(--radio);
+  background: var(--superficie); padding: 15px 17px;
+}
+.no-hace li > b { font-size: var(--t-chico); }
+.no-hace p { margin: 6px 0 0; font-size: var(--t-chico); color: var(--texto2); }
