@@ -19,6 +19,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent / "colectores"))
 from comun import EVENTOS, RAIZ, leer_serie, padron  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).parent))
+import zonas  # noqa: E402
+
 CONF_TXT = (RAIZ / "umbrales.json").read_text(encoding="utf-8")
 CONF = json.loads(CONF_TXT)
 HUELLA = hashlib.sha256(CONF_TXT.encode()).hexdigest()[:12]
@@ -86,6 +89,65 @@ def _desvio_diario(senal, reglas, dia, sensibles):
         if hoy and ayer:  # persistencia: dos corridas seguidas
             salida.append({"iso3": iso, "senal": senal, "clase": "desvio", **reglas, **hoy,
                            "sensible": iso in sensibles})
+    return salida
+
+
+def _desvio_zona(senal, reglas, dia):
+    """El mismo desvío, pero sobre la zona y no sobre el país.
+
+    **Por qué suma antes de medir.** Tres Estados con un alza del treinta por
+    ciento cada uno no pasan ningún umbral por separado, y juntos sí: es un
+    solo hecho repartido. Medir primero y agregar después habría perdido
+    exactamente el caso que las zonas vienen a recuperar.
+
+    El piso se exige sobre el total de la zona, no sobre cada Estado. La línea
+    de base es la de la zona, calculada sobre su propia serie sumada."""
+    serie = leer_serie(senal)
+    salida = []
+    for z in zonas.zonas():
+        s = zonas.serie_de_zona(serie, z)
+        if not s:
+            continue
+
+        def cruza(d, s=s, z=z):
+            v = s.get(d.isoformat())
+            base = [s[(d - timedelta(days=k)).isoformat()]
+                    for k in range(1, C["dias_base"] + 1)
+                    if (d - timedelta(days=k)).isoformat() in s]
+            if v is None or len(base) < C["dias_base"] // 2 or v < reglas["piso"]:
+                return None
+            med, mad = _mediana_mad(base)
+            if med == 0:
+                p = _poisson_cola(v, statistics.mean(base))
+                return ({"valor": v, "mediana": med, "p_poisson": round(p, 6)}
+                        if p < C["poisson_p"] else None)
+            zr = (v - med) / (1.4826 * mad) if mad else float("inf")
+            if v >= reglas["veces_mediana"] * med and zr >= reglas.get("z_robusto", 3):
+                return {"valor": v, "mediana": med, "veces": round(v / med, 1)}
+            return None
+
+        hoy, ayer = cruza(dia), cruza(dia - timedelta(days=1))
+        if not (hoy and ayer):
+            continue
+        # De qué Estados salió. El expediente nunca pierde el origen: la zona
+        # es la unidad de análisis, no una forma de borrar el dato.
+        reparto = {iso: serie.get(iso, {}).get(dia.isoformat(), 0)
+                   for iso in z["estados"]}
+        # **Prueba de reparto, y es la que hace honesta a la zona.** Sumar
+        # antes de medir deja que un solo país se disfrace de zona: medido el
+        # 1/10/2026, de siete señales de zona cinco eran un país solo —Haití
+        # con el 93 % de la frontera con Dominicana, Argentina con el 100 % de
+        # la Triple Frontera—. Un hecho de frontera se ve de los dos lados; si
+        # no se ve, es un hecho nacional con nombre prestado.
+        total = sum(reparto.values()) or 1
+        mayor = max(reparto.values()) / total
+        if mayor > CONF.get("zonas", {}).get("concentracion_maxima", 0.75):
+            continue
+        salida.append({"iso3": z["codigo"], "zona": True,
+                       "concentracion": round(mayor, 2),
+                       "nombre_zona": z["nombre"], "estados": z["estados"],
+                       "senal": senal, "clase": "desvio", **reglas, **hoy,
+                       "reparto": reparto, "sensible": False})
     return salida
 
 
@@ -173,6 +235,8 @@ def evaluar(dia: date) -> list:
     crudas = _hechos_duros(dia)
     for senal, reglas in CONF["diarias"].items():
         crudas += _desvio_diario(senal, reglas, dia, sensibles)
+        if CONF.get("zonas_activas", True):
+            crudas += _desvio_zona(senal, reglas, dia)
     for senal, reglas in CONF["semanales"].items():
         crudas += _desvio_semanal(senal, reglas, dia)
 
@@ -192,7 +256,13 @@ def evaluar(dia: date) -> list:
             if not abre:  # sólo GDELT: corrobora pero no abre
                 continue
             salida.append({
-                "iso3": iso, "pais": NOMBRE.get(iso, iso), "eje": eje,
+                "iso3": iso, "eje": eje,
+                "pais": (next((s.get("nombre_zona") for s in del_eje
+                               if s.get("nombre_zona")), None)
+                         or NOMBRE.get(iso, iso)),
+                "zona": any(s.get("zona") for s in del_eje),
+                "estados": next((s.get("estados") for s in del_eje
+                                 if s.get("estados")), None),
                 "hecho_duro": any(s["clase"] == "hecho_duro" for s in del_eje),
                 "dos_ejes": len(ejes) > 1,
                 "familias": familias,
@@ -203,6 +273,7 @@ def evaluar(dia: date) -> list:
                 "senales": del_eje,
             })
     _corroborar_por_presencia(salida, dia)
+    _vincular_zona_y_pais(salida)
     salida.sort(key=lambda x: (not x["hecho_duro"], not x["dos_ejes"], -len(x["familias"]), -x["tamano"]))
     return salida
 
@@ -235,6 +306,27 @@ def _corroborar_por_presencia(salida, dia):
                     s.get("familias_en_puesta_en_marcha", []) + ["redes"])
             s["fuente_unica"] = len(s.get("familias_que_corroboran", [])) < 2
 
+
+
+def _vincular_zona_y_pais(salida):
+    """Cuando una zona y uno de sus Estados se mueven el mismo día y en el
+    mismo eje, casi siempre es **un solo hecho visto de dos maneras**. Medido
+    el 1/10/2026: cinco de ocho señales de zona coincidían con una de país.
+
+    No se suprime ninguna de las dos. Suprimir la de zona perdería que el hecho
+    cruza la frontera; suprimir la de país perdería de qué lado pesa. Lo que se
+    hace es **vincularlas**, para que quien abra la alerta sepa que la otra
+    existe y abra una sola."""
+    zonas_hoy = [s for s in salida if s.get("zona")]
+    paises_hoy = [s for s in salida if not s.get("zona")]
+    for z in zonas_hoy:
+        miembros = [p for p in paises_hoy
+                    if p["iso3"] in (z.get("estados") or []) and p["eje"] == z["eje"]]
+        if not miembros:
+            continue
+        z["tambien_como_pais"] = [p["iso3"] for p in miembros]
+        for p in miembros:
+            p.setdefault("tambien_como_zona", []).append(z["iso3"])
 
 def escribir(dia: date, senales: list):
     carpeta = RAIZ / "senales"

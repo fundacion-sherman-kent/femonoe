@@ -1,0 +1,90 @@
+{
+ "nota": "Zonas transfronterizas de FEMÓNOE. Unidades de análisis que cruzan la frontera de dos o más de los 33 Estados, porque lo que pasa ahí no se entiende mirando un país solo.",
+ "por_que": "El detector agrupa por país y por eje. Un hecho repartido entre tres Estados produce tres señales separadas y más débiles, y la corroboración —que exige dos familias dentro del mismo país y eje— cae por debajo del umbral con más facilidad que el mismo hecho dentro de uno solo. Las zonas están estructuralmente subrepresentadas. Esto las agrega ANTES de medir el desvío, no después.",
+ "criterio_de_inclusion": "Entra una zona cuando se cumplen las tres: (a) cruza la frontera de dos o más Estados del padrón; (b) hay una dinámica que se describe como de la zona y no de cada país —cruce de personas, economía ilícita, control territorial disputado, litigio limítrofe—; (c) tiene topónimos propios que la prensa usa. Si no hay topónimos propios no entra, porque no habría cómo atribuirle nada.",
+ "limite_declarado": "Las fronteras con Estados fuera del padrón de los 33 no se modelan como zona. La frontera norte de México, que es la de mayor tránsito de la región, queda afuera porque su otro lado no está en el padrón. Es un hueco conocido, no un olvido.",
+ "version": "1.0",
+ "desde": "2026-10-01",
+ "zonas": [
+  {
+   "codigo": "ZTF",
+   "nombre": "Triple Frontera",
+   "estados": ["ARG", "BRA", "PRY"],
+   "que_es": "Confluencia del Paraná y el Iguazú entre Puerto Iguazú, Foz do Iguaçu y Ciudad del Este. Zona franca, contrabando y economía informal de escala regional.",
+   "toponimos": ["triple frontera", "triplice fronteira", "trifronteriza", "ciudad del este", "foz do iguacu", "foz de iguazu", "puerto iguazu", "alto parana", "puente de la amistad", "ponte da amizade"],
+   "ambiguos": ["ciudad del este"]
+  },
+  {
+   "codigo": "ZDA",
+   "nombre": "Tapón del Darién",
+   "estados": ["COL", "PAN"],
+   "que_es": "Selva sin carretera entre Colombia y Panamá, corredor de tránsito migratorio continental.",
+   "toponimos": ["darien", "tapon del darien", "necocli", "acandi", "capurgana", "bajo chiquito", "lajas blancas", "metetí", "meteti", "turbo"],
+   "ambiguos": []
+  },
+  {
+   "codigo": "ZCV",
+   "nombre": "Frontera Colombia–Venezuela",
+   "estados": ["COL", "VEN"],
+   "que_es": "Más de dos mil kilómetros de frontera, con el Catatumbo y el eje Cúcuta–San Antonio del Táchira como focos de economía ilícita y control armado disputado.",
+   "toponimos": ["catatumbo", "cucuta", "villa del rosario", "san antonio del tachira", "urena", "puente simon bolivar", "puente tienditas", "norte de santander", "arauca", "apure", "tachira", "zulia", "paraguachon"],
+   "ambiguos": ["zulia"]
+  },
+  {
+   "codigo": "ZES",
+   "nombre": "Esequibo",
+   "estados": ["GUY", "VEN"],
+   "que_es": "Territorio en litigio entre Guyana y Venezuela, con causa ante la Corte Internacional de Justicia.",
+   "toponimos": ["esequibo", "essequibo", "guayana esequiba", "guyana esequiba"],
+   "ambiguos": []
+  },
+  {
+   "codigo": "ZHD",
+   "nombre": "Frontera Haití–República Dominicana",
+   "estados": ["DOM", "HTI"],
+   "que_es": "Única frontera terrestre del Caribe insular, con mercados binacionales y tránsito que depende de la situación haitiana.",
+   "toponimos": ["dajabon", "ouanaminthe", "jimani", "malpaso", "belladere", "elias pina", "carrizal", "pedernales", "anse-a-pitres", "frontera domínico-haitiana", "frontera dominico-haitiana"],
+   "ambiguos": []
+  },
+  {
+   "codigo": "ZTA",
+   "nombre": "Trapecio amazónico",
+   "estados": ["BRA", "COL", "PER"],
+   "que_es": "Confluencia de Brasil, Colombia y Perú sobre el Amazonas, con Leticia, Tabatinga y Santa Rosa como núcleo urbano continuo.",
+   "toponimos": ["trapecio amazonico", "leticia", "tabatinga", "santa rosa de yavari", "benjamin constant", "javari", "yavari", "atalaia do norte"],
+   "ambiguos": []
+  },
+  {
+   "codigo": "ZCE",
+   "nombre": "Frontera Colombia–Ecuador",
+   "estados": ["COL", "ECU"],
+   "que_es": "Eje Nariño–Putumayo con Carchi y Sucumbíos, foco de cultivos de uso ilícito y disputa armada posterior al acuerdo de paz.",
+   "toponimos": ["ipiales", "rumichaca", "tulcan", "san miguel", "putumayo", "nariño", "narino", "sucumbios", "carchi", "esmeraldas", "tumaco", "san lorenzo"],
+   "ambiguos": ["esmeraldas", "san miguel", "san lorenzo"]
+  },
+  {
+   "codigo": "ZTC",
+   "nombre": "Frontera Chile–Bolivia–Perú",
+   "estados": ["BOL", "CHL", "PER"],
+   "que_es": "Altiplano entre Tacna, Arica y Oruro, con Colchane y Chacalluta como pasos de tránsito migratorio y contrabando.",
+   "toponimos": ["colchane", "chacalluta", "pisiga", "tacna", "arica", "santa rosa de tacna", "chungara", "tambo quemado", "parinacota"],
+   "ambiguos": ["arica"]
+  },
+  {
+   "codigo": "ZVB",
+   "nombre": "Frontera Venezuela–Brasil",
+   "estados": ["BRA", "VEN"],
+   "que_es": "Paso de Pacaraima a Santa Elena de Uairén, principal salida terrestre venezolana hacia Brasil.",
+   "toponimos": ["pacaraima", "santa elena de uairen", "roraima", "boa vista", "gran sabana"],
+   "ambiguos": ["boa vista"]
+  },
+  {
+   "codigo": "ZGF",
+   "nombre": "Golfo de Fonseca",
+   "estados": ["HND", "NIC", "SLV"],
+   "que_es": "Golfo compartido por El Salvador, Honduras y Nicaragua, con soberanía de islas resuelta por la Corte Internacional de Justicia y tensiones recurrentes de pesca y navegación.",
+   "toponimos": ["golfo de fonseca", "isla conejo", "meanguera", "amapala", "la union", "potosi", "el amatillo", "guasaule"],
+   "ambiguos": ["la union", "potosi"]
+  }
+ ]
+}
