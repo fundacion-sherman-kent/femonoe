@@ -1,0 +1,207 @@
+{
+ "generado": "2026-10-01",
+ "nota": "Cortes de internet anotados por Cloudflare, con la causa que la fuente declara. «deliberado» es lo que Cloudflare atribuye a una decisión de gobierno: es su juicio, no el de la casa, y así se cita.",
+ "anotaciones_sin_leer": 128,
+ "cortes": [
+  {
+   "fecha": "2026-09-23",
+   "iso3": "GUY",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "A cut fibre-optic cable caused a significant drop in Internet traffic from One Communications (AS19863) in Guyana."
+  },
+  {
+   "fecha": "2026-09-18",
+   "iso3": "CUB",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Disruptions due to nationwide power outage"
+  },
+  {
+   "fecha": "2026-09-10",
+   "iso3": "HND",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "A failure in Central America's regional power interconnection system caused a significant drop in Internet traffic across multiple providers in Honduras."
+  },
+  {
+   "fecha": "2026-08-10",
+   "iso3": "COL",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "A 7.4-magnitude earthquake in western Colombia has caused widespread destruction across the region, with building collapses, injuries, and mass evacuations reported."
+  },
+  {
+   "fecha": "2026-08-03",
+   "iso3": "CUB",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Grid failure plunges Cuba into nationwide blackout"
+  },
+  {
+   "fecha": "2026-07-16",
+   "iso3": "LCA",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "An island-wide power outage caused a near-total loss of Internet traffic across Saint Lucia."
+  },
+  {
+   "fecha": "2026-07-14",
+   "iso3": "CUB",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Nationwide power grid collapse due to fuel shortages and aging infrastructure"
+  },
+  {
+   "fecha": "2026-07-06",
+   "iso3": "CUB",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Nationwide power grid collapse due to fuel shortages and aging infrastructure"
+  },
+  {
+   "fecha": "2026-06-24",
+   "iso3": "VEN",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Magnitude 7.5 earthquake"
+  },
+  {
+   "fecha": "2026-06-21",
+   "iso3": "LCA",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Damaged subsea fibre disrupts Flow services in Saint Lucia"
+  },
+  {
+   "fecha": "2026-03-21",
+   "iso3": "CUB",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "A total disconnection of Cuba's National Electric System"
+  },
+  {
+   "fecha": "2026-03-16",
+   "iso3": "CUB",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Total disconnection of the National Electric Power System"
+  },
+  {
+   "fecha": "2026-03-04",
+   "iso3": "CUB",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "A disconnection occurred in the National Electroenergy System from Camagüey to Pinar del Río."
+  },
+  {
+   "fecha": "2026-02-23",
+   "iso3": "DOM",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Major failure occurred in the Interconnected National Electric System (SENI)"
+  },
+  {
+   "fecha": "2026-02-18",
+   "iso3": "PRY",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Widespread power outage after key transmission lines went out of service"
+  },
+  {
+   "fecha": "2026-02-09",
+   "iso3": "GRD",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Island-wide service disruption"
+  },
+  {
+   "fecha": "2026-01-15",
+   "iso3": "ARG",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Power outage in Buenos Aires during summer heat wave"
+  },
+  {
+   "fecha": "2025-12-09",
+   "iso3": "DOM",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Multiple fiber optic outages impacting fixed and mobile Internet services"
+  },
+  {
+   "fecha": "2025-11-25",
+   "iso3": "HTI",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Damage to international fiber optic infrastructure"
+  },
+  {
+   "fecha": "2025-11-18",
+   "iso3": "BOL",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Outage caused by heavy rains"
+  },
+  {
+   "fecha": "2025-11-11",
+   "iso3": "DOM",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Transmission line outage causing disruption in electrical service"
+  },
+  {
+   "fecha": "2025-10-28",
+   "iso3": "JAM",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Hurricane Melissa causing power and Internet outages in Jamaica"
+  },
+  {
+   "fecha": "2025-10-16",
+   "iso3": "HTI",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Damage to international fiber infrastructure"
+  },
+  {
+   "fecha": "2025-09-10",
+   "iso3": "CUB",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Unexpected outage of the Antonio Guiteras thermoelectric power plant"
+  },
+  {
+   "fecha": "2025-08-26",
+   "iso3": "HTI",
+   "causa": "OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Cuts to fiber optic infrastructiure in the Delmas area"
+  }
+ ]
+}
