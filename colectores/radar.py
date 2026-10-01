@@ -85,7 +85,9 @@ def main():
               "nada: un archivo vacío se lee después como «no hubo cortes», y "
               "eso sería mentir. Cargar el secreto CLOUDFLARE_RADAR.")
         return
-    hasta = date.today() + timedelta(days=1)
+    # La fuente rechaza cualquier fecha futura: «Must be before now (utc)».
+    # Se pide hasta ayer, que ademas evita el dia parcial en curso.
+    hasta = date.today() - timedelta(days=1)
     desde = hasta - timedelta(days=DIAS)
     try:
         d = _pedir(token, desde, hasta)
