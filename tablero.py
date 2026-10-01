@@ -24,6 +24,7 @@ la alerta vencida sin evidencia suficiente.
 """
 import csv
 import json
+import shutil
 import re
 import unicodedata
 from datetime import date, timedelta
@@ -114,11 +115,11 @@ def _estado_fuentes():
     padron = json.loads((RAIZ / "redes.json").read_text(encoding="utf-8"))
     total = sum(len(padron.get(k, [])) for k in ("rss", "youtube", "telegram", "mastodon"))
     if not f.exists():
-        return {"texto": f"{total} fuentes en el padrón · sin verificar todavía",
+        return {"cifra": "—", "total": str(total), "fecha": "sin verificar todavía",
                 "alerta": True}
     d = json.loads(f.read_text(encoding="utf-8"))
-    return {"texto": f"{d['vivas']} de {d['revisadas']} sitios respondieron el "
-                     f"{d['fecha']} · {total} fuentes en el padrón",
+    return {"cifra": str(d["vivas"]), "total": str(d["revisadas"]),
+            "fecha": d["fecha"],
             "alerta": d.get("con_problema", 0) > d.get("revisadas", 1) * 0.15}
 
 
@@ -644,7 +645,13 @@ def _pagina_alerta(a):
 
 
 def _estilos():
-    hoja = ESTILOS
+    """El sistema visual vive en `diseno.css`, no acá.
+
+    Estaba incrustado en este archivo, que es como se degrada un diseño: cada
+    función nueva agrega su CSS al lado y a los tres meses no hay sistema, hay
+    sedimento. Ahora hay un solo archivo y lo lee todo lo que dibuja."""
+    sistema = RAIZ / "diseno.css"
+    hoja = sistema.read_text(encoding="utf-8") if sistema.exists() else ESTILOS
     for clave, valor in COLORES.items():
         hoja = hoja.replace("@@color-" + clave + "@@", valor)
     return hoja
@@ -670,6 +677,8 @@ def construir():
         f'<span class="sello {"ok" if e.get("confirmado") else "porconf"}">'
         f'{"confirmada" if e.get("confirmado") else "sin confirmar"}</span></li>'
         for e in calendario) or '<li class="vacio">Calendario sin fechas cargadas.</li>'
+    marca_cifra = (f'{marcador["ocurrieron"]} de {marcador["de"]}'
+                   if marcador else "sin alertas vencidas")
     marca = ((f'{marcador["ocurrieron"]} de {marcador["de"]} alertas vencidas ocurrieron'
               + (f' · <i>{marcador["leyenda"]}</i>' if marcador["leyenda"] else ""))
              if marcador else "Todavía no venció ninguna alerta")
@@ -680,13 +689,26 @@ def construir():
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
         "marca": marca, "vigentes": str(len(vigentes)), "corrida": _ultima_corrida(),
         "version": CONF["version"], "hoy": date.today().isoformat(),
-        "estado_fuentes": estado_fuentes["texto"],
-        "alerta_fuentes": " floja" if estado_fuentes["alerta"] else "",
+        "fuentes_cifra": estado_fuentes["cifra"],
+        "fuentes_total": estado_fuentes["total"],
+        "fuentes_fecha": estado_fuentes["fecha"],
+        "alerta_fuentes": "alerta" if estado_fuentes["alerta"] else "",
+        "marca_cifra": marca_cifra,
         "tope": str(CONF.get("tope_semanal", 5)),
         "fichas": json.dumps(_fichas(por_pais, calendario, senales), ensure_ascii=False),
     }.items():
         html = html.replace("@@" + clave + "@@", valor)
 
+    global SALIDA
+    if "--propuesta" in sys.argv:
+        # Prototipo aparte. Regla de la casa: no se toca lo publicado para
+        # mostrar una propuesta, y menos ahora que el sitio ya está en línea.
+        SALIDA = RAIZ / "tablero" / "propuestas" / "v2"
+        SALIDA.mkdir(parents=True, exist_ok=True)
+        for sub in ("marca", "banderas", "geo"):
+            origen, destino = RAIZ / "tablero" / sub, SALIDA / sub
+            if origen.exists() and not destino.exists():
+                shutil.copytree(origen, destino)
     SALIDA.mkdir(exist_ok=True)
     (SALIDA / "estilos.css").write_text(_estilos(), encoding="utf-8")
     (SALIDA / "index.html").write_text(html, encoding="utf-8")
@@ -1034,14 +1056,34 @@ PLANTILLA = """<!doctype html>
 </div>
 
 <main>
-  <p class="bajada">Alerta temprana para los 33 Estados de América Latina y el Caribe,
-     con probabilidad declarada, disenso publicado y registro público de aciertos.</p>
+  <div class="hero">
+    <h2>Alerta temprana para los 33 Estados de América Latina y el Caribe,
+      con <em>probabilidad declarada</em>, <em>disenso publicado</em> y
+      <em>registro público de aciertos</em>.</h2>
+    <p>Cada alerta dice qué anuncia, con qué probabilidad, hasta cuándo, y cómo
+      se va a resolver. El criterio se fija al nacer, antes de saber el resultado.</p>
+  </div>
+
+  <ol class="recorrido">
+    <li><b>La máquina señala</b> cuando una serie se sale de lo normal. No emite
+      alertas: la alerta la escribe una persona.</li>
+    <li><b>Dos analistas la leen sin verse.</b> Manda la banda más baja y el plazo
+      más corto.</li>
+    <li><b>El décimo hombre la impugna</b> con evidencia propia, y su dictamen se
+      publica al lado del juicio.</li>
+    <li><b>Al vencer se resuelve sola</b> contra el criterio fijado al nacer, y
+      entra al marcador.</li>
+  </ol>
 
   <div class="estado">
-    <span class="fuentes@@alerta_fuentes@@">@@estado_fuentes@@</span>
-    <span>Tope de <b>@@tope@@</b> alertas nuevas por semana</span>
-    <span>Marcador: @@marca@@</span>
-    <span>Umbrales <b>v@@version@@</b></span>
+    <div class="@@alerta_fuentes@@"><span class="rotulo">Fuentes que respondieron</span>
+      <span class="cifra">@@fuentes_cifra@@ <small>de @@fuentes_total@@ · @@fuentes_fecha@@</small></span></div>
+    <div><span class="rotulo">Alertas vigentes</span>
+      <span class="cifra">@@vigentes@@ <small>tope @@tope@@ por semana</small></span></div>
+    <div><span class="rotulo">Marcador de aciertos</span>
+      <span class="cifra">@@marca_cifra@@</span></div>
+    <div><span class="rotulo">Umbrales</span>
+      <span class="cifra">v@@version@@ <small>última corrida @@corrida@@</small></span></div>
   </div>
 
   <h2 id="mosaico">Los 33 Estados</h2>
