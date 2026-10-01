@@ -16,7 +16,7 @@ name: FEMÓNOE · publicar el sitio
 
 on:
   workflow_run:
-    workflows: ["FEMÓNOE · corrida diaria"]
+    workflows: ["FEMÓNOE · corrida diaria", "FEMÓNOE · corrida horaria"]
     types: [completed]
   workflow_dispatch:
 
