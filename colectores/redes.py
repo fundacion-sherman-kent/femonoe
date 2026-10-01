@@ -42,10 +42,12 @@ def _plano(t: str) -> str:
 
 # ── Cómo se nombra cada país (sin acentos; se compara con el texto sin acentos) ──
 TERMINOS = {
-    "ARG": ["argentina", "argentino", "argentinos", "argentinas", "buenos aires", "argentine"],
-    "BRA": ["brasil", "brazil", "brasileno", "brasilenos", "brasileiro", "brasileira", "brazilian", "brasilia"],
+    "ARG": ["argentina", "argentino", "argentinos", "argentinas", "buenos aires", "argentine",
+            "puerto iguazu"],
+    "BRA": ["brasil", "brazil", "brasileno", "brasilenos", "brasileiro", "brasileira", "brazilian", "brasilia",
+            "foz do iguacu", "foz de iguazu"],
     "CHL": ["chileno", "chilena", "chilenos", "chilean", "santiago de chile", r"chile(?! con)"],
-    "PRY": ["paraguay", "paraguayo", "paraguaya", "paraguayos", "asuncion"],
+    "PRY": ["paraguay", "paraguayo", "paraguaya", "paraguayos", "asuncion"],  # «ciudad del este»: ver AMBIGUOS
     "URY": ["uruguay", "uruguayo", "uruguaya", "uruguayos", "montevideo"],
     "BOL": ["bolivia", "boliviano", "boliviana", "bolivianos", "la paz bolivia", "sucre"],
     "COL": ["colombia", "colombiano", "colombiana", "colombianos", "bogota"],
@@ -77,6 +79,47 @@ TERMINOS = {
     "VCT": ["san vicente y las granadinas", "saint vincent", "st vincent", "st. vincent", "vincentian"],
 }
 PATRON_PAIS = {iso: re.compile(r"\b(" + "|".join(t) + r")\b") for iso, t in TERMINOS.items()}
+
+# ── Topónimos que no son de un solo país ──────────────────────────────────────
+# «Ciudad del Este» es la ciudad paraguaya de la Triple Frontera **y** un centro
+# comercial de Curridabat, Costa Rica, que se incendió en septiembre de 2026 y
+# dejó doce notas en el corpus. Asignarla a Paraguay sin mirar habría metido un
+# incendio costarricense en la serie paraguaya.
+#
+# Dos filtros, y el segundo es el que importa. El primero mira el texto: si
+# nombra Curridabat o el centro comercial, no es Paraguay. Pero las notas de
+# seguimiento —«Pizzería en Ciudad del Este hace gentil gesto para Bomberos»—
+# no nombran nada de eso, y medido contra el corpus cinco se escapaban igual.
+# El segundo mira **quién publica**: un diario costarricense que dice «Ciudad
+# del Este» sin ninguna seña paraguaya está hablando del shopping de su barrio.
+#
+# El principio es el de la casa aplicado a los topónimos: **un nombre ambiguo
+# no asigna país por sí solo.** Necesita que algo lo corrobore, y si lo único
+# que hay lo contradice, no cuenta.
+AMBIGUOS = {
+    "ciudad del este": {
+        "pais": "PRY",
+        "descarta_si": re.compile(
+            r"\b(curridabat|costa rica|costarricense|san jose|centro comercial|"
+            r"nova cinemas|grupo zeta|mall|shopping)\b"),
+        "compite_con": ("CRI",),
+    },
+}
+
+
+def _ambiguos(texto, paises, iso3_fuente=""):
+    """Suma los topónimos ambiguos que ni el texto ni la fuente desmienten."""
+    for termino, regla in AMBIGUOS.items():
+        if termino not in texto:
+            continue
+        if regla["descarta_si"].search(texto):
+            continue
+        if iso3_fuente in regla.get("compite_con", ()):
+            continue          # la fuente es del otro lugar: no alcanza el nombre
+        if regla["pais"] not in paises:
+            paises.append(regla["pais"])
+    return paises
+
 
 # ── De qué eje habla (raíces en castellano, portugués, inglés y francés) ──
 EJES = {
@@ -205,6 +248,7 @@ def _fecha_iso(crudo: str) -> str:
 def _clasificar(m: dict) -> None:
     t = _plano(m["texto"])
     paises = [iso for iso, pat in PATRON_PAIS.items() if pat.search(t)]
+    paises = _ambiguos(t, paises, m.get("iso3_fuente") or "")
     if not paises and m.get("iso3_fuente") and m["iso3_fuente"] not in ("REG", "GLO"):
         paises = [m["iso3_fuente"]]
     m["paises"] = paises
