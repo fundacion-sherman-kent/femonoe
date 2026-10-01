@@ -1,41 +1,79 @@
-name: FEMÓNOE · publicar el tablero
+name: FEMÓNOE · publicar el sitio
 
-# Publica la carpeta tablero/ en GitHub Pages, que es donde vive
-# femonoe.fundacionkent.org. Mismo patrón que SIWA: gratis, sin tarjeta y sin
-# tocar el hosting compartido.
+# Empuja el tablero ya construido al depósito PÚBLICO `femonoe-sitio`, que es
+# el que sirve femonoe.fundacionkent.org.
 #
-# REQUISITOS, que no se hacen desde acá:
-#   1. El depósito tiene que ser PÚBLICO (Pages gratuito + artículo 13 de la AGPL).
-#   2. Antes de abrirlo hay que sacar los datos personales, historia incluida.
-#   3. En SiteGround, un registro CNAME: femonoe -> fundacion-sherman-kent.github.io
-#      **Se agrega uno nuevo; no se toca ninguno de los existentes.**
+# Por qué dos depósitos y no uno. Este depósito guarda 61.373 mensajes de 990
+# cuentas recolectadas de canales públicos. La autorización de la Dirección del
+# 20/9/2026 que habilitó esa recolección fija que el contenido **se usa como
+# fuente y no se republica**, y prohíbe toda compilación de perfiles. Abrir
+# este depósito publicaría el corpus entero. Así que se publica **sólo lo que
+# se sirve**: el sitio construido y el código, que es a lo que obliga la AGPL.
+#
+# Lo que NO cruza, y se controla antes de empujar: el corpus de mensajes, el
+# padrón de fuentes, los expedientes de alerta en crudo, el buzón y los
+# legajos. El control de abajo frena la publicación si algo de eso aparece.
 
 on:
-  workflow_dispatch:
   workflow_run:
     workflows: ["FEMÓNOE · corrida diaria"]
     types: [completed]
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+  workflow_dispatch:
 
 concurrency:
-  group: femonoe-pages
-  cancel-in-progress: true
+  group: femonoe-sitio
+  cancel-in-progress: false
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.desplegar.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/setup-python@v5
         with:
-          path: tablero
-      - id: desplegar
-        uses: actions/deploy-pages@v4
+          python-version: "3.12"
+
+      - name: Construir el tablero
+        run: python tablero.py
+
+      - name: Armar lo que se publica
+        run: |
+          mkdir -p sitio/codigo/colectores sitio/codigo/flujos
+          cp -r tablero/. sitio/
+          rm -rf sitio/propuestas
+          cp *.py sitio/codigo/
+          cp colectores/*.py sitio/codigo/colectores/
+          cp .github/workflows/*.yml sitio/codigo/flujos/
+          cp umbrales.json padron.json disarm.json LICENSE sitio/codigo/
+          cp LICENSE README-SITIO.md sitio/ 2>/dev/null || cp LICENSE sitio/
+          mv sitio/README-SITIO.md sitio/README.md 2>/dev/null || true
+
+      - name: Control · que no cruce ningún dato
+        # Frena la publicación antes de empujar. Es la única barrera entre el
+        # corpus y la web, así que falla ruidosamente y no continúa.
+        run: |
+          set -e
+          for prohibido in "redes.json" "mensajes" "buzon.json" "legajos" "curaduria" "senales" "alertas/"; do
+            if find sitio -path "*$prohibido*" | grep -q .; then
+              echo "FRENADO: apareció «$prohibido» en lo que se iba a publicar."
+              find sitio -path "*$prohibido*"
+              exit 1
+            fi
+          done
+          echo "Control pasado: ni corpus, ni padrón, ni expedientes en crudo."
+
+      - name: Empujar al depósito público
+        env:
+          LLAVE: ${{ secrets.SITIO_LLAVE }}
+        run: |
+          mkdir -p ~/.ssh && echo "$LLAVE" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          cd sitio
+          git init -q
+          git config user.name "robot-femonoe"
+          git config user.email "robot-femonoe@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Sitio $(date +%F\ %H:%M)" || { echo "Sin cambios"; exit 0; }
+          git push -q --force git@github.com:fundacion-sherman-kent/femonoe-sitio.git HEAD:main
+          echo "Publicado en https://femonoe.fundacionkent.org"
