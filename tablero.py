@@ -391,7 +391,7 @@ def _mapa(con_alerta):
         piezas.append(f'<a href="#pais-{iso}" class="{clase}" data-iso="{iso}">'
                       f'<title>{_escapar(nombre)}</title>'
                       f'<path d="{"".join(trazos)}"/>{marca}</a>')
-    return (f'<svg class="mapa" viewBox="0 0 {ancho} {alto}" role="img" '
+    return (f'<svg id="mapa-alc" class="mapa" viewBox="0 0 {ancho} {alto}" role="img" '
             f'aria-label="Mapa de los 33 Estados">{"".join(piezas)}</svg>')
 
 
@@ -836,7 +836,7 @@ def construir():
     html = PLANTILLA.replace("@@estilos@@", "estilos.css")
     for clave, valor in {
         "fundacion": FUNDACION, "celdas": celdas, "mapa": _mapa(con_alerta),
-        "mapa2": _mapa(con_alerta),
+        "mapa2": _REUSO, "pulso": _pulso(), "mapa3": _REUSO,
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
         "zonas": _zonas_seccion(por_pais),
         "marca": marca, "vigentes": str(len(vigentes)), "corrida": _ultima_corrida(),
@@ -1211,6 +1211,7 @@ PLANTILLA = """<!doctype html>
 
 <main>
   <section class="apertura">
+    <div class="apertura-fondo" aria-hidden="true">@@mapa3@@</div>
     <div class="apertura-texto">
       <p class="sobre">Alerta temprana · América Latina y el Caribe</p>
       <h2>Los <em>33 Estados</em>, vigilados todos los días en
@@ -1223,6 +1224,7 @@ PLANTILLA = """<!doctype html>
         <a class="boton" href="metodo.html">Cómo se produce una alerta</a>
         <a class="boton hueco" href="#marcador">Ver el marcador</a>
       </div>
+      <div class="pulso-caja">@@pulso@@</div>
     </div>
     <figure class="apertura-mapa">@@mapa@@
       <figcaption>En violeta, los Estados con alerta vigente.</figcaption>
@@ -1505,5 +1507,76 @@ PLANTILLA_ALERTA = """<!doctype html>
 """
 
 
+
+# --------------------------------------------------------------------------
+# El pulso de la región
+# --------------------------------------------------------------------------
+PULSO = [("gobernabilidad", "eventos_protesta", "G"),
+         ("seguridad", "eventos_violencia", "S"),
+         ("entorno informativo", "ooni_panel", "I")]
+
+
+# El mapa se dibuja una sola vez, en la apertura, y las otras dos apariciones
+# lo reusan. La geometria de los 33 pesa unos 150 KB: repetirla tres veces
+# hacia una portada de 465 KB sin agregar una sola linea de informacion.
+_REUSO = ('<svg class="mapa" viewBox="0 0 420 560" role="img" '
+          'aria-label="Mapa de los 33 Estados"><use href="#mapa-alc"/></svg>')
+
+
+def _pulso(dias=90):
+    """Cuánto registra la región, día por día, en cada eje.
+
+    **Por qué va arriba.** Un tablero de alerta temprana que sólo muestra las
+    alertas parece vacío cuando no hay ninguna, y eso es falso: la plataforma
+    mide todos los días aunque no anuncie nada. El pulso muestra el trabajo que
+    se hace cuando no pasa nada, que es la mayor parte del tiempo.
+
+    Es la suma de los 33 Estados, sin normalizar: lo que se lee es el volumen
+    de la región, no una tasa. Cada eje lleva su propia escala porque medir
+    protestas y bloqueos con la misma vara no compara nada."""
+    hoy = date.today()
+    rango = [(hoy - timedelta(days=k)).isoformat() for k in range(dias - 1, -1, -1)]
+    bloques = []
+    for nombre, serie, sigla in PULSO:
+        s = _serie_regional(serie, rango)
+        if not any(s):
+            continue
+        tope = max(s) or 1
+        ancho, alto = 100.0, 26.0
+        paso = ancho / max(len(s) - 1, 1)
+        puntos = " ".join(f"{i * paso:.2f},{alto - (v / tope) * alto:.2f}"
+                          for i, v in enumerate(s))
+        bloques.append(
+            f'<li><span class="eje viva">{sigla}</span>'
+            f'<span class="que">{nombre}</span>'
+            f'<svg class="pulso" viewBox="0 0 {ancho} {alto}" preserveAspectRatio="none" '
+            f'role="img" aria-label="{nombre}, {dias} días">'
+            f'<polygon points="0,{alto} {puntos} {ancho},{alto}"/>'
+            f'<polyline points="{puntos}"/></svg>'
+            f'<span class="cuenta">{int(s[-1]):g} hoy · máx {int(tope):g}</span></li>')
+    if not bloques:
+        return ""
+    return (f'<ul class="pulso-lista">{"".join(bloques)}</ul>'
+            f'<p class="como">Suma de los 33 Estados, {dias} días. Cada eje con su '
+            'propia escala: medir protestas y bloqueos con la misma vara no compara '
+            'nada. <b>La plataforma mide todos los días, anuncie o no.</b></p>')
+
+
+def _serie_regional(nombre, rango):
+    """La serie sumada de los 33, en el orden de fechas que se pide."""
+    try:
+        serie = {}
+        with (SERIES / f"{nombre}.csv").open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                serie[r["fecha"]] = serie.get(r["fecha"], 0) + float(r["valor"] or 0)
+    except (OSError, ValueError):
+        return []
+    return [serie.get(d, 0) for d in rango]
+
+# ---------------------------------------------------------------------------
+# EL ARRANQUE VA SIEMPRE AL FINAL DEL ARCHIVO. Si queda en el medio, lo que
+# se define después no existe todavía cuando corre, y el error aparece como
+# un NameError lejos de la causa. Pasó tres veces: 26/9, 27/9 y 1/10.
+# ---------------------------------------------------------------------------
 if __name__ == "__main__":
     construir()

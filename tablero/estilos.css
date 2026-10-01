@@ -611,3 +611,103 @@ svg.mapa { max-height: 420px; }
 @media (max-width: 560px) {
   .apertura { margin-left: -16px; margin-right: -16px; padding: var(--aire-4) 16px; }
 }
+
+/* --- El pulso de la región --------------------------------------------------
+   Un tablero que sólo muestra alertas parece vacío cuando no hay ninguna, y
+   eso es falso: la plataforma mide todos los días. El pulso muestra el trabajo
+   que se hace cuando no pasa nada, que es la mayor parte del tiempo. */
+
+.pulso-caja { margin-top: var(--aire-4); border-top: 1px solid rgba(234,242,246,.14);
+  padding-top: var(--aire-3); }
+.pulso-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+.pulso-lista li {
+  display: grid; grid-template-columns: 21px 128px 1fr auto;
+  gap: 11px; align-items: center; font-size: var(--t-micro);
+}
+.pulso-lista .que { color: color-mix(in srgb, #EAF2F6 70%, transparent); }
+.pulso-lista .cuenta { color: color-mix(in srgb, #EAF2F6 52%, transparent);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pulso-lista .eje { background: rgba(234,242,246,.13); color: #EAF2F6; border: none; }
+.pulso-lista .eje.viva { background: var(--violeta-claro); color: var(--azul);
+  box-shadow: none; }
+svg.pulso { width: 100%; height: 26px; display: block; overflow: visible; }
+svg.pulso polygon { fill: color-mix(in srgb, var(--violeta-claro) 24%, transparent); }
+svg.pulso polyline { fill: none; stroke: var(--violeta-claro); stroke-width: 1.2;
+  vector-effect: non-scaling-stroke; }
+
+@media (max-width: 560px) {
+  .pulso-lista li { grid-template-columns: 21px 1fr; }
+  .pulso-lista .cuenta, svg.pulso { grid-column: 1 / -1; }
+}
+
+/* --- Movimiento -------------------------------------------------------------
+   Poco y con una razón: el mapa se enciende para que el ojo vea CUÁLES están
+   encendidos, y las cifras suben para que se lean como cifras y no como texto.
+   Nada se mueve en bucle, nada tapa contenido, y todo se apaga entero si el
+   sistema pide menos movimiento. */
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } }
+@keyframes encender {
+  from { fill: #10293A; }
+  60%  { fill: #fff; }
+  to   { fill: var(--violeta-claro); }
+}
+@keyframes latir {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.apertura-texto > * { animation: aparecer .5s both cubic-bezier(.2, .7, .3, 1); }
+.apertura-texto > *:nth-child(2) { animation-delay: .06s; }
+.apertura-texto > *:nth-child(3) { animation-delay: .12s; }
+.apertura-texto > *:nth-child(4) { animation-delay: .18s; }
+.apertura-texto > *:nth-child(5) { animation-delay: .24s; }
+.apertura-mapa { animation: aparecer .7s .1s both cubic-bezier(.2, .7, .3, 1); }
+
+/* Los Estados con alerta se encienden al cargar, uno detrás de otro. */
+.apertura-mapa svg.mapa .pais.viva path,
+.apertura-mapa svg.mapa .pais.viva .marca {
+  animation: encender 1.1s .6s both ease-out;
+}
+.apertura-mapa svg.mapa .pais.viva:nth-of-type(2n) path { animation-delay: .85s; }
+.apertura-mapa svg.mapa .pais.viva:nth-of-type(3n) path { animation-delay: 1.1s; }
+
+/* El pulso se dibuja de izquierda a derecha, como se lee. */
+svg.pulso polyline {
+  stroke-dasharray: 1; stroke-dashoffset: 1; pathLength: 1;
+  animation: latir 1.4s .5s both ease-out;
+}
+
+.celda, .tarjeta, .marcador { animation: aparecer .45s both ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .apertura-texto > *, .apertura-mapa, .celda, .tarjeta, .marcador,
+  .apertura-mapa svg.mapa .pais.viva path,
+  .apertura-mapa svg.mapa .pais.viva .marca, svg.pulso polyline {
+    animation: none !important;
+  }
+  svg.pulso polyline { stroke-dasharray: none; stroke-dashoffset: 0; }
+}
+
+/* --- La textura de la apertura ----------------------------------------------
+   El fondo es la región misma, ampliada y desenfocada: los contornos reales de
+   los 33, no una imagen de archivo. Da profundidad sin agregar peso ni una
+   licencia de terceros a un sitio que se publica bajo AGPL, y es propio: no hay
+   otro tablero que use su propia cartografía como textura. */
+
+.apertura-fondo {
+  position: absolute; inset: -55% -42% -55% 8%; z-index: -1;
+  opacity: .14; pointer-events: none;
+  filter: blur(2.5px);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 18%, transparent 68%);
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 18%, transparent 68%);
+}
+.apertura-fondo svg.mapa { width: 100%; height: 100%; }
+.apertura-fondo svg.mapa .pais path,
+.apertura-fondo svg.mapa .pais .marca {
+  fill: none; stroke: var(--violeta-claro); stroke-width: .3;
+}
+/* Sobre la textura, el mapa real gana por relleno y por borde. */
+.apertura-mapa { position: relative; z-index: 1; }
+
+@media (max-width: 900px) { .apertura-fondo { inset: -10% -20% auto -10%; opacity: .32; } }
