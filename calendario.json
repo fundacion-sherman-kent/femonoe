@@ -43,7 +43,12 @@
    "organismo": "Tribunal Superior Eleitoral (TSE)",
    "textual": "La portada del TSE muestra el contador «Faltam 2 DIAS para o primeiro turno das Eleições 2026», leído el 2/10/2026.",
    "fecha": "2026-10-02"
-  }
+  },
+  "cuerpos": [
+   "Brazilian Federal Senate",
+   "Brazilian Chamber of Deputies",
+   "Brazilian Presidency"
+  ]
  },
  {
   "iso3": "PER",
@@ -76,6 +81,20 @@
   }
  },
  {
+  "fecha": "2026-12-13",
+  "iso3": "HTI",
+  "titulo": "Haitian Presidency",
+  "confirmado": true,
+  "tipo": "eleccion",
+  "fuente": "ElectionGuide (IFES)",
+  "url": "https://www.electionguide.org/elections/type/upcoming/",
+  "origen": "nacional",
+  "cuerpos": [
+   "Haitian Chamber of Deputies",
+   "Haitian Senate"
+  ]
+ },
+ {
   "iso3": "SLV",
   "fecha": "2027-02-28",
   "tipo": "elección",
@@ -93,7 +112,10 @@
   "se_busco": {
    "fecha": "2026-10-02",
    "resultado": "Se consultó tse.gob.sv el 2/10/2026. El organismo confirma que hay «Elecciones 2027» y muestra un contador de 148 días y 12 horas, que implica el 28 de febrero de 2027 —o el 27, según a qué hora del día esté fijado—. **El sitio no publica la fecha escrita**, y una fecha deducida de un contador no es una fecha confirmada. Queda sin confirmar."
-  }
+  },
+  "cuerpos": [
+   "Salvadoran Legislative Assembly"
+  ]
  },
  {
   "iso3": "MEX",

@@ -116,6 +116,15 @@ jobs:
         run: python colectores/contexto.py
         continue-on-error: true
 
+      - name: Calendario electoral · ElectionGuide (IFES)
+        # Segunda fuente del calendario. Wikidata sola daba siete fechas para
+        # 33 Estados en doce meses, porque sus elecciones de la region no
+        # tienen fecha cargada. Medido el 2/10/2026.
+        if: inputs.solo == '' || inputs.solo == 'todas'
+        run: python colectores/elecciones.py
+        timeout-minutes: 3
+        continue-on-error: true
+
       - name: Calendario · cotejar las fechas contra su autoridad electoral
         # Ningun dato queda congelado en el valor con que entro: la fecha se
         # vuelve a buscar en el sitio del organismo hasta que la publique.
