@@ -10,8 +10,9 @@ name: FEMÓNOE · corrida horaria
 #
 # Así que acá entra sólo lo barato y lo que de verdad cambia dentro de la hora:
 #
-#   ENTRA           OONI agregado (una consulta), IODA (una consulta),
-#                   el detector y el tablero.
+#   ENTRA           OONI agregado (una consulta), IODA (una consulta), el
+#                   retiro del vigía de organismos —un pedido, porque el barrido
+#                   lo hace Cloudflare gratis—, el detector y el tablero.
 #   NO ENTRA        las redes —leen cientos de feeds y tardan minutos—,
 #                   OONI sobre panel fijo —dos consultas por Estado, cuatro
 #                   minutos—, ACLED, GDELT y el calendario. Todo eso sigue en
@@ -57,6 +58,17 @@ jobs:
         timeout-minutes: 1
         continue-on-error: true
 
+      # El vigía propiamente dicho corre en Cloudflare cada dos minutos y no
+      # gasta ni un minuto del presupuesto de GitHub. Acá sólo se retira lo que
+      # encontró: si no se movió nada —el caso normal— es un pedido y un segundo.
+      - name: Vigía · lo que publicaron las autoridades electorales
+        run: python vigia.py
+        working-directory: colectores
+        env:
+          WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
+        timeout-minutes: 2
+        continue-on-error: true
+
       - name: Detector
         run: python detector.py
 
@@ -67,7 +79,7 @@ jobs:
         run: |
           git config user.name "robot-femonoe"
           git config user.email "robot-femonoe@users.noreply.github.com"
-          git add datos senales tablero
+          git add datos senales tablero vigia
           git commit -m "Horaria $(date +%F\ %H:%M)" || { echo "Sin novedades"; exit 0; }
           git pull --rebase -X theirs
           git push

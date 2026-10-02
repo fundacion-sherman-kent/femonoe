@@ -36,3 +36,13 @@
 legajos/**/*.json merge=ours
 datos/**/*.json   merge=ours
 calendario.json   merge=ours
+
+# Las instantáneas del vigía las regenera entero el robot en cada corrida: son
+# la foto de los titulares de una portada, no un juicio de nadie. Sin esta
+# línea, dos corridas concurrentes dejan el archivo en conflicto y el robot
+# queda caído —así estuvo cinco días en septiembre por checksums.txt—.
+vigia/instantaneas/*.json merge=ours
+
+# `vigia/padron.js` NO lleva merge=ours: lo genera padron.py desde
+# autoridades.json, que sí se escribe a mano. Si alguna vez entran en conflicto,
+# la respuesta correcta es volver a generarlo, no quedarse con una de las dos.

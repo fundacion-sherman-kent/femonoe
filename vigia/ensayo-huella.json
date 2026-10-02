@@ -1,0 +1,104 @@
+{
+ "ensayado": "2026-10-02",
+ "pasadas": 3,
+ "espera_s": 60,
+ "medibles": 15,
+ "quietas": {
+  "cruda": 3,
+  "sin_numeros": 6,
+  "enlaces": 11,
+  "titulares": 13
+ },
+ "por_organismo": {
+  "ARG": {
+   "cruda": true,
+   "sin_numeros": true,
+   "enlaces": true,
+   "titulares": true
+  },
+  "BOL": {
+   "cruda": false,
+   "sin_numeros": false,
+   "enlaces": false,
+   "titulares": false
+  },
+  "CRI": {
+   "cruda": false,
+   "sin_numeros": false,
+   "enlaces": true,
+   "titulares": true
+  },
+  "DOM": {
+   "cruda": false,
+   "sin_numeros": false,
+   "enlaces": false,
+   "titulares": false
+  },
+  "ECU": {
+   "cruda": false,
+   "sin_numeros": false,
+   "enlaces": false,
+   "titulares": true
+  },
+  "SLV": {
+   "cruda": false,
+   "sin_numeros": false,
+   "enlaces": true,
+   "titulares": true
+  },
+  "HND": {
+   "cruda": false,
+   "sin_numeros": false,
+   "enlaces": true,
+   "titulares": true
+  },
+  "MEX": {
+   "cruda": false,
+   "sin_numeros": false,
+   "enlaces": true,
+   "titulares": true
+  },
+  "NIC": {
+   "cruda": false,
+   "sin_numeros": true,
+   "enlaces": true,
+   "titulares": true
+  },
+  "PRY": {
+   "cruda": true,
+   "sin_numeros": true,
+   "enlaces": true,
+   "titulares": true
+  },
+  "PER": {
+   "cruda": false,
+   "sin_numeros": false,
+   "enlaces": false,
+   "titulares": true
+  },
+  "URY": {
+   "cruda": true,
+   "sin_numeros": true,
+   "enlaces": true,
+   "titulares": true
+  },
+  "GUY": {
+   "cruda": false,
+   "sin_numeros": false,
+   "enlaces": true,
+   "titulares": true
+  },
+  "BLZ": {
+   "cruda": false,
+   "sin_numeros": true,
+   "enlaces": true,
+   "titulares": true
+  },
+  "BRB": {
+   "cruda": false,
+   "sin_numeros": true,
+   "enlaces": true,
+   "titulares": true
+  }
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "medido": "2026-10-02",
+ "padron": 15,
+ "vivos": 15,
+ "con_cabecera": 3,
+ "corta_en_304": 2,
+ "cuerpo_quieto": 3,
+ "cuerpo_inquieto": 10,
+ "detalle": [
+  {
+   "iso3": "ARG",
+   "veredicto": "cuerpo idéntico",
+   "etag": false,
+   "lm": false
+  },
+  {
+   "iso3": "BOL",
+   "veredicto": "304 · el organismo declara que no cambió",
+   "etag": true,
+   "lm": true
+  },
+  {
+   "iso3": "CRI",
+   "veredicto": "cuerpo cambió sin publicar nada · RUIDOSO",
+   "etag": false,
+   "lm": false
+  },
+  {
+   "iso3": "DOM",
+   "veredicto": "cuerpo cambió sin publicar nada · RUIDOSO",
+   "etag": false,
+   "lm": false
+  },
+  {
+   "iso3": "ECU",
+   "veredicto": "cuerpo cambió sin publicar nada · RUIDOSO",
+   "etag": false,
+   "lm": false
+  },
+  {
+   "iso3": "SLV",
+   "veredicto": "cuerpo cambió sin publicar nada · RUIDOSO",
+   "etag": false,
+   "lm": false
+  },
+  {
+   "iso3": "HND",
+   "veredicto": "304 · el organismo declara que no cambió",
+   "etag": false,
+   "lm": true
+  },
+  {
+   "iso3": "MEX",
+   "veredicto": "cuerpo cambió sin publicar nada · RUIDOSO",
+   "etag": false,
+   "lm": false
+  },
+  {
+   "iso3": "NIC",
+   "veredicto": "cuerpo cambió sin publicar nada · RUIDOSO",
+   "etag": false,
+   "lm": false
+  },
+  {
+   "iso3": "PRY",
+   "veredicto": "cuerpo idéntico",
+   "etag": false,
+   "lm": false
+  },
+  {
+   "iso3": "PER",
+   "veredicto": "cuerpo cambió sin publicar nada · RUIDOSO",
+   "etag": true,
+   "lm": true
+  },
+  {
+   "iso3": "URY",
+   "veredicto": "cuerpo idéntico",
+   "etag": false,
+   "lm": false
+  },
+  {
+   "iso3": "GUY",
+   "veredicto": "cuerpo cambió sin publicar nada · RUIDOSO",
+   "etag": false,
+   "lm": false
+  },
+  {
+   "iso3": "BLZ",
+   "veredicto": "cuerpo cambió sin publicar nada · RUIDOSO",
+   "etag": false,
+   "lm": false
+  },
+  {
+   "iso3": "BRB",
+   "veredicto": "cuerpo cambió sin publicar nada · RUIDOSO",
+   "etag": false,
+   "lm": false
+  }
+ ]
+}
