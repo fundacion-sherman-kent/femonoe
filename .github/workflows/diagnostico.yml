@@ -13,6 +13,10 @@ on:
         description: "Mirar el estado del vigía de organismos"
         type: boolean
         default: true
+      rechazos:
+        description: "¿Llega el robot de GitHub adonde no llega Cloudflare?"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -52,3 +56,21 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
           WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
+
+  # Seis organismos rechazan al vigía desde Cloudflare y responden 200 desde la
+  # máquina de la Oficina, con el MISMO nombre y sin disfraz. O sea que no
+  # rechazan a FEMÓNOE: rechazan a esa red. Este trabajo mide la tercera red
+  # —la del robot de GitHub— para saber si desde ahí se los puede vigilar.
+  rechazos:
+    if: inputs.rechazos
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: ¿Desde acá responden?
+        run: python sondeo_rechazos.py
+        working-directory: vigia
+        env:
+          PYTHONIOENCODING: utf-8

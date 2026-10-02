@@ -1,0 +1,596 @@
+[
+ {
+  "iso3": "ARG",
+  "sitio": "https://www.electoral.gob.ar",
+  "intentos": [
+   {
+    "camino": "portada",
+    "url": "https://www.electoral.gob.ar",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 61319,
+    "lastmod": 0,
+    "tipo": "text/html; charset=UTF-8"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://www.electoral.gob.ar/robots.txt",
+    "cabeceras": "nombre propio",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://www.electoral.gob.ar/robots.txt",
+    "cabeceras": "con cortesía",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://www.electoral.gob.ar/sitemap.xml",
+    "cabeceras": "nombre propio",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://www.electoral.gob.ar/sitemap.xml",
+    "cabeceras": "con cortesía",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "portada",
+    "url": "https://electoral.gob.ar",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 61319,
+    "lastmod": 0,
+    "tipo": "text/html; charset=UTF-8"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://electoral.gob.ar/robots.txt",
+    "cabeceras": "nombre propio",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://electoral.gob.ar/robots.txt",
+    "cabeceras": "con cortesía",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://electoral.gob.ar/sitemap.xml",
+    "cabeceras": "nombre propio",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://electoral.gob.ar/sitemap.xml",
+    "cabeceras": "con cortesía",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   }
+  ]
+ },
+ {
+  "iso3": "BOL",
+  "sitio": "https://www.oep.org.bo",
+  "intentos": [
+   {
+    "camino": "portada",
+    "url": "https://www.oep.org.bo",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 138524,
+    "lastmod": 0,
+    "tipo": "text/html; charset=UTF-8"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://www.oep.org.bo/robots.txt",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 115,
+    "lastmod": 0,
+    "tipo": "text/plain; charset=utf-8"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://www.oep.org.bo/robots.txt",
+    "cabeceras": "con cortesía",
+    "codigo": 200,
+    "bytes": 115,
+    "lastmod": 0,
+    "tipo": "text/plain; charset=utf-8"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://www.oep.org.bo/sitemap.xml",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 5617,
+    "lastmod": 0,
+    "tipo": "application/xml; charset=UTF-8"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://www.oep.org.bo/sitemap.xml",
+    "cabeceras": "con cortesía",
+    "codigo": 200,
+    "bytes": 5616,
+    "lastmod": 0,
+    "tipo": "application/xml; charset=UTF-8"
+   },
+   {
+    "camino": "portada",
+    "url": "https://oep.org.bo",
+    "cabeceras": "nombre propio",
+    "codigo": 0,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": ""
+   },
+   {
+    "camino": "portada",
+    "url": "https://oep.org.bo",
+    "cabeceras": "con cortesía",
+    "codigo": 0,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": ""
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://oep.org.bo/robots.txt",
+    "cabeceras": "nombre propio",
+    "codigo": 0,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": ""
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://oep.org.bo/robots.txt",
+    "cabeceras": "con cortesía",
+    "codigo": 0,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": ""
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://oep.org.bo/sitemap.xml",
+    "cabeceras": "nombre propio",
+    "codigo": 0,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": ""
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://oep.org.bo/sitemap.xml",
+    "cabeceras": "con cortesía",
+    "codigo": 0,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": ""
+   }
+  ]
+ },
+ {
+  "iso3": "CRI",
+  "sitio": "https://www.tse.go.cr",
+  "intentos": [
+   {
+    "camino": "portada",
+    "url": "https://www.tse.go.cr",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 15035,
+    "lastmod": 0,
+    "tipo": "text/html; charset=UTF-8"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://www.tse.go.cr/robots.txt",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 209,
+    "lastmod": 0,
+    "tipo": "text/plain"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://www.tse.go.cr/robots.txt",
+    "cabeceras": "con cortesía",
+    "codigo": 200,
+    "bytes": 209,
+    "lastmod": 0,
+    "tipo": "text/plain"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://www.tse.go.cr/sitemap.xml",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 5910,
+    "lastmod": 0,
+    "tipo": "text/xml"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://www.tse.go.cr/sitemap.xml",
+    "cabeceras": "con cortesía",
+    "codigo": 200,
+    "bytes": 5910,
+    "lastmod": 0,
+    "tipo": "text/xml"
+   },
+   {
+    "camino": "portada",
+    "url": "https://tse.go.cr",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 15031,
+    "lastmod": 0,
+    "tipo": "text/html; charset=UTF-8"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://tse.go.cr/robots.txt",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 209,
+    "lastmod": 0,
+    "tipo": "text/plain"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://tse.go.cr/robots.txt",
+    "cabeceras": "con cortesía",
+    "codigo": 200,
+    "bytes": 209,
+    "lastmod": 0,
+    "tipo": "text/plain"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://tse.go.cr/sitemap.xml",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 5910,
+    "lastmod": 0,
+    "tipo": "text/xml"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://tse.go.cr/sitemap.xml",
+    "cabeceras": "con cortesía",
+    "codigo": 200,
+    "bytes": 5910,
+    "lastmod": 0,
+    "tipo": "text/xml"
+   }
+  ]
+ },
+ {
+  "iso3": "DOM",
+  "sitio": "https://jce.gob.do",
+  "intentos": [
+   {
+    "camino": "portada",
+    "url": "https://jce.gob.do",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 73447,
+    "lastmod": 0,
+    "tipo": "text/html; charset=utf-8"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://jce.gob.do/robots.txt",
+    "cabeceras": "nombre propio",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://jce.gob.do/robots.txt",
+    "cabeceras": "con cortesía",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://jce.gob.do/sitemap.xml",
+    "cabeceras": "nombre propio",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://jce.gob.do/sitemap.xml",
+    "cabeceras": "con cortesía",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "portada",
+    "url": "https://www.jce.gob.do",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 73447,
+    "lastmod": 0,
+    "tipo": "text/html; charset=utf-8"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://www.jce.gob.do/robots.txt",
+    "cabeceras": "nombre propio",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://www.jce.gob.do/robots.txt",
+    "cabeceras": "con cortesía",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://www.jce.gob.do/sitemap.xml",
+    "cabeceras": "nombre propio",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://www.jce.gob.do/sitemap.xml",
+    "cabeceras": "con cortesía",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   }
+  ]
+ },
+ {
+  "iso3": "ECU",
+  "sitio": "https://www.cne.gob.ec",
+  "intentos": [
+   {
+    "camino": "portada",
+    "url": "https://www.cne.gob.ec",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 227816,
+    "lastmod": 0,
+    "tipo": "text/html; charset=UTF-8"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://www.cne.gob.ec/robots.txt",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 269,
+    "lastmod": 0,
+    "tipo": "text/plain"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://www.cne.gob.ec/robots.txt",
+    "cabeceras": "con cortesía",
+    "codigo": 403,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://www.cne.gob.ec/sitemap.xml",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 1844,
+    "lastmod": 0,
+    "tipo": "application/xml; charset=UTF-8"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://www.cne.gob.ec/sitemap.xml",
+    "cabeceras": "con cortesía",
+    "codigo": 200,
+    "bytes": 1844,
+    "lastmod": 0,
+    "tipo": "application/xml; charset=UTF-8"
+   },
+   {
+    "camino": "portada",
+    "url": "https://cne.gob.ec",
+    "cabeceras": "nombre propio",
+    "codigo": 0,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": ""
+   },
+   {
+    "camino": "portada",
+    "url": "https://cne.gob.ec",
+    "cabeceras": "con cortesía",
+    "codigo": 0,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": ""
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://cne.gob.ec/robots.txt",
+    "cabeceras": "nombre propio",
+    "codigo": 0,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": ""
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://cne.gob.ec/robots.txt",
+    "cabeceras": "con cortesía",
+    "codigo": 0,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": ""
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://cne.gob.ec/sitemap.xml",
+    "cabeceras": "nombre propio",
+    "codigo": 0,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": ""
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://cne.gob.ec/sitemap.xml",
+    "cabeceras": "con cortesía",
+    "codigo": 0,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": ""
+   }
+  ]
+ },
+ {
+  "iso3": "HND",
+  "sitio": "https://www.cne.hn",
+  "intentos": [
+   {
+    "camino": "portada",
+    "url": "https://www.cne.hn",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 90729,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://www.cne.hn/robots.txt",
+    "cabeceras": "nombre propio",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://www.cne.hn/robots.txt",
+    "cabeceras": "con cortesía",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://www.cne.hn/sitemap.xml",
+    "cabeceras": "nombre propio",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://www.cne.hn/sitemap.xml",
+    "cabeceras": "con cortesía",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "portada",
+    "url": "https://cne.hn",
+    "cabeceras": "nombre propio",
+    "codigo": 200,
+    "bytes": 90729,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://cne.hn/robots.txt",
+    "cabeceras": "nombre propio",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "robots.txt",
+    "url": "https://cne.hn/robots.txt",
+    "cabeceras": "con cortesía",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://cne.hn/sitemap.xml",
+    "cabeceras": "nombre propio",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   },
+   {
+    "camino": "sitemap.xml",
+    "url": "https://cne.hn/sitemap.xml",
+    "cabeceras": "con cortesía",
+    "codigo": 404,
+    "bytes": 0,
+    "lastmod": 0,
+    "tipo": "text/html"
+   }
+  ]
+ }
+]
