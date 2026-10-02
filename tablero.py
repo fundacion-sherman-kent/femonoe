@@ -343,7 +343,7 @@ def _anillos(geometria):
     return [poligono[0] for poligono in geometria["coordinates"]]
 
 
-def _mapa(con_alerta):
+def _mapa(con_alerta, zonas_vivas=None):
     """Contornos de Natural Earth 1:50 m (dominio público), la misma copia que
     usa SIWA, traída al depósito de FEMÓNOE. Se dibuja acá, al generar la
     página: el navegador no descarga ni calcula nada.
@@ -361,7 +361,7 @@ def _mapa(con_alerta):
         return '<p class="vacio">Faltan los contornos del mapa.</p>'
     datos = json.loads(GEO.read_text(encoding="utf-8"))
     caja, ancho, alto = (-118.0, -56.0, -34.0, 33.0), 420, 560
-    piezas = []
+    piezas, centros = [], {}
     for f in datos["features"]:
         iso = f["properties"].get("iso")
         nombre = f["properties"].get("pais", iso)
@@ -383,6 +383,7 @@ def _mapa(con_alerta):
             ys += [y for _, y in puntos]
         if not trazos:
             continue
+        centros[iso] = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
         clase = "pais viva" if iso in con_alerta else "pais"
         marca = ""
         if max(max(xs) - min(xs), max(ys) - min(ys)) < 7:
@@ -391,8 +392,39 @@ def _mapa(con_alerta):
         piezas.append(f'<a href="#pais-{iso}" class="{clase}" data-iso="{iso}">'
                       f'<title>{_escapar(nombre)}</title>'
                       f'<path d="{"".join(trazos)}"/>{marca}</a>')
+    piezas.append(_zonas_en_mapa(centros, zonas_vivas or set()))
     return (f'<svg id="mapa-alc" class="mapa" viewBox="0 0 {ancho} {alto}" role="img" '
-            f'aria-label="Mapa de los 33 Estados">{"".join(piezas)}</svg>')
+            f'aria-label="Mapa de los 33 Estados y sus zonas transfronterizas">'
+            f'{"".join(piezas)}</svg>')
+
+
+def _zonas_en_mapa(centros, vivas):
+    """Las zonas, dibujadas como lo que son: una relación entre Estados.
+
+    **Por qué no se dibujan como polígonos.** No tenemos la geometría de una
+    zona transfronteriza, y trazarla a mano sería inventar un límite donde la
+    casa no tiene fuente. Lo que sí es verdadero es que la zona **une** a dos o
+    tres Estados, así que se dibuja eso: un nodo en el punto medio de sus
+    Estados y una línea a cada uno.
+
+    El nodo no es «el lugar exacto de la zona»: es el centro de los Estados que
+    la componen, calculado del mismo mapa. Queda declarado al pie."""
+    piezas = []
+    for z in _zonas.zonas():
+        puntos = [centros[i] for i in z["estados"] if i in centros]
+        if len(puntos) < 2:
+            continue
+        cx = sum(p[0] for p in puntos) / len(puntos)
+        cy = sum(p[1] for p in puntos) / len(puntos)
+        viva = z["codigo"] in vivas
+        radios = "".join(f'<line x1="{cx:.1f}" y1="{cy:.1f}" '
+                         f'x2="{px:.1f}" y2="{py:.1f}"/>' for px, py in puntos)
+        piezas.append(
+            f'<g class="zona{" viva" if viva else ""}" data-zona="{z["codigo"]}">'
+            f'<title>{_escapar(z["nombre"])} · {" + ".join(z["estados"])}</title>'
+            f'{radios}<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{4.6 if viva else 3.4}"/>'
+            f'</g>')
+    return f'<g class="zonas-capa">{"".join(piezas)}</g>' if piezas else ""
 
 
 # --------------------------------------------------------------------------
@@ -813,7 +845,8 @@ def construir():
     calendario, senales = _calendario(), _senales_recientes()
     marcador = _marcador(alertas)
     estado_fuentes = _estado_fuentes()
-    con_alerta = {a["iso3"] for a in vigentes}
+    con_alerta = {a["iso3"] for a in vigentes if not a.get("zona")}
+    zonas_vivas = {a["iso3"] for a in vigentes if a.get("zona")}
 
     celdas = "".join(_celda(p, por_pais.get(p["iso3"], [])) for p in PADRON)
     tarjetas = "".join(_tarjeta(a) for a in alertas[:6]) or (
@@ -835,8 +868,9 @@ def construir():
 
     html = PLANTILLA.replace("@@estilos@@", "estilos.css")
     for clave, valor in {
-        "fundacion": FUNDACION, "celdas": celdas, "mapa": _mapa(con_alerta),
-        "mapa2": _REUSO, "pulso": _pulso(), "mapa3": _REUSO,
+        "fundacion": FUNDACION, "celdas": celdas,
+        "mapa": _mapa(con_alerta, zonas_vivas),
+        "pulso": _pulso(), "mapa3": _REUSO,
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
         "zonas": _zonas_seccion(por_pais),
         "marca": marca, "vigentes": str(len(vigentes)), "corrida": _ultima_corrida(),
@@ -1227,7 +1261,14 @@ PLANTILLA = """<!doctype html>
       <div class="pulso-caja">@@pulso@@</div>
     </div>
     <figure class="apertura-mapa">@@mapa@@
-      <figcaption>En violeta, los Estados con alerta vigente.</figcaption>
+      <figcaption>En violeta, los Estados con alerta vigente. Los nodos unidos
+        por líneas son las <a href="#zonas">zonas transfronterizas</a>: el nodo
+        está en el centro de los Estados que la zona cruza, calculado de este
+        mismo mapa, y <b>no pretende ser el lugar exacto de la zona</b>.
+        El círculo señala a los Estados que no alcanzan tamaño de dibujo a esta
+        escala. Contornos de Natural Earth 1:50 m, de dominio público.
+        <b>Las Islas Malvinas integran la Argentina</b>, conforme la posición
+        argentina que sigue la Fundación; el detalle, al pie.</figcaption>
     </figure>
   </section>
 
@@ -1261,17 +1302,7 @@ PLANTILLA = """<!doctype html>
     La letra se enciende cuando el Estado tiene alerta vigente en ese eje;
     <span class="naranja"></span> señala una alerta vencida sin evidencia suficiente
     para calificar. Cada Estado abre su ficha.</p>
-  <div class="region">
-    <div class="mosaico">@@celdas@@</div>
-    <figure class="caja-mapa">
-      @@mapa2@@
-      <figcaption>En violeta, los Estados con alerta vigente. El círculo señala a los que
-        no alcanzan tamaño de dibujo a esta escala. Cada Estado abre su ficha.
-        Contornos de Natural Earth 1:50 m, de dominio público.
-        <b>Las Islas Malvinas integran la Argentina</b>, conforme la posición argentina que
-        sigue la Fundación; el detalle, al pie.</figcaption>
-    </figure>
-  </div>
+  <div class="mosaico">@@celdas@@</div>
 
   <h2 id="zonas">Zonas transfronterizas</h2>
   @@zonas@@
