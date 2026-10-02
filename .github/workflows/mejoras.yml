@@ -55,7 +55,17 @@ jobs:
         run: |
           git config user.name "robot-femonoe"
           git config user.email "robot-femonoe@users.noreply.github.com"
-          git add mejoras curaduria redes.json
+          # `datos` estaba faltando, y por eso este flujo se cayó el 28/9/2026 y
+          # quedó caído: `verificar.py --marcar` escribe datos/verificacion.json,
+          # que no entraba en el `git add`, así que el arbol quedaba sucio y el
+          # rebase se negaba —«Please commit or stash them»—. Consecuencia: el
+          # padrón de fuentes del tablero se congeló ocho días en el 24/9 y el
+          # motor de automejora no corrió ni una vez en esa semana.
+          #
+          # `git add -A` sobre las rutas que este flujo toca, y nada más: así un
+          # archivo nuevo que escriba cualquiera de los tres programas entra
+          # solo y no vuelve a tumbar la corrida.
+          git add -A mejoras curaduria redes.json datos
           git commit -m "Mejoras propuestas $(date +%F)" || echo "Sin novedades"
           git pull --rebase -X theirs
           git push

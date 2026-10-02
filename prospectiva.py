@@ -34,6 +34,13 @@ EJES = [("gobernabilidad", "eventos_protesta"),
         ("seguridad", "eventos_violencia"),
         ("entorno informativo", "ooni_tasa")]
 
+# El nombre legible de la serie de cada eje. Debajo de cada eje decía
+# «Serie: eventos_protesta», que es el nombre de un archivo y no significa nada
+# fuera del código. El nombre técnico no se esconde: queda en el `title`.
+_NOMBRE_SERIE = {"eventos_protesta": "hechos de protesta registrados",
+                 "eventos_violencia": "hechos de violencia registrados",
+                 "ooni_tasa": "tasa de bloqueos de sitios confirmados"}
+
 VENTANA = 90          # días de cada mitad que se comparan
 
 # Cuánta actividad hace falta para que una serie diga algo, **en la unidad de
@@ -377,7 +384,7 @@ def construir(salida, fundacion, nombres):
         f'<span class="iso">{_esc(e["iso3"])}</span></span>'
         f'<span class="que">{_esc(_recortar(_titulo(e), 110))}</span>'
         f'<span class="sello {"ok" if e["confirmado"] else "porconf"}">'
-        f'{"confirmada" if e["confirmado"] else "sin confirmar"}</span>'
+        f'{"fecha cotejada" if e["confirmado"] else "fecha sin cotejar"}</span>'
         + (f'<span class="nota-fecha">{_esc((e.get("confirmacion") or {}).get("organismo", ""))} · '
            f'<a href="{_esc((e.get("confirmacion") or {}).get("donde", ""))}" target="_blank" '
            f'rel="noopener">verificado el '
@@ -448,7 +455,7 @@ def construir(salida, fundacion, nombres):
                      f'calculado sobre un salto de cero a uno se prefiere declarar el '
                      f'vacío.</p>')
         bloques.append(f'<section class="bloque-eje"><h3>{eje}</h3>'
-                       f'<p class="de-donde">Serie: <code>{nombre_serie}</code> · '
+                       f'<p class="de-donde" title="serie: {nombre_serie}">{_NOMBRE_SERIE.get(nombre_serie, nombre_serie)} · '
                        f'{len(propias)} de {len(propias) + callados} Estados con '
                        f'lectura</p>{cuerpo}{resto}</section>')
     por_eje = "".join(bloques)

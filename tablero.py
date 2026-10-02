@@ -46,7 +46,12 @@ PADRON = json.loads((RAIZ / "padron.json").read_text(encoding="utf-8"))["estados
 # primera alerta de zona.
 NOMBRE = {p["iso3"]: p["nombre"] for p in PADRON}
 CONF = json.loads((RAIZ / "umbrales.json").read_text(encoding="utf-8"))
-EJES = [("gobernabilidad", "G"), ("seguridad", "S"), ("entorno informativo", "I")]
+# La pastilla de cada eje en el mosaico de los 33. Eran las iniciales sueltas
+# —G, S, I— y la dirección las señaló el 2/10/2026: nadie decodifica una letra,
+# y la del eje informativo era «I» de *informativo* cuando la palabra que el
+# lector ve en todos lados es «entorno». Tres o cuatro letras entran igual en la
+# celda y se adivinan; el nombre entero sigue en el `title`.
+EJES = [("gobernabilidad", "Gob"), ("seguridad", "Seg"), ("entorno informativo", "Info")]
 FUNDACION = ("https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral"
              "&amp;utm_campaign=tablero")
 SIWA = "https://siwa.fundacionkent.org/sitio/pais/{slug}.html"
@@ -450,6 +455,40 @@ def _zonas_en_mapa(centros, vivas):
 # --------------------------------------------------------------------------
 # El mosaico y las alertas
 # --------------------------------------------------------------------------
+# El nombre humano de cada señal. Al pie de cada figura se mostraba el nombre
+# del archivo —`eventos_violencia`, con guion bajo y todo—, que es el nombre de
+# una variable y no significa nada fuera del código. La procedencia no se
+# esconde: el nombre técnico queda en el `title`, que es donde sirve.
+NOMBRE_SENAL = {
+    "eventos_protesta": "hechos de protesta registrados",
+    "eventos_violencia": "hechos de violencia registrados",
+    "ooni_confirmados": "bloqueos de sitios confirmados",
+    "ooni_tasa": "tasa de bloqueos confirmados",
+    "ooni_panel": "bloqueos sobre el panel fijo de sitios",
+    "ioda_alertas": "alertas de conectividad",
+    "ioda_corte": "cortes de conectividad",
+    "ooni_bloqueo": "bloqueos de sitios",
+    "cloudflare_cortes": "cortes de tráfico",
+    "cloudflare_deliberados": "cortes de tráfico deliberados",
+    "redes_gobernabilidad": "menciones en redes sobre gobernabilidad",
+    "redes_seguridad": "menciones en redes sobre seguridad",
+    "redes_informativo": "menciones en redes sobre el entorno informativo",
+    "redes_coordinado": "grupos de fuentes repitiendo el mismo texto",
+    "acled_protesta": "protestas registradas por ACLED",
+    "acled_violencia": "hechos de violencia registrados por ACLED",
+    "acled_muertes": "muertes registradas por ACLED",
+    "acled_hecho_grave": "hechos graves registrados por ACLED",
+    "vigia_organismo": "publicaciones de la autoridad electoral",
+}
+
+
+def _nombre_senal(clave):
+    """El nombre legible de una señal. Si no está en la tabla, se devuelve la
+    clave con los guiones bajos cambiados por espacios: queda feo, pero nunca
+    queda vacío ni inventado."""
+    return NOMBRE_SENAL.get(clave, str(clave).replace("_", " "))
+
+
 def _celda(p, suyas):
     ejes = {a["eje"] for a in suyas if a["estado"] in ("publicada", "curada")}
     naranja = any(a["estado"] == "vencida" and a["resultado"]["valor"] == "sin_evidencia"
@@ -566,7 +605,8 @@ def _tarjeta(a):
     primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
     valores = _serie(primera.get("senal", ""), a["iso3"], date.fromisoformat(a["senal"]["fecha"]))
     chispa = _chispa(valores, primera.get("mediana"))
-    pie = (f'<figcaption>{_escapar(primera.get("senal", ""))}, 30 días al '
+    pie = (f'<figcaption title="serie: {_escapar(primera.get("senal", ""))}">'
+           f'{_escapar(_nombre_senal(primera.get("senal", "")))}, 30 días al '
            f'{a["senal"]["fecha"]}. La línea punteada marca la mediana de '
            f'{_escapar(a["pais"])}.</figcaption>') if chispa else ""
     return (f'<article class="alerta"><header><b>{_escapar(a["pais"])}</b>'
@@ -802,7 +842,8 @@ def _pagina_alerta(a):
     primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
     valores = _serie(primera.get("senal", ""), a["iso3"], date.fromisoformat(a["senal"]["fecha"]))
     chispa = _chispa(valores, primera.get("mediana"))
-    pie = (f'<figcaption>{_escapar(primera.get("senal", ""))}, 30 días al '
+    pie = (f'<figcaption title="serie: {_escapar(primera.get("senal", ""))}">'
+           f'{_escapar(_nombre_senal(primera.get("senal", "")))}, 30 días al '
            f'{a["senal"]["fecha"]}. La línea punteada marca la mediana de '
            f'{_escapar(a["pais"])}.</figcaption>') if chispa else ""
     fundamento = "".join(f"<p>{_escapar(x.strip())}</p>"
@@ -875,7 +916,7 @@ def construir():
         f'<li><b>{e["fecha"]}</b><span class="pais">{e["iso3"]}</span>'
         f'<span class="que">{_escapar(e["titulo"])[:78]}</span>'
         f'<span class="sello {"ok" if e.get("confirmado") else "porconf"}">'
-        f'{"confirmada" if e.get("confirmado") else "sin confirmar"}</span></li>'
+        f'{"fecha cotejada" if e.get("confirmado") else "fecha sin cotejar"}</span></li>'
         for e in calendario) or '<li class="vacio">Calendario sin fechas cargadas.</li>'
     # La tarjeta de estado muestra el Brier, que es el número que importa. Sin
     # alertas puntuadas no se inventa un cero: se dice que arranca en cero.
@@ -1315,10 +1356,12 @@ PLANTILLA = """<!doctype html>
   </ol>
 
   <div class="estado">
-    <div class="@@alerta_fuentes@@"><span class="rotulo">Fuentes que respondieron</span>
-      <span class="cifra">@@fuentes_cifra@@ <small>de @@fuentes_total@@ · @@fuentes_fecha@@</small></span></div>
-    <div><span class="rotulo">Alertas vigentes</span>
-      <span class="cifra">@@vigentes@@ <small>tope @@tope@@ por semana</small></span></div>
+    <div class="@@alerta_fuentes@@" title="El padrón de fuentes se revisa una vez por semana, los lunes. La fecha es la del último control, no la de hoy: si se atrasa, es que el control no corrió.">
+      <span class="rotulo">Fuentes que respondieron</span>
+      <span class="cifra">@@fuentes_cifra@@ <small>de @@fuentes_total@@ · control semanal del @@fuentes_fecha@@</small></span></div>
+    <div title="El tope es de @@tope@@ alertas NUEVAS por semana (decisión de la dirección, 22/9/2026). No limita cuántas pueden estar vigentes al mismo tiempo: una alerta vigente es una que todavía no llegó a su fecha de resolución.">
+      <span class="rotulo">Alertas vigentes</span>
+      <span class="cifra">@@vigentes@@ <small>se abren hasta @@tope@@ nuevas por semana</small></span></div>
     <div title="Cada alerta se resuelve el día que vence, contra el criterio que se fijó al nacer. Mientras ninguna haya vencido no hay nada que puntuar.">
       <span class="rotulo">Marcador de aciertos</span>
       <span class="cifra">@@marca_cifra@@</span></div>
@@ -1329,10 +1372,10 @@ PLANTILLA = """<!doctype html>
 
   <h2 id="mosaico">Los 33 Estados</h2>
   <p class="referencia">
-    <span class="eje viva">G</span> gobernabilidad ·
-    <span class="eje viva">S</span> seguridad ·
-    <span class="eje viva">I</span> entorno informativo.
-    La letra se enciende cuando el Estado tiene alerta vigente en ese eje;
+    <span class="eje viva">Gob</span> gobernabilidad ·
+    <span class="eje viva">Seg</span> seguridad ·
+    <span class="eje viva">Info</span> entorno informativo.
+    La sigla se enciende cuando el Estado tiene alerta vigente en ese eje;
     <span class="naranja"></span> señala una alerta vencida sin evidencia suficiente
     para calificar. Cada Estado abre su ficha.</p>
   <div class="mosaico">@@celdas@@</div>
@@ -1575,9 +1618,12 @@ PLANTILLA_ALERTA = """<!doctype html>
 # --------------------------------------------------------------------------
 # El pulso de la región
 # --------------------------------------------------------------------------
-PULSO = [("gobernabilidad", "eventos_protesta", "G"),
-         ("seguridad", "eventos_violencia", "S"),
-         ("entorno informativo", "ooni_panel", "I")]
+# Las mismas siglas que el mosaico. Acá la letra iba al lado del nombre entero,
+# así que no era ilegible —pero dos siglas distintas para el mismo eje en la
+# misma página es peor que una sola mala.
+PULSO = [("gobernabilidad", "eventos_protesta", "Gob"),
+         ("seguridad", "eventos_violencia", "Seg"),
+         ("entorno informativo", "ooni_panel", "Info")]
 
 
 # El mapa se dibuja una sola vez, en la apertura, y las otras dos apariciones
