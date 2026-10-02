@@ -197,10 +197,14 @@ PLANTILLA = """<!doctype html>
   <ul class="calendario">@@fechas@@</ul>
 
   <h2>Cómo viene cada eje</h2>
-  <p class="referencia">Mediana de los últimos @@ventana@@ días contra la de los
-    @@ventana@@ anteriores. <b>Mediana y no promedio</b>: un solo día excepcional
-    no debe mover la lectura de un semestre. Donde dice «actividad baja» es que
-    la serie no da para hablar, y eso también se informa.</p>
+  <p class="referencia">Se compara contra <b>dos bases</b>, y conviene mirar la
+    segunda: los @@ventana@@ días previos, y la mediana de todo lo medido. Si el
+    período previo fue atípico, el porcentaje contra él exagera el movimiento.
+    <b>Pasó el 2 de octubre de 2026 con Haití</b>, que marcaba +100 % contra un
+    tramo que era el más bajo de toda su serie, y +33 % contra el largo plazo.
+    Donde eso ocurre, se avisa. Mediana y no promedio: un solo día excepcional no
+    debe mover la lectura de un semestre. Donde dice «actividad baja» es que la
+    serie no da para hablar, y eso también se informa.</p>
   <ul class="bandas">@@movimientos@@</ul>
 
   <h2>Lo que el horizonte no hace</h2>
@@ -278,8 +282,12 @@ def construir(salida, fundacion, nombres):
         f'<li><span class="banda">{_esc(nombres.get(iso, iso))} · {eje}</span>'
         f'<span class="riel"><span class="lleno ocurrio" '
         f'style="width:{ancho:.0f}%"></span></span>'
-        f'<span class="cuenta">{v["lectura"]} · {pct:+.0f} % '
-        f'(mediana {v["antes"]:.0f} a {v["ahora"]:.0f})</span></li>'
+        f'<span class="cuenta">{v["lectura"]} · {pct:+.0f} % contra el período '
+        f'previo' + (f' · <b>{v["cambio_contra_largo"] * 100:+.0f} % contra todo lo '
+        f'medido</b>' if v.get("cambio_contra_largo") is not None else "")
+        + f' (mediana {v["antes"]:.0f} a {v["ahora"]:.0f})</span>'
+        + (f'<span class="nota-fecha">{_esc(v["aviso"])}</span>'
+           if v.get("aviso") else "") + '</li>'
         for _, iso, eje, v, pct, ancho in movs)
     total = sum(len(e["ejes"]) for e in h["estados"].values())
     html = PLANTILLA
