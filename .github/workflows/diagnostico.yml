@@ -1,13 +1,25 @@
 name: FEMÓNOE · diagnóstico
 
+# Cada diagnóstico se pide aparte: correr los dos para mirar uno gasta minutos
+# del presupuesto mensual del robot sin que nadie lo haya pedido.
 on:
   workflow_dispatch:
+    inputs:
+      acled:
+        description: "Preguntar hasta qué fecha entrega ACLED"
+        type: boolean
+        default: false
+      vigia:
+        description: "Mirar el estado del vigía de organismos"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 jobs:
   acled:
+    if: inputs.acled
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -27,6 +39,7 @@ jobs:
   # trabajo es la única forma de MIRARLO: la Oficina no declara que vigila
   # porque el código diga que vigila, lo declara porque leyó el estado.
   vigia:
+    if: inputs.vigia
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
