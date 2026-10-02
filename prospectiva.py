@@ -35,7 +35,23 @@ EJES = [("gobernabilidad", "eventos_protesta"),
         ("entorno informativo", "ooni_tasa")]
 
 VENTANA = 90          # días de cada mitad que se comparan
-MINIMO_PARA_HABLAR = 5   # por debajo de esto la serie no dice nada
+
+# Cuánta actividad hace falta para que una serie diga algo, **en la unidad de
+# cada serie**. Era un número único, 5, aplicado por igual a un recuento de
+# hechos y a una tasa por mil: para `ooni_tasa` eso no es un umbral, es un
+# disparate de unidades. Medido el 2/10/2026, el máximo de esa serie en un día
+# mediano es 1,00 por mil (Colombia), así que el 5 la excluía entera.
+#
+# **Pero el arreglo no es bajar el umbral.** Medido el mismo día: de 33 Estados,
+# sólo 4 registran alguna protesta en un día mediano y sólo 1 tiene tasa de
+# bloqueo por encima de cero. Con un umbral bajo, el horizonte informaría
+# movimientos calculados sobre saltos de 0 a 1, que es exactamente lo que este
+# mínimo existe para impedir. Lo que corresponde no es fabricar lecturas: es
+# **decir por eje por qué no las hay**, que es lo que ahora hace la página.
+MINIMO = {"eventos_protesta": (5, "protestas por día"),
+          "eventos_violencia": (5, "hechos de violencia por día"),
+          "ooni_tasa": (0.5, "bloqueos confirmados por mil mediciones")}
+MINIMO_PARA_HABLAR = 5   # el que se usa si una serie no está en la tabla
 
 
 def _serie(nombre):
@@ -60,7 +76,7 @@ def _mediana(xs):
     return xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2
 
 
-def tendencia(serie_pais, hoy=None):
+def tendencia(serie_pais, hoy=None, serie=None):
     """Compara los últimos 90 días con los 90 anteriores, por mediana.
 
     Mediana y no promedio: un solo día excepcional no debe mover la lectura de
@@ -75,9 +91,10 @@ def tendencia(serie_pais, hoy=None):
     if len(reciente) < VENTANA // 3 or len(previo) < VENTANA // 3:
         return {"lectura": "sin historia suficiente", "cambio": None}
     a, b = _mediana(previo), _mediana(reciente)
-    if max(a, b) < MINIMO_PARA_HABLAR:
+    minimo, unidad = MINIMO.get(serie, (MINIMO_PARA_HABLAR, "por día"))
+    if max(a, b) < minimo:
         return {"lectura": "actividad baja en los dos períodos", "cambio": None,
-                "antes": a, "ahora": b}
+                "antes": a, "ahora": b, "minimo": minimo, "unidad": unidad}
     if a == 0:
         return {"lectura": "aparece actividad donde no había", "cambio": None,
                 "antes": a, "ahora": b}
@@ -132,7 +149,7 @@ def horizonte(hoy=None):
     for eje, nombre in EJES:
         for iso, s in series[eje].items():
             por_pais.setdefault(iso, {"ejes": {}, "fechas": []})
-            por_pais[iso]["ejes"][eje] = dict(tendencia(s, hoy), serie=nombre)
+            por_pais[iso]["ejes"][eje] = dict(tendencia(s, hoy, nombre), serie=nombre)
     for e in fechas:
         if e["iso3"] in por_pais:
             por_pais[e["iso3"]]["fechas"].append(e)
@@ -172,15 +189,15 @@ PLANTILLA = """<!doctype html>
   </div>
   <div class="franja-derecha">
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
-    <span class="interno" title="Nivel de diseminación. Este tablero no sale de la Fundación hasta la Beta del 20 de octubre de 2026: no es un botón ni lleva a ninguna parte, es el rótulo que dice hasta dónde llega este producto.">Uso interno</span>
   </div>
 </div>
+<div class="banda-uso" role="note"><b>Uso interno</b> · Este tablero no sale de la Fundación hasta la Beta del 20 de octubre de 2026</div>
 
-<main class="dictamen">
+<main class="dictamen ancho">
   <a class="volver" href="index.html">&larr; Los 33 Estados</a>
 
   <div class="hero">
-    <h2>El <em>horizonte</em></h2>
+    <h2>El horizonte</h2>
     <p>Qué está por venir en los próximos doce meses, y cómo viene cada eje.
       <b>Esto no es un pronóstico.</b> Una alerta anuncia un hecho con
       probabilidad y fecha y se resuelve sola; el horizonte no anuncia nada:
@@ -212,7 +229,7 @@ PLANTILLA = """<!doctype html>
     de la izquierda es la serie de los últimos 180 días, dibujada a escala de
     cada país: sirve para ver la forma del movimiento, no para comparar un país
     con otro.</p>
-  <ul class="bandas">@@movimientos@@</ul>
+  @@movimientos@@
 
   <h2>Lo que el horizonte no hace</h2>
   <ul class="no-hace">
@@ -309,7 +326,7 @@ def _bandera(iso):
             f'width="24" height="17" loading="lazy">') if iso else ""
 
 
-def _chispa(valores, sube):
+def _chispa(valores, sube, antes=None, ahora=None, largo=None, titulo=""):
     """La serie dibujada, en SVG a mano y sin biblioteca.
 
     SIWA dibuja sus tendencias con ECharts, que vendoriza. FEMÓNOE es una página
@@ -319,17 +336,30 @@ def _chispa(valores, sube):
     lugar del número. El mapa de la portada ya se dibuja así."""
     if len(valores) < 4:
         return ""
-    alto, ancho = 26, 120
+    alto, ancho = 40, 150
     tope = max(valores) or 1
     paso = ancho / (len(valores) - 1)
-    puntos = " ".join(f"{i * paso:.1f},{alto - 2 - (v / tope) * (alto - 5):.1f}"
-                      for i, v in enumerate(valores))
+
+    def y(v):
+        return alto - 4 - (v / tope) * (alto - 10)
+
+    puntos = " ".join(f"{i * paso:.1f},{y(v):.1f}" for i, v in enumerate(valores))
     clase = "sube" if sube else "baja"
+    # La mitad derecha es el período reciente y la izquierda el previo: son los
+    # dos tramos que el número compara. Sin esa marca, la figura era un dibujo
+    # —lo dijo la dirección el 2/10/2026— porque no se veía contra qué se mide.
+    corte = ancho / 2
+    piezas = [f'<rect class="tramo" x="{corte:.1f}" y="0" width="{corte:.1f}" height="{alto}"/>']
+    if largo:
+        piezas.append(f'<line class="mediana" x1="0" y1="{y(largo):.1f}" '
+                      f'x2="{ancho}" y2="{y(largo):.1f}"/>')
+    piezas.append(f'<polyline class="linea" points="{puntos}"/>')
+    for x, v in ((corte / 2, antes), (corte + corte / 2, ahora)):
+        if v is not None:
+            piezas.append(f'<circle class="punto" cx="{x:.1f}" cy="{y(v):.1f}" r="2.6"/>')
     return (f'<svg class="chispa {clase}" viewBox="0 0 {ancho} {alto}" '
-            f'width="{ancho}" height="{alto}" aria-hidden="true" focusable="false">'
-            f'<polyline points="{puntos}" fill="none" stroke="currentColor" '
-            f'stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>'
-            f'</svg>')
+            f'width="{ancho}" height="{alto}" role="img">'
+            f'<title>{_esc(titulo)}</title>' + "".join(piezas) + '</svg>')
 
 
 def _ultimos(serie_pais, hoy, dias=180):
@@ -368,6 +398,61 @@ def construir(salida, fundacion, nombres):
             ancho = min(abs(pct), 100)
             movs.append((abs(pct), iso, eje, v, pct, ancho))
     movs.sort(reverse=True)
+
+    def _fila(iso, eje, v, pct, ancho):
+        serie = series[eje].get(iso, {})
+        titulo = (f'{nombres.get(iso, iso)} · {eje}. Los 180 días de la serie. '
+                  f'El tramo sombreado es el período reciente, que se compara con '
+                  f'el anterior: mediana {v["antes"]:.0f} a {v["ahora"]:.0f}. '
+                  f'La línea punteada es la mediana de todo lo medido.')
+        largo = _mediana([x for x in serie.values()]) if serie else None
+        return (f'<li class="{"sube" if pct > 0 else "baja"}">'
+                f'<span class="banda">{_bandera(iso)}'
+                f'<span>{_esc(nombres.get(iso, iso))}</span></span>'
+                + _chispa(_ultimos(serie, hoy), pct > 0, v["antes"], v["ahora"],
+                          largo, titulo)
+                + f'<span class="riel"><span class="lleno" '
+                f'style="width:{ancho:.0f}%"></span></span>'
+                f'<span class="cuenta">{v["lectura"]} · {pct:+.0f} % contra el '
+                f'período previo' + (f' · <b>{v["cambio_contra_largo"] * 100:+.0f} % '
+                f'contra todo lo medido</b>' if v.get("cambio_contra_largo") is not None
+                else "") + f' (mediana {v["antes"]:.0f} a {v["ahora"]:.0f})</span>'
+                + (f'<span class="nota-fecha">{_esc(v["aviso"])}</span>'
+                   if v.get("aviso") else "") + '</li>')
+
+    # **Un eje por vez, y los tres.** La sección se llama «cómo viene cada eje»
+    # y mostraba una sola lista: medido el 2/10/2026, diez de las once lecturas
+    # eran de seguridad, así que de hecho mostraba un eje y prometía tres. Los
+    # otros dos no tienen lecturas porque **no tienen actividad medida**, y eso
+    # se dice por eje y con los números, en vez de dejar el hueco sin nombre.
+    bloques = []
+    for eje, nombre_serie in EJES:
+        propias = [(iso, v, pct, an) for _, iso, ej, v, pct, an in movs if ej == eje]
+        callados = sum(1 for e in h["estados"].values()
+                       if e["ejes"].get(eje, {}).get("cambio") is None)
+        minimo, unidad = MINIMO.get(nombre_serie, (MINIMO_PARA_HABLAR, "por día"))
+        if propias:
+            cuerpo = ('<ul class="bandas">'
+                      + "".join(_fila(iso, eje, v, pct, an) for iso, v, pct, an in propias)
+                      + '</ul>')
+            resto = (f'<p class="callados">Los otros {callados} Estados no dan lectura '
+                     f'en este eje: su serie no llega al mínimo de {minimo:g} {unidad} '
+                     f'en ninguno de los dos períodos.</p>' if callados else "")
+        else:
+            cuerpo = ""
+            resto = (f'<p class="callados"><b>Ningún Estado da lectura en este eje.</b> '
+                     f'Hace falta una mediana de al menos {minimo:g} {unidad} en alguno '
+                     f'de los dos períodos de 90 días, y los {callados} Estados medidos '
+                     f'quedan por debajo. No es que no pase nada: es que <b>esta serie '
+                     f'no alcanza para decirlo</b>, y antes de informar un movimiento '
+                     f'calculado sobre un salto de cero a uno se prefiere declarar el '
+                     f'vacío.</p>')
+        bloques.append(f'<section class="bloque-eje"><h3>{eje}</h3>'
+                       f'<p class="de-donde">Serie: <code>{nombre_serie}</code> · '
+                       f'{len(propias)} de {len(propias) + callados} Estados con '
+                       f'lectura</p>{cuerpo}{resto}</section>')
+    por_eje = "".join(bloques)
+
     filas = "".join(
         # El color dice la dirección: rojo sube, verde baja. Las tres series
         # miden hechos adversos —protestas, violencia, bloqueo de sitios—, así
@@ -389,8 +474,7 @@ def construir(salida, fundacion, nombres):
     total = sum(len(e["ejes"]) for e in h["estados"].values())
     html = PLANTILLA
     for clave, valor in {"fundacion": fundacion, "fechas": fechas,
-                         "movimientos": filas or '<li class="vacio">Ningún eje se '
-                         'movió lo suficiente como para informarlo.</li>',
+                         "movimientos": por_eje,
                          "ventana": str(h["ventana_dias"]), "hoy": h["generado"],
                          "total": str(total), "dicen": str(len(movs))}.items():
         html = html.replace("@@" + clave + "@@", valor)

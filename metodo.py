@@ -120,9 +120,9 @@ PLANTILLA = """<!doctype html>
   </div>
   <div class="franja-derecha">
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
-    <span class="interno" title="Nivel de diseminación. Este tablero no sale de la Fundación hasta la Beta del 20 de octubre de 2026: no es un botón ni lleva a ninguna parte, es el rótulo que dice hasta dónde llega este producto.">Uso interno</span>
   </div>
 </div>
+<div class="banda-uso" role="note"><b>Uso interno</b> · Este tablero no sale de la Fundación hasta la Beta del 20 de octubre de 2026</div>
 
 <main class="dictamen">
   <a class="volver" href="index.html">&larr; Los 33 Estados</a>

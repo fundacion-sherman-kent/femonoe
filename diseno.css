@@ -130,18 +130,27 @@ main { max-width: var(--ancho); margin: 0 auto; padding: var(--aire-5) 24px var(
 }
 .tema:hover { border-color: var(--violeta); color: var(--violeta); }
 
-/* El sello de diseminación NO es un botón, y hasta el 2/10/2026 lo parecía:
-   compartía la píldora con el conmutador de fondo y quedaba al lado, de modo
-   que la dirección le hizo clic esperando que llevara a alguna parte. Ahora es
-   una etiqueta: fondo tenue, sin borde de píldora, sin cursor de mano. Un
-   control que no hace nada tiene que verse como lo que es. */
-.interno {
-  background: var(--tenue);   /* el violeta tenue de la casa, que ya existe y
-                                 el tema oscuro redefine solo */
-  color: var(--violeta); border: 0; border-radius: 4px;
-  padding: 4px 9px; font-size: var(--t-micro); font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase; cursor: default;
+/* --- La banda de diseminación -------------------------------------------
+   Todo producto de la casa declara hasta dónde llega. Hasta el 2/10/2026 eso
+   se decía con una píldora que ponía «USO INTERNO» en el rincón de arriba a la
+   derecha, entre los controles. La dirección preguntó DOS VECES para qué
+   servía ese botón que no hacía nada, y tenía razón las dos: un rótulo que
+   vive donde viven los botones se lee como un botón, y uno que necesita un
+   globo de ayuda para entenderse todavía no se entiende.
+
+   Ahora es lo que siempre fue en un producto de inteligencia: una banda que
+   cruza la página y dice la frase entera. No se puede confundir con un
+   control, porque no está donde están los controles, y no hace falta
+   explicarla porque se explica sola. */
+.banda-uso {
+  background: var(--tenue); color: var(--violeta);
+  border-bottom: 1px solid color-mix(in srgb, var(--violeta) 22%, transparent);
+  padding: 7px 24px; font-size: var(--t-micro); letter-spacing: .03em;
+  text-align: center;
 }
+.banda-uso b { letter-spacing: .1em; text-transform: uppercase; }
+
+@media (max-width: 560px) { .banda-uso { padding-inline: 16px; } }
 
 /* --- Entrada: lo primero que manda ---------------------------------------- */
 
@@ -289,6 +298,14 @@ main h2:not(.apertura h2):not(.dictamen h2)::after {
 /* --- La alerta, como documento --------------------------------------------- */
 
 .dictamen { max-width: 820px; margin: 0 auto; padding: var(--aire-5) 24px var(--aire-6); }
+/* 820 px es el ancho de una COLUMNA DE PROSA, y para un dictamen está bien: lo
+   que manda al leer es el largo de la línea. Pero el horizonte no es prosa, es
+   una tabla, y heredar ese ancho lo dejaba en una franja angosta en el medio de
+   cualquier monitor —lo marcó la dirección el 2/10/2026, y el cambio de
+   `--ancho` no lo alcanzaba porque esta página nunca usó `--ancho`—. Con esta
+   variante la página usa el ancho de la pantalla y la prosa de adentro sigue
+   acotada por su propio límite en `ch`, que es el que de verdad importa. */
+.dictamen.ancho { max-width: var(--ancho); }
 .dictamen .volver {
   display: inline-block; margin-bottom: var(--aire-3); color: var(--violeta);
   font-size: var(--t-chico); text-decoration: none;
@@ -511,7 +528,7 @@ svg.mapa { max-height: 420px; }
 
 .bandas li {
   display: grid;
-  grid-template-columns: minmax(180px, 24ch) auto 1fr auto;
+  grid-template-columns: minmax(150px, 20ch) auto minmax(90px, 1fr) auto;
   gap: 14px; align-items: center; padding: 9px 0; font-size: var(--t-chico);
   border-bottom: 1px solid color-mix(in srgb, var(--linea) 60%, transparent);
 }
@@ -533,7 +550,43 @@ svg.mapa { max-height: 420px; }
 .bandas li.sube .cuenta b { color: var(--rojo); }
 .bandas li.baja .cuenta b { color: var(--verde); }
 
-.chispa { display: block; overflow: visible; opacity: .9; }
+/* --- El horizonte, por eje ------------------------------------------------
+   La sección se llama «cómo viene cada eje» y mostraba una sola lista: medido
+   el 2/10/2026, diez de las once lecturas eran de seguridad. Ahora va un
+   bloque por eje, y el que no tiene lecturas lo dice con sus números. */
+/* OJO: `.eje` ya existe en este archivo (línea 255) para la pastilla de eje del
+   pulso, y es `inline-grid`. Al reusar el nombre acá, las tres secciones del
+   horizonte quedaban en línea, de 21 px de alto y una encima de la otra. Por
+   eso este bloque lleva nombre propio. */
+.bloque-eje { margin: 0 0 var(--aire-4); }
+.bloque-eje h3 {
+  margin: 0 0 2px; font-size: 1rem; letter-spacing: .02em;
+  text-transform: capitalize;
+}
+.bloque-eje .de-donde {
+  margin: 0 0 var(--aire-2); font-size: var(--t-micro); color: var(--texto2);
+}
+.bloque-eje .de-donde code {
+  font-size: .94em; padding: 1px 5px; border-radius: 3px;
+  background: color-mix(in srgb, var(--acero) 14%, transparent);
+}
+.bloque-eje .callados {
+  margin: var(--aire-1) 0 0; font-size: var(--t-micro); color: var(--texto2);
+  max-width: 92ch; border-left: 2px solid var(--linea); padding-left: 11px;
+}
+
+/* --- La figura ------------------------------------------------------------
+   Era una línea sola y la dirección la leyó como un dibujo: no se veía contra
+   qué se medía. Ahora la figura dice las tres cosas que dice el número —el
+   tramo reciente sombreado, la mediana larga punteada y un punto en la mediana
+   de cada tramo—, y al apoyar el puntero se lee en palabras. */
+.chispa { display: block; overflow: visible; }
+.chispa .linea { fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linejoin: round; stroke-linecap: round; }
+.chispa .tramo { fill: currentColor; opacity: .09; }
+.chispa .mediana { stroke: var(--acero); stroke-width: 1;
+  stroke-dasharray: 3 3; opacity: .75; }
+.chispa .punto { fill: currentColor; stroke: var(--fondo); stroke-width: 1.2; }
 
 .bandera {
   display: block; flex: none; width: 24px; height: 17px; object-fit: cover;
