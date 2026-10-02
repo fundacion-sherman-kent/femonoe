@@ -406,7 +406,7 @@ def _anillos(geometria):
     return [poligono[0] for poligono in geometria["coordinates"]]
 
 
-def _mapa(con_alerta, zonas_vivas=None):
+def _mapa(con_alerta, zonas_vivas=None, con_senal=None):
     """Contornos de Natural Earth 1:50 m (dominio público), la misma copia que
     usa SIWA, traída al depósito de FEMÓNOE. Se dibuja acá, al generar la
     página: el navegador no descarga ni calcula nada.
@@ -456,6 +456,43 @@ def _mapa(con_alerta, zonas_vivas=None):
                       f'<title>{_escapar(nombre)}</title>'
                       f'<path d="{"".join(trazos)}"/>{marca}</a>')
     piezas.append(_zonas_en_mapa(centros, zonas_vivas or set()))
+
+    # EL PULSO SOBRE EL MAPA. Una onda que se abre desde el centro de cada
+    # Estado con alerta vigente, y sólo de ésos: es el mismo latido del mosaico
+    # y del punto de la figura, dicho sobre la geografía. Las ondas salen
+    # escalonadas —cada Estado entra un poco después que el anterior— porque
+    # todas a la vez no se leen como varios focos sino como un parpadeo.
+    #
+    # Va al final, encima de los contornos, para que no lo tape ningún país.
+    #
+    # DOS NIVELES, porque «novedad» no es una sola cosa. El foco lleno marca al
+    # Estado con **alerta vigente**: la casa anunció algo y se juega el
+    # resultado. El foco tenue marca al Estado donde **una señal pasó el umbral
+    # en los últimos catorce días y todavía no hay alerta**: la máquina vio algo
+    # y nadie lo juzgó aún. Son estados distintos del mismo proceso y el mapa no
+    # los puede decir con el mismo gesto, porque significan cosas distintas.
+    ondas = []
+    for n, iso in enumerate(sorted((con_senal or set()) - set(con_alerta))):
+        if iso not in centros:
+            continue
+        cx, cy = centros[iso]
+        ondas.append(
+            f'<g class="foco tenue" style="--retraso:{n * 0.55:.2f}s" aria-hidden="true">'
+            f'<circle class="onda" cx="{cx:.1f}" cy="{cy:.1f}" r="4"/>'
+            f'<circle class="nucleo" cx="{cx:.1f}" cy="{cy:.1f}" r="1.8"/>'
+            f'</g>')
+    for n, iso in enumerate(sorted(con_alerta)):
+        if iso not in centros:
+            continue
+        cx, cy = centros[iso]
+        ondas.append(
+            f'<g class="foco" style="--retraso:{n * 0.85:.2f}s" aria-hidden="true">'
+            f'<circle class="onda" cx="{cx:.1f}" cy="{cy:.1f}" r="4"/>'
+            f'<circle class="onda tarde" cx="{cx:.1f}" cy="{cy:.1f}" r="4"/>'
+            f'<circle class="nucleo" cx="{cx:.1f}" cy="{cy:.1f}" r="2.6"/>'
+            f'</g>')
+    if ondas:
+        piezas.append('<g class="focos">' + "".join(ondas) + "</g>")
     return (f'<svg id="mapa-alc" class="mapa" viewBox="0 0 {ancho} {alto}" role="img" '
             f'aria-label="Mapa de los 33 Estados y sus zonas transfronterizas">'
             f'{"".join(piezas)}</svg>')
@@ -527,7 +564,7 @@ def _nombre_senal(clave):
     return NOMBRE_SENAL.get(clave, str(clave).replace("_", " "))
 
 
-def _celda(p, suyas):
+def _celda(p, suyas, orden=0):
     ejes = {a["eje"] for a in suyas if a["estado"] in ("publicada", "curada")}
     naranja = any(a["estado"] == "vencida" and a["resultado"]["valor"] == "sin_evidencia"
                   for a in suyas)
@@ -536,7 +573,8 @@ def _celda(p, suyas):
         for nombre, sigla in EJES)
     aviso = ('<span class="naranja" title="alerta vencida sin evidencia suficiente '
              'para calificar"></span>') if naranja else ""
-    return (f'<article class="celda{" viva" if ejes else ""}" id="pais-{p["iso3"]}" '
+    return (f'<article class="celda entra{" viva" if ejes else ""}" '
+            f'id="pais-{p["iso3"]}" style="--orden:{orden}" '
             f'data-iso="{p["iso3"]}" tabindex="0" role="button" '
             f'aria-label="Abrir la ficha de {_escapar(p["nombre"])}">'
             f'<img src="banderas/{p["iso3"]}.png" alt="" width="30" height="22" loading="lazy">'
@@ -574,7 +612,7 @@ def _banda(elegida):
 
 
 
-def _zona_celda(z, suyas):
+def _zona_celda(z, suyas, orden=0):
     """Una zona en la grilla. Lleva las banderas de sus Estados, porque lo
     primero que hay que entender de una zona es a quiénes cruza."""
     ejes = {a["eje"] for a in suyas if a["estado"] in ("publicada", "curada")}
@@ -588,8 +626,8 @@ def _zona_celda(z, suyas):
     # se podía enfocar y tocar, y no pasaba nada. El mismo defecto del sello que
     # parecía botón, y que la dirección ya había señalado el 2/10/2026. Ahora es
     # un botón y abre su ficha, igual que un Estado.
-    return (f'<button type="button" class="celda zona{" viva" if ejes else ""}" '
-            f'data-zona="{z["codigo"]}" '
+    return (f'<button type="button" class="celda zona entra{" viva" if ejes else ""}" '
+            f'data-zona="{z["codigo"]}" style="--orden:{orden}" '
             f'aria-label="Abrir la ficha de {_escapar(z["nombre"])}">'
             f'<div class="banderas">{banderas}</div>'
             f'<div class="quien"><b>{_escapar(z["nombre"])}</b>'
@@ -599,7 +637,8 @@ def _zona_celda(z, suyas):
 
 def _zonas_seccion(por_pais):
     celdas = "".join(
-        _zona_celda(z, por_pais.get(z["codigo"], [])) for z in _zonas.zonas())
+        _zona_celda(z, por_pais.get(z["codigo"], []), n)
+        for n, z in enumerate(_zonas.zonas()))
     return ('<p class="referencia">Diez zonas que cruzan la frontera de dos o más '
             'Estados. Se miden <b>agregadas</b>: un hecho repartido entre tres países '
             'no pasa ningún umbral por separado y sí lo pasa junto, porque es un solo '
@@ -1039,7 +1078,8 @@ def construir():
     con_alerta = {a["iso3"] for a in vigentes if not a.get("zona")}
     zonas_vivas = {a["iso3"] for a in vigentes if a.get("zona")}
 
-    celdas = "".join(_celda(p, por_pais.get(p["iso3"], [])) for p in PADRON)
+    celdas = "".join(_celda(p, por_pais.get(p["iso3"], []), n)
+                      for n, p in enumerate(PADRON))
     tarjetas = "".join(_tarjeta(a) for a in alertas[:6]) or (
         '<p class="vacio">Sin alertas vigentes al cierre de esta edición.</p>')
     fechas = "".join(
@@ -1069,7 +1109,7 @@ def construir():
     html = PLANTILLA.replace("@@estilos@@", "estilos.css")
     for clave, valor in {
         "fundacion": FUNDACION, "celdas": celdas,
-        "mapa": _mapa(con_alerta, zonas_vivas),
+        "mapa": _mapa(con_alerta, zonas_vivas, set(senales)),
         "pulso": _pulso(), "mapa3": _REUSO,
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
         "zonas": _zonas_seccion(por_pais),
@@ -1467,7 +1507,7 @@ PLANTILLA = """<!doctype html>
       <div class="pulso-caja">@@pulso@@</div>
     </div>
     <figure class="apertura-mapa">@@mapa@@
-      <figcaption>En violeta, los Estados con alerta vigente. Los nodos unidos
+      <figcaption>En violeta, los Estados con alerta vigente, con un foco que late sobre cada uno. El foco gris y más lento marca al Estado donde <b>una señal pasó el umbral y todavía no hay alerta</b>: la máquina vio algo y nadie lo juzgó aún. Hoy son cuatro Estados en total, y es el dato: el detector es estricto y la plataforma es joven. Los nodos unidos
         por líneas son las <a href="#zonas">zonas transfronterizas</a>: el nodo
         está en el centro de los Estados que la zona cruza, calculado de este
         mismo mapa, y <b>no pretende ser el lugar exacto de la zona</b>.
@@ -1826,7 +1866,8 @@ def _pulso(dias=90):
         bloques.append(
             f'<li><span class="eje viva">{sigla}</span>'
             f'<span class="que">{nombre}</span>'
-            f'<svg class="pulso" viewBox="0 0 {ancho} {alto}" preserveAspectRatio="none" '
+            f'<svg class="pulso construye" viewBox="0 0 {ancho} {alto}" '
+            f'preserveAspectRatio="none" '
             f'role="img" aria-label="{nombre}, {dias} días">'
             f'<polygon points="0,{alto} {puntos} {ancho},{alto}"/>'
             f'<polyline points="{puntos}"/></svg>'
