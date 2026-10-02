@@ -1,6 +1,6 @@
 {
  "id": "2026-10-02-HTI-S",
- "estado": "borrador",
+ "estado": "descartada",
  "nace": "2026-10-02",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "HTI",
@@ -188,5 +188,11 @@
   "que_se_conserva": "El plazo consolidado del panel, 18 días y no los 21 que proponía contexto: manda el más corto, que es el más exigente para la casa. La ventana del criterio se acortó en consecuencia.",
   "queda_a_impugnar": "si anunciar que un órgano que enmendó su calendario tres veces en un mes lo volverá a enmendar es un pronóstico o una obviedad con banda."
  },
- "entregada": "2026-10-02"
+ "entregada": "2026-10-02",
+ "descarte": {
+  "por": "dirección",
+  "fecha": "2026-10-02",
+  "motivo": "Dictamen del décimo hombre: criterio defectuoso, y la Oficina lo concede entero. El fundamento daba por ocurrida una enmienda del 28 de septiembre que no ocurrió —la pieza es un observatorio pidiéndole al órgano que decida, no el acto—, y eso es fabricar el sustento de una afirmación, que la dirección prohíbe expresamente. Además, dentro de la ventana vencían tres plazos del propio calendario, de modo que el hecho anunciado era casi seguro y no probable. Y la conclusión correcta del panel era que ninguno de los dos hechos era publicable: la Oficina eligió el más fácil de acertar y el único que no se puede puntuar. El caso haitiano sigue en vigilancia; la alerta no sale.",
+  "veredicto_del_decimo_hombre": "criterio_defectuoso"
+ }
 }
