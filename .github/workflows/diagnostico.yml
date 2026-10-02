@@ -22,3 +22,20 @@ jobs:
           PYTHONIOENCODING: utf-8
           ACLED_USUARIO: ${{ secrets.ACLED_USUARIO }}
           ACLED_CLAVE: ${{ secrets.ACLED_CLAVE }}
+
+  # El vigía corre en Cloudflare y su estado vive ahí, no en el depósito. Este
+  # trabajo es la única forma de MIRARLO: la Oficina no declara que vigila
+  # porque el código diga que vigila, lo declara porque leyó el estado.
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: ¿Está vigilando de verdad?
+        run: python vigia.py --estado
+        working-directory: colectores
+        env:
+          PYTHONIOENCODING: utf-8
+          WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
