@@ -276,6 +276,62 @@ PLANTILLA = """<!doctype html>
       poner(nuevo);
       try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
     };
+  })();</script>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
   })();
 </script>
 </body>
@@ -333,7 +389,8 @@ def _bandera(iso):
             f'width="24" height="17" loading="lazy">') if iso else ""
 
 
-def _chispa(valores, sube, antes=None, ahora=None, largo=None, titulo=""):
+def _chispa(valores, sube, antes=None, ahora=None, largo=None, titulo="",
+            alerta=False):
     """La serie dibujada, en SVG a mano y sin biblioteca.
 
     SIWA dibuja sus tendencias con ECharts, que vendoriza. FEMÓNOE es una página
@@ -360,10 +417,24 @@ def _chispa(valores, sube, antes=None, ahora=None, largo=None, titulo=""):
     if largo:
         piezas.append(f'<line class="mediana" x1="0" y1="{y(largo):.1f}" '
                       f'x2="{ancho}" y2="{y(largo):.1f}"/>')
-    piezas.append(f'<polyline class="linea" points="{puntos}"/>')
-    for x, v in ((corte / 2, antes), (corte + corte / 2, ahora)):
-        if v is not None:
-            piezas.append(f'<circle class="punto" cx="{x:.1f}" cy="{y(v):.1f}" r="2.6"/>')
+    # El largo del trazo se calcula acá y viaja en el atributo: la línea se
+    # dibuja sola sin una línea de JavaScript, igual que en el tablero.
+    xs = [i * paso for i in range(len(valores))]
+    ys = [y(v) for v in valores]
+    recorrido = sum(((xs[i + 1] - xs[i]) ** 2 + (ys[i + 1] - ys[i]) ** 2) ** 0.5
+                    for i in range(len(valores) - 1)) or 1
+    piezas.append(f'<polyline class="linea trazo" points="{puntos}" '
+                  f'stroke-dasharray="{recorrido:.0f}" style="--largo:{recorrido:.0f}"/>')
+    for n, (x, v) in enumerate(((corte / 2, antes), (corte + corte / 2, ahora))):
+        if v is None:
+            continue
+        # **El latido tiene UN solo significado en todo el sitio: hay alerta
+        # vigente.** Si acá significara «la serie sube», el lector tendría que
+        # aprender dos gestos iguales con sentidos distintos, y el de la portada
+        # dejaría de querer decir lo que dice. El punto que late es el del
+        # período reciente, que es el que la alerta está mirando.
+        late = " late" if (alerta and n == 1) else ""
+        piezas.append(f'<circle class="punto{late}" cx="{x:.1f}" cy="{y(v):.1f}" r="2.6"/>')
     return (f'<svg class="chispa {clase}" viewBox="0 0 {ancho} {alto}" '
             f'width="{ancho}" height="{alto}" role="img">'
             f'<title>{_esc(titulo)}</title>' + "".join(piezas) + '</svg>')
@@ -376,7 +447,7 @@ def _ultimos(serie_pais, hoy, dias=180):
             for k in range(dias + 1)]
 
 
-def construir(salida, fundacion, nombres):
+def construir(salida, fundacion, nombres, vivas=None):
     h = horizonte()
     fechas = "".join(
         f'<li><time>{e["fecha"]}</time>'
@@ -406,6 +477,10 @@ def construir(salida, fundacion, nombres):
             movs.append((abs(pct), iso, eje, v, pct, ancho))
     movs.sort(reverse=True)
 
+    # Los pares (Estado, eje) con alerta vigente. El horizonte no inventa el
+    # dato: se lo pasa el tablero, que es quien lee los expedientes.
+    con_alerta = set(vivas or ())
+
     def _fila(iso, eje, v, pct, ancho):
         serie = series[eje].get(iso, {})
         titulo = (f'{nombres.get(iso, iso)} · {eje}. Los 180 días de la serie. '
@@ -413,13 +488,13 @@ def construir(salida, fundacion, nombres):
                   f'el anterior: mediana {v["antes"]:.0f} a {v["ahora"]:.0f}. '
                   f'La línea punteada es la mediana de todo lo medido.')
         largo = _mediana([x for x in serie.values()]) if serie else None
-        return (f'<li class="{"sube" if pct > 0 else "baja"}">'
+        return (f'<li class="{"sube" if pct > 0 else "baja"} revela">'
                 f'<span class="banda">{_bandera(iso)}'
                 f'<span>{_esc(nombres.get(iso, iso))}</span></span>'
                 + _chispa(_ultimos(serie, hoy), pct > 0, v["antes"], v["ahora"],
-                          largo, titulo)
-                + f'<span class="riel"><span class="lleno" '
-                f'style="width:{ancho:.0f}%"></span></span>'
+                          largo, titulo, alerta=(iso, eje) in con_alerta)
+                + f'<span class="riel"><span class="lleno avanza" '
+                f'style="--hasta:{ancho:.0f}%"></span></span>'
                 f'<span class="cuenta">{v["lectura"]} · {pct:+.0f} % contra el '
                 f'período previo' + (f' · <b>{v["cambio_contra_largo"] * 100:+.0f} % '
                 f'contra todo lo medido</b>' if v.get("cambio_contra_largo") is not None

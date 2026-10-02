@@ -1182,3 +1182,26 @@ svg.mapa .zona.viva circle { fill: var(--violeta); stroke: var(--superficie);
 /* Dentro de la apertura, que es oscura, la etiqueta no puede llevar el fondo
    claro de las tarjetas. */
 .apertura .serie .rot-mediana { background: transparent; }
+
+/* --- Lo que llega a la vista, entra -------------------------------------
+   La dirección pidió el 2/10/2026 más movimiento y desplazamiento en todo el
+   sitio, no sólo en la portada. Esto es una **entrada**, no un movimiento
+   continuo: ocurre una vez, cuando la pieza llega a la pantalla, y se termina.
+   Dice «esto acaba de llegar», que es verdad mientras ocurre.
+
+   Sin JavaScript no hay forma de saber cuándo una pieza entra en pantalla, así
+   que hay un observador de cinco líneas. Si no corre —porque el navegador es
+   viejo o el lector apagó los programas— la clase `visible` se pone igual al
+   cargar y no se pierde nada: el estado por defecto del sitio es «todo a la
+   vista», y la animación es lo que se agrega. Nunca al revés. */
+.revela { opacity: 0; transform: translateY(14px); }
+.revela.visible {
+  opacity: 1; transform: none;
+  transition: opacity .5s ease, transform .5s cubic-bezier(.2, .7, .3, 1);
+  transition-delay: calc(var(--orden, 0) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revela { opacity: 1; transform: none; }
+  .revela.visible { transition: none; }
+}

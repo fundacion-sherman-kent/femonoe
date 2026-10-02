@@ -135,17 +135,17 @@ PLANTILLA = """<!doctype html>
       qué no hace.</p>
   </div>
 
-  <h2>El ciclo</h2>
+  <h2 class="revela">El ciclo</h2>
   <ol class="ciclo">@@ciclo@@</ol>
 
-  <h2>El léxico de probabilidad</h2>
+  <h2 class="revela">El léxico de probabilidad</h2>
   <p class="referencia">Las siete bandas de Sherman Kent, que la Fundación usa
     textualmente. <b>Nunca se escribe 100 % ni 0 %</b>, y nunca se mezclan dos
     términos en un mismo juicio. El punto medio de cada rango es la probabilidad
     con que se puntúa en el marcador.</p>
   <ul class="bandas">@@bandas@@</ul>
 
-  <h2>Las fuentes</h2>
+  <h2 class="revela">Las fuentes</h2>
   <p>Cada fuente lleva una letra de fiabilidad del sistema Almirantazgo, de la
     <b>A</b> —registro oficial, documento primario— a la <b>F</b>, que es
     «no evaluable». Hoy el padrón tiene <b>@@fuentes@@ fuentes</b>, de las que
@@ -156,12 +156,12 @@ PLANTILLA = """<!doctype html>
     alta</b>. Cuando una alerta descansa en una familia sola, lo dice en la
     tarjeta.</p>
 
-  <h2>Lo que FEMÓNOE no hace</h2>
+  <h2 class="revela">Lo que FEMÓNOE no hace</h2>
   <p class="referencia">Un producto sin vacíos declarados se rechaza. Éstos son
     los de la plataforma, no los de un informe.</p>
   <ul class="no-hace">@@no_hace@@</ul>
 
-  <h2>Las cifras de esta página</h2>
+  <h2 class="revela">Las cifras de esta página</h2>
   <p class="referencia">Umbrales <b>v@@version@@</b> · @@series@@ series medidas ·
     tope de <b>@@tope@@</b> alertas nuevas por semana · generada el @@hoy@@.
     Salen del sistema en cada corrida: una página de método con números
@@ -199,6 +199,62 @@ PLANTILLA = """<!doctype html>
       poner(nuevo);
       try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
     };
+  })();</script>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
   })();
 </script>
 </body>

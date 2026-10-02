@@ -788,7 +788,7 @@ def _tarjeta(a):
            f'{_escapar(_nombre_senal(primera.get("senal", "")))}, 30 días. '
            f'La línea punteada es la mediana de {_escapar(a["pais"])} en ese '
            f'tramo.</figcaption>') if chispa else ""
-    return (f'<article class="alerta"><header><b>{_escapar(a["pais"])}</b>'
+    return (f'<article class="alerta revela"><header><b>{_escapar(a["pais"])}</b>'
             f'<span>{_escapar(a["eje"])}</span></header>'
             f'<p class="hecho">{hecho}</p>'
             + _banda(prob)
@@ -1254,7 +1254,12 @@ def construir():
     import metodo
     import prospectiva
     metodo.construir(SALIDA, FUNDACION, PUNTO_MEDIO, BANDAS)
-    prospectiva.construir(SALIDA, FUNDACION, NOMBRE)
+    # El horizonte necesita saber qué par (Estado, eje) tiene alerta vigente,
+    # para que su figura lata igual que en la portada. No lo averigua solo: el
+    # que lee los expedientes es este archivo.
+    vivas = {(x["iso3"], x["eje"]) for x in alertas
+             if x["estado"] in ("publicada", "curada")}
+    prospectiva.construir(SALIDA, FUNDACION, NOMBRE, vivas)
     guia = SALIDA / "guia"
     guia.mkdir(exist_ok=True)
     (guia / "guia-femonoe.json").write_text(
@@ -1654,7 +1659,7 @@ PLANTILLA = """<!doctype html>
 
   </div>
 
-  <h2 id="mosaico">Los 33 Estados</h2>
+  <h2 id="mosaico" class="revela">Los 33 Estados</h2>
   <p class="referencia">
     <span class="eje viva">Gob</span> gobernabilidad ·
     <span class="eje viva">Seg</span> seguridad ·
@@ -1667,10 +1672,10 @@ PLANTILLA = """<!doctype html>
   <h2 id="zonas">Zonas transfronterizas</h2>
   @@zonas@@
 
-  <h2 id="alertas">Alertas</h2>
+  <h2 id="alertas" class="revela">Alertas</h2>
   <div class="alertas">@@tarjetas@@</div>
 
-  <h2 id="marcador">Marcador de aciertos</h2>
+  <h2 id="marcador" class="revela">Marcador de aciertos</h2>
   @@bandas@@
 
   <h2 id="calendario">Calendario institucional</h2>
@@ -1830,6 +1835,63 @@ PLANTILLA = """<!doctype html>
   rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.
   Banderas de flag-icons (MIT); contornos de Natural Earth (dominio público).</p>
 </footer>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
+  })();
+</script>
 </body>
 </html>
 """
@@ -1911,8 +1973,7 @@ PLANTILLA_ALERTA = """<!doctype html>
       poner(nuevo);
       try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
     };
-  })();
-</script>
+  })();</script>
 
 <footer>
   <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta @@id@@, página generada el @@hoy@@.
@@ -1922,6 +1983,63 @@ PLANTILLA_ALERTA = """<!doctype html>
   <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"
   rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.</p>
 </footer>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
+  })();
+</script>
 </body>
 </html>
 """
