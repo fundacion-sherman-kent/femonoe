@@ -1,0 +1,131 @@
+{
+ "nota": "Autoridades electorales de los 33. **No es un padrón de fuentes**: ninguna publica RSS —probado el 2/10/2026, cero de veinticuatro—, así que no sirven para recolectar. Sirven para COTEJAR: el robot busca en su sitio la fecha que el calendario anuncia, y sólo la da por confirmada si el organismo la publica.",
+ "probado": "2026-10-02",
+ "autoridades": [
+  {
+   "iso3": "ARG",
+   "nombre": "Cámara Nacional Electoral",
+   "sitio": "https://www.electoral.gob.ar"
+  },
+  {
+   "iso3": "BOL",
+   "nombre": "Órgano Electoral Plurinacional",
+   "sitio": "https://www.oep.org.bo"
+  },
+  {
+   "iso3": "CRI",
+   "nombre": "Tribunal Supremo de Elecciones",
+   "sitio": "https://www.tse.go.cr"
+  },
+  {
+   "iso3": "DOM",
+   "nombre": "Junta Central Electoral",
+   "sitio": "https://jce.gob.do"
+  },
+  {
+   "iso3": "ECU",
+   "nombre": "Consejo Nacional Electoral",
+   "sitio": "https://www.cne.gob.ec"
+  },
+  {
+   "iso3": "SLV",
+   "nombre": "Tribunal Supremo Electoral",
+   "sitio": "https://www.tse.gob.sv"
+  },
+  {
+   "iso3": "HND",
+   "nombre": "Consejo Nacional Electoral",
+   "sitio": "https://www.cne.hn"
+  },
+  {
+   "iso3": "MEX",
+   "nombre": "Instituto Estatal Electoral de Chihuahua",
+   "sitio": "https://www.ieechihuahua.org.mx"
+  },
+  {
+   "iso3": "NIC",
+   "nombre": "Consejo Supremo Electoral",
+   "sitio": "https://www.cse.gob.ni"
+  },
+  {
+   "iso3": "PRY",
+   "nombre": "Tribunal Superior de Justicia Electoral",
+   "sitio": "https://tsje.gov.py"
+  },
+  {
+   "iso3": "PER",
+   "nombre": "Jurado Nacional de Elecciones",
+   "sitio": "https://portal.jne.gob.pe"
+  },
+  {
+   "iso3": "URY",
+   "nombre": "Corte Electoral",
+   "sitio": "https://www.corteelectoral.gub.uy"
+  },
+  {
+   "iso3": "GUY",
+   "nombre": "Guyana Elections Commission",
+   "sitio": "https://www.gecom.org.gy"
+  },
+  {
+   "iso3": "BLZ",
+   "nombre": "Elections and Boundaries Department",
+   "sitio": "https://www.elections.gov.bz"
+  },
+  {
+   "iso3": "BRB",
+   "nombre": "Electoral and Boundaries Commission",
+   "sitio": "https://www.gov.bb"
+  }
+ ],
+ "no_respondieron": [
+  {
+   "iso3": "BRA",
+   "nombre": "Tribunal Superior Eleitoral",
+   "detalle": "https://www.tse.jus.br  (HTTPError)",
+   "nota": "Leído con navegador el 2/10/2026: el sitio está en línea y publica el calendario electoral. Bloquea al robot, no al lector."
+  },
+  {
+   "iso3": "COL",
+   "nombre": "Registraduría Nacional del Estado Civil",
+   "detalle": "https://www.registraduria.gov.co  (HTTPError)"
+  },
+  {
+   "iso3": "GTM",
+   "nombre": "Tribunal Supremo Electoral",
+   "detalle": "https://www.tse.org.gt  (HTTPError)"
+  },
+  {
+   "iso3": "PAN",
+   "nombre": "Tribunal Electoral",
+   "detalle": "https://www.tribunal-electoral.gob.pa  (HTTPError)"
+  },
+  {
+   "iso3": "PER",
+   "nombre": "Oficina Nacional de Procesos Electorales",
+   "detalle": "https://www.onpe.gob.pe  (HTTPError)",
+   "nota": "Leído con navegador el 2/10/2026 en erm2026.onpe.gob.pe. Bloquea al robot."
+  },
+  {
+   "iso3": "VEN",
+   "nombre": "Consejo Nacional Electoral",
+   "detalle": "https://www.cne.gob.ve  (URLError)"
+  },
+  {
+   "iso3": "JAM",
+   "nombre": "Electoral Commission of Jamaica",
+   "detalle": "https://ecj.com.jm  (HTTPError)"
+  },
+  {
+   "iso3": "BHS",
+   "nombre": "Parliamentary Registration Department",
+   "detalle": "https://www.bahamas.gov.bs  (HTTPError)"
+  },
+  {
+   "iso3": "HTI",
+   "nombre": "Conseil Électoral Provisoire",
+   "detalle": "https://www.cep.ht  (URLError)"
+  }
+ ],
+ "nota_bloqueo": "«No respondió» quiere decir que no respondió **al robot**, no que el organismo esté caído. Varios devuelven 403 a un agente automático y abren normalmente en un navegador. Confundir las dos cosas sería anotar como ausente a quien sólo cerró la puerta a la máquina."
+}

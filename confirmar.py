@@ -47,8 +47,20 @@ def _sin_tildes(s):
 
 
 def autoridades(iso3, padron):
-    """Las fuentes oficiales del país que son autoridad electoral."""
+    """Las autoridades electorales del país, de dos lugares.
+
+    **El registro propio manda.** Probado el 2/10/2026: de veinticuatro
+    organismos electorales de la región, **ninguno publica RSS**. Buscarlos
+    sólo dentro del padrón de fuentes —que es un padrón de feeds— dejaba al
+    cotejo revisando una sola fecha de seis. Por eso tienen registro aparte,
+    `autoridades.json`, con el sitio y no con un feed que no existe."""
     salida = []
+    propio = RAIZ / "autoridades.json"
+    if propio.exists():
+        for a in json.loads(propio.read_text(encoding="utf-8")).get("autoridades", []):
+            if a.get("iso3") == iso3:
+                salida.append({"nombre": a["nombre"], "url_rss": a["sitio"],
+                               "iso3": iso3, "registro": "autoridades.json"})
     for e in padron.get("rss", []):
         if e.get("iso3") != iso3 or e.get("activo") is False:
             continue

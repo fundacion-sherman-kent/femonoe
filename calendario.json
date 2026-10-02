@@ -84,8 +84,11 @@
   "url": "http://www.wikidata.org/entity/Q134540736",
   "confirmado": false,
   "confirmacion": {
-   "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-10-02"
+   "estado": "buscada y no hallada",
+   "revisado": "2026-10-02",
+   "organismos": [
+    "Tribunal Supremo Electoral"
+   ]
   },
   "se_busco": {
    "fecha": "2026-10-02",
@@ -104,6 +107,7 @@
    "estado": "buscada y no hallada",
    "revisado": "2026-10-02",
    "organismos": [
+    "Instituto Estatal Electoral de Chihuahua",
     "Instituto Nacional Electoral"
    ]
   },
@@ -138,8 +142,11 @@
   "url": "http://www.wikidata.org/entity/Q135654575",
   "confirmado": false,
   "confirmacion": {
-   "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-10-02"
+   "estado": "buscada y no hallada",
+   "revisado": "2026-10-02",
+   "organismos": [
+    "Cámara Nacional Electoral"
+   ]
   }
  }
 ]
