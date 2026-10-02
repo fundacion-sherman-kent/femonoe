@@ -327,6 +327,22 @@ def _rieles_vacios():
         f'</li>' for b in BANDAS if b in PUNTO_MEDIO) + "</ul>"
 
 
+# La casa escribe en castellano rioplatense: una fecha que lee una persona va
+# en palabras. El formato AAAA-MM-DD queda para los registros, donde ordena.
+MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+         "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+
+def _en_palabras(iso):
+    """«2026-10-09» a «9 de octubre». Si no se entiende, se devuelve tal cual:
+    inventar una fecha legible a partir de una ilegible sería peor."""
+    try:
+        f = date.fromisoformat(str(iso)[:10])
+    except (TypeError, ValueError):
+        return str(iso)
+    return f"{f.day} de {MESES[f.month - 1]}"
+
+
 def _proxima_en_vencer(alertas):
     fechas = sorted(a["juicio"].get("vence") for a in alertas
                     if a["estado"] == "publicada" and a["juicio"].get("vence"))
@@ -863,9 +879,18 @@ def construir():
         for e in calendario) or '<li class="vacio">Calendario sin fechas cargadas.</li>'
     # La tarjeta de estado muestra el Brier, que es el número que importa. Sin
     # alertas puntuadas no se inventa un cero: se dice que arranca en cero.
+    # «Arranca en cero» se leía como «acertamos cero de las alertas», que es lo
+    # contrario de lo que dice: todavía NINGUNA alerta llegó a su fecha de
+    # resolución, así que no hay nada puntuado. Lo dijo la dirección el
+    # 2/10/2026 —«no comprendo lo de marcador de aciertos»— y si no se entiende
+    # desde adentro, menos desde afuera.
+    _vence = _proxima_en_vencer(alertas)
     marca_cifra = (f'{marcador["brier"]:.3f} <small>Brier · {marcador["de"]} '
                    f'puntuada{"s" if marcador["de"] != 1 else ""}</small>'
-                   if marcador["de"] else "arranca en cero")
+                   if marcador["de"] else
+                   ('sin puntuar <small>ninguna alerta llegó a su fecha de '
+                    + (f'resolución · la primera, el {_en_palabras(_vence)}</small>' if _vence
+                       else 'resolución</small>')))
     marca = ((f'{marcador["ocurrieron"]} de {marcador["de"]} alertas puntuadas ocurrieron'
               + (f' · <i>{marcador["leyenda"]}</i>' if marcador["leyenda"] else ""))
              if marcador["de"] else "Todavía no venció ninguna alerta")
@@ -1294,10 +1319,12 @@ PLANTILLA = """<!doctype html>
       <span class="cifra">@@fuentes_cifra@@ <small>de @@fuentes_total@@ · @@fuentes_fecha@@</small></span></div>
     <div><span class="rotulo">Alertas vigentes</span>
       <span class="cifra">@@vigentes@@ <small>tope @@tope@@ por semana</small></span></div>
-    <div><span class="rotulo">Marcador de aciertos</span>
+    <div title="Cada alerta se resuelve el día que vence, contra el criterio que se fijó al nacer. Mientras ninguna haya vencido no hay nada que puntuar.">
+      <span class="rotulo">Marcador de aciertos</span>
       <span class="cifra">@@marca_cifra@@</span></div>
-    <div><span class="rotulo">Umbrales</span>
-      <span class="cifra">v@@version@@ <small>última corrida @@corrida@@</small></span></div>
+    <div title="Las reglas que deciden cuándo una señal pasa a ser alerta. Quedan congeladas durante la prueba: si cambiaran mientras se mide, el marcador no significaría nada. El día evaluado es el de ayer, porque el de hoy todavía está incompleto.">
+      <span class="rotulo">Reglas de alerta</span>
+      <span class="cifra">v@@version@@ <small>congeladas · último día evaluado @@corrida@@</small></span></div>
   </div>
 
   <h2 id="mosaico">Los 33 Estados</h2>
