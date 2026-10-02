@@ -41,6 +41,10 @@ SALIDA = RAIZ / "tablero"
 SERIES = RAIZ / "datos" / "series"
 GEO = SALIDA / "geo" / "paises-alc.geojson"
 PADRON = json.loads((RAIZ / "padron.json").read_text(encoding="utf-8"))["estados"]
+# El nombre de cada Estado por su ISO3. Lo usan el reparto de las alertas de
+# zona y el horizonte; faltaba, y el reparto habría reventado al dibujar la
+# primera alerta de zona.
+NOMBRE = {p["iso3"]: p["nombre"] for p in PADRON}
 CONF = json.loads((RAIZ / "umbrales.json").read_text(encoding="utf-8"))
 EJES = [("gobernabilidad", "G"), ("seguridad", "S"), ("entorno informativo", "I")]
 FUNDACION = ("https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral"
@@ -903,7 +907,9 @@ def construir():
     for una in alertas:
         (carpeta / f"{una['id']}.html").write_text(_pagina_alerta(una), encoding="utf-8")
     import metodo
+    import prospectiva
     metodo.construir(SALIDA, FUNDACION, PUNTO_MEDIO, BANDAS)
+    prospectiva.construir(SALIDA, FUNDACION, NOMBRE)
     guia = SALIDA / "guia"
     guia.mkdir(exist_ok=True)
     (guia / "guia-femonoe.json").write_text(
@@ -1256,7 +1262,7 @@ PLANTILLA = """<!doctype html>
         resultado.</b></p>
       <div class="apertura-acciones">
         <a class="boton" href="metodo.html">Cómo se produce una alerta</a>
-        <a class="boton hueco" href="#marcador">Ver el marcador</a>
+        <a class="boton hueco" href="horizonte.html">El horizonte</a>
       </div>
       <div class="pulso-caja">@@pulso@@</div>
     </div>
