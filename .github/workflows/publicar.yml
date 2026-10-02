@@ -54,6 +54,13 @@ jobs:
           cp LICENSE README-SITIO.md sitio/ 2>/dev/null || cp LICENSE sitio/
           mv sitio/README-SITIO.md sitio/README.md 2>/dev/null || true
 
+      # Dos controles antes de empujar, y los dos frenan. El de marcas se
+      # agregó el 2/10/2026, después de que la dirección encontrara diecinueve
+      # asteriscos crudos a la vista leyendo una captura: ése es el peor lugar
+      # donde puede aparecer un defecto de edición.
+      - name: Control · que no quede Markdown crudo a la vista
+        run: python control_marcas.py sitio
+
       - name: Control · que no cruce ningún dato
         # Frena la publicación antes de empujar. Es la única barrera entre el
         # corpus y la web, así que falla ruidosamente y no continúa.

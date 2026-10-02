@@ -1147,7 +1147,7 @@ def _pagina_alerta(a):
         "descarte": _aviso_descarte(a),
         "banda": _banda(prob), "resumen": resumen, "fundamento": fundamento,
         "chispa": chispa, "pie": pie, "plazo": _plazo(a),
-        "criterio": _escapar(a.get("criterio_de_resolucion", "")),
+        "criterio": _negritas(a.get("criterio_de_resolucion", "")),
         "disarm": _disarm(a) + _reparto(a),
         "salvedades": _salvedades(a),
         "disenso": disenso, "tira": _tira(a["iso3"], a.get("estados")),
