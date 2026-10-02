@@ -1,123 +1,159 @@
 {
- "fecha": "2026-09-23",
+ "fecha": "2026-10-02",
  "pulso": {
-  "dias": 4,
-  "senales": 5,
-  "por_semana": 8.8,
+  "dias": 13,
+  "senales": 12,
+  "por_semana": 6.5,
   "por_eje": {
-   "entorno informativo": 4,
-   "seguridad": 1
+   "entorno informativo": 10,
+   "seguridad": 1,
+   "gobernabilidad": 1
   },
-  "veredicto": "Sin juicio todavía: 4 días de corrida. Hacen falta 21.",
+  "veredicto": "Sin juicio todavía: 13 días de corrida. Hacen falta 21.",
   "propuesta": null
  },
  "fuentes": [
   {
    "serie": "acled_muertes",
    "estado": "muerta",
-   "detalle": "último dato hace 373 días",
-   "atraso_dias": 373,
+   "detalle": "último dato hace 382 días",
+   "atraso_dias": 382,
    "estados_30d": 0
   },
   {
    "serie": "acled_protesta",
    "estado": "muerta",
-   "detalle": "último dato hace 373 días",
-   "atraso_dias": 373,
+   "detalle": "último dato hace 382 días",
+   "atraso_dias": 382,
    "estados_30d": 0
   },
   {
    "serie": "acled_violencia",
    "estado": "muerta",
-   "detalle": "último dato hace 373 días",
-   "atraso_dias": 373,
+   "detalle": "último dato hace 382 días",
+   "atraso_dias": 382,
+   "estados_30d": 0
+  },
+  {
+   "serie": "cloudflare_cortes",
+   "estado": "nueva",
+   "detalle": "sólo 2 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "atraso_dias": 9,
+   "estados_30d": 3
+  },
+  {
+   "serie": "cloudflare_deliberados",
+   "estado": "muerta",
+   "detalle": "nunca trajo dato",
+   "atraso_dias": null,
    "estados_30d": 0
   },
   {
    "serie": "eventos_protesta",
    "estado": "viva",
-   "detalle": "715 en 30 días, 28 Estados",
+   "detalle": "757 en 30 días, 28 Estados",
    "atraso_dias": 1,
    "estados_30d": 28
   },
   {
    "serie": "eventos_violencia",
    "estado": "viva",
-   "detalle": "6282 en 30 días, 28 Estados",
+   "detalle": "6000 en 30 días, 28 Estados",
    "atraso_dias": 1,
    "estados_30d": 28
   },
   {
    "serie": "ioda_alertas",
    "estado": "viva",
-   "detalle": "81 en 30 días, 14 Estados",
-   "atraso_dias": 0,
+   "detalle": "113 en 30 días, 14 Estados",
+   "atraso_dias": 1,
    "estados_30d": 14
   },
   {
    "serie": "ioda_criticas",
    "estado": "viva",
-   "detalle": "42 en 30 días, 13 Estados",
-   "atraso_dias": 0,
-   "estados_30d": 13
+   "detalle": "56 en 30 días, 14 Estados",
+   "atraso_dias": 1,
+   "estados_30d": 14
   },
   {
    "serie": "ooni_anomalias",
    "estado": "viva",
-   "detalle": "371499 en 30 días, 22 Estados",
+   "detalle": "451127 en 30 días, 22 Estados",
    "atraso_dias": 1,
    "estados_30d": 22
   },
   {
    "serie": "ooni_confirmados",
-   "estado": "desbordada",
-   "detalle": "2819 contra 569 el mes previo",
-   "atraso_dias": 1,
+   "estado": "viva",
+   "detalle": "3269 en 30 días, 7 Estados",
+   "atraso_dias": 2,
    "estados_30d": 7
   },
   {
    "serie": "ooni_mediciones",
    "estado": "viva",
-   "detalle": "5887088 en 30 días, 24 Estados",
+   "detalle": "6165904 en 30 días, 24 Estados",
    "atraso_dias": 1,
    "estados_30d": 24
   },
   {
-   "serie": "redes_coordinado",
-   "estado": "nueva",
-   "detalle": "sólo 0 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "serie": "ooni_panel",
+   "estado": "desbordada",
+   "detalle": "2298 contra 81 el mes previo",
    "atraso_dias": 0,
-   "estados_30d": 15
+   "estados_30d": 4
+  },
+  {
+   "serie": "ooni_tasa",
+   "estado": "desbordada",
+   "detalle": "2298 contra 81 el mes previo",
+   "atraso_dias": 2,
+   "estados_30d": 4
+  },
+  {
+   "serie": "redes_coordinado",
+   "estado": "muerta",
+   "detalle": "nunca trajo dato",
+   "atraso_dias": null,
+   "estados_30d": 0
   },
   {
    "serie": "redes_gobernabilidad",
-   "estado": "nueva",
-   "detalle": "sólo 9 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "estado": "desbordada",
+   "detalle": "2566 contra 14 el mes previo",
    "atraso_dias": 0,
-   "estados_30d": 31
+   "estados_30d": 32
   },
   {
    "serie": "redes_informativo",
    "estado": "nueva",
-   "detalle": "sólo 6 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "detalle": "sólo 5 días con dato en el mes previo: está arrancando, no se puede comparar",
    "atraso_dias": 0,
-   "estados_30d": 32
+   "estados_30d": 33
   },
   {
    "serie": "redes_seguridad",
-   "estado": "nueva",
-   "detalle": "sólo 8 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "estado": "desbordada",
+   "detalle": "4411 contra 23 el mes previo",
    "atraso_dias": 0,
-   "estados_30d": 32
+   "estados_30d": 33
+  },
+  {
+   "serie": "vigia_titulares_nuevos",
+   "estado": "muerta",
+   "detalle": "nunca trajo dato",
+   "atraso_dias": null,
+   "estados_30d": 0
   }
  ],
  "cobertura": [
   {
    "iso3": "ATG",
    "pais": "Antigua y Barbuda",
-   "series": 3,
+   "series": 2,
    "fuentes": 6,
-   "puntaje": 12
+   "puntaje": 10
   },
   {
    "iso3": "KNA",
@@ -134,18 +170,18 @@
    "puntaje": 13
   },
   {
-   "iso3": "GRD",
-   "pais": "Granada",
-   "series": 4,
+   "iso3": "TTO",
+   "pais": "Trinidad y Tobago",
+   "series": 5,
    "fuentes": 6,
-   "puntaje": 14
+   "puntaje": 16
   },
   {
-   "iso3": "LCA",
-   "pais": "Santa Lucía",
-   "series": 4,
-   "fuentes": 7,
-   "puntaje": 15
+   "iso3": "GRD",
+   "pais": "Granada",
+   "series": 5,
+   "fuentes": 6,
+   "puntaje": 16
   },
   {
    "iso3": "VCT",
@@ -155,8 +191,8 @@
    "puntaje": 16
   },
   {
-   "iso3": "BRB",
-   "pais": "Barbados",
+   "iso3": "BLZ",
+   "pais": "Belice",
    "series": 5,
    "fuentes": 7,
    "puntaje": 17
@@ -169,18 +205,32 @@
    "puntaje": 17
   },
   {
-   "iso3": "BLZ",
-   "pais": "Belice",
-   "series": 6,
+   "iso3": "BRB",
+   "pais": "Barbados",
+   "series": 7,
    "fuentes": 7,
-   "puntaje": 19
+   "puntaje": 21
   },
   {
-   "iso3": "TTO",
-   "pais": "Trinidad y Tobago",
+   "iso3": "LCA",
+   "pais": "Santa Lucía",
+   "series": 8,
+   "fuentes": 6,
+   "puntaje": 22
+  },
+  {
+   "iso3": "URY",
+   "pais": "Uruguay",
    "series": 7,
-   "fuentes": 5,
-   "puntaje": 19
+   "fuentes": 15,
+   "puntaje": 24
+  },
+  {
+   "iso3": "ECU",
+   "pais": "Ecuador",
+   "series": 7,
+   "fuentes": 17,
+   "puntaje": 24
   },
   {
    "iso3": "PER",
@@ -204,6 +254,20 @@
    "puntaje": 24
   },
   {
+   "iso3": "PAN",
+   "pais": "Panamá",
+   "series": 7,
+   "fuentes": 14,
+   "puntaje": 24
+  },
+  {
+   "iso3": "DOM",
+   "pais": "República Dominicana",
+   "series": 7,
+   "fuentes": 14,
+   "puntaje": 24
+  },
+  {
    "iso3": "JAM",
    "pais": "Jamaica",
    "series": 7,
@@ -218,130 +282,102 @@
    "puntaje": 25
   },
   {
-   "iso3": "URY",
-   "pais": "Uruguay",
-   "series": 8,
-   "fuentes": 15,
-   "puntaje": 26
-  },
-  {
-   "iso3": "ECU",
-   "pais": "Ecuador",
-   "series": 8,
-   "fuentes": 16,
-   "puntaje": 26
-  },
-  {
-   "iso3": "PAN",
-   "pais": "Panamá",
-   "series": 8,
-   "fuentes": 12,
-   "puntaje": 26
-  },
-  {
-   "iso3": "DOM",
-   "pais": "República Dominicana",
-   "series": 8,
-   "fuentes": 13,
-   "puntaje": 26
-  },
-  {
-   "iso3": "ARG",
-   "pais": "Argentina",
-   "series": 9,
-   "fuentes": 22,
-   "puntaje": 28
-  },
-  {
    "iso3": "BRA",
    "pais": "Brasil",
+   "series": 8,
+   "fuentes": 34,
+   "puntaje": 26
+  },
+  {
+   "iso3": "NIC",
+   "pais": "Nicaragua",
+   "series": 8,
+   "fuentes": 17,
+   "puntaje": 26
+  },
+  {
+   "iso3": "CHL",
+   "pais": "Chile",
    "series": 9,
-   "fuentes": 33,
+   "fuentes": 19,
    "puntaje": 28
   },
   {
-   "iso3": "COL",
-   "pais": "Colombia",
+   "iso3": "PRY",
+   "pais": "Paraguay",
    "series": 9,
-   "fuentes": 18,
+   "fuentes": 15,
+   "puntaje": 28
+  },
+  {
+   "iso3": "BOL",
+   "pais": "Bolivia",
+   "series": 9,
+   "fuentes": 12,
    "puntaje": 28
   },
   {
    "iso3": "SLV",
    "pais": "El Salvador",
    "series": 9,
-   "fuentes": 13,
+   "fuentes": 14,
    "puntaje": 28
   },
   {
-   "iso3": "HND",
-   "pais": "Honduras",
+   "iso3": "GTM",
+   "pais": "Guatemala",
    "series": 9,
-   "fuentes": 13,
-   "puntaje": 28
-  },
-  {
-   "iso3": "NIC",
-   "pais": "Nicaragua",
-   "series": 9,
-   "fuentes": 18,
+   "fuentes": 14,
    "puntaje": 28
   },
   {
    "iso3": "HTI",
    "pais": "Haití",
    "series": 9,
-   "fuentes": 12,
+   "fuentes": 11,
    "puntaje": 28
   },
   {
-   "iso3": "CHL",
-   "pais": "Chile",
+   "iso3": "ARG",
+   "pais": "Argentina",
+   "series": 10,
+   "fuentes": 22,
+   "puntaje": 30
+  },
+  {
+   "iso3": "COL",
+   "pais": "Colombia",
    "series": 10,
    "fuentes": 19,
-   "puntaje": 30
-  },
-  {
-   "iso3": "PRY",
-   "pais": "Paraguay",
-   "series": 10,
-   "fuentes": 14,
-   "puntaje": 30
-  },
-  {
-   "iso3": "BOL",
-   "pais": "Bolivia",
-   "series": 10,
-   "fuentes": 12,
-   "puntaje": 30
-  },
-  {
-   "iso3": "GTM",
-   "pais": "Guatemala",
-   "series": 10,
-   "fuentes": 14,
-   "puntaje": 30
-  },
-  {
-   "iso3": "CUB",
-   "pais": "Cuba",
-   "series": 10,
-   "fuentes": 18,
    "puntaje": 30
   },
   {
    "iso3": "VEN",
    "pais": "Venezuela",
+   "series": 10,
+   "fuentes": 19,
+   "puntaje": 30
+  },
+  {
+   "iso3": "HND",
+   "pais": "Honduras",
    "series": 11,
-   "fuentes": 20,
+   "fuentes": 13,
    "puntaje": 32
   },
   {
    "iso3": "MEX",
    "pais": "México",
-   "series": 11,
-   "fuentes": 19,
-   "puntaje": 32
+   "series": 12,
+   "fuentes": 20,
+   "puntaje": 34
+  },
+  {
+   "iso3": "CUB",
+   "pais": "Cuba",
+   "series": 13,
+   "fuentes": 18,
+   "puntaje": 36
   }
  ],
  "calibracion": {
@@ -350,7 +386,7 @@
   "propuesta": null
  },
  "candidatas": {
-  "modelo": "sin clave",
-  "texto": ""
+  "modelo": "openai/gpt-oss-120b",
+  "texto": "**Medios nacionales (publican a diario y tienen sitio propio)**  \n\n| Medio | País | Comentario breve | ¿Tiene RSS? |\n|-------|------|------------------|-------------|\n| **The Daily Observer** | Antigua y Barbuda | Diario de cobertura general (política, economía y seguridad). | Sí (normalmente disponible en la sección “Feeds” del sitio). |\n| **The St. Kitts‑Nevis Observer** | San Cristóbal y Nieves | Principal periódico del país, con secciones de gobierno y seguridad. | Probable (buscar “RSS” en la página de inicio). |\n| **The Nassau Guardian** | Bahamas | Uno de los diarios más antiguos; cubre gobierno, crimen y medios. | Sí (feed disponible en la parte inferior del sitio). |\n| **The Tribune (Bahamas)** | Bahamas | Diario de circulación nacional, con foco en política y seguridad. | Sí (feed suele estar en “/rss”). |\n| **Trinidad and Tobago Guardian** | Trinidad y Tobago | Diario de gran tirada, incluye análisis de gobernabilidad y crimen. | Sí (RSS en “/rss”). |\n| **Trinidad Express** | Trinidad y Tobago | Otro diario diario, con cobertura de asuntos internos y externos. | Sí (feed disponible). |\n| **The Grenada Informer** | Granada | Diario nacional que publica noticias de gobierno, seguridad y sociedad. | Probable (buscar “RSS” o “Feeds”). |\n| **The Vincentian** | San Vicente y las Granadinas | Diario de circulación diaria, con secciones de política y seguridad. | Sí (feed suele encontrarse en la página de inicio). |\n\n> **Nota:** Si no encontrás la dirección exacta del sitio, buscá el nombre del medio en Google; la mayoría de estos periódicos tienen dominios que incluyen el nombre del medio (p. ej. *guardian.co.tt* para el **Trinidad and Tobago Guardian**). Los feeds RSS suelen estar en la parte inferior de la página o bajo la ruta “/rss”."
  }
 }

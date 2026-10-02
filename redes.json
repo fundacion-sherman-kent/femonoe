@@ -1555,7 +1555,7 @@
    "tipo": "oficial",
    "url_rss": "https://www.gov.br/defesa/pt-br/centrais-de-conteudo/noticias/RSS",
    "activo": false,
-   "nota": "Apagada el 2026-09-23: quieta hace 247 días. Ministerio de Defensa (gov.br)"
+   "nota": "Apagada el 2026-10-02: quieta hace 256 días. Apagada el 2026-09-23: quieta hace 247 días. Ministerio de Defensa (gov.br)"
   },
   {
    "nombre": "Agência Senado",
@@ -1627,7 +1627,8 @@
    "tipo": "oficial",
    "url_rss": "https://www.subdere.gov.cl/rss.xml",
    "activo": true,
-   "nota": "Subsecretaría de Desarrollo Regional (Interior)"
+   "nota": "Sin acceso el 2026-10-02: HTTP 403 (1 de 3). Subsecretaría de Desarrollo Regional (Interior)",
+   "fallos": 1
   },
   {
    "nombre": "ABC Color",
@@ -1675,7 +1676,8 @@
    "tipo": "prensa",
    "url_rss": "https://www.megacadena.com.py/feed/",
    "activo": true,
-   "nota": "Radio y TV, generalista"
+   "nota": "Sin acceso el 2026-10-02: HTTP 403 (1 de 3). Radio y TV, generalista",
+   "fallos": 1
   },
   {
    "nombre": "Ministerio del Interior PY",
@@ -1755,8 +1757,8 @@
    "tipo": "oficial",
    "url_rss": "https://parlamento.gub.uy/rss.xml",
    "activo": true,
-   "nota": "Sin acceso el 2026-09-23: no responde (RemoteDisconnected). Parlamento del Uruguay",
-   "fallos": 1
+   "nota": "Sin acceso el 2026-10-02: no responde (RemoteDisconnected) (2 de 3). Sin acceso el 2026-09-23: no responde (RemoteDisconnected). Parlamento del Uruguay",
+   "fallos": 2
   },
   {
    "nombre": "El Deber",
@@ -1772,8 +1774,8 @@
    "tipo": "prensa",
    "url_rss": "https://www.la-razon.com/feed/",
    "activo": true,
-   "nota": "Sin acceso el 2026-09-23: HTTP 403. La Paz, generalista",
-   "fallos": 1
+   "nota": "Sin acceso el 2026-10-02: HTTP 403 (2 de 3). Sin acceso el 2026-09-23: HTTP 403. La Paz, generalista",
+   "fallos": 2
   },
   {
    "nombre": "Opinión",
@@ -1789,7 +1791,7 @@
    "tipo": "prensa",
    "url_rss": "https://www.brujuladigital.net/rss.xml",
    "activo": false,
-   "nota": "Apagada el 2026-09-23: quieta hace 1694 días. Digital independiente, crítico"
+   "nota": "Apagada el 2026-10-02: quieta hace 1703 días. Apagada el 2026-09-23: quieta hace 1694 días. Digital independiente, crítico"
   },
   {
    "nombre": "El Diario",
@@ -1805,8 +1807,8 @@
    "tipo": "oficial",
    "url_rss": "https://abi.bo/feed/",
    "activo": true,
-   "nota": "Sin acceso el 2026-09-23: no responde (URLError). Agencia Boliviana de Información (estatal)",
-   "fallos": 1
+   "nota": "Sin acceso el 2026-10-02: no responde (URLError) (2 de 3). Sin acceso el 2026-09-23: no responde (URLError). Agencia Boliviana de Información (estatal)",
+   "fallos": 2
   },
   {
    "nombre": "Presidencia BO",
@@ -1814,7 +1816,8 @@
    "tipo": "oficial",
    "url_rss": "https://www.presidencia.gob.bo/index.php/feed",
    "activo": true,
-   "nota": "Presidencia del Estado Plurinacional"
+   "nota": "Sin acceso el 2026-10-02: no responde (URLError) (1 de 3). Presidencia del Estado Plurinacional",
+   "fallos": 1
   },
   {
    "nombre": "El Tiempo",
@@ -1870,7 +1873,8 @@
    "tipo": "oficial",
    "url_rss": "https://www.ejercito.mil.co/rss.xml",
    "activo": true,
-   "nota": "Ejército Nacional"
+   "nota": "Sin acceso el 2026-10-02: HTTP 403 (1 de 3). Ejército Nacional",
+   "fallos": 1
   },
   {
    "nombre": "Cancillería CO",
@@ -1878,7 +1882,7 @@
    "tipo": "oficial",
    "url_rss": "https://www.cancilleria.gov.co/rss.xml",
    "activo": false,
-   "nota": "Apagada el 2026-09-23: quieta hace 1668 días. Ministerio de Relaciones Exteriores"
+   "nota": "Apagada el 2026-10-02: quieta hace 1677 días. Apagada el 2026-09-23: quieta hace 1668 días. Ministerio de Relaciones Exteriores"
   },
   {
    "nombre": "El Universo",
@@ -1918,7 +1922,8 @@
    "tipo": "oficial",
    "url_rss": "https://www.presidencia.gob.ec/rss/",
    "activo": true,
-   "nota": "Presidencia de la República"
+   "nota": "Sin acceso el 2026-10-02: no responde (URLError) (1 de 3). Presidencia de la República",
+   "fallos": 1
   },
   {
    "nombre": "Ministerio del Interior EC",
@@ -2006,7 +2011,8 @@
    "tipo": "prensa",
    "url_rss": "https://talcualdigital.com/feed/",
    "activo": true,
-   "nota": "Independiente, crítico"
+   "nota": "Sin acceso el 2026-10-02: HTTP 403 (1 de 3). Independiente, crítico",
+   "fallos": 1
   },
   {
    "nombre": "Runrunes",
@@ -2046,8 +2052,8 @@
    "tipo": "oficial",
    "url_rss": "https://www.radiomundial.com.ve/feed",
    "activo": true,
-   "nota": "Sin acceso el 2026-09-23: no responde (URLError). Emisora del Estado venezolano (RNV). Sustituto: ningún portal .gob.ve respondió (VTV, MinCI, Cancillería, Mindefensa, Ministerio Público)",
-   "fallos": 1
+   "nota": "Sin acceso el 2026-10-02: no responde (URLError) (2 de 3). Sin acceso el 2026-09-23: no responde (URLError). Emisora del Estado venezolano (RNV). Sustituto: ningún portal .gob.ve respondió (VTV, MinCI, Cancillería, Mindefensa, Ministerio Público)",
+   "fallos": 2
   },
   {
    "nombre": "Kaieteur News",
@@ -2055,8 +2061,7 @@
    "tipo": "prensa",
    "url_rss": "https://www.kaieteurnewsonline.com/feed/",
    "activo": true,
-   "nota": "Sin acceso el 2026-09-23: HTTP 403. Privado, crítico",
-   "fallos": 1
+   "nota": "Privado, crítico"
   },
   {
    "nombre": "Demerara Waves",
@@ -2232,8 +2237,8 @@
    "tipo": "prensa",
    "url_rss": "https://edition.channel5belize.com/feed/",
    "activo": true,
-   "nota": "Sin acceso el 2026-09-23: no responde (URLError). Televisión, generalista",
-   "fallos": 1
+   "nota": "Sin acceso el 2026-10-02: no responde (URLError) (2 de 3). Sin acceso el 2026-09-23: no responde (URLError). Televisión, generalista",
+   "fallos": 2
   },
   {
    "nombre": "Belize Press Office",
@@ -2488,8 +2493,8 @@
    "iso3": "NIC",
    "tipo": "prensa",
    "url_rss": "https://www.tn8.tv/feed/",
-   "activo": true,
-   "nota": "Oficialista (grupo afín a la familia presidencial)"
+   "activo": false,
+   "nota": "Apagada el 2026-10-02: quieta hace 31 días. Oficialista (grupo afín a la familia presidencial)"
   },
   {
    "nombre": "Viva Nicaragua",
@@ -2537,7 +2542,7 @@
    "tipo": "prensa",
    "url_rss": "https://www.critica.com.pa/rss.xml",
    "activo": false,
-   "nota": "Apagada el 2026-09-23: quieta hace 515 días. Popular, grupo Epasa"
+   "nota": "Apagada el 2026-10-02: quieta hace 524 días. Apagada el 2026-09-23: quieta hace 515 días. Popular, grupo Epasa"
   },
   {
    "nombre": "Ministerio de Seguridad PA",
@@ -2625,8 +2630,8 @@
    "tipo": "oficial",
    "url_rss": "http://www.cubadebate.cu/feed/",
    "activo": true,
-   "nota": "Sin acceso el 2026-09-23: HTTP 403. Portal estatal de la Unión de Periodistas / ICRT; portavoz oficioso",
-   "fallos": 1
+   "nota": "Sin acceso el 2026-10-02: HTTP 403 (2 de 3). Sin acceso el 2026-09-23: HTTP 403. Portal estatal de la Unión de Periodistas / ICRT; portavoz oficioso",
+   "fallos": 2
   },
   {
    "nombre": "Diario Libre",
@@ -2729,8 +2734,8 @@
    "iso3": "HTI",
    "tipo": "oficial",
    "url_rss": "https://www.protectioncivile.gouv.ht/blog-feed.xml",
-   "activo": true,
-   "nota": "Direction générale de la Protection civile (canal de blog en Wix)"
+   "activo": false,
+   "nota": "Apagada el 2026-10-02: quieta hace 32 días. Direction générale de la Protection civile (canal de blog en Wix)"
   },
   {
    "nombre": "The Gleaner",
@@ -2754,8 +2759,8 @@
    "tipo": "prensa",
    "url_rss": "https://jamaica-star.com/rss.xml",
    "activo": true,
-   "nota": "Sin acceso el 2026-09-23: no responde (URLError). Popular, mismo grupo que The Gleaner",
-   "fallos": 1
+   "nota": "Sin acceso el 2026-10-02: no responde (URLError) (2 de 3). Sin acceso el 2026-09-23: no responde (URLError). Popular, mismo grupo que The Gleaner",
+   "fallos": 2
   },
   {
    "nombre": "JIS",
@@ -2819,8 +2824,8 @@
    "tipo": "prensa",
    "url_rss": "https://thenassauguardian.com/search/?f=rss&t=article&l=50&s=start_time&sd=desc",
    "activo": true,
-   "nota": "Sin acceso el 2026-09-23: HTTP 429. Diario de referencia (canal de búsqueda BLOX)",
-   "fallos": 1
+   "nota": "Sin acceso el 2026-10-02: HTTP 429 (2 de 3). Sin acceso el 2026-09-23: HTTP 429. Diario de referencia (canal de búsqueda BLOX)",
+   "fallos": 2
   },
   {
    "nombre": "Eye Witness News",
@@ -2916,7 +2921,8 @@
    "tipo": "prensa",
    "url_rss": "https://emonewsdm.com/feed/",
    "activo": true,
-   "nota": "Digital, generalista"
+   "nota": "Sin acceso el 2026-10-02: no es un feed (1 de 3). Digital, generalista",
+   "fallos": 1
   },
   {
    "nombre": "Dominica Broadcasting",
@@ -2995,8 +3001,8 @@
    "iso3": "LCA",
    "tipo": "prensa",
    "url_rss": "https://stluciastar.com/feed/",
-   "activo": true,
-   "nota": "Semanario; cadencia baja (último ítem a 26 días)"
+   "activo": false,
+   "nota": "Apagada el 2026-10-02: quieta hace 38 días. Semanario; cadencia baja (último ítem a 26 días)"
   },
   {
    "nombre": "Govt Saint Lucia news",
@@ -3051,8 +3057,8 @@
    "iso3": "VCT",
    "tipo": "oficial",
    "url_rss": "https://nemo.gov.vc/nemo/index.php?format=feed&type=rss",
-   "activo": true,
-   "nota": "National Emergency Management Organisation (Joomla; 4 ítems)"
+   "activo": false,
+   "nota": "Apagada el 2026-10-02: quieta hace 32 días. National Emergency Management Organisation (Joomla; 4 ítems)"
   },
   {
    "nombre": "La Nación",
