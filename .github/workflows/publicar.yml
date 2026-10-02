@@ -82,4 +82,13 @@ jobs:
           git add -A
           git commit -q -m "Sitio $(date +%F\ %H:%M)" || { echo "Sin cambios"; exit 0; }
           git push -q --force git@github.com:fundacion-sherman-kent/femonoe-sitio.git HEAD:main
-          echo "Publicado en https://femonoe.fundacionkent.org"
+          # El mensaje dice la dirección que FUNCIONA, no la que se desea.
+          # Hasta el 2/10/2026 anunciaba femonoe.fundacionkent.org, que todavía
+          # no resuelve porque falta el registro en SiteGround: quien leía el
+          # registro de la corrida creía publicado algo inalcanzable.
+          if [ -f sitio/CNAME ]; then
+            echo "Publicado en https://$(cat sitio/CNAME)"
+          else
+            echo "Publicado en https://fundacion-sherman-kent.github.io/femonoe-sitio/"
+            echo "  (el dominio propio femonoe.fundacionkent.org espera el registro CNAME en SiteGround)"
+          fi
