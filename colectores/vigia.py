@@ -141,9 +141,11 @@ def estado():
     ub = d.get("ultimo_barrido") or {}
     print(f"Último barrido: {ub.get('cuando') or 'ninguno'} · "
           f"pendientes: {d.get('pendientes')}")
-    print(f"{'organismo':<9}{'último visto':<22}{'ruidosa':<9}nombre")
+    print(f"{'organismo':<10}{'último visto':<26}{'ruidosa':<9}nombre")
     for p in d.get("padron", []):
-        print(f"{(p.get('clave') or p['iso3']):<9}{(p.get('visto') or '—'):<22}"
+        # 26 de ancho porque una marca de tiempo ISO mide 24: con 22 la columna
+        # se comía la siguiente y el informe salía ilegible.
+        print(f"{(p.get('clave') or p['iso3']):<10}{(p.get('visto') or '—'):<26}"
               f"{('sí' if p.get('ruidosa') else 'no'):<9}{p.get('organismo', '')}")
     nunca = [(p.get("clave") or p["iso3"]) for p in d.get("padron", []) if not p.get("visto")]
     if nunca:

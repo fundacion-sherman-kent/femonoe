@@ -1233,13 +1233,13 @@ PLANTILLA = """<!doctype html>
       <img class="logo claro" src="marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
       <img class="logo oscuro" src="marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
     <div class="sep"></div>
-    <div class="nombre">
+    <a class="nombre" href="index.html" title="Volver a la portada de FEMÓNOE">
       <img class="icono" src="marca/femonoe-marca.svg" alt="">
       <div>
         <h1>FEMÓNOE</h1>
         <small>Alerta temprana · América Latina y el Caribe</small>
       </div>
-    </div>
+    </a>
   </div>
   <div class="franja-derecha">
     <span><b>@@vigentes@@</b> alertas vigentes</span>
@@ -1474,10 +1474,10 @@ PLANTILLA_ALERTA = """<!doctype html>
       <img class="logo claro" src="@@base@@marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
       <img class="logo oscuro" src="@@base@@marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
     <div class="sep"></div>
-    <div class="nombre">
+    <a class="nombre" href="@@base@@index.html" title="Volver a la portada de FEMÓNOE">
       <img class="icono" src="@@base@@marca/femonoe-marca.svg" alt="">
       <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
-    </div>
+    </a>
   </div>
   <div class="franja-derecha">
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>

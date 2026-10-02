@@ -94,7 +94,15 @@ main { max-width: var(--ancho); margin: 0 auto; padding: var(--aire-5) 24px var(
 .franja .logo.oscuro, :root[data-tema="oscuro"] .franja .logo.claro { display: none; }
 :root[data-tema="oscuro"] .franja .logo.oscuro { display: block; }
 .franja .sep { width: 1px; height: 30px; background: var(--linea); }
-.franja .nombre { display: flex; align-items: center; gap: 10px; }
+/* El nombre de la casa es el camino de vuelta a la portada. Antes no era
+   enlace: se hacía clic y no pasaba nada, que es lo que todo el mundo espera de
+   un logotipo en la cabecera. No se subraya ni cambia de color —es cabecera, no
+   texto corrido—, pero el cursor y una pizca de opacidad avisan que responde. */
+.franja .nombre { display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: inherit; border-radius: 6px;
+  transition: opacity .14s ease; }   /* el resto de la casa usa literales, no token */
+.franja .nombre:hover { opacity: .78; }
+.franja .nombre:focus-visible { outline: 2px solid var(--violeta); outline-offset: 3px; }
 .franja .icono { height: 26px; }
 .franja h1 {
   margin: 0; font-size: 1.08rem; letter-spacing: .14em; font-weight: 700;
@@ -375,6 +383,7 @@ footer a { color: var(--violeta); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pais { transition: none; }
+  .franja .nombre { transition: none; }
 }
 
 
