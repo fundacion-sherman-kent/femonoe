@@ -62,11 +62,15 @@ jobs:
       # gasta ni un minuto del presupuesto de GitHub. Acá sólo se retira lo que
       # encontró: si no se movió nada —el caso normal— es un pedido y un segundo.
       - name: Vigía · lo que publicaron las autoridades electorales
+        # Dos caminos en un paso: retira lo que encontró el vigía de Cloudflare
+        # y mira por su cuenta los que a Cloudflare le cierran la puerta.
         run: python vigia.py
         working-directory: colectores
         env:
           WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
-        timeout-minutes: 2
+        # 3 y no 2: desde el 2/10/2026 este paso además mira por su cuenta los
+        # organismos que el vigía no alcanza, y eso son hasta seis portadas más.
+        timeout-minutes: 3
         continue-on-error: true
 
       - name: Detector
