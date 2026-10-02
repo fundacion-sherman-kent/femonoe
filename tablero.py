@@ -1268,9 +1268,9 @@ PLANTILLA = """<!doctype html>
   </div>
   <div class="franja-derecha">
     <span><b>@@vigentes@@</b> alertas vigentes</span>
-    <span>Última corrida <b>@@corrida@@</b></span>
+    <span title="El detector evalúa el día de AYER, porque el de hoy todavía está incompleto y daría desvíos falsos. El robot corre cada hora.">Último día evaluado <b>@@corrida@@</b></span>
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
-    <span class="interno">Uso interno</span>
+    <span class="interno" title="Nivel de diseminación. Este tablero no sale de la Fundación hasta la Beta del 20 de octubre de 2026: no es un botón ni lleva a ninguna parte, es el rótulo que dice hasta dónde llega este producto.">Uso interno</span>
   </div>
 </div>
 
@@ -1508,7 +1508,7 @@ PLANTILLA_ALERTA = """<!doctype html>
   </div>
   <div class="franja-derecha">
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
-    <span class="interno">Uso interno</span>
+    <span class="interno" title="Nivel de diseminación. Este tablero no sale de la Fundación hasta la Beta del 20 de octubre de 2026: no es un botón ni lleva a ninguna parte, es el rótulo que dice hasta dónde llega este producto.">Uso interno</span>
   </div>
 </div>
 

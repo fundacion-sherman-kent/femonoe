@@ -110,15 +110,16 @@ main { max-width: var(--ancho); margin: 0 auto; padding: var(--aire-5) 24px var(
   font-size: var(--t-chico); color: var(--texto2);
 }
 .franja-derecha b { color: var(--texto); }
-.tema, .interno {
+.tema {
   border: 1px solid var(--linea); background: transparent; color: var(--texto2);
   border-radius: 999px; padding: 5px 13px; font: inherit; font-size: var(--t-micro);
   cursor: pointer;
 }
 .tema:hover { border-color: var(--violeta); color: var(--violeta); }
 .interno {
-  cursor: default; letter-spacing: .08em; text-transform: uppercase;
-  border-color: var(--violeta-claro); color: var(--violeta);
+  background: var(--tenue); color: var(--violeta); border: 0; border-radius: 4px;
+  padding: 4px 9px; font-size: var(--t-micro); font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; cursor: default;
 }
 
 /* --- Entrada: lo primero que manda ---------------------------------------- */

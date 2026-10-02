@@ -114,15 +114,24 @@ main { max-width: var(--ancho); margin: 0 auto; padding: var(--aire-5) 24px var(
   font-size: var(--t-chico); color: var(--texto2);
 }
 .franja-derecha b { color: var(--texto); }
-.tema, .interno {
+.tema {
   border: 1px solid var(--linea); background: transparent; color: var(--texto2);
   border-radius: 999px; padding: 5px 13px; font: inherit; font-size: var(--t-micro);
   cursor: pointer;
 }
 .tema:hover { border-color: var(--violeta); color: var(--violeta); }
+
+/* El sello de diseminación NO es un botón, y hasta el 2/10/2026 lo parecía:
+   compartía la píldora con el conmutador de fondo y quedaba al lado, de modo
+   que la dirección le hizo clic esperando que llevara a alguna parte. Ahora es
+   una etiqueta: fondo tenue, sin borde de píldora, sin cursor de mano. Un
+   control que no hace nada tiene que verse como lo que es. */
 .interno {
-  cursor: default; letter-spacing: .08em; text-transform: uppercase;
-  border-color: var(--violeta-claro); color: var(--violeta);
+  background: var(--tenue);   /* el violeta tenue de la casa, que ya existe y
+                                 el tema oscuro redefine solo */
+  color: var(--violeta); border: 0; border-radius: 4px;
+  padding: 4px 9px; font-size: var(--t-micro); font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; cursor: default;
 }
 
 /* --- Entrada: lo primero que manda ---------------------------------------- */
