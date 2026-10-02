@@ -267,9 +267,15 @@ def consolidar(ident):
                  f"Se esperan en {ALERTAS}\\{ident}-<analista>.json, "
                  "escritas a ciegas.")
     for lectura in (uno, dos):
-        if lectura.get("probabilidad") not in BANDAS:
+        # La banda se compara sin mirar mayúsculas ni espacios de borde, y se
+        # normaliza a como la escribe la casa. «Muy probable» al principio de
+        # una oración es la misma banda que «muy probable», y rechazar el
+        # juicio de un analista por una mayúscula es rigor mal puesto.
+        banda = str(lectura.get("probabilidad", "")).strip().lower()
+        if banda not in BANDAS:
             sys.exit(f"«{lectura.get('probabilidad')}» no es una banda de Kent: "
                      + " · ".join(BANDAS))
+        lectura["probabilidad"] = banda
     menor = min(uno, dos, key=lambda x: BANDAS.index(x["probabilidad"]))
     confianzas = ["baja", "media", "alta"]
     j = a["juicio"]

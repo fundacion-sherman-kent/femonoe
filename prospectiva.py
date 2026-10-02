@@ -82,13 +82,27 @@ def tendencia(serie_pais, hoy=None):
         return {"lectura": "aparece actividad donde no había", "cambio": None,
                 "antes": a, "ahora": b}
     cambio = (b - a) / a
+    # **Contra el largo plazo también**, y éste es el arreglo que importa.
+    # Comparar sólo contra los 90 días previos deja que un tramo anormalmente
+    # bajo infle la lectura. Pasó el 2/10/2026 con Haití: el tramo previo tenía
+    # mediana 6 —el más bajo de toda la serie— y el horizonte informó +100 %.
+    # Contra la mediana de todo lo medido, el alza es de +33 %. El dato que
+    # abrió una alerta estaba inflado por su denominador.
+    largo = _mediana(list(serie_pais.values()))
+    cambio_largo = (b - largo) / largo if largo else None
+    base_extrema = bool(largo) and (a <= largo * 0.75 or a >= largo * 1.33)
     if abs(cambio) < 0.15:
         lectura = "estable"
     elif cambio > 0:
         lectura = "en alza"
     else:
         lectura = "en baja"
-    return {"lectura": lectura, "cambio": cambio, "antes": a, "ahora": b}
+    return {"lectura": lectura, "cambio": cambio, "antes": a, "ahora": b,
+            "mediana_larga": largo, "cambio_contra_largo": cambio_largo,
+            "base_extrema": base_extrema,
+            "aviso": ("el período previo era atípico, así que el porcentaje contra "
+                      "él exagera el movimiento: mirar el de largo plazo")
+                     if base_extrema else ""}
 
 
 def calendario_por_delante(meses=12, hoy=None):

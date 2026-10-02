@@ -245,6 +245,21 @@ def _fecha_iso(crudo: str) -> str:
     return ""
 
 
+def _fecha_razonable(iso):
+    """Una fecha fuera de rango no es una fecha: es un error de la fuente.
+
+    El 2/10/2026 un diario hondureño publicó una nota fechada **2050-10-01** y
+    esa fecha entró a cuatro series, con 33 filas cada una. No rompió nada
+    visible —por eso estuvo días sin que nadie lo notara— pero una serie con
+    una fila en 2050 tiene un máximo falso y una línea de base falsa.
+
+    Se acepta desde 2015 hasta mañana. Mañana y no hoy, porque un feed puede
+    venir con la hora adelantada; el año que viene, no."""
+    if not iso:
+        return ""
+    manana = (datetime.now(timezone.utc) + timedelta(days=1)).date().isoformat()
+    return iso if "2015-01-01" <= iso <= manana else ""
+
 def _clasificar(m: dict) -> None:
     t = _plano(m["texto"])
     paises = [iso for iso, pat in PATRON_PAIS.items() if pat.search(t)]
@@ -312,7 +327,7 @@ def main():
     cuenta = {}
     grupos = {}
     for m in todos:
-        dia = _fecha_iso(str(m.get("fecha") or ""))
+        dia = _fecha_razonable(_fecha_iso(str(m.get("fecha") or "")))
         if not dia:
             continue
         for iso in m.get("paises", []):
