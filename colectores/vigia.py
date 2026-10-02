@@ -38,6 +38,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -269,20 +270,39 @@ def revision_propia(url, clave, acum, cuando):
         return
 
     print(f"Revisión propia: {len(rechazados)} organismos que el vigía no alcanza")
-    logrados, fallados = [], []
+    logrados, fallados, sin_texto = [], [], []
     for p in rechazados:
         clave_org = p.get("clave") or p.get("iso3")
         a = padron.get(clave_org)
         if not a:
             continue
-        try:
-            html = pedir(a["sitio"], segundos=60)[:TOPE_CUERPO].decode("utf-8", "replace")
-        except Exception as e:  # noqa: BLE001 — uno que falla no tumba la corrida
-            fallados.append(f"{clave_org} ({type(e).__name__})")
-            continue
-        if _juzgar(clave_org, a["iso3"], a["nombre"], a["sitio"], html, cuando, acum):
-            logrados.append(clave_org)
+        # Dos intentos, y no por insistir: **la Junta Central Electoral de la
+        # República Dominicana alterna** entre su portada y una pantalla
+        # intermedia de protección. Medido el 2/10/2026: 73 kB con 128 titulares
+        # desde la Oficina, y 0 titulares desde el robot en la misma hora. Un
+        # segundo pedido cae del otro lado de la moneda bastantes veces como
+        # para que valga los dos segundos que cuesta.
+        visto = False
+        for intento in (1, 2):
+            try:
+                html = pedir(a["sitio"], segundos=60)[:TOPE_CUERPO].decode("utf-8", "replace")
+            except Exception as e:  # noqa: BLE001 — uno que falla no tumba la corrida
+                if intento == 2:
+                    fallados.append(f"{clave_org} ({type(e).__name__})")
+                continue
+            if _juzgar(clave_org, a["iso3"], a["nombre"], a["sitio"], html, cuando, acum):
+                logrados.append(clave_org)
+                visto = True
+                break
+            if intento == 1:
+                time.sleep(3)
+        if not visto and clave_org not in [f.split(" ")[0] for f in fallados]:
+            sin_texto.append(clave_org)
     print(f"  mirados desde el robot: {', '.join(logrados) or 'ninguno'}")
+    if sin_texto:
+        print(f"  respondieron sin texto que mirar: {', '.join(sin_texto)}. "
+              f"Sirven una pantalla intermedia en lugar de su portada, y no son "
+              f"vigilables por titulares desde ninguna red.")
     if fallados:
         print(f"  tampoco responden acá: {', '.join(fallados)}. "
               f"Estos no los alcanza ninguna de las dos redes y quedan en "
