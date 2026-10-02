@@ -223,7 +223,9 @@ main h2:not(.apertura h2):not(.dictamen h2)::after {
 
 /* --- Los 33 Estados -------------------------------------------------------- */
 
-.mosaico { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
+/* 250 y no 215: medido el 2/10/2026, con las siglas de tres letras al nombre
+   del país le quedaban 40 px para 65 que necesita, y «Argentina» se cortaba. */
+.mosaico { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
 
 .celda {
   display: flex; align-items: center; gap: 11px;
@@ -244,17 +246,26 @@ main h2:not(.apertura h2):not(.dictamen h2)::after {
 .celda .quien { min-width: 0; flex: 1; }
 .celda .quien b {
   display: block; font-weight: 600; font-size: var(--t-chico); line-height: 1.25;
+  /* Si aun así no entra, se parte en dos líneas antes que cortarse: el nombre
+     de un Estado no se abrevia. */
+  overflow-wrap: anywhere;
 }
 .celda .quien small {
   display: block; font-size: var(--t-micro); color: var(--texto2);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.celda .luces { display: flex; align-items: center; gap: 4px; flex: none; }
+/* 6 px y no 4: con la sigla de una letra alcanzaba, con «Gob Seg Info» las tres
+   se leían como una sola palabra. Lo marcó la dirección el 2/10/2026. */
+.celda .luces { display: flex; align-items: center; gap: 6px; flex: none; }
 
 /* Las tres letras son el corazón de la lectura: tienen que leerse. */
 .eje {
-  width: 21px; height: 21px; border-radius: 5px;
-  display: inline-grid; place-items: center; vertical-align: middle;
+  /* `inline-flex` y no `inline-grid`: el grid se encogía hasta el `min-width` en
+     pantallas angostas y cortaba «Gob». Medido a 390 px el 2/10/2026: la caja
+     quedaba en 21 px para un texto que necesita 28. */
+  min-width: 21px; height: 21px; border-radius: 5px; padding: 0 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  white-space: nowrap; flex: none; vertical-align: middle;
   font-size: var(--t-micro); font-weight: 700; line-height: 1;
   background: color-mix(in srgb, var(--acero) 13%, transparent);
   color: var(--texto2); border: 1px solid transparent;
@@ -277,7 +288,24 @@ main h2:not(.apertura h2):not(.dictamen h2)::after {
 
 /* --- Alertas en portada ---------------------------------------------------- */
 
-.alertas { display: grid; gap: var(--aire-3); grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+/* `min(330px, 100%)`: con `minmax(330px, …)` a secas, en una pantalla de 390 px
+   la columna seguía midiendo 330 contra un contenedor de 327 y se desbordaba
+   tres píxeles. El `min()` deja que la columna ceda cuando no hay lugar. */
+.alertas { display: grid; gap: var(--aire-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); }
+
+/* La cabecera de la tarjeta de alerta NO TENÍA NINGUNA REGLA, y por eso el país
+   y el eje salían pegados: «Haitíseguridad». Lo marcó la dirección el 2/10/2026.
+   El país manda y el eje lo acompaña, separados y con jerarquía distinta. */
+.alerta > header {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 var(--aire-2);
+}
+.alerta > header b { font-size: 1.05rem; letter-spacing: .01em; }
+.alerta > header span {
+  font-size: var(--t-micro); color: var(--texto2);
+  text-transform: uppercase; letter-spacing: .08em;
+}
 .tarjeta {
   border: 1px solid var(--linea); border-left: 4px solid var(--violeta);
   border-radius: var(--radio); background: var(--superficie);
@@ -334,7 +362,7 @@ main h2:not(.apertura h2):not(.dictamen h2)::after {
   border-radius: var(--radio); background: var(--tenue);
   border-left: 4px solid var(--violeta);
 }
-.salvedades h4 {
+.salvedades h3 {
   margin: 0 0 var(--aire-1); font-size: var(--t-micro); letter-spacing: .1em;
   text-transform: uppercase; color: var(--violeta);
 }
@@ -351,7 +379,7 @@ main h2:not(.apertura h2):not(.dictamen h2)::after {
   border: 1px solid var(--linea); border-radius: var(--radio);
   padding: 16px 18px; background: var(--superficie);
 }
-.dos-voces h4 {
+.dos-voces h3 {
   margin: 0 0 var(--aire-1); font-size: var(--t-micro); letter-spacing: .09em;
   text-transform: uppercase; color: var(--texto2);
 }
@@ -359,7 +387,7 @@ main h2:not(.apertura h2):not(.dictamen h2)::after {
 .disenso.falta, .reserva { font-size: var(--t-chico); color: var(--texto2); }
 
 .disarm { margin: var(--aire-4) 0 0; border-top: 1px solid var(--linea); padding-top: var(--aire-3); }
-.disarm h4 {
+.disarm h3 {
   margin: 0 0 var(--aire-2); font-size: var(--t-micro); letter-spacing: .09em;
   text-transform: uppercase; color: var(--texto2);
 }
@@ -774,7 +802,9 @@ svg.mapa { max-height: 420px; }
   padding-top: var(--aire-3); }
 .pulso-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
 .pulso-lista li {
-  display: grid; grid-template-columns: 21px 128px 1fr auto;
+  /* La primera columna era de 21 px fijos, de cuando la sigla era una letra
+     sola. Con «Gob/Seg/Info» cortaba el texto: `auto` la deja crecer. */
+  display: grid; grid-template-columns: auto 128px 1fr auto;
   gap: 11px; align-items: center; font-size: var(--t-micro);
 }
 .pulso-lista .que { color: color-mix(in srgb, #EAF2F6 70%, transparent); }
@@ -897,3 +927,107 @@ svg.mapa .zona.viva circle { fill: var(--violeta); stroke: var(--superficie);
 }
 .calendario li { flex-wrap: wrap; }
 .calendario .sello.ok { color: var(--violeta); font-weight: 700; }
+
+/* --- Lo que está vivo, se mueve. Y nada más -------------------------------
+   La dirección pidió el 2/10/2026 que el tablero se vea «vivo, latiendo, que
+   evoluciona». La regla con que la Oficina lo cumple sin faltar a la casa:
+
+       NO SE MUEVE NADA QUE NO SEA UN DATO.
+
+   La línea se traza de izquierda a derecha porque eso ES la serie: el tiempo
+   pasando. El último punto late sólo mientras la alerta está vigente, y se
+   queda quieto cuando vence. La barra de plazo avanza hasta donde de verdad
+   llegó, y sólo late cuando falta poco de verdad —el último quinto del plazo o
+   tres días, lo que llegue antes—. La sigla del mosaico late sólo si ese eje
+   tiene alerta vigente en ese Estado.
+
+   Un tablero de alerta temprana que se mueve por decoración le está diciendo al
+   lector que pasa algo cuando no pasa nada. Eso es exactamente lo que la casa
+   no hace.
+
+   Todo esto se apaga entero más abajo con `prefers-reduced-motion`. Una
+   animación que no se puede desactivar es una animación que excluye gente. */
+
+/* La serie se traza sola. El largo del trazo lo calcula el generador y lo
+   escribe en el atributo, así que no hace falta una línea de JavaScript: la
+   página sigue siendo un archivo estático que funciona sin red y se imprime. */
+/* Al estirar el SVG, el grosor del trazo se estiraría con él y la línea saldría
+   más gruesa en un lado. `non-scaling-stroke` lo mantiene parejo, que es lo que
+   ya hace el pulso de la apertura. */
+.chispa polyline, .chispa line, .chispa circle { vector-effect: non-scaling-stroke; }
+.chispa .trazo {
+  stroke-dashoffset: var(--largo, 400);
+  animation: trazar 1.1s cubic-bezier(.4, 0, .2, 1) forwards;
+}
+@keyframes trazar { to { stroke-dashoffset: 0; } }
+
+/* El punto del final aparece cuando la línea termina de llegar. */
+.chispa .punta { opacity: 0; animation: asomar .3s ease .95s forwards; }
+@keyframes asomar { to { opacity: 1; } }
+
+/* Y late mientras la alerta esté vigente. Cuando vence, deja de latir: la
+   figura de una alerta cerrada tiene que verse cerrada. */
+.chispa .punta.late {
+  animation: asomar .3s ease .95s forwards, latir 2.4s ease-in-out 1.3s infinite;
+}
+@keyframes latir {
+  0%, 100% { r: 3.2; opacity: 1; }
+  50%      { r: 4.6; opacity: .75; }
+}
+
+/* La barra de plazo avanza hasta donde llegó el plazo de verdad. */
+.plazo .lleno.avanza {
+  width: var(--hasta, 0%);
+  animation: avanzar 1s cubic-bezier(.4, 0, .2, 1);
+}
+@keyframes avanzar { from { width: 0; } }
+
+/* Y late sólo cuando falta poco. El color no cambia: cambiar a rojo sería la
+   Oficina opinando sobre si el vencimiento es bueno o malo, y no le toca. */
+.plazo.cerca .lleno { animation: avanzar 1s cubic-bezier(.4,0,.2,1), respirar 1.8s ease-in-out 1s infinite; }
+@keyframes respirar { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+
+/* La sigla del mosaico late si ese eje tiene alerta vigente en ese Estado.
+   Es el mismo latido y el mismo compás que el punto de la figura: una sola
+   idea visual en todo el sitio, para que el lector la aprenda una vez. */
+.eje.viva.late { animation: pulsar 2.4s ease-in-out infinite; }
+@keyframes pulsar {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--violeta) 45%, transparent); }
+  60%      { box-shadow: 0 0 0 5px color-mix(in srgb, var(--violeta) 0%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Al estirar el SVG, el grosor del trazo se estiraría con él y la línea saldría
+   más gruesa en un lado. `non-scaling-stroke` lo mantiene parejo, que es lo que
+   ya hace el pulso de la apertura. */
+.chispa polyline, .chispa line, .chispa circle { vector-effect: non-scaling-stroke; }
+.chispa .trazo { animation: none; stroke-dashoffset: 0; }
+  .chispa .punta, .chispa .punta.late { animation: none; opacity: 1; }
+  .plazo .lleno.avanza, .plazo.cerca .lleno { animation: none; }
+  .eje.viva.late { animation: none; }
+}
+
+/* --- El pulso dentro de la ficha de un Estado ----------------------------
+   Al tocar un Estado, la figura que estaba latiendo en la portada sigue
+   latiendo acá. Antes la ficha era sólo texto y lo vivo se apagaba al abrirla,
+   que es justo al revés de lo que uno espera: se entra para ver MÁS. */
+.pulso-ficha { display: grid; gap: var(--aire-2); margin: 0 0 var(--aire-3); }
+.pulso-ficha .fila {
+  border: 1px solid var(--linea); border-radius: var(--radio);
+  padding: 10px 12px; background: var(--superficie);
+}
+.pulso-ficha .fila.viva { border-color: var(--violeta); }
+.pulso-ficha .rot {
+  display: block; font-size: var(--t-micro); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em; color: var(--texto2);
+  margin-bottom: 4px;
+}
+.pulso-ficha .fila.viva .rot { color: var(--violeta); }
+.pulso-ficha .rot i {
+  font-style: normal; font-weight: 400; letter-spacing: .03em;
+  text-transform: none; opacity: .85;
+}
+.pulso-ficha .chispa { width: 100%; height: 40px; display: block; }
+.pulso-ficha small {
+  display: block; margin-top: 4px; font-size: var(--t-micro); color: var(--texto2);
+}

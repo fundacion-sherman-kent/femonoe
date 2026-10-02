@@ -171,7 +171,25 @@ def _slug(nombre):
 # --------------------------------------------------------------------------
 # 1 · La chispa: la serie que disparó la alerta, con su umbral
 # --------------------------------------------------------------------------
-def _chispa(valores, mediana=None, ancho=250, alto=48):
+def _chispa(valores, mediana=None, ancho=250, alto=48, vivo=False):
+    """La serie dibujada. Si `vivo`, se traza sola al abrir la página.
+
+    **Por qué se mueve, y qué puede moverse.** La dirección pidió el 2/10/2026
+    que el tablero se vea «vivo, latiendo, que evoluciona». La regla que se
+    impone la Oficina para cumplirlo sin faltar a la casa es una sola:
+
+        **No se mueve nada que no sea un dato.**
+
+    La línea se traza de izquierda a derecha porque eso **es** la serie: el
+    tiempo pasando. El último punto late sólo mientras la alerta está vigente, y
+    deja de latir cuando vence. La barra de plazo avanza hasta donde de verdad
+    llegó. Nada de esto es adorno: cada movimiento representa algo medido, y si
+    el dato no está, el movimiento no ocurre.
+
+    Y se apaga entero con `prefers-reduced-motion`, donde la figura aparece ya
+    dibujada. Una animación que no se puede desactivar es una animación que
+    excluye gente.
+    """
     if not valores or max(valores) <= 0:
         return ""
     margen, tope = 5, max(valores)
@@ -182,15 +200,31 @@ def _chispa(valores, mediana=None, ancho=250, alto=48):
         return margen + alto_util - (v / tope) * alto_util
 
     puntos = " ".join(f"{margen + i * paso:.1f},{y(v):.1f}" for i, v in enumerate(valores))
+    # `preserveAspectRatio="none"` para que la figura ESTIRE hasta el ancho de su
+    # caja en vez de quedar centrada y chiquita. En la ficha de un Estado la caja
+    # es tres veces más ancha que el dibujo, y sin esto la línea aparecía flotando
+    # en el medio. Estirar una serie no la deforma: el eje horizontal es tiempo,
+    # y el tiempo no tiene escala propia que respetar.
     partes = [f'<svg class="chispa" viewBox="0 0 {ancho} {alto}" role="img" '
+              f'preserveAspectRatio="none" '
               f'aria-label="Los últimos {len(valores)} días de la serie">']
     if mediana is not None and tope > 0:
         yu = y(min(float(mediana), tope))
         partes.append(f'<line x1="{margen}" y1="{yu:.1f}" x2="{ancho - margen}" y2="{yu:.1f}" '
                       f'stroke="var(--acero)" stroke-width="1" stroke-dasharray="3 3"/>')
-    partes.append(f'<polyline points="{puntos}" fill="none" stroke="var(--violeta)" '
-                  f'stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>')
-    partes.append(f'<circle cx="{margen + (len(valores) - 1) * paso:.1f}" '
+    # El largo del trazo se calcula acá y se escribe en el atributo: así la
+    # línea se dibuja sola sin una línea de JavaScript, y la página sigue siendo
+    # un archivo estático que funciona sin red y se imprime bien.
+    xs = [margen + i * paso for i in range(len(valores))]
+    ys = [y(v) for v in valores]
+    largo = sum(((xs[i + 1] - xs[i]) ** 2 + (ys[i + 1] - ys[i]) ** 2) ** 0.5
+                for i in range(len(valores) - 1)) or 1
+    partes.append(f'<polyline class="trazo" points="{puntos}" fill="none" '
+                  f'stroke="var(--violeta)" stroke-width="1.8" stroke-linejoin="round" '
+                  f'stroke-linecap="round" stroke-dasharray="{largo:.0f}" '
+                  f'style="--largo:{largo:.0f}"/>')
+    partes.append(f'<circle class="punta{" late" if vivo else ""}" '
+                  f'cx="{margen + (len(valores) - 1) * paso:.1f}" '
                   f'cy="{y(valores[-1]):.1f}" r="3.2" fill="var(--violeta)"/>')
     partes.append("</svg>")
     return "".join(partes)
@@ -216,8 +250,12 @@ def _plazo(a):
     total = max((vence - nace).days, 1)
     corridos = min(max((date.today() - nace).days, 0), total)
     quedan = (vence - date.today()).days
-    return (f'<div class="plazo"><div class="riel">'
-            f'<span class="lleno" style="width:{corridos / total * 100:.0f}%"></span></div>'
+    # «Cerca» no es una impresión: es el último quinto del plazo o tres días,
+    # lo que llegue antes. Sólo entonces la barra late, y late por eso.
+    cerca = quedan <= max(total // 5, 3)
+    return (f'<div class="plazo{" cerca" if cerca else ""}"><div class="riel">'
+            f'<span class="lleno avanza" style="--hasta:{corridos / total * 100:.0f}%">'
+            f'</span></div>'
             f'<small>{corridos} de {total} días · '
             f'{"vence hoy" if quedan == 0 else f"quedan {quedan} días"}</small></div>')
 
@@ -494,7 +532,7 @@ def _celda(p, suyas):
     naranja = any(a["estado"] == "vencida" and a["resultado"]["valor"] == "sin_evidencia"
                   for a in suyas)
     luces = "".join(
-        f'<span class="eje{" viva" if nombre in ejes else ""}" title="{nombre}">{sigla}</span>'
+        f'<span class="eje{" viva late" if nombre in ejes else ""}" title="{nombre}">{sigla}</span>'
         for nombre, sigla in EJES)
     aviso = ('<span class="naranja" title="alerta vencida sin evidencia suficiente '
              'para calificar"></span>') if naranja else ""
@@ -541,17 +579,22 @@ def _zona_celda(z, suyas):
     primero que hay que entender de una zona es a quiénes cruza."""
     ejes = {a["eje"] for a in suyas if a["estado"] in ("publicada", "curada")}
     luces = "".join(
-        f'<span class="eje{" viva" if nombre in ejes else ""}" title="{nombre}">{sigla}</span>'
+        f'<span class="eje{" viva late" if nombre in ejes else ""}" title="{nombre}">{sigla}</span>'
         for nombre, sigla in EJES)
     banderas = "".join(
         f'<img src="banderas/{iso}.png" alt="{iso}" width="22" height="16" loading="lazy">'
         for iso in z["estados"])
-    return (f'<article class="celda zona{" viva" if ejes else ""}" '
-            f'data-zona="{z["codigo"]}" tabindex="0">'
+    # Era un <article> con tabindex y un `data-zona` que **ningún programa leía**:
+    # se podía enfocar y tocar, y no pasaba nada. El mismo defecto del sello que
+    # parecía botón, y que la dirección ya había señalado el 2/10/2026. Ahora es
+    # un botón y abre su ficha, igual que un Estado.
+    return (f'<button type="button" class="celda zona{" viva" if ejes else ""}" '
+            f'data-zona="{z["codigo"]}" '
+            f'aria-label="Abrir la ficha de {_escapar(z["nombre"])}">'
             f'<div class="banderas">{banderas}</div>'
             f'<div class="quien"><b>{_escapar(z["nombre"])}</b>'
             f'<small>{" · ".join(z["estados"])}</small></div>'
-            f'<div class="luces">{luces}</div></article>')
+            f'<div class="luces">{luces}</div></button>')
 
 
 def _zonas_seccion(por_pais):
@@ -583,10 +626,10 @@ def _tarjeta(a):
         oraciones = re.split(r"(?<=\.)\s", prosa)
         resumen = " ".join(oraciones[:2])[:340]
         disenso = ('<div class="dos-voces">'
-                   '<div><h4>El décimo hombre</h4>'
+                   '<div><h3>El décimo hombre</h3>'
                    f'<p>Sostiene que {_escapar(tesis)}</p>'
                    f'<p><b>{_escapar(d.get("veredicto", "").replace("_", " "))}</b></p></div>'
-                   '<div><h4>La Oficina responde</h4>'
+                   '<div><h3>La Oficina responde</h3>'
                    f'<p>{_escapar(resumen)}</p></div></div>')
     else:
         disenso = ('<p class="disenso falta">Sin dictamen del décimo hombre: '
@@ -604,7 +647,8 @@ def _tarjeta(a):
                      f'completo.</p>') if reserva.get("aplicada") else ""
     primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
     valores = _serie(primera.get("senal", ""), a["iso3"], date.fromisoformat(a["senal"]["fecha"]))
-    chispa = _chispa(valores, primera.get("mediana"))
+    chispa = _chispa(valores, primera.get("mediana"),
+                     vivo=a["estado"] == "publicada")
     pie = (f'<figcaption title="serie: {_escapar(primera.get("senal", ""))}">'
            f'{_escapar(_nombre_senal(primera.get("senal", "")))}, 30 días al '
            f'{a["senal"]["fecha"]}. La línea punteada marca la mediana de '
@@ -624,12 +668,97 @@ def _tarjeta(a):
 # --------------------------------------------------------------------------
 # 5 · La ficha de cada Estado
 # --------------------------------------------------------------------------
+def _mediana_simple(xs):
+    xs = sorted(xs)
+    if not xs:
+        return None
+    m = len(xs) // 2
+    return xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2
+
+
+def _pulso_de_pais(iso3, vivos):
+    """Las tres series del Estado, dibujadas para la ficha.
+
+    **Por qué está acá.** La dirección pidió el 2/10/2026 que, al tocar un
+    Estado, la figura siga viva como en la portada. Hasta ese día la ficha era
+    sólo texto: se abría y lo que estaba latiendo se apagaba. Ahora lleva las
+    mismas tres series del pulso de la apertura, con el mismo trazo que se
+    dibuja solo y el mismo punto que late **si ese eje tiene alerta vigente en
+    ese Estado**, y no si no la tiene.
+
+    El SVG se arma en Python y viaja armado: la ficha la dibuja JavaScript, pero
+    no calcula nada. Una figura calculada en dos lugares distintos son dos
+    figuras que algún día se van a contradecir.
+    """
+    hoy = date.today()
+    piezas = []
+    for eje, serie, _sigla in PULSO:
+        valores = _serie(serie, iso3, hoy, dias=90)
+        if not valores or max(valores) <= 0:
+            continue
+        piezas.append({
+            "eje": eje, "serie": serie, "vivo": eje in vivos,
+            "nombre": _nombre_senal(serie),
+            "svg": _chispa(valores, _mediana_simple(valores), ancho=250, alto=40,
+                           vivo=eje in vivos),
+            "maximo": f"{max(valores):.0f}",
+        })
+    return piezas
+
+
+def _fichas_zona(por_zona):
+    """La ficha de cada zona transfronteriza, con el mismo lenguaje que la de un
+    Estado: el pulso primero, las alertas después.
+
+    **El pulso de una zona es la suma de sus Estados**, que es exactamente como
+    la mide el detector: un hecho repartido entre tres países no pasa ningún
+    umbral por separado y sí lo pasa junto. Dibujar cada país por su lado acá
+    sería mostrar una cosa distinta de la que se mide.
+    """
+    hoy = date.today()
+    fichas = {}
+    for z in _zonas.zonas():
+        suyas = por_zona.get(z["codigo"], [])
+        vivos = {a["eje"] for a in suyas if a["estado"] in ("publicada", "curada")}
+        pulso = []
+        for eje, serie, _sigla in PULSO:
+            sumada = []
+            for iso in z["estados"]:
+                v = _serie(serie, iso, hoy, dias=90)
+                if not v:
+                    continue
+                if not sumada:
+                    sumada = list(v)
+                else:
+                    sumada = [a + b for a, b in zip(sumada, v)]
+            if not sumada or max(sumada) <= 0:
+                continue
+            pulso.append({
+                "eje": eje, "vivo": eje in vivos, "nombre": _nombre_senal(serie),
+                "svg": _chispa(sumada, _mediana_simple(sumada), ancho=250, alto=40,
+                               vivo=eje in vivos),
+                "maximo": f"{max(sumada):.0f}"})
+        fichas[z["codigo"]] = {
+            "nombre": z["nombre"], "bloque": " · ".join(z["estados"]),
+            "que_es": z.get("que_es", ""), "estados": z["estados"], "pulso": pulso,
+            "alertas": [{"eje": a["eje"], "estado": a["estado"],
+                         "hecho": a["juicio"]["hecho_anunciado"],
+                         "probabilidad": a["juicio"].get("probabilidad", ""),
+                         "vence": a["juicio"].get("vence", ""),
+                         "resultado": (a["resultado"] or {}).get("leyenda", "")}
+                        for a in suyas],
+            "senales": [], "fechas": []}
+    return fichas
+
+
 def _fichas(por_pais, calendario, senales):
     fichas = {}
     for p in PADRON:
         suyas = por_pais.get(p["iso3"], [])
+        vivos = {a["eje"] for a in suyas if a["estado"] in ("publicada", "curada")}
         fichas[p["iso3"]] = {
             "nombre": p["nombre"], "bloque": p["bloque"],
+            "pulso": _pulso_de_pais(p["iso3"], vivos),
             "siwa": SIWA.format(slug=_slug(p["nombre"])),
             "alertas": [{
                 "eje": a["eje"], "estado": a["estado"],
@@ -770,7 +899,7 @@ def _salvedades(a):
     aviso = ("".join(
         f'<p class="corregida"><b>Corregida el {_escapar(c.get("fecha", ""))}.</b> '
         f'{_escapar(c.get("por_que", ""))}</p>' for c in cs))
-    return (f'<section class="salvedades"><h4>Lo que este juicio no afirma</h4>'
+    return (f'<section class="salvedades"><h3>Lo que este juicio no afirma</h3>'
             f'<p class="porque">El décimo hombre dictaminó <b>{ver}</b>. La dirección '
             f'resolvió publicar igual, y estas son las salvedades con que se '
             f'publica.</p><ul>{filas}</ul>{aviso}</section>')
@@ -799,7 +928,7 @@ def _disarm(a):
             f'{_escapar(lec["se_mide_asi"])}.</p><div class="tecnicas">{chips}</div>'
             f'<p class="salvedad"><b>No lo afirma:</b> {_escapar(lec["no_prueba"])}. '
             f'<b>Haría falta</b> {_escapar(lec["haria_falta"])}.</p>')
-    return ('<section class="disarm"><h4>Lectura con el marco DISARM</h4>'
+    return ('<section class="disarm"><h3>Lectura con el marco DISARM</h3>'
             + "".join(bloques)
             + '<p class="credito">Taxonomía DISARM · DISARM Foundation · CC BY 4.0. '
               'FEMÓNOE la cita, no la modifica.</p></section>')
@@ -841,7 +970,8 @@ def _pagina_alerta(a):
                + (" · <b>fuente única</b>" if a["senal"].get("fuente_unica") else ""))
     primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
     valores = _serie(primera.get("senal", ""), a["iso3"], date.fromisoformat(a["senal"]["fecha"]))
-    chispa = _chispa(valores, primera.get("mediana"))
+    chispa = _chispa(valores, primera.get("mediana"),
+                     vivo=a["estado"] == "publicada")
     pie = (f'<figcaption title="serie: {_escapar(primera.get("senal", ""))}">'
            f'{_escapar(_nombre_senal(primera.get("senal", "")))}, 30 días al '
            f'{a["senal"]["fecha"]}. La línea punteada marca la mediana de '
@@ -855,10 +985,10 @@ def _pagina_alerta(a):
         prosa = re.sub(r"\s+", " ", prosa).strip()
         resumida = " ".join(re.split(r"(?<=\.)\s", prosa)[:3])[:520]
         disenso = ('<div class="dos-voces">'
-                   '<div><h4>El décimo hombre</h4>'
+                   '<div><h3>El décimo hombre</h3>'
                    f'<p>Sostiene que {_escapar(tesis)}</p>'
                    f'<p><b>{_escapar(str(d.get("veredicto", "")).replace("_", " "))}</b></p></div>'
-                   '<div><h4>La Oficina responde</h4>'
+                   '<div><h3>La Oficina responde</h3>'
                    f'<p>{_escapar(resumida)}</p></div></div>')
     else:
         disenso = ('<p class="disenso falta">Sin dictamen del décimo hombre: '
@@ -951,7 +1081,11 @@ def construir():
         "alerta_fuentes": "alerta" if estado_fuentes["alerta"] else "",
         "marca_cifra": marca_cifra,
         "tope": str(CONF.get("tope_semanal", 5)),
-        "fichas": json.dumps(_fichas(por_pais, calendario, senales), ensure_ascii=False),
+        # Un solo diccionario para Estados y zonas: el que abre la ficha no
+        # tiene por qué saber cuál de las dos cosas le tocó. Las alertas de
+        # zona viven en el mismo mapa, con el código de zona por clave.
+        "fichas": json.dumps({**_fichas(por_pais, calendario, senales),
+                              **_fichas_zona(por_pais)}, ensure_ascii=False),
     }.items():
         html = html.replace("@@" + clave + "@@", valor)
 
@@ -1417,9 +1551,26 @@ PLANTILLA = """<!doctype html>
       var h = '<button class="cerrar" aria-label="Cerrar la ficha">&times;</button>' +
         '<h3>' + esc(f.nombre) + '</h3><div class="bloque">' + esc(f.bloque) +
         ' · edición del ' + esc(window.FEMONOE_FECHA || '') + '</div>';
+      // Una zona explica qué es; un Estado no hace falta que lo explique.
+      if (f.que_es) { h += '<p class="que-es">' + esc(f.que_es) + '</p>'; }
+      // El pulso del Estado, antes que nada: es lo que estaba latiendo en la
+      // portada y tiene que seguir latiendo acá. El SVG viene armado de
+      // Python; no se escapa porque lo genera la casa, no un tercero.
+      if (f.pulso && f.pulso.length) {
+        h += '<h4>Cómo viene</h4><div class="pulso-ficha">';
+        f.pulso.forEach(function (x) {
+          h += '<div class="fila' + (x.vivo ? ' viva' : '') + '">' +
+            '<span class="rot">' + esc(x.eje) + (x.vivo ? ' <i>alerta vigente</i>' : '') +
+            '</span>' + x.svg +
+            '<small>' + esc(x.nombre) + ' · 90 días · máximo ' + esc(x.maximo) +
+            ' · la línea punteada marca la mediana</small></div>';
+        });
+        h += '</div>';
+      }
       h += '<h4>Alertas</h4>';
       if (!f.alertas.length) {
-        h += '<p class="vacio">Sin alertas vigentes ni vencidas.</p>';
+        h += '<p class="vacio">Sin alertas vigentes ni vencidas' +
+          (f.que_es ? ' en esta zona' : '') + '.</p>';
       } else {
         f.alertas.forEach(function (a) {
           var viva = (a.estado === "publicada" || a.estado === "curada");
@@ -1432,8 +1583,9 @@ PLANTILLA = """<!doctype html>
       }
       h += '<h4>Señales de los últimos días</h4>';
       if (!f.senales.length) {
-        h += '<p class="vacio">Ninguna medición superó el umbral del Estado en los ' +
-          'últimos catorce días.</p>';
+        h += '<p class="vacio">Ninguna medición superó el umbral ' +
+          (f.que_es ? 'de la zona' : 'del Estado') +
+          ' en los últimos catorce días.</p>';
       } else {
         f.senales.forEach(function (s) {
           h += '<div class="item"><b>' + esc(s.fecha) + '</b> · ' + esc(s.eje) +
@@ -1448,8 +1600,12 @@ PLANTILLA = """<!doctype html>
             '<small>' + (e.confirmado ? 'confirmada' : 'sin confirmar') + '</small></div>';
         });
       }
-      h += '<a class="aSiwa" href="' + esc(f.siwa) + '" target="_blank" rel="noopener">' +
-        esc(f.nombre) + ' en SIWA: situación actual con cifras calificadas &nearr;</a>';
+      // Una zona no tiene página en SIWA: SIWA mide Estados. Omitir el enlace es
+      // mejor que ofrecer uno que lleva a ninguna parte.
+      if (f.siwa) {
+        h += '<a class="aSiwa" href="' + esc(f.siwa) + '" target="_blank" rel="noopener">' +
+          esc(f.nombre) + ' en SIWA: situación actual con cifras calificadas &nearr;</a>';
+      }
       panel.innerHTML = h;
       panel.hidden = false;
       panel.querySelector(".cerrar").onclick = cerrar;
@@ -1457,10 +1613,15 @@ PLANTILLA = """<!doctype html>
     }
     function cerrar() { panel.hidden = true; }
     document.addEventListener("click", function (ev) {
+      // `data-iso` para un Estado, `data-zona` para una zona. Hasta el
+      // 2/10/2026 sólo se leía la primera, así que las diez celdas de zona se
+      // podían enfocar y tocar y no abrían nada.
       var celda = ev.target.closest(".celda");
-      if (celda) { abrir(celda.dataset.iso); return; }
+      if (celda) { abrir(celda.dataset.iso || celda.dataset.zona); return; }
       var pais = ev.target.closest("svg.mapa .pais");
       if (pais) { abrir(pais.dataset.iso); return; }
+      var zona = ev.target.closest("svg.mapa .zona");
+      if (zona) { abrir(zona.dataset.zona); return; }
       if (!panel.hidden && !ev.target.closest("#ficha")) cerrar();
     });
     document.addEventListener("keydown", function (ev) {
@@ -1468,7 +1629,8 @@ PLANTILLA = """<!doctype html>
       if ((ev.key === "Enter" || ev.key === " ") && document.activeElement &&
           document.activeElement.classList.contains("celda")) {
         ev.preventDefault();
-        abrir(document.activeElement.dataset.iso);
+        abrir(document.activeElement.dataset.iso ||
+              document.activeElement.dataset.zona);
       }
     });
     /* La guía lleva a #pais-XXX: ahí también se abre la ficha. */
