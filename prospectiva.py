@@ -103,7 +103,9 @@ def calendario_por_delante(meses=12, hoy=None):
         if hoy.isoformat() <= cuando <= tope:
             salida.append({"fecha": cuando, "iso3": e.get("iso3"),
                            "titulo": e.get("titulo", ""),
-                           "confirmado": bool(e.get("confirmado"))})
+                           "confirmado": bool(e.get("confirmado")),
+                           "confirmacion": e.get("confirmacion"),
+                           "se_busco": e.get("se_busco")})
     return sorted(salida, key=lambda x: x["fecha"])
 
 
@@ -239,7 +241,15 @@ def construir(salida, fundacion, nombres):
         f'<span class="pais">{_esc(e["iso3"])}</span>'
         f'<span class="que">{_esc(e["titulo"])[:92]}</span>'
         f'<span class="sello {"ok" if e["confirmado"] else "porconf"}">'
-        f'{"confirmada" if e["confirmado"] else "sin confirmar"}</span></li>'
+        f'{"confirmada" if e["confirmado"] else "sin confirmar"}</span>'
+        + (f'<span class="nota-fecha">{_esc((e.get("confirmacion") or {}).get("organismo", ""))} · '
+           f'<a href="{_esc((e.get("confirmacion") or {}).get("donde", ""))}" target="_blank" '
+           f'rel="noopener">verificado el '
+           f'{(e.get("confirmacion") or {}).get("fecha", "")}</a></span>'
+           if (e.get("confirmacion") or {}).get("organismo") else
+           f'<span class="nota-fecha">{_esc(e["se_busco"]["resultado"])[:220]}</span>'
+           if e.get("se_busco") else "")
+        + '</li>'
         for e in h["calendario"]) or '<li class="vacio">Sin fechas en los próximos doce meses.</li>'
     movs = []
     for iso, e in h["estados"].items():

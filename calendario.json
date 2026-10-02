@@ -37,10 +37,12 @@
   "titulo": "2026 Brazilian parliamentary election · Elecciones generales de Brasil de 2026",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q115632184",
-  "confirmado": false,
+  "confirmado": true,
   "confirmacion": {
-   "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-09-28"
+   "donde": "https://www.tse.jus.br/",
+   "organismo": "Tribunal Superior Eleitoral (TSE)",
+   "textual": "La portada del TSE muestra el contador «Faltam 2 DIAS para o primeiro turno das Eleições 2026», leído el 2/10/2026.",
+   "fecha": "2026-10-02"
   }
  },
  {
@@ -50,10 +52,12 @@
   "titulo": "Elecciones regionales y municipales de Perú de 2026",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q130469531",
-  "confirmado": false,
+  "confirmado": true,
   "confirmacion": {
-   "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-09-28"
+   "donde": "https://erm2026.onpe.gob.pe/",
+   "organismo": "Oficina Nacional de Procesos Electorales (ONPE)",
+   "textual": "«Las Elecciones Regionales y Municipales 2026 (ERM 2026) se realizarán el domingo 4 de octubre de 2026 de 7 a. m. a 5 p. m.»",
+   "fecha": "2026-10-02"
   }
  },
  {
@@ -63,10 +67,12 @@
   "titulo": "Elecciones generales de Brasil de 2026",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q115632178",
-  "confirmado": false,
+  "confirmado": true,
   "confirmacion": {
-   "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-09-28"
+   "donde": "https://www.tse.jus.br/eleicoes/calendario-eleitoral/calendario-eleitoral",
+   "organismo": "Tribunal Superior Eleitoral (TSE)",
+   "textual": "Calendario electoral, bloque «25 DE OUTUBRO - DOMINGO»: «Data em que se realizará a votação, em segundo turno, para os cargos de Presidente e Vice-Presidente da República e Governador e Vice-Governador, onde houver».",
+   "fecha": "2026-10-02"
   }
  },
  {
@@ -79,7 +85,11 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-09-28"
+   "revisado": "2026-10-02"
+  },
+  "se_busco": {
+   "fecha": "2026-10-02",
+   "resultado": "Se consultó tse.gob.sv el 2/10/2026. El organismo confirma que hay «Elecciones 2027» y muestra un contador de 148 días y 12 horas, que implica el 28 de febrero de 2027 —o el 27, según a qué hora del día esté fijado—. **El sitio no publica la fecha escrita**, y una fecha deducida de un contador no es una fecha confirmada. Queda sin confirmar."
   }
  },
  {
@@ -92,10 +102,14 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-09-28",
+   "revisado": "2026-10-02",
    "organismos": [
     "Instituto Nacional Electoral"
    ]
+  },
+  "se_busco": {
+   "fecha": "2026-10-02",
+   "resultado": "Se buscó en el Instituto Nacional Electoral y no se halló. Corresponde además al Instituto Estatal Electoral de Chihuahua, que organiza los comicios estatales: ése es el organismo a consultar y todavía no está en el padrón de fuentes."
   }
  },
  {
@@ -108,7 +122,11 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-09-28"
+   "revisado": "2026-10-02"
+  },
+  "se_busco": {
+   "fecha": "2026-10-02",
+   "resultado": "No se verificó. En Granada la elección general la convoca el primer ministro y no hay fecha fija: una fecha a nueve meses vista es, casi con certeza, el vencimiento del período y no una convocatoria. Se mantiene rotulada sin confirmar."
   }
  },
  {
@@ -121,7 +139,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-09-28"
+   "revisado": "2026-10-02"
   }
  }
 ]

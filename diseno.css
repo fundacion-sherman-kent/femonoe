@@ -741,3 +741,13 @@ svg.mapa .zona.viva circle { fill: var(--violeta); stroke: var(--superficie);
 .apertura-mapa svg.mapa .zona.viva circle { fill: var(--violeta-claro); stroke: #fff; }
 /* En la textura del fondo las zonas no van: ahí sólo hay contorno. */
 .apertura-fondo svg.mapa .zonas-capa { display: none; }
+
+/* Lo que se buscó y no se halló, al lado de la fecha. Una fecha verificada sin
+   éxito no es lo mismo que una que nadie miró, y el lector tiene que poder
+   distinguirlas sin preguntar. */
+.calendario .nota-fecha {
+  grid-column: 1 / -1; font-size: var(--t-micro); color: var(--texto2);
+  line-height: 1.5; margin-top: 4px;
+}
+.calendario li { flex-wrap: wrap; }
+.calendario .sello.ok { color: var(--violeta); font-weight: 700; }
