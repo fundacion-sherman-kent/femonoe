@@ -12,6 +12,7 @@ cura antes de publicar. Al consolidar el panel manda la banda más baja y el
 plazo más corto.
 
   python alerta.py abrir 2026-09-20 1      abre el borrador de la señal n.º 1
+  python alerta.py horizonte HTI seguridad abre desde el horizonte, sin señal
   python alerta.py tablero                 en qué anda cada alerta
   python alerta.py panel <id>              junta las dos lecturas en un juicio
   python alerta.py reservar <id> <motivo>  protege la identidad de la fuente
@@ -141,6 +142,85 @@ def abrir(fecha, n):
               "**abrí una sola alerta**, la que mejor lo describa.")
     print(f"Abierta {ident} (borrador). Quedan {tope - len(previas) - 1} alertas nuevas "
           f"disponibles en la semana.")
+    print(f"  {ALERTAS / (ident + '.md')}")
+
+
+
+def abrir_horizonte(iso3, eje):
+    """Abre una alerta desde el **horizonte** y no desde una señal del detector.
+
+    **Por qué hace falta.** El detector atrapa desvíos: algo que se salió de lo
+    normal. Pero un hecho anticipable no necesita salirse de nada. Haití tiene
+    elección confirmada el 13 de diciembre y su eje de seguridad duplicó la
+    mediana en noventa días, y **no produjo una sola señal en treinta días**,
+    porque nada se disparó: el deterioro es la normalidad.
+
+    Una plataforma de alerta temprana que sólo puede hablar cuando algo salta
+    llega tarde a todo lo que estaba en el calendario. Esta vía existe para eso,
+    y **se declara**: la alerta lleva `origen: horizonte` y nadie la confunde
+    con una disparada por el detector.
+
+    Lo que no cambia: el panel ciego, el disenso y la curaduría. La vía de
+    entrada es distinta; el estándar del juicio es el mismo."""
+    import prospectiva
+    h = prospectiva.horizonte()
+    estado = h["estados"].get(iso3)
+    if not estado:
+        sys.exit(f"{iso3} no tiene lectura en el horizonte.")
+    tendencia = estado["ejes"].get(eje)
+    if not tendencia:
+        sys.exit(f"{iso3} no tiene lectura del eje «{eje}».")
+    fechas = [e for e in h["calendario"] if e["iso3"] == iso3]
+    hoy = date.today()
+    previas = _nuevas_en_la_semana(hoy)
+    tope = CONF.get("tope_semanal", 5)
+    if len(previas) >= tope:
+        sys.exit(f"Tope alcanzado: {len(previas)} alertas nuevas en siete días.")
+    ident = f"{hoy.isoformat()}-{iso3}-{_sigla(eje)}"
+    if (ALERTAS / f"{ident}.json").exists():
+        sys.exit(f"Ya existe {ident}")
+    a = {
+        "id": ident, "estado": "borrador", "nace": hoy.isoformat(), "firma": FIRMA,
+        "iso3": iso3, "pais": NOMBRE.get(iso3, iso3), "eje": eje,
+        "origen": "horizonte",
+        "senal": {
+            "fecha": hoy.isoformat(), "orden": None, "hecho_duro": False,
+            "familias": [tendencia.get("serie", "")], "fuente_unica": True,
+            "umbrales_version": CONF["version"],
+            "umbrales_huella": "no aplica · no la disparó el detector",
+            "detalle": [{"codigo": "H-1", "senal": tendencia.get("serie"),
+                         "familia": "hechos_gdelt",
+                         "valor": tendencia.get("ahora"),
+                         "mediana": tendencia.get("antes"),
+                         "detalle": (f"Horizonte: {tendencia['lectura']}"
+                                     + (f", {tendencia['cambio'] * 100:+.0f} %"
+                                        if tendencia.get("cambio") is not None else "")
+                                     + " entre los últimos 90 días y los 90 previos")}],
+            "por_que_no_hubo_senal": (
+                "El detector no produjo señal: no hay desvío que marcar porque "
+                "el deterioro es sostenido, no repentino. Esta alerta no nace de "
+                "un salto sino de una trayectoria más una fecha del calendario."),
+        },
+        "calendario": fechas,
+        "juicio": {"hecho_anunciado": FALTA, "probabilidad": FALTA,
+                   "confianza": FALTA, "plazo_dias": FALTA, "vence": FALTA,
+                   "fundamento": FALTA},
+        "criterio_de_resolucion": FALTA,
+        "panel": {"indicadores": None, "contexto": None, "divergencia": None},
+        "dictamen": None, "respuesta_de_la_oficina": FALTA,
+        "reserva": None, "curaduria": None, "resultado": None,
+        "rotulo": ("Nace del horizonte y no de una señal del detector: la "
+                   "sostiene una trayectoria y una fecha del calendario, no un "
+                   "desvío. Fuente única mientras lo sostenga una sola familia."),
+    }
+    _guardar(a)
+    print(f"Abierta {ident} (borrador) · origen: horizonte")
+    print(f"  {eje}: {tendencia['lectura']}"
+          + (f" ({tendencia['cambio'] * 100:+.0f} %)"
+             if tendencia.get("cambio") is not None else ""))
+    for e in fechas:
+        print(f"  calendario: {e['fecha']} · {e['titulo'][:56]} · "
+              + ("confirmada" if e["confirmado"] else "sin confirmar"))
     print(f"  {ALERTAS / (ident + '.md')}")
 
 
@@ -491,6 +571,8 @@ def main():
     orden, resto = sys.argv[1], sys.argv[2:]
     if orden == "abrir":
         abrir(resto[0], int(resto[1]))
+    elif orden == "horizonte":
+        abrir_horizonte(resto[0], " ".join(resto[1:]))
     elif orden == "tablero":
         tablero()
     elif orden == "panel":
