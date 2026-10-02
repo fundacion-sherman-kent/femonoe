@@ -115,6 +115,28 @@ def _base() -> list:
     return entradas
 
 
+
+def _verificado() -> list:
+    """Lo que ya se coteja contra el organismo del país **no se vuelve a pedir**.
+
+    Esto existe por un accidente del 2/10/2026: este colector se regenera entero
+    desde Wikidata, y al correr se llevó puestas tres fechas que se habían
+    verificado a mano contra la ONPE y el TSE, con enlace y cita. La regla de
+    la casa dice que todo dato se actualiza solo; **actualizar no puede ser
+    borrar una verificación**. Una fecha confirmada contra su organismo es un
+    hecho acreditado, y lo acreditado no vuelve a dudar porque pasó un robot.
+
+    Entra primero en la fusión, así que manda sobre lo que traiga Wikidata."""
+    if not SALIDA.exists():
+        return []
+    try:
+        previas = json.loads(SALIDA.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [e for e in previas
+            if e.get("confirmado") and (e.get("confirmacion") or {}).get("organismo")]
+
+
 def _fusionar(base: list, hallado: list) -> list:
     """Una entrada por país y día. Lo confirmado manda: si la base ya tiene esa
     fecha, la de Wikidata no la duplica ni la pisa. Dos actos el mismo día en el
@@ -165,7 +187,7 @@ def main():
             break
         for e in _fechas_del_pais(qids[iso], desde, hasta):
             hallado.append({"iso3": iso, **e})
-    entradas = _fusionar(_base(), hallado)
+    entradas = _fusionar(_verificado() + _base(), hallado)
     SALIDA.write_text(json.dumps(entradas, ensure_ascii=False, indent=1), encoding="utf-8")
     paises = len({e["iso3"] for e in entradas})
     print(f"Calendario: {len(entradas)} fechas en {paises} Estados "
