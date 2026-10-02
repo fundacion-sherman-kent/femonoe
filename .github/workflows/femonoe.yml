@@ -116,6 +116,15 @@ jobs:
         run: python colectores/contexto.py
         continue-on-error: true
 
+      - name: Calendario · cotejar las fechas contra su autoridad electoral
+        # Ningun dato queda congelado en el valor con que entro: la fecha se
+        # vuelve a buscar en el sitio del organismo hasta que la publique.
+        # Acta del 2/10/2026.
+        if: inputs.solo == '' || inputs.solo == 'todas'
+        run: python confirmar.py
+        timeout-minutes: 5
+        continue-on-error: true
+
       - name: Detector
         run: python detector.py
       - name: Tablero
