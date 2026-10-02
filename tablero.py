@@ -171,6 +171,96 @@ def _slug(nombre):
 # --------------------------------------------------------------------------
 # 1 · La chispa: la serie que disparó la alerta, con su umbral
 # --------------------------------------------------------------------------
+def _aviso_descarte(a):
+    """Lo que se le dice al lector cuando una alerta fue descartada.
+
+    **Por qué hizo falta.** El motivo del descarte se registraba entero en el
+    expediente y **no se mostraba en ninguna parte**: la página de una alerta
+    descartada se leía igual que la de una viva, con un «descartada» chico al
+    lado del país. La dirección lo leyó así el 2/10/2026 y preguntó por qué
+    Haití no figuraba activa en el tablero —y tenía razón en preguntar, porque
+    la página no decía lo que había pasado—.
+
+    Una alerta descartada **no es un error que se esconde**: es el método
+    funcionando. Se muestra con su motivo, firmada y fechada.
+    """
+    d = a.get("descarte") or {}
+    if a.get("estado") != "descartada":
+        return ""
+    quien = _escapar(d.get("por", "la dirección"))
+    cuando = _escapar(d.get("fecha", ""))
+    motivo = _negritas(d.get("motivo", ""))
+    return ('<div class="descarte" role="note">'
+            '<b>Esta alerta no se publicó: fue descartada antes de salir.</b> '
+            f'La descartó <b>{quien}</b>{f" el {cuando}" if cuando else ""}. '
+            'Queda en el registro porque el disenso que la frenó es parte del '
+            'método, no un borrador que convenga borrar.'
+            + (f'<p>{motivo}</p>' if motivo else "") + '</div>')
+
+
+def _dia_mes(iso):
+    """«2026-10-02» a «2 oct». Si no se entiende, se devuelve tal cual."""
+    try:
+        f = date.fromisoformat(str(iso)[:10])
+    except (TypeError, ValueError):
+        return str(iso or "")
+    return f"{f.day} {MESES_CORTOS[f.month - 1]}"
+
+
+MESES_CORTOS = ("ene", "feb", "mar", "abr", "may", "jun",
+                "jul", "ago", "sep", "oct", "nov", "dic")
+
+
+def _figura(valores, mediana=None, desde=None, hasta=None, vivo=False,
+            alto=48, unidad=""):
+    """La serie con su escala, que es lo que la vuelve legible.
+
+    **Por qué hizo falta.** Hasta el 2/10/2026 la figura era una línea sin un
+    solo número: decía «la línea punteada marca la mediana de Haití» y no decía
+    cuánto vale esa mediana, ni cuál es el máximo, ni qué días cubre. La
+    dirección preguntó dónde estaban los ejes, y tenía razón: **una figura que
+    no se puede leer es un adorno**, por más que los datos de atrás sean ciertos.
+
+    **La escala va en HTML y no adentro del SVG.** El dibujo se estira con
+    `preserveAspectRatio="none"` para ocupar su caja, y un `<text>` adentro se
+    estiraría con él y saldría deformado. Afuera queda nítido y se adapta.
+    """
+    svg = _chispa(valores, mediana, alto=alto, vivo=vivo)
+    if not svg:
+        return ""
+    tope = max(valores)
+    med = ""
+    if mediana is not None:
+        # La mediana se rotula a la altura de su propia línea, para que el
+        # número y la línea punteada se lean como una sola cosa.
+        alto_rel = 1 - (min(float(mediana), tope) / tope if tope else 0)
+        med = (f'<span class="rot-mediana" style="--y:{alto_rel * 100:.1f}%">'
+               f'mediana {float(mediana):.0f}</span>')
+    fechas = ""
+    if desde or hasta:
+        fechas = (f'<div class="eje-x"><span>{_escapar(_dia_mes(desde))}</span>'
+                  f'<span>{_escapar(_dia_mes(hasta))}</span></div>')
+    return (f'<div class="serie">'
+            f'<div class="eje-y"><span>{tope:.0f}</span>'
+            f'<span class="unidad">{_escapar(unidad)}</span><span>0</span></div>'
+            f'<div class="trama">{svg}{med}</div>'
+            f'{fechas}</div>')
+
+
+def _negritas(texto):
+    """Escapa y convierte las **negritas** de Markdown en <b>.
+
+    La Oficina escribe los fundamentos y los dictámenes con `**` porque así se
+    redactan en el expediente. Si sólo se escapa, los asteriscos salen crudos a
+    la página: medido el 2/10/2026 había diez en la alerta de Haití, incluido un
+    «**más de 628.755 electores inscriptos**» a la vista del lector. Y si se
+    convierte sin escapar primero, cualquier `<` del texto entraría como
+    etiqueta. Se hace en ese orden, y por eso está en una sola función.
+    """
+    partes = _escapar(texto).split("**")
+    return "".join(x if i % 2 == 0 else f"<b>{x}</b>" for i, x in enumerate(partes))
+
+
 def _chispa(valores, mediana=None, ancho=250, alto=48, vivo=False):
     """La serie dibujada. Si `vivo`, se traza sola al abrir la página.
 
@@ -666,7 +756,7 @@ def _tarjeta(a):
         resumen = " ".join(oraciones[:2])[:340]
         disenso = ('<div class="dos-voces">'
                    '<div><h3>El décimo hombre</h3>'
-                   f'<p>Sostiene que {_escapar(tesis)}</p>'
+                   f'<p>Sostiene que {_negritas(tesis)}</p>'
                    f'<p><b>{_escapar(d.get("veredicto", "").replace("_", " "))}</b></p></div>'
                    '<div><h3>La Oficina responde</h3>'
                    f'<p>{_escapar(resumen)}</p></div></div>')
@@ -678,20 +768,26 @@ def _tarjeta(a):
     # Si los dos analistas del panel difirieron, se dice: la casa muestra su
     # discusión interna en vez de esconderla.
     divergencia = (a.get("panel") or {}).get("divergencia")
-    panel = (f'<p class="panel">{_escapar(divergencia)}</p>'
+    panel = (f'<p class="panel">{_negritas(divergencia)}</p>'
              if divergencia and "difirieron" in divergencia else "")
     reserva = a.get("reserva") or {}
     aviso_reserva = (f'<p class="reserva"><b>Fuente reservada.</b> '
-                     f'{_escapar(reserva.get("motivo", ""))} La Oficina conserva el registro '
+                     f'{_negritas(reserva.get("motivo", ""))} La Oficina conserva el registro '
                      f'completo.</p>') if reserva.get("aplicada") else ""
     primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
     valores = _serie(primera.get("senal", ""), a["iso3"], date.fromisoformat(a["senal"]["fecha"]))
-    chispa = _chispa(valores, primera.get("mediana"),
-                     vivo=a["estado"] == "publicada")
+    _hasta = a["senal"]["fecha"]
+    try:
+        _desde = (date.fromisoformat(str(_hasta)[:10]) - timedelta(days=29)).isoformat()
+    except (TypeError, ValueError):
+        _desde = ""
+    chispa = _figura(valores, primera.get("mediana"), _desde, _hasta,
+                     vivo=a["estado"] == "publicada",
+                     unidad=_nombre_senal(primera.get("senal", "")).split(" ")[0])
     pie = (f'<figcaption title="serie: {_escapar(primera.get("senal", ""))}">'
-           f'{_escapar(_nombre_senal(primera.get("senal", "")))}, 30 días al '
-           f'{a["senal"]["fecha"]}. La línea punteada marca la mediana de '
-           f'{_escapar(a["pais"])}.</figcaption>') if chispa else ""
+           f'{_escapar(_nombre_senal(primera.get("senal", "")))}, 30 días. '
+           f'La línea punteada es la mediana de {_escapar(a["pais"])} en ese '
+           f'tramo.</figcaption>') if chispa else ""
     return (f'<article class="alerta"><header><b>{_escapar(a["pais"])}</b>'
             f'<span>{_escapar(a["eje"])}</span></header>'
             f'<p class="hecho">{hecho}</p>'
@@ -699,7 +795,7 @@ def _tarjeta(a):
             + (f'<p class="meta">plazo {_escapar(plazo)} días · confianza '
                f'{_escapar(j.get("confianza", ""))} · {_escapar(a["estado"])}</p>')
             + (f'<figure class="grafico">{chispa}{pie}</figure>' if chispa else "")
-            + _plazo(a) + aviso_reserva + panel + disenso
+            + _aviso_descarte(a) + _plazo(a) + aviso_reserva + panel + disenso
             + f'<a class="leer" href="alerta/{a["id"]}.html">Leer el dictamen &rarr;</a>'
             + '</article>')
 
@@ -738,8 +834,9 @@ def _pulso_de_pais(iso3, vivos):
         piezas.append({
             "eje": eje, "serie": serie, "vivo": eje in vivos,
             "nombre": _nombre_senal(serie),
-            "svg": _chispa(valores, _mediana_simple(valores), ancho=250, alto=40,
-                           vivo=eje in vivos),
+            "svg": _figura(valores, _mediana_simple(valores),
+                           (hoy - timedelta(days=90)).isoformat(), hoy.isoformat(),
+                           vivo=eje in vivos, alto=40),
             "maximo": f"{max(valores):.0f}",
         })
     return piezas
@@ -774,8 +871,9 @@ def _fichas_zona(por_zona):
                 continue
             pulso.append({
                 "eje": eje, "vivo": eje in vivos, "nombre": _nombre_senal(serie),
-                "svg": _chispa(sumada, _mediana_simple(sumada), ancho=250, alto=40,
-                               vivo=eje in vivos),
+                "svg": _figura(sumada, _mediana_simple(sumada),
+                               (hoy - timedelta(days=90)).isoformat(), hoy.isoformat(),
+                               vivo=eje in vivos, alto=40),
                 "maximo": f"{max(sumada):.0f}"})
         fichas[z["codigo"]] = {
             "nombre": z["nombre"], "bloque": " · ".join(z["estados"]),
@@ -929,7 +1027,7 @@ def _salvedades(a):
         return ""
     filas = "".join(
         f'<li><b>{_escapar(s.get("titulo", ""))}.</b> '
-        f'{_escapar(s.get("texto", ""))}</li>'
+        f'{_negritas(s.get("texto", ""))}</li>'
         for s in sorted(ss, key=lambda x: x.get("orden", 0)))
     ver = _escapar(str((a.get("dictamen") or {}).get("veredicto", "")).replace("_", " "))
     # Una corrección posterior a la publicación se muestra, con su fecha. Corregir
@@ -1009,13 +1107,19 @@ def _pagina_alerta(a):
                + (" · <b>fuente única</b>" if a["senal"].get("fuente_unica") else ""))
     primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
     valores = _serie(primera.get("senal", ""), a["iso3"], date.fromisoformat(a["senal"]["fecha"]))
-    chispa = _chispa(valores, primera.get("mediana"),
-                     vivo=a["estado"] == "publicada")
+    _hasta = a["senal"]["fecha"]
+    try:
+        _desde = (date.fromisoformat(str(_hasta)[:10]) - timedelta(days=29)).isoformat()
+    except (TypeError, ValueError):
+        _desde = ""
+    chispa = _figura(valores, primera.get("mediana"), _desde, _hasta,
+                     vivo=a["estado"] == "publicada",
+                     unidad=_nombre_senal(primera.get("senal", "")).split(" ")[0])
     pie = (f'<figcaption title="serie: {_escapar(primera.get("senal", ""))}">'
-           f'{_escapar(_nombre_senal(primera.get("senal", "")))}, 30 días al '
-           f'{a["senal"]["fecha"]}. La línea punteada marca la mediana de '
-           f'{_escapar(a["pais"])}.</figcaption>') if chispa else ""
-    fundamento = "".join(f"<p>{_escapar(x.strip())}</p>"
+           f'{_escapar(_nombre_senal(primera.get("senal", "")))}, 30 días. '
+           f'La línea punteada es la mediana de {_escapar(a["pais"])} en ese '
+           f'tramo.</figcaption>') if chispa else ""
+    fundamento = "".join(f"<p>{_negritas(x.strip())}</p>"
                          for x in (j.get("fundamento") or "").split(chr(10)) if x.strip())
     d = a.get("dictamen")
     if d:
@@ -1025,7 +1129,7 @@ def _pagina_alerta(a):
         resumida = " ".join(re.split(r"(?<=\.)\s", prosa)[:3])[:520]
         disenso = ('<div class="dos-voces">'
                    '<div><h3>El décimo hombre</h3>'
-                   f'<p>Sostiene que {_escapar(tesis)}</p>'
+                   f'<p>Sostiene que {_negritas(tesis)}</p>'
                    f'<p><b>{_escapar(str(d.get("veredicto", "")).replace("_", " "))}</b></p></div>'
                    '<div><h3>La Oficina responde</h3>'
                    f'<p>{_escapar(resumida)}</p></div></div>')
@@ -1035,11 +1139,12 @@ def _pagina_alerta(a):
     reserva = a.get("reserva") or {}
     if reserva.get("aplicada"):
         disenso = (f'<p class="reserva"><b>Fuente reservada.</b> '
-                   f'{_escapar(reserva.get("motivo", ""))}</p>') + disenso
+                   f'{_negritas(reserva.get("motivo", ""))}</p>') + disenso
     html = PLANTILLA_ALERTA
     for clave, valor in {
         "pais": _escapar(a["pais"]), "eje": _escapar(a["eje"]), "id": a["id"],
         "estado": _escapar(a["estado"]), "nace": a["nace"], "hecho": hecho,
+        "descarte": _aviso_descarte(a),
         "banda": _banda(prob), "resumen": resumen, "fundamento": fundamento,
         "chispa": chispa, "pie": pie, "plazo": _plazo(a),
         "criterio": _escapar(a.get("criterio_de_resolucion", "")),
@@ -1766,6 +1871,7 @@ PLANTILLA_ALERTA = """<!doctype html>
   <a class="volver" href="@@base@@index.html">&larr; Los 33 Estados</a>
   <div class="sello"><span>@@pais@@</span> · <span>@@eje@@</span> ·
     <b>@@estado@@</b> · <span>@@nace@@</span></div>
+  @@descarte@@
   <h2>@@hecho@@</h2>
   @@banda@@
   <p class="resumen">@@resumen@@</p>

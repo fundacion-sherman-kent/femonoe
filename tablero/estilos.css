@@ -1134,3 +1134,51 @@ svg.mapa .zona.viva circle { fill: var(--violeta); stroke: var(--superficie);
   .celda.entra { animation: none; }
   .mapa { animation: none; }
 }
+
+/* --- Una alerta descartada se ve descartada -----------------------------
+   No va en violeta: el violeta de la casa marca lo que está vivo. Va en el
+   naranja, que en este tablero ya significa «acá hay algo que mirar y no es
+   una alerta en curso». Y va ARRIBA del hecho anunciado, porque si se lee el
+   hecho primero se lo lee como si la casa lo estuviera sosteniendo. */
+.descarte {
+  border: 1px solid var(--naranja);
+  border-left-width: 4px;
+  border-radius: var(--radio);
+  background: color-mix(in srgb, var(--naranja) 8%, transparent);
+  padding: 13px 15px;
+  margin: 0 0 var(--aire-3);
+  font-size: var(--t-chico);
+}
+.descarte p { margin: 8px 0 0; color: var(--texto2); }
+.alerta .descarte { margin-bottom: var(--aire-2); font-size: var(--t-micro); }
+
+/* --- La serie con su escala ----------------------------------------------
+   La figura era una línea sin un solo número: decía que la punteada marcaba la
+   mediana y no decía cuánto valía, ni cuál era el máximo, ni qué días cubría.
+   La escala va en HTML y no adentro del SVG, porque el dibujo se estira para
+   ocupar su caja y un `<text>` adentro se estiraría con él. */
+.serie { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; }
+.serie .eje-y {
+  display: flex; flex-direction: column; justify-content: space-between;
+  align-items: flex-end; text-align: right;
+  font-size: var(--t-micro); color: var(--texto2);
+  font-variant-numeric: tabular-nums; line-height: 1;
+  border-right: 1px solid var(--linea); padding-right: 6px;
+}
+.serie .eje-y .unidad { opacity: .7; font-size: .92em; }
+.serie .trama { position: relative; min-width: 0; }
+.serie .rot-mediana {
+  position: absolute; right: 2px; top: var(--y, 50%);
+  transform: translateY(-115%);
+  font-size: var(--t-micro); color: var(--texto2);
+  background: var(--superficie); padding: 0 3px; border-radius: 2px;
+  font-variant-numeric: tabular-nums; pointer-events: none; white-space: nowrap;
+}
+.serie .eje-x {
+  grid-column: 2; display: flex; justify-content: space-between;
+  font-size: var(--t-micro); color: var(--texto2); margin-top: 3px;
+  border-top: 1px solid var(--linea); padding-top: 3px;
+}
+/* Dentro de la apertura, que es oscura, la etiqueta no puede llevar el fondo
+   claro de las tarjetas. */
+.apertura .serie .rot-mediana { background: transparent; }
