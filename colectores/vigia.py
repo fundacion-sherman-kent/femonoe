@@ -108,15 +108,15 @@ def _llamar(url: str, ruta: str, clave: str, cuerpo: dict | None = None):
         return json.loads(r.read().decode("utf-8", "replace"))
 
 
-def instantanea(iso3: str) -> dict:
-    a = INSTANTANEAS / f"{iso3}.json"
+def instantanea(clave: str) -> dict:
+    a = INSTANTANEAS / f"{clave}.json"
     return json.loads(a.read_text(encoding="utf-8")) if a.exists() else {}
 
 
-def guardar_instantanea(iso3: str, titulares_: list, cuando: str) -> None:
+def guardar_instantanea(clave: str, titulares_: list, cuando: str) -> None:
     INSTANTANEAS.mkdir(parents=True, exist_ok=True)
-    (INSTANTANEAS / f"{iso3}.json").write_text(json.dumps(
-        {"iso3": iso3, "visto": cuando, "titulares": titulares_},
+    (INSTANTANEAS / f"{clave}.json").write_text(json.dumps(
+        {"clave": clave, "visto": cuando, "titulares": titulares_},
         ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -141,11 +141,11 @@ def estado():
     ub = d.get("ultimo_barrido") or {}
     print(f"Último barrido: {ub.get('cuando') or 'ninguno'} · "
           f"pendientes: {d.get('pendientes')}")
-    print(f"{'ISO':<5}{'último visto':<22}{'ruidosa':<9}organismo")
+    print(f"{'organismo':<9}{'último visto':<22}{'ruidosa':<9}nombre")
     for p in d.get("padron", []):
-        print(f"{p['iso3']:<5}{(p.get('visto') or '—'):<22}"
+        print(f"{(p.get('clave') or p['iso3']):<9}{(p.get('visto') or '—'):<22}"
               f"{('sí' if p.get('ruidosa') else 'no'):<9}{p.get('organismo', '')}")
-    nunca = [p["iso3"] for p in d.get("padron", []) if not p.get("visto")]
+    nunca = [(p.get("clave") or p["iso3"]) for p in d.get("padron", []) if not p.get("visto")]
     if nunca:
         print(f"\nSin mirar todavía: {', '.join(nunca)}. Si alguno sigue así "
               f"después de una hora, su huella no entra en los 10 ms y hay que "
@@ -169,27 +169,31 @@ def main():
     eventos, por_pais, confirmadas, sin_senal = [], {}, [], []
     for n in pendientes:
         iso3 = n.get("iso3")
+        # `clave` identifica al organismo; `iso3`, al Estado al que se le
+        # atribuye el hecho. México tiene dos organismos y un solo iso3.
+        clave_org = n.get("clave") or iso3
         try:
             html = pedir(n["sitio"], segundos=60)[:TOPE_CUERPO].decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001 — un organismo que falla no tumba la corrida
-            print(f"  {iso3}: se movió pero no respondió al leerlo ({type(e).__name__}). "
+            print(f"  {clave_org}: se movió pero no respondió al leerlo ({type(e).__name__}). "
                   f"Queda pendiente para la próxima.")
             continue
 
         ahora = titulares(html)
         if not ahora:
-            print(f"  {iso3}: se movió y la portada vino sin titulares. No se juzga.")
+            print(f"  {clave_org}: se movió y la portada vino sin titulares. No se juzga.")
             confirmadas.append(n["llave"])
             continue
 
-        previos = {t.lower() for t in instantanea(iso3).get("titulares", [])}
+        previos = {t.lower() for t in instantanea(clave_org).get("titulares", [])}
         nuevos = [t for t in ahora if t.lower() not in previos]
-        guardar_instantanea(iso3, ahora, n.get("cuando", hoy))
+        guardar_instantanea(clave_org, ahora, n.get("cuando", hoy))
         confirmadas.append(n["llave"])
+        # La serie va por Estado: dos organismos del mismo Estado suman.
         por_pais[iso3] = por_pais.get(iso3, 0) + len(nuevos)
 
         if not previos:
-            print(f"  {iso3}: primera instantánea, {len(ahora)} titulares. "
+            print(f"  {clave_org}: primera instantánea, {len(ahora)} titulares. "
                   f"No se declara cambio contra la nada.")
             continue
 
@@ -201,14 +205,14 @@ def main():
             eventos.append({
                 # El identificador lleva la hora del vigía, no la de la corrida:
                 # así dos corridas que vean lo mismo no lo cuentan dos veces.
-                "id": f"vigia-{iso3}-{n.get('cuando', hoy)}-{abs(hash(t.lower())) % 10**10}",
+                "id": f"vigia-{clave_org}-{n.get('cuando', hoy)}-{abs(hash(t.lower())) % 10**10}",
                 "fecha": str(n.get("cuando", hoy))[:10],
                 "iso3": iso3, "senal": "vigia_organismo",
                 "detalle": f"«{t[:220]}» — publicado por {n.get('organismo', 'el organismo')}; "
                            f"coincide con «{palabra}»",
                 "fuente": n.get("organismo", "autoridad electoral"),
                 "url": n.get("sitio", "")})
-        print(f"  {iso3}: {len(nuevos)} titulares nuevos, "
+        print(f"  {clave_org}: {len(nuevos)} titulares nuevos, "
               f"{sum(1 for e in eventos if e['iso3'] == iso3)} con vocabulario de calendario")
 
     guardar_serie("vigia_titulares_nuevos", [(hoy, iso3, n) for iso3, n in por_pais.items()])

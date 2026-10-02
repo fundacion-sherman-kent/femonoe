@@ -1,81 +1,119 @@
 {
- "nota": "Autoridades electorales de los 33. **No es un padrón de fuentes**: ninguna publica RSS —probado el 2/10/2026, cero de veinticuatro—, así que no sirven para recolectar. Sirven para COTEJAR: el robot busca en su sitio la fecha que el calendario anuncia, y sólo la da por confirmada si el organismo la publica.",
+ "nota": "Autoridades electorales de los 33. **No es un padrón de fuentes**: ninguna publica RSS —probado el 2/10/2026, cero de veinticuatro—, así que no sirven para recolectar. Sirven para COTEJAR: el robot busca en su sitio la fecha que el calendario anuncia, y sólo la da por confirmada si el organismo la publica. Desde el 2/10/2026 las mira además el vigía de `vigia/worker.js`, que es la fuente única de este padrón.",
  "probado": "2026-10-02",
  "autoridades": [
   {
    "iso3": "ARG",
    "nombre": "Cámara Nacional Electoral",
-   "sitio": "https://www.electoral.gob.ar"
+   "sitio": "https://www.electoral.gob.ar",
+   "ambito": "nacional",
+   "clave": "ARG"
   },
   {
    "iso3": "BOL",
    "nombre": "Órgano Electoral Plurinacional",
-   "sitio": "https://www.oep.org.bo"
+   "sitio": "https://www.oep.org.bo",
+   "ambito": "nacional",
+   "clave": "BOL"
   },
   {
    "iso3": "CRI",
    "nombre": "Tribunal Supremo de Elecciones",
-   "sitio": "https://www.tse.go.cr"
+   "sitio": "https://www.tse.go.cr",
+   "ambito": "nacional",
+   "clave": "CRI"
   },
   {
    "iso3": "DOM",
    "nombre": "Junta Central Electoral",
-   "sitio": "https://jce.gob.do"
+   "sitio": "https://jce.gob.do",
+   "ambito": "nacional",
+   "clave": "DOM"
   },
   {
    "iso3": "ECU",
    "nombre": "Consejo Nacional Electoral",
-   "sitio": "https://www.cne.gob.ec"
+   "sitio": "https://www.cne.gob.ec",
+   "ambito": "nacional",
+   "clave": "ECU"
   },
   {
    "iso3": "SLV",
    "nombre": "Tribunal Supremo Electoral",
-   "sitio": "https://www.tse.gob.sv"
+   "sitio": "https://www.tse.gob.sv",
+   "ambito": "nacional",
+   "clave": "SLV"
   },
   {
    "iso3": "HND",
    "nombre": "Consejo Nacional Electoral",
-   "sitio": "https://www.cne.hn"
+   "sitio": "https://www.cne.hn",
+   "ambito": "nacional",
+   "clave": "HND"
   },
   {
    "iso3": "MEX",
+   "clave": "MEX",
+   "ambito": "nacional",
+   "nombre": "Instituto Nacional Electoral",
+   "sitio": "https://www.ine.mx"
+  },
+  {
+   "iso3": "MEX",
+   "clave": "MEX-CHH",
+   "ambito": "subnacional",
    "nombre": "Instituto Estatal Electoral de Chihuahua",
-   "sitio": "https://www.ieechihuahua.org.mx"
+   "sitio": "https://www.ieechihuahua.org.mx",
+   "nota": "Entró porque la única fecha mexicana del calendario son las elecciones estatales de Chihuahua de 2027, y es el organismo que la puede confirmar. No es la autoridad electoral de México: esa es el INE, que figura arriba."
   },
   {
    "iso3": "NIC",
    "nombre": "Consejo Supremo Electoral",
-   "sitio": "https://www.cse.gob.ni"
+   "sitio": "https://www.cse.gob.ni",
+   "ambito": "nacional",
+   "clave": "NIC"
   },
   {
    "iso3": "PRY",
    "nombre": "Tribunal Superior de Justicia Electoral",
-   "sitio": "https://tsje.gov.py"
+   "sitio": "https://tsje.gov.py",
+   "ambito": "nacional",
+   "clave": "PRY"
   },
   {
    "iso3": "PER",
    "nombre": "Jurado Nacional de Elecciones",
-   "sitio": "https://portal.jne.gob.pe"
+   "sitio": "https://portal.jne.gob.pe",
+   "ambito": "nacional",
+   "clave": "PER"
   },
   {
    "iso3": "URY",
    "nombre": "Corte Electoral",
-   "sitio": "https://www.corteelectoral.gub.uy"
+   "sitio": "https://www.corteelectoral.gub.uy",
+   "ambito": "nacional",
+   "clave": "URY"
   },
   {
    "iso3": "GUY",
    "nombre": "Guyana Elections Commission",
-   "sitio": "https://www.gecom.org.gy"
+   "sitio": "https://www.gecom.org.gy",
+   "ambito": "nacional",
+   "clave": "GUY"
   },
   {
    "iso3": "BLZ",
    "nombre": "Elections and Boundaries Department",
-   "sitio": "https://www.elections.gov.bz"
+   "sitio": "https://www.elections.gov.bz",
+   "ambito": "nacional",
+   "clave": "BLZ"
   },
   {
    "iso3": "BRB",
    "nombre": "Electoral and Boundaries Commission",
-   "sitio": "https://www.gov.bb"
+   "sitio": "https://www.gov.bb",
+   "ambito": "nacional",
+   "clave": "BRB"
   }
  ],
  "no_respondieron": [
@@ -127,5 +165,6 @@
    "detalle": "https://www.cep.ht  (URLError)"
   }
  ],
- "nota_bloqueo": "«No respondió» quiere decir que no respondió **al robot**, no que el organismo esté caído. Varios devuelven 403 a un agente automático y abren normalmente en un navegador. Confundir las dos cosas sería anotar como ausente a quien sólo cerró la puerta a la máquina."
+ "nota_bloqueo": "«No respondió» quiere decir que no respondió **al robot**, no que el organismo esté caído. Varios devuelven 403 a un agente automático y abren normalmente en un navegador. Confundir las dos cosas sería anotar como ausente a quien sólo cerró la puerta a la máquina.",
+ "nota_ambito": "**Un Estado puede tener más de una entrada.** `clave` es el identificador único de cada organismo y `iso3` el Estado al que se le atribuye el hecho: dos organismos del mismo Estado llevan el mismo `iso3` y claves distintas. Hizo falta el 2/10/2026, cuando se corrigió México: el padrón tenía al Instituto Estatal Electoral de Chihuahua **en lugar** del INE, de modo que para cualquier elección federal mexicana vigilaba el sitio equivocado. Chihuahua no se borró —confirma la única fecha mexicana del calendario— sino que pasó a ser una entrada subnacional junto a la nacional."
 }

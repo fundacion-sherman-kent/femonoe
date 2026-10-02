@@ -33,7 +33,11 @@ ESPERA_ENTRE_PASADAS = 90          # segundos
 
 def padron():
     d = json.loads(AUTORIDADES.read_text(encoding="utf-8"))
-    return [{"iso3": a["iso3"], "nombre": a["nombre"], "sitio": a["sitio"]}
+    # `clave` identifica al organismo y `iso3` al Estado: un mismo Estado puede
+    # tener dos organismos —México tiene el INE y el de Chihuahua— y entonces
+    # comparten `iso3` y llevan claves distintas.
+    return [{"clave": a.get("clave") or a["iso3"], "iso3": a["iso3"],
+             "nombre": a["nombre"], "sitio": a["sitio"]}
             for a in d.get("autoridades", []) if a.get("sitio")]
 
 

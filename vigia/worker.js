@@ -81,7 +81,9 @@
 //
 // Secretos del Worker (se cargan en Cloudflare, nunca en el código):
 //   ROBOT_CLAVE   clave con la que el robot de FEMÓNOE retira las novedades
-// Almacenamiento: espacio KV llamado VIGIA.
+// Almacenamiento: espacio KV llamado VIGIA, con una entrada por ORGANISMO y no
+// por Estado: México lleva el INE y el instituto de Chihuahua, que comparten
+// `iso3` y se distinguen por `clave`.
 
 import { PADRON } from "./padron.js";
 
@@ -207,7 +209,7 @@ function tanda(i) {
 }
 
 async function mirar(sitio, env, ahora) {
-  const clave = "est:" + sitio.iso3;
+  const clave = "est:" + sitio.clave;
   const previo = JSON.parse((await env.VIGIA.get(clave)) || "null") || {};
   const cab = { "User-Agent": UA };
   if (previo.etag) cab["If-None-Match"] = previo.etag;
@@ -217,28 +219,28 @@ async function mirar(sitio, env, ahora) {
   try {
     r = await fetch(sitio.sitio, { headers: cab, redirect: "follow" });
   } catch (e) {
-    return { iso3: sitio.iso3, estado: "no_respondio", detalle: String(e).slice(0, 120) };
+    return { clave: sitio.clave, estado: "no_respondio", detalle: String(e).slice(0, 120) };
   }
 
   // 304: el propio organismo declara que no cambió. Cuesta cero y es la
   // respuesta esperada de un sitio quieto.
-  if (r.status === 304) return { iso3: sitio.iso3, estado: "sin_cambio" };
-  if (!r.ok) return { iso3: sitio.iso3, estado: "http", codigo: r.status };
+  if (r.status === 304) return { clave: sitio.clave, estado: "sin_cambio" };
+  if (!r.ok) return { clave: sitio.clave, estado: "http", codigo: r.status };
 
   const etag = r.headers.get("ETag") || "";
   const modificado = r.headers.get("Last-Modified") || "";
 
   // Si el organismo da cabecera de versión y coincide, no hace falta leer nada.
-  if (etag && previo.etag && etag === previo.etag) return { iso3: sitio.iso3, estado: "sin_cambio" };
+  if (etag && previo.etag && etag === previo.etag) return { clave: sitio.clave, estado: "sin_cambio" };
   if (!etag && modificado && previo.modificado && modificado === previo.modificado) {
-    return { iso3: sitio.iso3, estado: "sin_cambio" };
+    return { clave: sitio.clave, estado: "sin_cambio" };
   }
 
   // Un sitio declarado ruidoso ya no se resume: queda en vigilancia por
   // cabecera. Si no da cabeceras, no se lo mira más desde acá y lo toma la
   // revisión diaria de Python, que sí puede leer el texto.
   if (previo.ruidosa && !etag && !modificado) {
-    return { iso3: sitio.iso3, estado: "ruidosa_sin_cabecera" };
+    return { clave: sitio.clave, estado: "ruidosa_sin_cabecera" };
   }
 
   let huella = previo.huella;
@@ -249,7 +251,7 @@ async function mirar(sitio, env, ahora) {
     // portada. Pasa cuando el sitio devuelve una pantalla intermedia de
     // protección. Si antes había titulares y ahora no, no se declara cambio.
     if (t.cuantos === 0 && (previo.titulares || 0) > 0) {
-      return { iso3: sitio.iso3, estado: "sin_titulares" };
+      return { clave: sitio.clave, estado: "sin_titulares" };
     }
     huella = await resumen(t.texto);
     cuantos = t.cuantos;
@@ -258,7 +260,7 @@ async function mirar(sitio, env, ahora) {
       // nueva para que el próximo barrido pueda cortar en el 304, y se informa
       // sin cambio. Es una escritura, y compra muchas.
       await env.VIGIA.put(clave, JSON.stringify({ ...previo, etag: etag, modificado: modificado, visto: ahora }));
-      return { iso3: sitio.iso3, estado: "sin_cambio" };
+      return { clave: sitio.clave, estado: "sin_cambio" };
     }
   }
 
@@ -279,19 +281,19 @@ async function mirar(sitio, env, ahora) {
   }));
 
   // La primera mirada no es un cambio: es la línea de base.
-  if (linea_de_base) return { iso3: sitio.iso3, estado: "linea_de_base" };
+  if (linea_de_base) return { clave: sitio.clave, estado: "linea_de_base" };
   // Un sitio ya declarado ruidoso no genera novedad: su cambio no dice nada.
-  if (previo.ruidosa) return { iso3: sitio.iso3, estado: "cambio_en_ruidosa" };
+  if (previo.ruidosa) return { clave: sitio.clave, estado: "cambio_en_ruidosa" };
 
-  await env.VIGIA.put("nov:" + sitio.iso3 + ":" + new Date(ahora).toISOString(), JSON.stringify({
-    iso3: sitio.iso3, organismo: sitio.nombre, sitio: sitio.sitio,
+  await env.VIGIA.put("nov:" + sitio.clave + ":" + new Date(ahora).toISOString(), JSON.stringify({
+    clave: sitio.clave, iso3: sitio.iso3, organismo: sitio.nombre, sitio: sitio.sitio,
     cuando: new Date(ahora).toISOString(),
     // Para que Python sepa qué mirar y la Oficina qué declarar.
     motivo: (etag && previo.etag) ? "etag" : ((modificado && previo.modificado) ? "last-modified" : "cuerpo"),
     cambios_seguidos: seguidos,
     declarada_ruidosa: ruidosa && !previo.ruidosa,
   }), { expirationTtl: TTL_NOVEDAD });
-  return { iso3: sitio.iso3, estado: "cambio", motivo: etag ? "etag" : "cuerpo" };
+  return { clave: sitio.clave, estado: "cambio", motivo: etag ? "etag" : "cuerpo" };
 }
 
 function autorizado(request, env) {
@@ -306,7 +308,7 @@ export default {
     const hechos = [];
     for (const s of sitios) {
       try { hechos.push(await mirar(s, env, ahora)); }
-      catch (e) { hechos.push({ iso3: s.iso3, estado: "error", detalle: String(e).slice(0, 120) }); }
+      catch (e) { hechos.push({ clave: s.clave, estado: "error", detalle: String(e).slice(0, 120) }); }
     }
     // El sello del barrido. Sin esto la casa no puede PROBAR que vigila, y una
     // vigilancia que no se puede probar no se declara.
@@ -349,9 +351,9 @@ export default {
       if (!autorizado(request, env)) return new Response("no", { status: 403 });
       const estados = [];
       for (const s of PADRON) {
-        const v = JSON.parse((await env.VIGIA.get("est:" + s.iso3)) || "null");
+        const v = JSON.parse((await env.VIGIA.get("est:" + s.clave)) || "null");
         estados.push({
-          iso3: s.iso3, organismo: s.nombre,
+          clave: s.clave, iso3: s.iso3, organismo: s.nombre,
           visto: (v && v.visto) ? new Date(v.visto).toISOString() : null,
           ruidosa: !!(v && v.ruidosa), cambios_seguidos: (v && v.cambios_seguidos) || 0,
         });
