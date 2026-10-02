@@ -139,19 +139,43 @@ def estado():
         return
     d = _llamar(url, "/estado", clave)
     ub = d.get("ultimo_barrido") or {}
-    print(f"Último barrido: {ub.get('cuando') or 'ninguno'} · "
-          f"pendientes: {d.get('pendientes')}")
-    print(f"{'organismo':<10}{'último visto':<26}{'ruidosa':<9}nombre")
-    for p in d.get("padron", []):
+    print(f"Último sello de barrido: {ub.get('cuando') or 'ninguno'} · "
+          f"pendientes de retirar: {d.get('pendientes')}")
+    # El sello se escribe una corrida de cada cinco, pero lleva el resultado de
+    # las que miró. Se imprime, porque es la única prueba directa de que el
+    # disparador corrió y de qué le contestó cada organismo.
+    for m in ub.get("mirados", []):
+        detalle = f" · {m.get('detalle')}" if m.get("detalle") else ""
+        print(f"  en ese barrido · {m.get('clave')}: {m.get('estado')}{detalle}")
+    padron = d.get("padron", [])
+    print(f"\n{'organismo':<10}{'último visto':<26}{'qué contestó':<36}nombre")
+    for p in padron:
         # 26 de ancho porque una marca de tiempo ISO mide 24: con 22 la columna
         # se comía la siguiente y el informe salía ilegible.
+        res = p.get("resultado") or "—"
+        if p.get("ruidosa"):
+            res += " · RUIDOSA"
         print(f"{(p.get('clave') or p['iso3']):<10}{(p.get('visto') or '—'):<26}"
-              f"{('sí' if p.get('ruidosa') else 'no'):<9}{p.get('organismo', '')}")
-    nunca = [(p.get("clave") or p["iso3"]) for p in d.get("padron", []) if not p.get("visto")]
+              f"{res:<36}{p.get('organismo', '')}")
+
+    def _clave(p):
+        return p.get("clave") or p["iso3"]
+
+    nunca = [_clave(p) for p in padron if not p.get("visto")]
+    fallan = [_clave(p) for p in padron if p.get("visto")
+              and str(p.get("resultado") or "").startswith(("HTTP", "no respondió",
+                                                            "vino sin titulares", "ruidosa"))]
+    vigilados = [_clave(p) for p in padron if p.get("titulares")]
+    print(f"\nVigilados con huella propia: {len(vigilados)} de {len(padron)}")
+    if fallan:
+        print(f"Le cierran la puerta al vigía: {', '.join(fallan)}. **Mirados y "
+              f"rechazados, no ausentes**: varios de estos sitios abren "
+              f"normalmente en un navegador y sólo rechazan a la máquina. Pasan "
+              f"a la revisión diaria.")
     if nunca:
-        print(f"\nSin mirar todavía: {', '.join(nunca)}. Si alguno sigue así "
-              f"después de una hora, su huella no entra en los 10 ms y hay que "
-              f"pasarlo a la revisión diaria.")
+        print(f"Sin mirar todavía: {', '.join(nunca)}. El padrón entero tarda "
+              f"media hora en barrerse; si alguno sigue así después de una hora, "
+              f"su huella no entra en los 10 ms.")
 
 
 def main():

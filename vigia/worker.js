@@ -215,17 +215,28 @@ async function mirar(sitio, env, ahora) {
   if (previo.etag) cab["If-None-Match"] = previo.etag;
   if (previo.modificado) cab["If-Modified-Since"] = previo.modificado;
 
+  // Que el vigía MIRÓ y le cerraron la puerta se anota. Hasta el 2/10/2026 se
+  // devolvía sin escribir nada, y entonces un organismo que rechaza al vigía se
+  // veía en `/estado` exactamente igual que un organismo nunca mirado: ambos con
+  // un guion. Eso no es una molestia de presentación —es no poder distinguir
+  // «no vigilo» de «me cierran la puerta»—, y cuesta una escritura por barrido
+  // sólo en los sitios que fallan, que en régimen normal son pocos.
+  async function anotarFalla(resultado) {
+    await env.VIGIA.put(clave, JSON.stringify({ ...previo, visto: ahora, resultado: resultado }));
+    return { clave: sitio.clave, estado: resultado };
+  }
+
   let r;
   try {
     r = await fetch(sitio.sitio, { headers: cab, redirect: "follow" });
   } catch (e) {
-    return { clave: sitio.clave, estado: "no_respondio", detalle: String(e).slice(0, 120) };
+    return await anotarFalla("no respondió: " + String(e.name || e).slice(0, 40));
   }
 
   // 304: el propio organismo declara que no cambió. Cuesta cero y es la
   // respuesta esperada de un sitio quieto.
   if (r.status === 304) return { clave: sitio.clave, estado: "sin_cambio" };
-  if (!r.ok) return { clave: sitio.clave, estado: "http", codigo: r.status };
+  if (!r.ok) return await anotarFalla("HTTP " + r.status);
 
   const etag = r.headers.get("ETag") || "";
   const modificado = r.headers.get("Last-Modified") || "";
@@ -240,7 +251,7 @@ async function mirar(sitio, env, ahora) {
   // cabecera. Si no da cabeceras, no se lo mira más desde acá y lo toma la
   // revisión diaria de Python, que sí puede leer el texto.
   if (previo.ruidosa && !etag && !modificado) {
-    return { clave: sitio.clave, estado: "ruidosa_sin_cabecera" };
+    return await anotarFalla("ruidosa y sin cabecera: no es vigilable desde acá");
   }
 
   let huella = previo.huella;
@@ -251,7 +262,7 @@ async function mirar(sitio, env, ahora) {
     // portada. Pasa cuando el sitio devuelve una pantalla intermedia de
     // protección. Si antes había titulares y ahora no, no se declara cambio.
     if (t.cuantos === 0 && (previo.titulares || 0) > 0) {
-      return { clave: sitio.clave, estado: "sin_titulares" };
+      return await anotarFalla("vino sin titulares: pantalla intermedia");
     }
     huella = await resumen(t.texto);
     cuantos = t.cuantos;
@@ -276,7 +287,8 @@ async function mirar(sitio, env, ahora) {
   const linea_de_base = !previo.huella && !previo.etag && !previo.modificado;
   await env.VIGIA.put(clave, JSON.stringify({
     etag: etag, modificado: modificado, huella: huella, titulares: cuantos,
-    visto: ahora, cambios_seguidos: seguidos, ruidosa: ruidosa,
+    visto: ahora, resultado: linea_de_base ? "línea de base" : "cambió",
+    cambios_seguidos: seguidos, ruidosa: ruidosa,
     ultimo_cambio: ahora, desde: previo.desde || ahora,
   }));
 
@@ -355,6 +367,7 @@ export default {
         estados.push({
           clave: s.clave, iso3: s.iso3, organismo: s.nombre,
           visto: (v && v.visto) ? new Date(v.visto).toISOString() : null,
+          resultado: (v && v.resultado) || null, titulares: (v && v.titulares) || 0,
           ruidosa: !!(v && v.ruidosa), cambios_seguidos: (v && v.cambios_seguidos) || 0,
         });
       }
