@@ -40,14 +40,14 @@
   }
  ],
  "juicio": {
-  "hecho_anunciado": "COMPLETAR",
+  "hecho_anunciado": "El Conseil Électoral Provisoire de Haití, o el Poder Ejecutivo, publicaría entre el 3 y el 20 de octubre de 2026 al menos un acto que corra, reprograme o enmiende un plazo del calendario electoral 2026-2027 o del decreto electoral.",
   "probabilidad": "probable",
   "confianza": "baja",
   "plazo_dias": 18,
-  "vence": "COMPLETAR",
-  "fundamento": "COMPLETAR"
+  "vence": "2026-10-20",
+  "fundamento": "El proceso electoral haitiano avanza bajo condiciones que el propio órgano declara insuficientes. El Conseil Électoral Provisoire informó el 21 de septiembre que operan 1.285 centros de inscripción y que hay **más de 628.755 electores inscriptos, «más del 10 % del electorado potencial»**, a menos de tres meses de los comicios del 13 de diciembre. La fuerza internacional de seguridad está en torno al 30 % de sus 5.550 efectivos autorizados.\n\nEl órgano viene enmendando su propio calendario: prorrogó la inscripción de candidaturas el 2 y el 17 de septiembre, y el 28 de septiembre se registró una nueva enmienda al decreto electoral. Anunciar que volverá a hacerlo en las próximas tres semanas es anunciar la continuación de una conducta acreditada, no un giro.\n\nLa Oficina publica **este** hecho y no el otro que trajo el panel. El analista de indicadores propuso anunciar que el contador de hechos de violencia acumularía 140 registros en catorce días, con una tasa base medida de entre 66 % y 75 %. No se publica por una razón del propio instrumento: el colector declara que un «hecho» es **una nota de prensa codificada y no un hecho verificado en el terreno**, de modo que dos medios que cubren lo mismo producen dos registros. Anunciar que ese contador sigue contando no dice nada sobre Haití.\n\nLa banda es la más baja de las dos del panel y la confianza es baja, no por prudencia decorativa sino por un vacío duro: **no hay segunda familia de fuentes**. ACLED devuelve cero para Haití en las últimas cincuenta y cuatro semanas, y esos ceros no acreditan ausencia de violencia: acreditan que la fuente dejó de entregar."
  },
- "criterio_de_resolucion": "COMPLETAR",
+ "criterio_de_resolucion": "Se cierra ACERTADA si entre el 3 y el 2026-10-20 inclusive, hora de Puerto Príncipe, el sitio oficial del Conseil Électoral Provisoire —cephaiti.ht, secciones de notas de prensa y resoluciones— o Le Moniteur publican un acto del órgano electoral o del Ejecutivo que corra, reprograme o enmiende cualquier plazo del calendario electoral 2026-2027 o del decreto electoral. **Un acto que se limite a reiterar plazos ya vigentes no cuenta.** Se cierra NO OCURRIDA si al 2026-10-20 a las 23.59 no consta tal publicación. Si el sitio del órgano deja de estar accesible más de siete días del período y Le Moniteur tampoco publica, se cierra NO RESOLUBLE y no se estima el resultado. Fecha de corte de la recolección: 2 de octubre de 2026.",
  "panel": {
   "indicadores": {
    "hecho_anunciado": "El indicador de hechos de violencia registrados para Haití acumularía 140 registros o más en los catorce días corridos que van del 3 al 16 de octubre de 2026, inclusive.",
@@ -145,5 +145,12 @@
   "hecho_anunciado": "COMPLETAR",
   "criterio_de_resolucion": "COMPLETAR"
  },
- "reglas_aplicadas": []
+ "reglas_aplicadas": [],
+ "oficina_eligio": {
+  "fecha": "2026-10-02",
+  "que": "De los dos hechos del panel se publica el del analista de contexto —la enmienda del calendario electoral— y no el del analista de indicadores.",
+  "por_que": "El hecho de indicadores descansa en un contador que, por documentación del propio colector, cuenta notas de prensa y no hechos del terreno. Un juicio sobre ese contador no es un juicio sobre Haití, y publicarlo como si lo fuera sería prestarle al instrumento una autoridad que él mismo no se atribuye.",
+  "que_se_conserva": "El plazo consolidado del panel, 18 días y no los 21 que proponía contexto: manda el más corto, que es el más exigente para la casa. La ventana del criterio se acortó en consecuencia.",
+  "queda_a_impugnar": "si anunciar que un órgano que enmendó su calendario tres veces en un mes lo volverá a enmendar es un pronóstico o una obviedad con banda."
+ }
 }
