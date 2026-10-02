@@ -259,10 +259,15 @@ async function mirar(sitio, env, ahora) {
   if (!previo.ruidosa) {
     const t = titulares(await leerAcotado(r));
     // Cero titulares no es «la portada quedó vacía»: es que no se pudo leer la
-    // portada. Pasa cuando el sitio devuelve una pantalla intermedia de
-    // protección. Si antes había titulares y ahora no, no se declara cambio.
-    if (t.cuantos === 0 && (previo.titulares || 0) > 0) {
-      return await anotarFalla("vino sin titulares: pantalla intermedia");
+    // portada —una pantalla intermedia de protección, o una página que arma su
+    // contenido con guiones en el navegador—. Vale SIEMPRE, no sólo cuando
+    // antes había titulares: hasta el 2/10/2026 la primera mirada con cero
+    // titulares guardaba una línea de base vacía, y entonces Paraguay y Perú
+    // figuraban «vigilados» cuando su huella era el conjunto vacío y no iba a
+    // cambiar nunca. **Ceguera disfrazada de vigilancia**, que es peor que no
+    // vigilar, porque nadie va a ir a mirar lo que el tablero da por cubierto.
+    if (t.cuantos === 0) {
+      return await anotarFalla("sin titulares: desde acá no es vigilable");
     }
     huella = await resumen(t.texto);
     cuantos = t.cuantos;
