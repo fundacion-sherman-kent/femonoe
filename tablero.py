@@ -1355,6 +1355,13 @@ PLANTILLA = """<!doctype html>
       entra al marcador.</li>
   </ol>
 
+  <!-- Tres tarjetas, y cada una contesta una pregunta de quien lee: con cuántos
+       ojos está mirando, qué hay vigente ahora, y si le acierta. Había una
+       cuarta —«Reglas de alerta · v1.0»— que contestaba una pregunta de la
+       Oficina, y encima **duplicada**: la franja de arriba ya dice el último día
+       evaluado y la página de método ya declara la versión de los umbrales. La
+       dirección preguntó el 2/10/2026 para qué servía, y la respuesta honesta
+       fue que para el lector no servía. -->
   <div class="estado">
     <div class="@@alerta_fuentes@@" title="El padrón de fuentes se revisa una vez por semana, los lunes. La fecha es la del último control, no la de hoy: si se atrasa, es que el control no corrió.">
       <span class="rotulo">Fuentes que respondieron</span>
@@ -1365,9 +1372,7 @@ PLANTILLA = """<!doctype html>
     <div title="Cada alerta se resuelve el día que vence, contra el criterio que se fijó al nacer. Mientras ninguna haya vencido no hay nada que puntuar.">
       <span class="rotulo">Marcador de aciertos</span>
       <span class="cifra">@@marca_cifra@@</span></div>
-    <div title="Las reglas que deciden cuándo una señal pasa a ser alerta. Quedan congeladas durante la prueba: si cambiaran mientras se mide, el marcador no significaría nada. El día evaluado es el de ayer, porque el de hoy todavía está incompleto.">
-      <span class="rotulo">Reglas de alerta</span>
-      <span class="cifra">v@@version@@ <small>congeladas · último día evaluado @@corrida@@</small></span></div>
+
   </div>
 
   <h2 id="mosaico">Los 33 Estados</h2>

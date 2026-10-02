@@ -166,6 +166,12 @@ PLANTILLA = """<!doctype html>
     tope de <b>@@tope@@</b> alertas nuevas por semana · generada el @@hoy@@.
     Salen del sistema en cada corrida: una página de método con números
     escritos a mano envejece en una semana y miente sin que nadie lo note.</p>
+  <p class="referencia"><b>Los umbrales quedan congelados durante la prueba.</b>
+    Son las reglas que deciden cuándo una señal pasa a ser alerta —cuántas veces
+    por encima de lo habitual, con cuántas familias de fuentes, durante cuántas
+    corridas—. Si cambiaran mientras se mide, el marcador de aciertos no
+    significaría nada: no se sabría si mejoró el método o si se corrió la vara.
+    Una corrección durante la prueba se declara, con su fecha y su motivo.</p>
 </main>
 
 <footer>
