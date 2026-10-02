@@ -205,6 +205,13 @@ PLANTILLA = """<!doctype html>
     Donde eso ocurre, se avisa. Mediana y no promedio: un solo día excepcional no
     debe mover la lectura de un semestre. Donde dice «actividad baja» es que la
     serie no da para hablar, y eso también se informa.</p>
+  <p class="leyenda-color"><span class="llave sube"></span><b>Rojo</b>: la serie
+    sube. <span class="llave baja"></span><b>Verde</b>: baja. Las tres series
+    miden hechos adversos —protestas, violencia, bloqueo de sitios—, así que
+    subir es deterioro. <b>El color juzga, y por eso se declara.</b> La figura
+    de la izquierda es la serie de los últimos 180 días, dibujada a escala de
+    cada país: sirve para ver la forma del movimiento, no para comparar un país
+    con otro.</p>
   <ul class="bandas">@@movimientos@@</ul>
 
   <h2>Lo que el horizonte no hace</h2>
@@ -252,12 +259,93 @@ PLANTILLA = """<!doctype html>
 """
 
 
+def _negritas(s):
+    """Las notas del calendario se escriben con **negritas** de Markdown. Si no
+    se convierten, salen crudas; y si además se cortan por la mitad —como pasó
+    hasta el 2/10/2026, que el recorte a 220 caracteres partía «**El sitio no
+    publica la fecha**» y dejaba un «**E» suelto en la página— salen crudas Y
+    rotas. Se convierten, y no se cortan: estas notas son la declaración de un
+    vacío, y un vacío declarado a medias no está declarado."""
+    partes = _esc(s).split("**")
+    return "".join(p if i % 2 == 0 else f"<b>{p}</b>" for i, p in enumerate(partes))
+
+
+def _recortar(s, tope):
+    """Corta en el espacio anterior, nunca en mitad de una palabra."""
+    s = str(s)
+    if len(s) <= tope:
+        return s
+    corte = s[:tope].rsplit(" ", 1)[0]
+    return (corte or s[:tope]) + "…"
+
+
+# Marcas de que un rótulo está en castellano. Sirven para elegir, cuando la
+# fuente trae el mismo comicio con dos nombres unidos por un punto medio.
+CASTELLANO = ("eleccion", "elecciones", "comicios", "presidencia", "legislativ",
+              "municipal", "regional", "general", "asamblea", "referéndum")
+
+
+def _titulo(e):
+    """El rótulo del comicio, prefiriendo el castellano cuando la fuente da los dos.
+
+    No se traduce lo que la fuente no tradujo: «Haitian Presidency» entra tal
+    cual porque así lo publica ElectionGuide, y poner un nombre que la fuente no
+    usa sería inventarlo. Pero cuando el propio calendario ya trae la versión en
+    castellano unida con un punto medio —Brasil llega con las dos—, se muestra
+    ésa."""
+    t = str(e.get("titulo", ""))
+    if " · " not in t:
+        return t
+    piezas = [p.strip() for p in t.split(" · ") if p.strip()]
+    for p in piezas:
+        bajo = p.lower()
+        if any(m in bajo for m in CASTELLANO) and " de " in bajo:
+            return p
+    return piezas[0] if piezas else t
+
+
+def _bandera(iso):
+    return (f'<img class="bandera" src="banderas/{_esc(iso)}.png" alt="" '
+            f'width="24" height="17" loading="lazy">') if iso else ""
+
+
+def _chispa(valores, sube):
+    """La serie dibujada, en SVG a mano y sin biblioteca.
+
+    SIWA dibuja sus tendencias con ECharts, que vendoriza. FEMÓNOE es una página
+    estática sin dependencias —así se publica y así se imprime—, de modo que de
+    SIWA se toma el **lenguaje visual** y no la herramienta: el mismo verde y el
+    mismo rojo, la misma idea de que la figura va al lado del número y no en
+    lugar del número. El mapa de la portada ya se dibuja así."""
+    if len(valores) < 4:
+        return ""
+    alto, ancho = 26, 120
+    tope = max(valores) or 1
+    paso = ancho / (len(valores) - 1)
+    puntos = " ".join(f"{i * paso:.1f},{alto - 2 - (v / tope) * (alto - 5):.1f}"
+                      for i, v in enumerate(valores))
+    clase = "sube" if sube else "baja"
+    return (f'<svg class="chispa {clase}" viewBox="0 0 {ancho} {alto}" '
+            f'width="{ancho}" height="{alto}" aria-hidden="true" focusable="false">'
+            f'<polyline points="{puntos}" fill="none" stroke="currentColor" '
+            f'stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'</svg>')
+
+
+def _ultimos(serie_pais, hoy, dias=180):
+    """Los últimos días de la serie de un país, con los huecos en cero."""
+    desde = hoy - timedelta(days=dias)
+    return [serie_pais.get((desde + timedelta(days=k)).isoformat(), 0.0)
+            for k in range(dias + 1)]
+
+
 def construir(salida, fundacion, nombres):
     h = horizonte()
     fechas = "".join(
         f'<li><time>{e["fecha"]}</time>'
-        f'<span class="pais">{_esc(e["iso3"])}</span>'
-        f'<span class="que">{_esc(e["titulo"])[:92]}</span>'
+        f'<span class="pais">{_bandera(e["iso3"])}'
+        f'<span class="iso">{_esc(e["iso3"])}</span></span>'
+        f'<span class="que">{_esc(_recortar(_titulo(e), 110))}</span>'
         f'<span class="sello {"ok" if e["confirmado"] else "porconf"}">'
         f'{"confirmada" if e["confirmado"] else "sin confirmar"}</span>'
         + (f'<span class="nota-fecha">{_esc((e.get("confirmacion") or {}).get("organismo", ""))} · '
@@ -265,10 +353,12 @@ def construir(salida, fundacion, nombres):
            f'rel="noopener">verificado el '
            f'{(e.get("confirmacion") or {}).get("fecha", "")}</a></span>'
            if (e.get("confirmacion") or {}).get("organismo") else
-           f'<span class="nota-fecha">{_esc(e["se_busco"]["resultado"])[:220]}</span>'
+           f'<span class="nota-fecha">{_negritas(e["se_busco"]["resultado"])}</span>'
            if e.get("se_busco") else "")
         + '</li>'
         for e in h["calendario"]) or '<li class="vacio">Sin fechas en los próximos doce meses.</li>'
+    hoy = date.fromisoformat(h["generado"])
+    series = {eje: _serie(nombre) for eje, nombre in EJES}
     movs = []
     for iso, e in h["estados"].items():
         for eje, v in e["ejes"].items():
@@ -279,8 +369,15 @@ def construir(salida, fundacion, nombres):
             movs.append((abs(pct), iso, eje, v, pct, ancho))
     movs.sort(reverse=True)
     filas = "".join(
-        f'<li><span class="banda">{_esc(nombres.get(iso, iso))} · {eje}</span>'
-        f'<span class="riel"><span class="lleno ocurrio" '
+        # El color dice la dirección: rojo sube, verde baja. Las tres series
+        # miden hechos adversos —protestas, violencia, bloqueo de sitios—, así
+        # que subir es deterioro. Se declara en la leyenda, porque un color que
+        # juzga sin decir que juzga es peor que ninguno.
+        f'<li class="{"sube" if pct > 0 else "baja"}">'
+        f'<span class="banda">{_bandera(iso)}'
+        f'<span>{_esc(nombres.get(iso, iso))} · {eje}</span></span>'
+        + _chispa(_ultimos(series[eje].get(iso, {}), hoy), pct > 0)
+        + f'<span class="riel"><span class="lleno" '
         f'style="width:{ancho:.0f}%"></span></span>'
         f'<span class="cuenta">{v["lectura"]} · {pct:+.0f} % contra el período '
         f'previo' + (f' · <b>{v["cambio_contra_largo"] * 100:+.0f} % contra todo lo '

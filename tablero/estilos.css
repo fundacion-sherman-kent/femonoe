@@ -27,6 +27,11 @@
   --acero: #667B89;
   --texto2: #5A6E7B;
   --naranja: #FB6500;
+  /* Dirección del movimiento. Leídos el 2/10/2026 de la hoja de SIWA, para que
+     las dos plataformas de la casa digan lo mismo con el mismo color. No son
+     un invento de FEMÓNOE: SIWA ya los publica. */
+  --verde: #3FA796;
+  --rojo: #C23B22;
 
   --texto: var(--azul);
   --sombra: 0 1px 2px rgba(0, 18, 30, .06), 0 8px 24px -12px rgba(0, 18, 30, .14);
@@ -46,7 +51,11 @@
   --aire-1: 8px;  --aire-2: 14px; --aire-3: 22px;
   --aire-4: 36px; --aire-5: 56px; --aire-6: 80px;
   --radio: 12px;
-  --ancho: 1180px;
+  /* El ancho se adapta a la pantalla. Era 1180 px fijos y en una notebook
+     dejaba la página angosta en el medio —lo marcó la dirección el 2/10/2026—.
+     La prosa sigue acotada por su propio `max-width` en ch, que es lo que
+     manda para leer; lo que gana ancho son las listas, que son tabulares. */
+  --ancho: min(1320px, 92vw);
 }
 
 :root[data-tema="oscuro"] {
@@ -485,11 +494,81 @@ svg.mapa { max-height: 420px; }
 .brier .nota { font-size: var(--t-chico); color: var(--texto2); }
 
 .bandas { list-style: none; padding: 0; margin: 0; }
+/* --- El horizonte: tendencia con dirección, figura y bandera -------------
+   Pedido de la dirección el 2/10/2026, mirando la página en una notebook.
+   Cuatro defectos y su arreglo:
+
+   1. LA NOTA SE CAÍA A UNA COLUMNA DE 170 px. La fila es una grilla de tres
+      columnas y el aviso era el cuarto hijo, así que caía solo en la primera
+      de la fila siguiente y se leía en vertical. Ahora ocupa la fila entera.
+   2. EL COLOR NO DECÍA NADA. Todas las barras iban del mismo violeta, subiera
+      o bajara la serie. Ahora el rojo y el verde de SIWA dicen la dirección.
+   3. FALTABA LA BANDERA, que FEMÓNOE ya tiene para los 33.
+   4. FALTABA LA FIGURA. SIWA dibuja sus tendencias con ECharts; acá la página
+      es estática y sin dependencias, así que se toma el lenguaje visual —el
+      mismo verde, el mismo rojo, la figura al lado del número y no en su
+      lugar— y el SVG se dibuja a mano, como ya se dibuja el mapa. */
+
 .bandas li {
-  display: grid; grid-template-columns: 170px 1fr auto; gap: 14px;
-  align-items: center; padding: 7px 0; font-size: var(--t-chico);
+  display: grid;
+  grid-template-columns: minmax(180px, 24ch) auto 1fr auto;
+  gap: 14px; align-items: center; padding: 9px 0; font-size: var(--t-chico);
+  border-bottom: 1px solid color-mix(in srgb, var(--linea) 60%, transparent);
 }
-.bandas .banda { color: var(--texto2); }
+.bandas .banda { display: flex; align-items: center; gap: 9px; color: var(--texto2); }
+.bandas .cuenta { color: var(--texto2); font-variant-numeric: tabular-nums; }
+
+/* La nota ocupa la fila entera y arranca debajo del nombre, no al costado. */
+.bandas .nota-fecha {
+  grid-column: 1 / -1; margin: 2px 0 0; color: var(--texto2);
+  font-size: var(--t-micro); max-width: 92ch;
+}
+
+/* El rojo y el verde son los de SIWA, leídos de su propia hoja el 2/10/2026:
+   así las dos plataformas de la casa dicen lo mismo con el mismo color. */
+.bandas li.sube .lleno { background: var(--rojo); }
+.bandas li.baja .lleno { background: var(--verde); }
+.bandas li.sube .chispa { color: var(--rojo); }
+.bandas li.baja .chispa { color: var(--verde); }
+.bandas li.sube .cuenta b { color: var(--rojo); }
+.bandas li.baja .cuenta b { color: var(--verde); }
+
+.chispa { display: block; overflow: visible; opacity: .9; }
+
+.bandera {
+  display: block; flex: none; width: 24px; height: 17px; object-fit: cover;
+  border-radius: 2px; border: 1px solid var(--linea);
+}
+
+.leyenda-color {
+  font-size: var(--t-micro); color: var(--texto2); max-width: 86ch;
+  margin: 0 0 var(--aire-2);
+}
+.leyenda-color .llave {
+  display: inline-block; width: 22px; height: 7px; border-radius: 4px;
+  margin-right: 5px; vertical-align: middle;
+}
+.leyenda-color .llave.sube { background: var(--rojo); }
+.leyenda-color .llave.baja { background: var(--verde); }
+
+/* La fecha del calendario, con bandera al lado de la sigla. */
+.calendario .pais { display: inline-flex; align-items: center; gap: 7px; flex: none; }
+.calendario .pais .iso { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.calendario li { flex-wrap: wrap; }
+.calendario .que { flex: 1 1 auto; min-width: 12ch; }
+.calendario .nota-fecha {
+  flex: 1 0 100%; margin: 4px 0 0 106px; color: var(--texto2);
+  font-size: var(--t-micro); max-width: 92ch;
+}
+
+@media (max-width: 900px) {
+  .bandas li { grid-template-columns: 1fr auto; }
+  .bandas .banda { grid-column: 1 / -1; }
+  .bandas .riel { grid-column: 1 / -1; order: 4; }
+  .bandas .cuenta { grid-column: 1 / -1; }
+  .calendario .nota-fecha { margin-left: 0; }
+}
+
 .bandas .riel {
   position: relative; height: 9px; border-radius: 5px;
   background: color-mix(in srgb, var(--acero) 16%, transparent);
@@ -502,12 +581,8 @@ svg.mapa { max-height: 420px; }
   background: var(--azul); border-radius: 1px;
 }
 :root[data-tema="oscuro"] .bandas .anuncio { background: #EAF2F6; }
-.bandas .cuenta { color: var(--texto2); font-variant-numeric: tabular-nums; }
 .bandas.vacias .banda, .bandas.vacias .cuenta { opacity: .65; }
 
-@media (max-width: 620px) {
-  .bandas li { grid-template-columns: 1fr; gap: 4px; }
-  .bandas .riel { order: 3; }
 }
 
 /* --- La página de método ---------------------------------------------------- */
