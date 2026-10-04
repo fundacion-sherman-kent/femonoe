@@ -1,0 +1,41 @@
+{
+ "fecha": "2026-10-03",
+ "umbrales_version": "1.0",
+ "umbrales_huella": "48d1471c89eb",
+ "cantidad": 1,
+ "senales": [
+  {
+   "iso3": "HTI",
+   "eje": "entorno informativo",
+   "pais": "Haití",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "iso3": "HTI",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-10-03",
+     "valor": 3.0,
+     "detalle": "3 alertas críticas de corte en el día"
+    }
+   ]
+  }
+ ]
+}
