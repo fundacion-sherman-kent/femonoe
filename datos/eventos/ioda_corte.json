@@ -1908,6 +1908,15 @@
   "url": "https://ioda.inetintel.cc.gatech.edu/"
  },
  {
+  "id": "ioda-MEX-1764116700-bgp",
+  "fecha": "2025-11-26",
+  "iso3": "MEX",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
   "id": "ioda-GTM-1764273600-gtr",
   "fecha": "2025-11-27",
   "iso3": "GTM",

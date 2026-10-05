@@ -1,7 +1,7 @@
 {
  "fecha": "2026-10-03",
- "umbrales_version": "1.0",
- "umbrales_huella": "48d1471c89eb",
+ "umbrales_version": "1.1",
+ "umbrales_huella": "626c62d3b852",
  "cantidad": 1,
  "senales": [
   {
@@ -11,7 +11,7 @@
    "zona": false,
    "estados": null,
    "hecho_duro": true,
-   "dos_ejes": false,
+   "dos_ejes": true,
    "familias": [
     "ioda"
    ],
@@ -28,12 +28,15 @@
      "familia": "ioda",
      "nivel": "critical",
      "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
      "iso3": "HTI",
      "senal": "ioda_corte",
      "clase": "hecho_duro",
      "fecha": "2026-10-03",
      "valor": 3.0,
-     "detalle": "3 alertas críticas de corte en el día"
+     "sostenidas": 2.0,
+     "detalle": "3 alertas críticas de corte en el día, 2 sin recuperarse en seis horas"
     }
    ]
   }

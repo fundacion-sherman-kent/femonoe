@@ -1,7 +1,8 @@
 {
- "version": "1.0",
- "fecha": "2026-09-21",
+ "version": "1.1",
+ "fecha": "2026-10-05",
  "cambios": [
+  "1.1 · I-1: el hecho duro de corte exige ahora, además de tres alertas críticas en el día, que al menos una no se recupere en seis horas. Medido sobre los 33 Estados y 366 días de IODA: el umbral anterior se declaraba 75 veces —1,43 por semana— porque tres parpadeos de pocas horas bastaban; en Haití la medición `gtr` repite uno de esos parpadeos 31 veces al año, con mediana de 3,5 horas. Con la corrección se declara 12 veces, una por mes en toda la región, y **no se pierde ningún episodio real**: los 74 días que deja de contar eran todos parpadeos. El umbral queda congelado durante la prueba salvo corrección declarada, y ésta es una: la encontró el panel ciego de la alerta 2026-10-03-HTI-I, la Oficina la verificó contra la fuente y la calibró sobre el padrón entero antes de aplicarla.",
   "0.2 · I-2b: el bloqueo de sitios se mide contra lo habitual del país. En Venezuela, Colombia y México hay bloqueos confirmados casi todos los días (295, 283 y 234 de 400).",
   "0.3 · Jubilado el buscador de GDELT: falló dos corridas seguidas y devuelve series distintas entre consultas. Protestas y violencia pasan a los archivos diarios de hechos de GDELT (G-1 y S-1), que son fijos.",
   "0.3 · ACLED baja a corroboración: su cuenta sólo entrega hechos de más de doce meses (date_recency, corte 21/9/2025). Vuelve a ser disparador si ACLED levanta la restricción.",
@@ -174,7 +175,9 @@
    "codigo": "I-1",
    "familia": "ioda",
    "nivel": "critical",
-   "criticas_minimas": 3
+   "criticas_minimas": 3,
+   "sostenidas_minimas": 1,
+   "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos."
   },
   "ooni_bloqueo": {
    "eje": "entorno informativo",

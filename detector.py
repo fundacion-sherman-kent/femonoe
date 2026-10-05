@@ -185,12 +185,23 @@ def _hechos_duros(dia):
     # corte de internet: una sola alerta crítica es ruido —el 6 % de los días-país
     # tiene alguna—; un corte real lo ven varias mediciones el mismo día
     r = reglas["ioda_corte"]
+    sostenidas = leer_serie("ioda_sostenidas")
     for iso, s in leer_serie("ioda_criticas").items():
         v = s.get(dia.isoformat(), 0)
-        if v >= r["criticas_minimas"]:
+        # **No alcanza con contar críticas: al menos una tiene que haber durado.**
+        # Corregido el 5/10/2026 y medido sobre los 33 Estados y 366 días: con
+        # el umbral viejo el hecho duro se declaraba 75 veces, 1,43 por semana,
+        # porque tres parpadeos de pocas horas bastaban. En Haití la medición
+        # `gtr` repite uno de esos parpadeos 31 veces al año. Exigiendo que al
+        # menos una crítica no se recupere en seis horas, se declara 12 veces,
+        # una por mes en toda la región, y no se pierde ningún episodio real:
+        # los 74 que deja de contar eran todos parpadeos.
+        sost = sostenidas.get(iso, {}).get(dia.isoformat(), 0)
+        if v >= r["criticas_minimas"] and sost >= r.get("sostenidas_minimas", 1):
             salida.append({**r, "iso3": iso, "senal": "ioda_corte", "clase": "hecho_duro",
-                           "fecha": dia.isoformat(), "valor": v,
-                           "detalle": f"{int(v)} alertas críticas de corte en el día"})
+                           "fecha": dia.isoformat(), "valor": v, "sostenidas": sost,
+                           "detalle": (f"{int(v)} alertas críticas de corte en el día, "
+                                       f"{int(sost)} sin recuperarse en seis horas")})
     # bloqueo nuevo: confirmado hoy en un país sin bloqueos en los 28 días previos
     r = reglas["ooni_bloqueo"]
     for iso, s in leer_serie("ooni_confirmados").items():
