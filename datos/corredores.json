@@ -1,0 +1,568 @@
+{
+ "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
+ "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
+ "traido_el": "2026-10-05T21:40:42+00:00",
+ "fuente": {
+  "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
+  "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
+  "licencia": "CC BY 4.0",
+  "medido_en": "2026-10-05T19:56:43+00:00",
+  "calificacion": {
+   "fiabilidad": "A",
+   "credibilidad": 2,
+   "corroborado": false,
+   "nota": "Declaraciones aduaneras oficiales de cada Estado, compiladas por Naciones Unidas. La fuente es de primer orden; lo que no es de primer orden es la interpretación: la brecha es un indicio, no una medición de contrabando."
+  },
+  "metodo_de_la_fuente": "Para cada corredor se pide lo que el origen declara exportar al destino Y lo que el destino declara importar del origen, en el mismo año y sobre el total de mercaderias. Se toma unicamente la fila total —motCode 0, customsCode C00, partner2Code 0— y se descartan las aperturas por modo de transporte, que repiten el mismo comercio."
+ },
+ "zonas": {
+  "ZTF": {
+   "nombre": "Triple Frontera",
+   "estados": [
+    "ARG",
+    "BRA",
+    "PRY"
+   ],
+   "corredores": [
+    {
+     "origen": "BRA",
+     "pais_origen": "Brasil",
+     "destino": "PRY",
+     "pais_destino": "Paraguay",
+     "exportador_declara": 3668617673,
+     "importador_declara": 3922150280,
+     "brecha": 253532607,
+     "brecha_pct": 6.9,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": false,
+     "medido_en": "2026-09-25T05:48:38+00:00"
+    },
+    {
+     "origen": "ARG",
+     "pais_origen": "Argentina",
+     "destino": "PRY",
+     "pais_destino": "Paraguay",
+     "exportador_declara": 1205406358,
+     "importador_declara": 1272243197,
+     "brecha": 66836839,
+     "brecha_pct": 5.5,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": false,
+     "medido_en": "2026-09-23T05:49:41+00:00"
+    },
+    {
+     "origen": "ARG",
+     "pais_origen": "Argentina",
+     "destino": "BRA",
+     "pais_destino": "Brasil",
+     "exportador_declara": 11856694695,
+     "importador_declara": 12419263153,
+     "brecha": 562568458,
+     "brecha_pct": 4.7,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": false,
+     "medido_en": "2026-09-22T11:49:22+00:00"
+    }
+   ],
+   "marcados": 0
+  },
+  "ZDA": {
+   "nombre": "Tapón del Darién",
+   "estados": [
+    "COL",
+    "PAN"
+   ],
+   "corredores": [
+    {
+     "origen": "COL",
+     "pais_origen": "Colombia",
+     "destino": "PAN",
+     "pais_destino": "Panamá",
+     "exportador_declara": 4659338272,
+     "importador_declara": 419284310,
+     "brecha": -4240053962,
+     "brecha_pct": -91.0,
+     "sentido": "el importador declara menos",
+     "llama_la_atencion": true,
+     "medido_en": "2026-09-28T11:53:42+00:00"
+    }
+   ],
+   "marcados": 1
+  },
+  "ZCV": {
+   "nombre": "Frontera Colombia–Venezuela",
+   "estados": [
+    "COL",
+    "VEN"
+   ],
+   "corredores": [],
+   "marcados": 0
+  },
+  "ZES": {
+   "nombre": "Esequibo",
+   "estados": [
+    "GUY",
+    "VEN"
+   ],
+   "corredores": [],
+   "marcados": 0
+  },
+  "ZHD": {
+   "nombre": "Frontera Haití–República Dominicana",
+   "estados": [
+    "DOM",
+    "HTI"
+   ],
+   "corredores": [],
+   "marcados": 0
+  },
+  "ZTA": {
+   "nombre": "Trapecio amazónico",
+   "estados": [
+    "BRA",
+    "COL",
+    "PER"
+   ],
+   "corredores": [
+    {
+     "origen": "COL",
+     "pais_origen": "Colombia",
+     "destino": "BRA",
+     "pais_destino": "Brasil",
+     "exportador_declara": 1885420724,
+     "importador_declara": 2420710708,
+     "brecha": 535289984,
+     "brecha_pct": 28.4,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": true,
+     "medido_en": "2026-09-29T05:49:55+00:00"
+    },
+    {
+     "origen": "BRA",
+     "pais_origen": "Brasil",
+     "destino": "PER",
+     "pais_destino": "Perú",
+     "exportador_declara": 3196094519,
+     "importador_declara": 3744729913,
+     "brecha": 548635394,
+     "brecha_pct": 17.2,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": false,
+     "medido_en": "2026-09-26T05:47:32+00:00"
+    },
+    {
+     "origen": "COL",
+     "pais_origen": "Colombia",
+     "destino": "PER",
+     "pais_destino": "Perú",
+     "exportador_declara": 1136849305,
+     "importador_declara": 1247548594,
+     "brecha": 110699289,
+     "brecha_pct": 9.7,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": false,
+     "medido_en": "2026-09-28T05:49:36+00:00"
+    },
+    {
+     "origen": "BRA",
+     "pais_origen": "Brasil",
+     "destino": "COL",
+     "pais_destino": "Colombia",
+     "exportador_declara": 3822571869,
+     "importador_declara": 4044885377,
+     "brecha": 222313508,
+     "brecha_pct": 5.8,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": false,
+     "medido_en": "2026-09-27T05:47:39+00:00"
+    }
+   ],
+   "marcados": 1
+  },
+  "ZCE": {
+   "nombre": "Frontera Colombia–Ecuador",
+   "estados": [
+    "COL",
+    "ECU"
+   ],
+   "corredores": [
+    {
+     "origen": "COL",
+     "pais_origen": "Colombia",
+     "destino": "ECU",
+     "pais_destino": "Ecuador",
+     "exportador_declara": 2014886227,
+     "importador_declara": 2288596619,
+     "brecha": 273710392,
+     "brecha_pct": 13.6,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": false,
+     "medido_en": "2026-09-27T17:47:44+00:00"
+    }
+   ],
+   "marcados": 0
+  },
+  "ZTC": {
+   "nombre": "Frontera Chile–Bolivia–Perú",
+   "estados": [
+    "BOL",
+    "CHL",
+    "PER"
+   ],
+   "corredores": [
+    {
+     "origen": "PER",
+     "pais_origen": "Perú",
+     "destino": "BOL",
+     "pais_destino": "Bolivia",
+     "exportador_declara": 534637328,
+     "importador_declara": 738122956,
+     "brecha": 203485628,
+     "brecha_pct": 38.1,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": true,
+     "medido_en": "2026-09-29T20:23:35+00:00"
+    },
+    {
+     "origen": "BOL",
+     "pais_origen": "Bolivia",
+     "destino": "CHL",
+     "pais_destino": "Chile",
+     "exportador_declara": 179299790,
+     "importador_declara": 221514810,
+     "brecha": 42215020,
+     "brecha_pct": 23.5,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": false,
+     "medido_en": "2026-09-29T23:12:57+00:00"
+    },
+    {
+     "origen": "PER",
+     "pais_origen": "Perú",
+     "destino": "CHL",
+     "pais_destino": "Chile",
+     "exportador_declara": 1947489594,
+     "importador_declara": 1770587322,
+     "brecha": -176902273,
+     "brecha_pct": -9.1,
+     "sentido": "el importador declara menos",
+     "llama_la_atencion": true,
+     "medido_en": "2026-09-29T22:20:10+00:00"
+    }
+   ],
+   "marcados": 2
+  },
+  "ZVB": {
+   "nombre": "Frontera Venezuela–Brasil",
+   "estados": [
+    "BRA",
+    "VEN"
+   ],
+   "corredores": [],
+   "marcados": 0
+  },
+  "ZGF": {
+   "nombre": "Golfo de Fonseca",
+   "estados": [
+    "HND",
+    "NIC",
+    "SLV"
+   ],
+   "corredores": [
+    {
+     "origen": "HND",
+     "pais_origen": "Honduras",
+     "destino": "NIC",
+     "pais_destino": "Nicaragua",
+     "exportador_declara": 422111423,
+     "importador_declara": 1002683720,
+     "brecha": 580572296,
+     "brecha_pct": 137.5,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": true,
+     "medido_en": "2026-10-03T15:15:37+00:00"
+    },
+    {
+     "origen": "HND",
+     "pais_origen": "Honduras",
+     "destino": "SLV",
+     "pais_destino": "El Salvador",
+     "exportador_declara": 464051446,
+     "importador_declara": 788709294,
+     "brecha": 324657848,
+     "brecha_pct": 70.0,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": true,
+     "medido_en": "2026-10-02T11:20:10+00:00"
+    }
+   ],
+   "marcados": 2
+  }
+ },
+ "fuera_de_zona": [
+  {
+   "origen": "ARG",
+   "pais_origen": "Argentina",
+   "destino": "BOL",
+   "pais_destino": "Bolivia",
+   "exportador_declara": 472074184,
+   "importador_declara": 1085480310,
+   "brecha": 613406126,
+   "brecha_pct": 129.9,
+   "sentido": "el importador declara más",
+   "llama_la_atencion": true,
+   "medido_en": "2026-09-23T11:51:17+00:00"
+  },
+  {
+   "origen": "GUY",
+   "pais_origen": "Guyana",
+   "destino": "SUR",
+   "pais_destino": "Surinam",
+   "exportador_declara": 166634174,
+   "importador_declara": 21025208,
+   "brecha": -145608967,
+   "brecha_pct": -87.4,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-10-05T19:56:43+00:00"
+  },
+  {
+   "origen": "CHL",
+   "pais_origen": "Chile",
+   "destino": "PRY",
+   "pais_destino": "Paraguay",
+   "exportador_declara": 560471624,
+   "importador_declara": 136219863,
+   "brecha": -424251761,
+   "brecha_pct": -75.7,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-09-21T23:22:38+00:00"
+  },
+  {
+   "origen": "GTM",
+   "pais_origen": "Guatemala",
+   "destino": "HND",
+   "pais_destino": "Honduras",
+   "exportador_declara": 1629132577,
+   "importador_declara": 757829357,
+   "brecha": -871303220,
+   "brecha_pct": -53.5,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-10-01T11:48:35+00:00"
+  },
+  {
+   "origen": "MEX",
+   "pais_origen": "México",
+   "destino": "BLZ",
+   "pais_destino": "Belice",
+   "exportador_declara": 212620258,
+   "importador_declara": 127699427,
+   "brecha": -84920831,
+   "brecha_pct": -39.9,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-09-30T21:35:51+00:00"
+  },
+  {
+   "origen": "BRA",
+   "pais_origen": "Brasil",
+   "destino": "GUY",
+   "pais_destino": "Guyana",
+   "exportador_declara": 327378421,
+   "importador_declara": 204177483,
+   "brecha": -123200938,
+   "brecha_pct": -37.6,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-09-27T11:49:36+00:00"
+  },
+  {
+   "origen": "CRI",
+   "pais_origen": "Costa Rica",
+   "destino": "PAN",
+   "pais_destino": "Panamá",
+   "exportador_declara": 625847210,
+   "importador_declara": 497992914,
+   "brecha": -127854296,
+   "brecha_pct": -20.4,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-10-05T12:36:36+00:00"
+  },
+  {
+   "origen": "BRA",
+   "pais_origen": "Brasil",
+   "destino": "SUR",
+   "pais_destino": "Surinam",
+   "exportador_declara": 46087412,
+   "importador_declara": 38041257,
+   "brecha": -8046155,
+   "brecha_pct": -17.5,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-09-27T16:04:35+00:00"
+  },
+  {
+   "origen": "BOL",
+   "pais_origen": "Bolivia",
+   "destino": "PRY",
+   "pais_destino": "Paraguay",
+   "exportador_declara": 49225933,
+   "importador_declara": 57237068,
+   "brecha": 8011135,
+   "brecha_pct": 16.3,
+   "sentido": "el importador declara más",
+   "llama_la_atencion": false,
+   "medido_en": "2026-09-30T05:50:38+00:00"
+  },
+  {
+   "origen": "GTM",
+   "pais_origen": "Guatemala",
+   "destino": "BLZ",
+   "pais_destino": "Belice",
+   "exportador_declara": 150691622,
+   "importador_declara": 126473122,
+   "brecha": -24218500,
+   "brecha_pct": -16.1,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-10-01T22:00:40+00:00"
+  },
+  {
+   "origen": "GTM",
+   "pais_origen": "Guatemala",
+   "destino": "SLV",
+   "pais_destino": "El Salvador",
+   "exportador_declara": 1874544953,
+   "importador_declara": 1583850573,
+   "brecha": -290694380,
+   "brecha_pct": -15.5,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-10-01T17:43:29+00:00"
+  },
+  {
+   "origen": "BRA",
+   "pais_origen": "Brasil",
+   "destino": "URY",
+   "pais_destino": "Uruguay",
+   "exportador_declara": 3180924402,
+   "importador_declara": 2730921899,
+   "brecha": -450002503,
+   "brecha_pct": -14.1,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-09-25T17:49:42+00:00"
+  },
+  {
+   "origen": "ARG",
+   "pais_origen": "Argentina",
+   "destino": "CHL",
+   "pais_destino": "Chile",
+   "exportador_declara": 4940161146,
+   "importador_declara": 5531698507,
+   "brecha": 591537362,
+   "brecha_pct": 12.0,
+   "sentido": "el importador declara más",
+   "llama_la_atencion": false,
+   "medido_en": "2026-09-23T17:47:45+00:00"
+  },
+  {
+   "origen": "MEX",
+   "pais_origen": "México",
+   "destino": "GTM",
+   "pais_destino": "Guatemala",
+   "exportador_declara": 2915309267,
+   "importador_declara": 3241209688,
+   "brecha": 325900421,
+   "brecha_pct": 11.2,
+   "sentido": "el importador declara más",
+   "llama_la_atencion": false,
+   "medido_en": "2026-09-30T11:54:12+00:00"
+  },
+  {
+   "origen": "ARG",
+   "pais_origen": "Argentina",
+   "destino": "URY",
+   "pais_destino": "Uruguay",
+   "exportador_declara": 1658956907,
+   "importador_declara": 1497203764,
+   "brecha": -161753143,
+   "brecha_pct": -9.8,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-09-24T05:48:28+00:00"
+  },
+  {
+   "origen": "PER",
+   "pais_origen": "Perú",
+   "destino": "ECU",
+   "pais_destino": "Ecuador",
+   "exportador_declara": 1158948062,
+   "importador_declara": 1074798203,
+   "brecha": -84149859,
+   "brecha_pct": -7.3,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-09-29T18:53:39+00:00"
+  },
+  {
+   "origen": "BRA",
+   "pais_origen": "Brasil",
+   "destino": "BOL",
+   "pais_destino": "Bolivia",
+   "exportador_declara": 1798535294,
+   "importador_declara": 1914433544,
+   "brecha": 115898250,
+   "brecha_pct": 6.4,
+   "sentido": "el importador declara más",
+   "llama_la_atencion": false,
+   "medido_en": "2026-09-25T11:53:23+00:00"
+  },
+  {
+   "origen": "URY",
+   "pais_origen": "Uruguay",
+   "destino": "PRY",
+   "pais_destino": "Paraguay",
+   "exportador_declara": 121046235,
+   "importador_declara": 117220244,
+   "brecha": -3825991,
+   "brecha_pct": -3.2,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": false,
+   "medido_en": "2026-09-22T05:47:23+00:00"
+  },
+  {
+   "origen": "NIC",
+   "pais_origen": "Nicaragua",
+   "destino": "CRI",
+   "pais_destino": "Costa Rica",
+   "exportador_declara": 240072290,
+   "importador_declara": 235533372,
+   "brecha": -4538918,
+   "brecha_pct": -1.9,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": false,
+   "medido_en": "2026-10-04T11:17:37+00:00"
+  }
+ ],
+ "vacios_declarados": [
+  {
+   "que": "zonas sin ningún corredor medido",
+   "cuales": [
+    "ZCV",
+    "ZES",
+    "ZHD",
+    "ZVB"
+   ],
+   "por_que": "Esos Estados no declaran a Comtrade. El silencio de la fuente no es ausencia del fenómeno."
+  },
+  {
+   "que": "pares fronterizos medidos sin zona abierta en FEMÓNOE",
+   "cuantos": 19,
+   "por_que": "El padrón de zonas se armó por criterio territorial, no por lo que hubiera medido. Estos pares son candidatos a discutir."
+  }
+ ]
+}

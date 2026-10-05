@@ -1205,3 +1205,24 @@ svg.mapa .zona.viva circle { fill: var(--violeta); stroke: var(--superficie);
   .revela { opacity: 1; transform: none; }
   .revela.visible { transition: none; }
 }
+
+/* --- Los corredores comerciales de una zona ------------------------------
+   La diferencia entre lo que un Estado declara exportar al vecino y lo que el
+   vecino declara importar. Es la primera evidencia BILATERAL de la plataforma:
+   las zonas se medían sumando series nacionales, que describe a los dos Estados
+   y no al cruce.
+
+   No lleva el violeta de lo vivo ni el rojo de la dirección: no es una alerta
+   ni un movimiento, es una condición permanente del cruce. El marcado lleva
+   borde, no color de fondo. */
+.corredores { display: grid; gap: 6px; margin: 0 0 var(--aire-3); }
+.corr {
+  display: grid; grid-template-columns: auto auto 1fr; gap: 10px;
+  align-items: baseline; padding: 8px 11px;
+  border: 1px solid var(--linea); border-radius: var(--radio);
+  font-size: var(--t-chico);
+}
+.corr.marcado { border-color: var(--acero); border-left-width: 3px; }
+.corr .pct { font-variant-numeric: tabular-nums; font-weight: 600; }
+.corr small { grid-column: 1 / -1; color: var(--texto2); font-size: var(--t-micro); }
+.corr small i { font-style: normal; }

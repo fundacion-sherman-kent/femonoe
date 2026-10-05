@@ -842,6 +842,19 @@ def _pulso_de_pais(iso3, vivos):
     return piezas
 
 
+def _corredores():
+    """Los corredores comerciales por zona, si el colector ya corrió.
+
+    Si el archivo no está, se devuelve vacío: la ficha muestra lo que hay y no
+    inventa un corredor que nadie midió.
+    """
+    f = RAIZ / "datos" / "corredores.json"
+    if not f.exists():
+        return {}, None
+    d = json.loads(f.read_text(encoding="utf-8"))
+    return d.get("zonas", {}), d.get("fuente", {})
+
+
 def _fichas_zona(por_zona):
     """La ficha de cada zona transfronteriza, con el mismo lenguaje que la de un
     Estado: el pulso primero, las alertas después.
@@ -852,6 +865,7 @@ def _fichas_zona(por_zona):
     sería mostrar una cosa distinta de la que se mide.
     """
     hoy = date.today()
+    corredores, fuente_cor = _corredores()
     fichas = {}
     for z in _zonas.zonas():
         suyas = por_zona.get(z["codigo"], [])
@@ -875,8 +889,20 @@ def _fichas_zona(por_zona):
                                (hoy - timedelta(days=90)).isoformat(), hoy.isoformat(),
                                vivo=eje in vivos, alto=40),
                 "maximo": f"{max(sumada):.0f}"})
+        cor = (corredores.get(z["codigo"]) or {}).get("corredores", [])
         fichas[z["codigo"]] = {
             "nombre": z["nombre"], "bloque": " · ".join(z["estados"]),
+            # Los corredores son contexto permanente, no una alerta: Comtrade se
+            # actualiza por año. Van después del pulso y antes de las alertas,
+            # porque explican el cruce y no anuncian nada.
+            "corredores": [{
+                "par": f'{c["origen"]}→{c["destino"]}',
+                "de": c.get("pais_origen", ""), "a": c.get("pais_destino", ""),
+                "brecha_pct": c.get("brecha_pct"),
+                "sentido": c.get("sentido", ""),
+                "marcado": bool(c.get("llama_la_atencion")),
+            } for c in cor],
+            "corredores_fuente": fuente_cor,
             "que_es": z.get("que_es", ""), "estados": z["estados"], "pulso": pulso,
             "alertas": [{"eje": a["eje"], "estado": a["estado"],
                          "hecho": a["juicio"]["hecho_anunciado"],
@@ -1716,6 +1742,34 @@ PLANTILLA = """<!doctype html>
             ' · la línea punteada marca la mediana</small></div>';
         });
         h += '</div>';
+      }
+      // Los corredores comerciales de la zona. Van antes de las alertas porque
+      // **no son una alerta**: Comtrade se actualiza por año, así que un cambio
+      // entre corridas sería un artefacto del calendario de la fuente. Son
+      // contexto permanente del cruce, y se dice.
+      if (f.corredores && f.corredores.length) {
+        h += '<h4>Corredores comerciales</h4>' +
+          '<p class="de-donde">Diferencia entre lo que un Estado declara haber ' +
+          'exportado al otro y lo que el otro declara haber importado de él, el ' +
+          'mismo año. <b>No es una alerta</b>: la fuente se actualiza por año.</p>' +
+          '<div class="corredores">';
+        f.corredores.forEach(function (c) {
+          var pct = (c.brecha_pct == null) ? '—' :
+            (c.brecha_pct > 0 ? '+' : '') + Math.round(c.brecha_pct) + ' %';
+          h += '<div class="corr' + (c.marcado ? ' marcado' : '') + '">' +
+            '<b>' + esc(c.par) + '</b><span class="pct">' + esc(pct) + '</span>' +
+            '<small>' + esc(c.de) + ' → ' + esc(c.a) +
+            (c.sentido ? ' · ' + esc(c.sentido) : '') +
+            (c.marcado ? ' · <i>lo señala SIWA</i>' : '') + '</small></div>';
+        });
+        h += '</div>';
+        if (f.corredores_fuente && f.corredores_fuente.nombre) {
+          h += '<p class="de-donde">Fuente: ' + esc(f.corredores_fuente.nombre) +
+            ' · ' + esc(f.corredores_fuente.licencia || '') +
+            (f.corredores_fuente.medido_en ?
+              ' · medido el ' + esc(String(f.corredores_fuente.medido_en).slice(0, 10)) : '') +
+            '</p>';
+        }
       }
       h += '<h4>Alertas</h4>';
       if (!f.alertas.length) {

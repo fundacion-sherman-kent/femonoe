@@ -1,0 +1,184 @@
+{
+ "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
+ "traido_el": "2026-10-05T21:41:22+00:00",
+ "fuente": {
+  "nombre": "SIWA · Fundación Sherman Kent",
+  "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
+  "licencia": "CC BY 4.0",
+  "corrida_de_siwa": "2026-10-05T20:38:31+00:00"
+ },
+ "cortes_del_termometro": {
+  "al_dia": "≤1 año",
+  "tibio": "2 a 3 años",
+  "atrasado": "4 años o más"
+ },
+ "resumen_siwa": {
+  "indicadores_medidos": 192,
+  "mediana_antiguedad_anios": 1.0,
+  "al_dia_1_anio_o_menos": 118,
+  "tibio_2_a_3_anios": 59,
+  "atrasado_4_anios_o_mas": 15,
+  "series_detenidas_declaradas": 3,
+  "archivos_leidos": 96,
+  "archivos_sin_json_valido": [],
+  "archivos_sin_indicadores_por_anio": [
+   "archivo.json",
+   "armas.json",
+   "bienes_culturales.json",
+   "brecha.json",
+   "censo_subnacional.json",
+   "ciber.json",
+   "cites.json",
+   "cobertura.json",
+   "comercio.json",
+   "conflictos.json",
+   "consulta.json",
+   "contratacion.json",
+   "contrataciones_abiertas.json",
+   "copernicus.json",
+   "crimen_organizado.json",
+   "desastres.json",
+   "designados.json",
+   "desplazamiento-serie.json",
+   "desplazamiento.json",
+   "drogas.json",
+   "especies_cites.json",
+   "explorador.json",
+   "financiero_gfi.json",
+   "focos.json",
+   "fundacion.json",
+   "memoria.json",
+   "migrantes_r4v.json",
+   "migrantes_undesa.json",
+   "minerales_comercio.json",
+   "oficiales.json",
+   "oms_homicidios.json",
+   "opacidad.json",
+   "pdh_guatemala_subnacional.json",
+   "pesca_gfw.json",
+   "ransomware.json",
+   "reciente_oficial.json",
+   "redes.json",
+   "regimen_politico.json",
+   "sanciones.json",
+   "secop_colombia.json",
+   "sismos.json",
+   "subnacional.json",
+   "subnacional_acled.json",
+   "subnacional_colombia_extorsion.json",
+   "subnacional_colombia_incautacion_base_coca.json",
+   "subnacional_colombia_incautacion_basuco.json",
+   "subnacional_colombia_incautacion_cocaina.json",
+   "subnacional_colombia_incautacion_insumos_liquidos.json",
+   "subnacional_colombia_incautacion_marihuana.json",
+   "subnacional_colombia_secuestro.json",
+   "subnacional_colombia_terrorismo.json",
+   "subnacional_datos.json",
+   "subnacional_focos.json",
+   "subnacional_homicidios.json",
+   "subnacional_robos.json",
+   "subnacional_viales.json",
+   "subnacional_vigia.json",
+   "telegram.json",
+   "trata_unodc.json",
+   "ucdp.json",
+   "unidades.json"
+  ]
+ },
+ "mas_atrasados": [
+  {
+   "clave": "efectivos_por_habitante",
+   "rotulo": "Efectivos por cada cien mil habitantes",
+   "eje": "Defensa",
+   "fuente": "Cálculo de la Oficina sobre efectivos y población del Banco Mundial"
+  },
+  {
+   "clave": "efectivos_por_km2",
+   "rotulo": "Efectivos por cada mil kilómetros cuadrados",
+   "eje": "Defensa",
+   "fuente": "Cálculo de la Oficina sobre efectivos y superficie del Banco Mundial"
+  },
+  {
+   "clave": "gasto_seguridad_cepal",
+   "rotulo": "Gasto en orden público y seguridad · segunda fuente",
+   "eje": "Seguridad",
+   "fuente": "CEPAL, CEPALSTAT"
+  },
+  {
+   "clave": "militares_fuerza_laboral",
+   "rotulo": "Efectivos sobre la fuerza laboral",
+   "eje": "Defensa",
+   "fuente": "Banco Mundial"
+  },
+  {
+   "clave": "personal_militar",
+   "rotulo": "Efectivos de las fuerzas armadas",
+   "eje": "Defensa",
+   "fuente": "Banco Mundial"
+  },
+  {
+   "clave": "muertes_transito",
+   "rotulo": "Muertes de tránsito",
+   "eje": "Seguridad",
+   "fuente": "Observatorio Mundial de la Salud — Organización Mundial de la Salud (OMS)"
+  },
+  {
+   "clave": "patentes_residentes",
+   "rotulo": "Solicitudes de patente de residentes",
+   "eje": "Defensa",
+   "fuente": "Organización Mundial de la Propiedad Intelectual, vía el Banco Mundial"
+  },
+  {
+   "clave": "renta_gas",
+   "rotulo": "Renta del gas natural",
+   "eje": "Defensa",
+   "fuente": "Banco Mundial"
+  },
+  {
+   "clave": "renta_minerales",
+   "rotulo": "Renta de los minerales",
+   "eje": "Defensa",
+   "fuente": "Banco Mundial"
+  },
+  {
+   "clave": "renta_petroleo",
+   "rotulo": "Renta del petróleo",
+   "eje": "Defensa",
+   "fuente": "Banco Mundial"
+  },
+  {
+   "clave": "rentas_naturales",
+   "rotulo": "Rentas de recursos naturales",
+   "eje": "Desarrollo",
+   "fuente": "Banco Mundial"
+  },
+  {
+   "clave": "reservas_petroleo",
+   "rotulo": "Reservas probadas de petróleo",
+   "eje": "Defensa",
+   "fuente": "U.S. Energy Information Administration (EIA) — International Energy Data, base mundial de reservas, vía Our World in Data"
+  },
+  {
+   "clave": "suicidio",
+   "rotulo": "Suicidio",
+   "eje": "Seguridad",
+   "fuente": "Observatorio Mundial de la Salud — Organización Mundial de la Salud (OMS)"
+  },
+  {
+   "clave": "agua_renovable",
+   "rotulo": "Agua dulce renovable por habitante",
+   "eje": "Defensa",
+   "fuente": "FAO AQUASTAT, compilado por el Banco Mundial"
+  },
+  {
+   "clave": "asentamientos",
+   "rotulo": "Población en asentamientos precarios",
+   "eje": "Desarrollo",
+   "fuente": "ONU-Hábitat, compilado por el Banco Mundial"
+  }
+ ],
+ "vigia": {
+  "desplegado": false,
+  "por_que": "No está desplegado o falta la clave del robot. No se supone lo que mira: se dice que no se pudo saber."
+ }
+}

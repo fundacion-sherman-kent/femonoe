@@ -149,6 +149,23 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
 
+      # Dos lecturas de SIWA, por HTTP y en un solo sentido: no se toca su
+      # depósito. Los corredores son la primera evidencia BILATERAL que tiene la
+      # plataforma —las zonas se medían sumando series nacionales, que describe
+      # a los dos Estados y no al cruce—. La frescura dice contra qué base se
+      # interpretaría lo que el vigía encuentre.
+      - name: SIWA · corredores comerciales de las zonas
+        run: python colectores/siwa_corredores.py
+        timeout-minutes: 2
+        continue-on-error: true
+
+      - name: SIWA · frescura cruzada con el vigía
+        run: python colectores/siwa_frescura.py
+        timeout-minutes: 2
+        continue-on-error: true
+        env:
+          WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
+
       - name: Detector
         run: python detector.py
       - name: Tablero
