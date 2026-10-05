@@ -1,13 +1,18 @@
 {
- "fecha": "2026-10-02",
+ "fecha": "2026-10-05",
  "revisadas": 238,
- "vivas": 215,
- "con_problema": 23,
+ "vivas": 212,
+ "con_problema": 26,
  "detalle": [
   {
    "iso3": "BRA",
+   "nombre": "Planalto notícias",
+   "estado": "quieta hace 32 días"
+  },
+  {
+   "iso3": "BRA",
    "nombre": "Ministério da Defesa",
-   "estado": "quieta hace 256 días"
+   "estado": "quieta hace 258 días"
   },
   {
    "iso3": "CHL",
@@ -32,7 +37,7 @@
   {
    "iso3": "BOL",
    "nombre": "Brújula Digital",
-   "estado": "quieta hace 1703 días"
+   "estado": "quieta hace 1705 días"
   },
   {
    "iso3": "BOL",
@@ -52,12 +57,7 @@
   {
    "iso3": "COL",
    "nombre": "Cancillería CO",
-   "estado": "quieta hace 1677 días"
-  },
-  {
-   "iso3": "ECU",
-   "nombre": "Presidencia EC",
-   "estado": "no responde (URLError)"
+   "estado": "quieta hace 1679 días"
   },
   {
    "iso3": "VEN",
@@ -70,19 +70,29 @@
    "estado": "no responde (URLError)"
   },
   {
+   "iso3": "GUY",
+   "nombre": "Ministry of Home Affairs GY",
+   "estado": "quieta hace 32 días"
+  },
+  {
    "iso3": "BLZ",
    "nombre": "Channel 5 Belize",
    "estado": "no responde (URLError)"
   },
   {
+   "iso3": "BLZ",
+   "nombre": "Belize Press Office",
+   "estado": "no responde (URLError)"
+  },
+  {
    "iso3": "NIC",
    "nombre": "TN8",
-   "estado": "quieta hace 31 días"
+   "estado": "quieta hace 34 días"
   },
   {
    "iso3": "PAN",
    "nombre": "Crítica",
-   "estado": "quieta hace 524 días"
+   "estado": "quieta hace 527 días"
   },
   {
    "iso3": "CUB",
@@ -92,7 +102,7 @@
   {
    "iso3": "HTI",
    "nombre": "Protection Civile HT",
-   "estado": "quieta hace 32 días"
+   "estado": "quieta hace 35 días"
   },
   {
    "iso3": "JAM",
@@ -110,14 +120,19 @@
    "estado": "no es un feed"
   },
   {
+   "iso3": "GRD",
+   "nombre": "Parliament GD",
+   "estado": "no responde (TimeoutError)"
+  },
+  {
    "iso3": "LCA",
    "nombre": "St Lucia Star",
-   "estado": "quieta hace 38 días"
+   "estado": "quieta hace 41 días"
   },
   {
    "iso3": "VCT",
    "nombre": "NEMO SVG",
-   "estado": "quieta hace 32 días"
+   "estado": "quieta hace 34 días"
   }
  ]
 }

@@ -1,44 +1,44 @@
 {
- "fecha": "2026-10-02",
+ "fecha": "2026-10-05",
  "pulso": {
-  "dias": 13,
-  "senales": 12,
-  "por_semana": 6.5,
+  "dias": 16,
+  "senales": 13,
+  "por_semana": 5.7,
   "por_eje": {
-   "entorno informativo": 10,
+   "entorno informativo": 11,
    "seguridad": 1,
    "gobernabilidad": 1
   },
-  "veredicto": "Sin juicio todavía: 13 días de corrida. Hacen falta 21.",
+  "veredicto": "Sin juicio todavía: 16 días de corrida. Hacen falta 21.",
   "propuesta": null
  },
  "fuentes": [
   {
    "serie": "acled_muertes",
    "estado": "muerta",
-   "detalle": "último dato hace 382 días",
-   "atraso_dias": 382,
+   "detalle": "último dato hace 385 días",
+   "atraso_dias": 385,
    "estados_30d": 0
   },
   {
    "serie": "acled_protesta",
    "estado": "muerta",
-   "detalle": "último dato hace 382 días",
-   "atraso_dias": 382,
+   "detalle": "último dato hace 385 días",
+   "atraso_dias": 385,
    "estados_30d": 0
   },
   {
    "serie": "acled_violencia",
    "estado": "muerta",
-   "detalle": "último dato hace 382 días",
-   "atraso_dias": 382,
+   "detalle": "último dato hace 385 días",
+   "atraso_dias": 385,
    "estados_30d": 0
   },
   {
    "serie": "cloudflare_cortes",
    "estado": "nueva",
-   "detalle": "sólo 2 días con dato en el mes previo: está arrancando, no se puede comparar",
-   "atraso_dias": 9,
+   "detalle": "sólo 1 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "atraso_dias": 12,
    "estados_30d": 3
   },
   {
@@ -51,64 +51,64 @@
   {
    "serie": "eventos_protesta",
    "estado": "viva",
-   "detalle": "757 en 30 días, 28 Estados",
-   "atraso_dias": 1,
+   "detalle": "725 en 30 días, 28 Estados",
+   "atraso_dias": 2,
    "estados_30d": 28
   },
   {
    "serie": "eventos_violencia",
    "estado": "viva",
-   "detalle": "6000 en 30 días, 28 Estados",
-   "atraso_dias": 1,
+   "detalle": "5603 en 30 días, 28 Estados",
+   "atraso_dias": 2,
    "estados_30d": 28
   },
   {
    "serie": "ioda_alertas",
    "estado": "viva",
-   "detalle": "113 en 30 días, 14 Estados",
+   "detalle": "116 en 30 días, 14 Estados",
    "atraso_dias": 1,
    "estados_30d": 14
   },
   {
    "serie": "ioda_criticas",
    "estado": "viva",
-   "detalle": "56 en 30 días, 14 Estados",
+   "detalle": "58 en 30 días, 14 Estados",
    "atraso_dias": 1,
    "estados_30d": 14
   },
   {
    "serie": "ooni_anomalias",
    "estado": "viva",
-   "detalle": "451127 en 30 días, 22 Estados",
+   "detalle": "485035 en 30 días, 22 Estados",
    "atraso_dias": 1,
    "estados_30d": 22
   },
   {
    "serie": "ooni_confirmados",
    "estado": "viva",
-   "detalle": "3269 en 30 días, 7 Estados",
-   "atraso_dias": 2,
+   "detalle": "3265 en 30 días, 7 Estados",
+   "atraso_dias": 1,
    "estados_30d": 7
   },
   {
    "serie": "ooni_mediciones",
    "estado": "viva",
-   "detalle": "6165904 en 30 días, 24 Estados",
+   "detalle": "6353718 en 30 días, 24 Estados",
    "atraso_dias": 1,
    "estados_30d": 24
   },
   {
    "serie": "ooni_panel",
    "estado": "desbordada",
-   "detalle": "2298 contra 81 el mes previo",
-   "atraso_dias": 0,
+   "detalle": "2285 contra 91 el mes previo",
+   "atraso_dias": 3,
    "estados_30d": 4
   },
   {
    "serie": "ooni_tasa",
    "estado": "desbordada",
-   "detalle": "2298 contra 81 el mes previo",
-   "atraso_dias": 2,
+   "detalle": "2993 contra 91 el mes previo",
+   "atraso_dias": 1,
    "estados_30d": 4
   },
   {
@@ -121,22 +121,22 @@
   {
    "serie": "redes_gobernabilidad",
    "estado": "desbordada",
-   "detalle": "2566 contra 14 el mes previo",
-   "atraso_dias": 0,
+   "detalle": "2556 contra 24 el mes previo",
+   "atraso_dias": 3,
    "estados_30d": 32
   },
   {
    "serie": "redes_informativo",
    "estado": "nueva",
-   "detalle": "sólo 5 días con dato en el mes previo: está arrancando, no se puede comparar",
-   "atraso_dias": 0,
+   "detalle": "sólo 6 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "atraso_dias": 3,
    "estados_30d": 33
   },
   {
    "serie": "redes_seguridad",
    "estado": "desbordada",
-   "detalle": "4411 contra 23 el mes previo",
-   "atraso_dias": 0,
+   "detalle": "4406 contra 28 el mes previo",
+   "atraso_dias": 3,
    "estados_30d": 33
   },
   {
@@ -156,6 +156,13 @@
    "puntaje": 10
   },
   {
+   "iso3": "BHS",
+   "pais": "Bahamas",
+   "series": 3,
+   "fuentes": 6,
+   "puntaje": 12
+  },
+  {
    "iso3": "KNA",
    "pais": "San Cristóbal y Nieves",
    "series": 3,
@@ -163,11 +170,11 @@
    "puntaje": 12
   },
   {
-   "iso3": "BHS",
-   "pais": "Bahamas",
-   "series": 3,
-   "fuentes": 7,
-   "puntaje": 13
+   "iso3": "BLZ",
+   "pais": "Belice",
+   "series": 5,
+   "fuentes": 6,
+   "puntaje": 16
   },
   {
    "iso3": "TTO",
@@ -191,13 +198,6 @@
    "puntaje": 16
   },
   {
-   "iso3": "BLZ",
-   "pais": "Belice",
-   "series": 5,
-   "fuentes": 7,
-   "puntaje": 17
-  },
-  {
    "iso3": "DMA",
    "pais": "Dominica",
    "series": 5,
@@ -219,10 +219,17 @@
    "puntaje": 22
   },
   {
+   "iso3": "JAM",
+   "pais": "Jamaica",
+   "series": 7,
+   "fuentes": 9,
+   "puntaje": 23
+  },
+  {
    "iso3": "URY",
    "pais": "Uruguay",
    "series": 7,
-   "fuentes": 15,
+   "fuentes": 14,
    "puntaje": 24
   },
   {
@@ -237,6 +244,13 @@
    "pais": "Perú",
    "series": 7,
    "fuentes": 17,
+   "puntaje": 24
+  },
+  {
+   "iso3": "GUY",
+   "pais": "Guyana",
+   "series": 8,
+   "fuentes": 8,
    "puntaje": 24
   },
   {
@@ -268,24 +282,10 @@
    "puntaje": 24
   },
   {
-   "iso3": "JAM",
-   "pais": "Jamaica",
-   "series": 7,
-   "fuentes": 10,
-   "puntaje": 24
-  },
-  {
-   "iso3": "GUY",
-   "pais": "Guyana",
-   "series": 8,
-   "fuentes": 9,
-   "puntaje": 25
-  },
-  {
    "iso3": "BRA",
    "pais": "Brasil",
    "series": 8,
-   "fuentes": 34,
+   "fuentes": 33,
    "puntaje": 26
   },
   {
@@ -313,7 +313,7 @@
    "iso3": "BOL",
    "pais": "Bolivia",
    "series": 9,
-   "fuentes": 12,
+   "fuentes": 10,
    "puntaje": 28
   },
   {
@@ -355,7 +355,7 @@
    "iso3": "VEN",
    "pais": "Venezuela",
    "series": 10,
-   "fuentes": 19,
+   "fuentes": 18,
    "puntaje": 30
   },
   {
@@ -376,7 +376,7 @@
    "iso3": "CUB",
    "pais": "Cuba",
    "series": 13,
-   "fuentes": 18,
+   "fuentes": 17,
    "puntaje": 36
   }
  ],
@@ -387,6 +387,6 @@
  },
  "candidatas": {
   "modelo": "openai/gpt-oss-120b",
-  "texto": "**Medios nacionales (publican a diario y tienen sitio propio)**  \n\n| Medio | País | Comentario breve | ¿Tiene RSS? |\n|-------|------|------------------|-------------|\n| **The Daily Observer** | Antigua y Barbuda | Diario de cobertura general (política, economía y seguridad). | Sí (normalmente disponible en la sección “Feeds” del sitio). |\n| **The St. Kitts‑Nevis Observer** | San Cristóbal y Nieves | Principal periódico del país, con secciones de gobierno y seguridad. | Probable (buscar “RSS” en la página de inicio). |\n| **The Nassau Guardian** | Bahamas | Uno de los diarios más antiguos; cubre gobierno, crimen y medios. | Sí (feed disponible en la parte inferior del sitio). |\n| **The Tribune (Bahamas)** | Bahamas | Diario de circulación nacional, con foco en política y seguridad. | Sí (feed suele estar en “/rss”). |\n| **Trinidad and Tobago Guardian** | Trinidad y Tobago | Diario de gran tirada, incluye análisis de gobernabilidad y crimen. | Sí (RSS en “/rss”). |\n| **Trinidad Express** | Trinidad y Tobago | Otro diario diario, con cobertura de asuntos internos y externos. | Sí (feed disponible). |\n| **The Grenada Informer** | Granada | Diario nacional que publica noticias de gobierno, seguridad y sociedad. | Probable (buscar “RSS” o “Feeds”). |\n| **The Vincentian** | San Vicente y las Granadinas | Diario de circulación diaria, con secciones de política y seguridad. | Sí (feed suele encontrarse en la página de inicio). |\n\n> **Nota:** Si no encontrás la dirección exacta del sitio, buscá el nombre del medio en Google; la mayoría de estos periódicos tienen dominios que incluyen el nombre del medio (p. ej. *guardian.co.tt* para el **Trinidad and Tobago Guardian**). Los feeds RSS suelen estar en la parte inferior de la página o bajo la ruta “/rss”."
+  "texto": "**Fuentes de prensa y boletines oficiales (diarios) del Caribe y América Latina**  \n*(lista corta – hasta 8 ítems, con país y si se sospecha que tienen RSS)*  \n\n| # | Medio / Boletín | País | Tipo | Sitio web (buscar) | ¿Probable RSS? |\n|---|----------------|------|------|--------------------|----------------|\n| 1 | **The Daily Observer** | Antigua y Barbuda | Diario nacional | *Buscar “The Daily Observer Antigua”* | Sí – suele ofrecer RSS de noticias y de secciones (política, seguridad). |\n| 2 | **Government Gazette of Antigua and Barbuda** | Antigua y Barbuda | Boletín oficial del gobierno | *Buscar “Antigua and Barbuda Government Gazette”* | No – los gazettes oficiales rara vez tienen RSS, pero el sitio permite suscripción por email. |\n| 3 | **The Nassau Guardian** | Bahamas | Diario de circulación nacional | *Buscar “The Nassau Guardian Bahamas”* | Sí – tiene RSS de portada y de secciones (economía, seguridad). |\n| 4 | **Bahamas Official Gazette** | Bahamas | Boletín oficial del gobierno | *Buscar “Bahamas Official Gazette”* | No – normalmente solo PDF descargables, sin RSS. |\n| 5 | **The St. Kitts‑Nevis Observer** | San Cristóbal y Nieves | Diario diario | *Buscar “St. Kitts Nevis Observer”* | Sí – ofrece RSS de noticias generales y de política. |\n| 6 | **Amandala** | Belice | Diario y portal de noticias (publica a diario) | *Buscar “Amandala Belize”* | Sí – dispone de RSS de la portada y de categorías (seguridad, gobierno). |\n| 7 | **The Trinidad and Tobago Guardian** | Trinidad y Tobago | Diario nacional | *Buscar “Trinidad Guardian”* | Sí – tiene RSS de la portada y de secciones temáticas. |\n| 8 | **The Grenada Informer** | Granada | Diario de circulación nacional | *Buscar “Grenada Informer”* | Sí – suele ofrecer RSS de noticias locales y de política. |\n\n**Cómo verificarlas**  \n1. Ingresá el nombre del medio en Google o en el buscador interno del sitio del país (por ej., “site:.bb” para Bahamas).  \n2. En la página principal buscá el ícono de RSS (a veces está en el pie de página) o añadí “/rss” al final de la URL (ej. `www.nassauguardian.com/rss`).  \n3. Para los boletines oficiales, revisá la sección “Publicaciones” o “Gazette” del portal del gobierno; si no hay RSS, podés suscribirte a alertas por email.\n\nCon estas fuentes tenés cobertura diaria de **gobernabilidad, seguridad y entorno informativo** en los países que mencionaste. ¡Éxitos con la vigilancia!"
  }
 }
