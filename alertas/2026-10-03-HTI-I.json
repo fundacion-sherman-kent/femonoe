@@ -1,0 +1,397 @@
+{
+ "id": "2026-10-03-HTI-I",
+ "estado": "borrador",
+ "nace": "2026-10-05",
+ "firma": "Equipo de Análisis · Fundación Sherman Kent",
+ "iso3": "HTI",
+ "pais": "Haití",
+ "eje": "entorno informativo",
+ "zona": false,
+ "estados": null,
+ "reparto": null,
+ "tambien_como_pais": null,
+ "tambien_como_zona": null,
+ "senal": {
+  "fecha": "2026-10-03",
+  "orden": 1,
+  "hecho_duro": true,
+  "familias": [
+   "ioda"
+  ],
+  "fuente_unica": true,
+  "umbrales_version": "1.0",
+  "umbrales_huella": "48d1471c89eb",
+  "detalle": [
+   {
+    "codigo": "I-1",
+    "senal": "ioda_corte",
+    "familia": "ioda",
+    "valor": 3.0,
+    "mediana": null,
+    "detalle": "3 alertas críticas de corte en el día"
+   }
+  ]
+ },
+ "juicio": {
+  "hecho_anunciado": "COMPLETAR",
+  "probabilidad": "",
+  "confianza": "COMPLETAR",
+  "plazo_dias": "COMPLETAR",
+  "vence": "COMPLETAR",
+  "fundamento": "COMPLETAR"
+ },
+ "criterio_de_resolucion": "COMPLETAR",
+ "panel": {
+  "indicadores": {
+   "alerta": "2026-10-03-HTI-I",
+   "analista": "analista-indicadores-femonoe",
+   "fecha_del_juicio": "2026-10-05",
+   "fecha_de_corte": "2026-10-05. Series leídas ese día tras el relanzamiento de la corrida: ioda_criticas e ioda_alertas llegan al 5/10; las series de OONI de anomalías, confirmados, tasa y mediciones llegan al 4/10; ooni_panel llega al 1/10 para Haití; cloudflare_cortes y cloudflare_deliberados llegan al 23/9. No se consultó la interfaz de IODA en vivo: el detalle horario de las tres alertas críticas se toma del cotejo que ya hizo la Oficina y se consigna como tal.",
+   "hecho_anunciado": "El episodio de degradación de la conectividad de Haití se normalizaría: la serie de alertas críticas de corte registraría tres jornadas o menos con al menos una alerta crítica en los catorce días corridos que van del 10 al 23 de octubre de 2026, ambos inclusive.",
+   "probabilidad": "probable",
+   "confianza": "baja",
+   "plazo_dias": 19,
+   "vence": "2026-10-24",
+   "criterio_de_resolucion": "Se resuelve el 24 de octubre de 2026 o después, de forma mecánica y sin intervención de juicio. Se abre un único archivo: C:\\Users\\edgar\\OneDrive\\Documentos\\femonoe\\datos\\series\\ioda_criticas.csv. Se toman las filas cuyo campo iso3 sea exactamente HTI y cuyo campo fecha esté entre 2026-10-10 y 2026-10-23, ambos extremos incluidos: catorce filas. Se cuenta cuántas de esas filas traen un valor mayor o igual que 1; ese recuento es el número de jornadas con alerta. Si el recuento es menor o igual que 3, la alerta se resuelve ACERTADA. Si es mayor o igual que 4, se resuelve NO OCURRIDA. Una fecha ausente del archivo se cuenta como jornada sin alerta. Si faltan más de dos de las catorce fechas, la alerta se resuelve NO EVALUABLE y se consigna que falló la recolección, no el juicio: la corrida diaria se cayó el 3, el 4 y el 5 de octubre de 2026, de modo que es un riesgo medido y no hipotético. Rige la definición de alerta crítica vigente al nacer la alerta —umbrales versión 1.0, huella 48d1471c89eb, código I-1, familia ioda, nivel critical—: si esa definición se modifica dentro de la ventana, la alerta se resuelve NO EVALUABLE.",
+   "tecnica": {
+    "principal": "Tasa base y clase de referencia (doctrina/tecnicas/tasa-base.md), con recuento propio sobre la serie de la casa.",
+    "secundaria": "ACH (doctrina/tecnicas/ach.md), puntuada por inconsistencia, para discriminar qué explica el salto del 3 de octubre antes de pronosticar sobre él.",
+    "matriz_clases_de_referencia": {
+     "_criterio_de_inclusion": "Elaboración propia sobre datos/series/ioda_criticas.csv, filas iso3=HTI, del 18/8/2025 al 5/10/2026: 414 jornadas corridas, sin huecos. Ventana móvil de 14 días: 401 ventanas.",
+     "clase_amplia": {
+      "definicion": "Todas las ventanas de 14 días de Haití en la serie.",
+      "n": 401,
+      "tasa": "353 de 401 ventanas (88,0 %) registran tres jornadas con alerta o menos. 48 de 401 (12,0 %) registran cuatro o más.",
+      "uso": "Es el ancla. La estimación parte de 88 %."
+     },
+     "clase_intermedia": {
+      "definicion": "Ventanas de 14 días posteriores a una jornada de 2 o más alertas críticas, excluido el episodio en curso.",
+      "n": 4,
+      "casos": [
+       "2025-08-18",
+       "2025-09-24",
+       "2025-12-28",
+       "2026-08-27"
+      ],
+      "tasa": "4 de 4 decayeron: una sola jornada con alerta en los 14 días siguientes, en los cuatro casos.",
+      "uso": "Concuerda con la clase amplia y la refuerza, pero con n=4 no mueve la estimación por sí sola."
+     },
+     "clase_estrecha": {
+      "definicion": "Episodios en que la suma móvil de 14 días alcanzó 9 o más.",
+      "n": 1,
+      "caso": "25/7 al 3/8 de 2026, pico 9.",
+      "tasa": "No corresponde establecerla.",
+      "uso": "La ficha de la técnica es explícita: cuando la clase resulta de un solo caso la técnica no aplica y se declara. Se declara. El caso se usa como referencia cualitativa y como motivo de confianza baja, nunca como tasa."
+     }
+    },
+    "ajuste_declarado": {
+     "punto_de_partida": "88 % (clase amplia).",
+     "estimacion_final": "Dentro de la banda probable, 60–80 %.",
+     "por_que_se_baja": "La clase amplia incluye tramos largos de quietud en que no había episodio alguno, y por eso sobreestima la normalización cuando un episodio está vivo. El episodio está vivo: la ventana que cierra el 4/10 suma 11 alertas críticas, el máximo de las 401 ventanas de la serie, y la que cierra el 5/10 suma 9 con seis jornadas con alerta de catorce. Y el único precedente comparable aterriza exactamente sobre el umbral: en el desplazamiento equivalente —del 30/7 al 12/8, cinco a dieciocho días después del pico de julio— se contaron tres jornadas con alerta, es decir el límite mismo del criterio, no un valor cómodamente por debajo. Ese es el motivo de no escribir muy probable.",
+     "control_de_la_regla_de_la_casa": "El ajuste lleva el complemento de 12,0 % a aproximadamente 30 %, algo más del doble de la tasa base. La regla de la casa exige justificación escrita cuando el ajuste se aleja más del doble: queda escrita en el punto anterior, y se apoya en dos hechos medidos —la intensidad máxima de la serie y la amplitud nueva—, no en impresión.",
+     "estimacion_intuitiva_previa": "Antes de contar, la lectura de adentro —tres alertas críticas en un día, máximo de la serie, en un país con fragilidad estructural— sugería una continuidad del episodio, es decir la banda contraria. La tasa base la invirtió. La distancia entre las dos lecturas es la medida del sesgo de disponibilidad que la técnica corrigió acá, y queda consignada como material de calibración."
+    },
+    "matriz_ach": {
+     "_escala": "CC muy consistente · C consistente · N neutro · I inconsistente · II muy inconsistente. Se puntúa sumando sólo los negativos: I = −1, II = −2.",
+     "hipotesis": {
+      "H1": "Fragilidad estructural de la red haitiana: degradaciones parciales recurrentes, sin acto deliberado.",
+      "H2": "Disrupción deliberada en curso, que escalaría.",
+      "H3": "Artefacto de la fuente: cambio de cobertura, método o frecuencia de IODA."
+     },
+     "evidencia": [
+      {
+       "id": "E1",
+       "dato": "El 3/10 el panel completo de 33 Estados sumó exactamente 3 alertas críticas, y las tres fueron de Haití: ningún otro Estado registró alerta alguna ese día.",
+       "H1": "C",
+       "H2": "C",
+       "H3": "II"
+      },
+      {
+       "id": "E2",
+       "dato": "Las tres alertas críticas son caídas parciales de 13 %, 21 % y 27 % contra el histórico, no un apagón, y provienen de dos mediciones del mismo sistema (bgp y gtr).",
+       "H1": "CC",
+       "H2": "I",
+       "H3": "N"
+      },
+      {
+       "id": "E3",
+       "dato": "El 4/10 bajó a una alerta crítica y el 5/10 a ninguna.",
+       "H1": "CC",
+       "H2": "I",
+       "H3": "N"
+      },
+      {
+       "id": "E4",
+       "dato": "El 3/10 estuvo precedido por dos jornadas en cero (1/10 y 2/10): el salto es aislado, no el tercer día de una subida.",
+       "H1": "CC",
+       "H2": "I",
+       "H3": "N"
+      },
+      {
+       "id": "E5",
+       "dato": "La serie de Haití alcanzó 9 o más en suma móvil de 14 días una sola vez antes, en julio de 2026, y ese episodio decayó a cero en trece días sin ninguna jornada de 3 alertas.",
+       "H1": "CC",
+       "H2": "I",
+       "H3": "N"
+      },
+      {
+       "id": "E6",
+       "dato": "La amplitud es nueva: julio llegó a suma 9 con jornadas de valor 1 únicamente —16 ceros y 15 unos, ni un 2 ni un 3—, mientras el episodio actual trae dos jornadas de 2 y una de 3.",
+       "H1": "I",
+       "H2": "CC",
+       "H3": "N"
+      },
+      {
+       "id": "E7",
+       "dato": "Las series de OONI que llegan al 3/10 no muestran nada ese día: 2 anomalías sobre 100 mediciones, por debajo de su propia mediana de 4; confirmados y tasa valen 0 en las 60 observaciones de Haití.",
+       "H1": "C",
+       "H2": "I",
+       "H3": "N"
+      }
+     ],
+     "puntuacion_por_inconsistencia": "H1: −1 · H2: −5 · H3: −2",
+     "ranking": "H1 es la hipótesis más sólida. H2 no queda eliminada —E6 la sostiene y es la única evidencia que separa a su favor— pero carga cinco puntos negativos. H3 queda prácticamente excluida por E1.",
+     "evidencia_que_mas_separa": "E1 excluye H3. E6 es la única que favorece a H2 contra H1, y es la razón de que el juicio no se emita con confianza media.",
+     "prueba_de_sensibilidad": "Si E3 y E4 se revirtieran —es decir, si el 6 y el 7 de octubre volvieran valores de 2 o 3—, H2 pasaría a −2 y H1 a −3, y el juicio se invertiría. Esos dos días son el indicador de refutación a vigilar."
+    }
+   },
+   "tasa_base": {
+    "jornadas_con_3_alertas_criticas_o_mas": "2 de 414 (0,48 %): el 28/12/2025 y el 3/10/2026. El umbral del detector no es un desvío medido sino un piso fijo de 3 —así está escrito en umbrales.json, hechos_duros, I-1—, de modo que el 3/10 no cruzó una línea de base: alcanzó un número.",
+    "jornadas_con_alguna_alerta_critica": "47 de 414 (11,35 %).",
+    "linea_de_base_de_los_90_dias_previos": "Del 5/7 al 2/10 de 2026: mediana 0, media 0,300, máximo 2, 66 de 90 jornadas en cero. Con mediana 0 la desviación absoluta mediana es 0 y el desvío robusto no es calculable: no corresponde expresar el salto como múltiplo de la mediana.",
+    "que_siguio_al_unico_precedente_de_3": "Tras el 28/12/2025, los 14 días siguientes sumaron una sola alerta crítica, con máximo 1. El episodio no escaló.",
+    "calibracion_del_propio_umbral": "El cambio 0.3 de umbrales.json dice que con 3 alertas críticas la señal dispara 1,3 veces por semana. El recuento propio sobre el panel lo confirma: 76 sucesos Estado-jornada con 3 o más en 414 días equivalen a 1,29 por semana. El disparo del detector no es, entonces, evidencia de un suceso raro: es el umbral haciendo lo que fue calibrado para hacer.",
+    "calibracion_propia_del_analista": "Las cuatro alertas anteriores en que intervino este analista no tienen resultado cargado —dos descartadas y dos publicadas sin vencer—, de modo que no existe todavía serie propia de aciertos y no se puede corregir la banda por calibración histórica. Se declara en vez de suponerla buena. El marcador de la casa, según umbrales.json, recién se hace visible con 20 alertas vencidas."
+   },
+   "fundamento": "La serie acredita el hecho y lo acota. El 3 de octubre Haití registró 3 alertas críticas de corte y 4 en total, valor máximo de la serie junto con el 28 de diciembre de 2025, y las tres son caídas parciales de entre 13 % y 27 % contra el histórico, no un apagón. La explicación aburrida quedó descartada con dato: ese día el panel completo de 33 Estados sumó exactamente 3 alertas y las tres fueron haitianas, de manera que no hubo cambio de cobertura ni de método de la fuente, porque un artefacto de IODA habría movido a varios Estados a la vez. Lo que la serie no sostiene es la lectura de escalada. El dato relevante no es el pico sino la forma: la suma móvil de 14 días llegó a 11 el 4 de octubre, máximo de las 401 ventanas de la serie, pero el 3 de octubre estuvo precedido por dos jornadas en cero y seguido por una de 1 y otra de 0, y la única vez anterior que Haití sostuvo este régimen —del 25 de julio al 3 de agosto de 2026— decayó a cero en trece días sin volver a tocar 3 alertas. La tasa base de la clase amplia dice que 353 de 401 ventanas de catorce días registran tres jornadas con alerta o menos, el 88 %; el juicio se emite por debajo de ese ancla, en la banda probable, porque el episodio está vivo, porque su amplitud no tiene precedente —julio alcanzó la misma suma con jornadas de valor 1 únicamente— y porque el único precedente comparable arrojó exactamente tres jornadas con alerta en el desplazamiento equivalente, es decir el límite mismo del criterio. La confianza es baja y no puede ser otra: una sola familia sostiene la señal, y las dos series que corroborarían de verdad no alcanzan la fecha.",
+   "vacios_declarados": [
+    "El más serio: ninguna segunda familia cubre el 3 de octubre, y no por decisión analítica sino porque la recolección se cayó. cloudflare_cortes y cloudflare_deliberados terminan el 23/9 para Haití —doce días antes del suceso—, y umbrales.json dice de esa familia que es distinta de IODA y de OONI y que «corrobora de verdad y no por parentesco». Es decir: la única familia que habría corroborado un corte es exactamente la que falta. El relanzamiento de hoy refrescó IODA y OONI, pero no Cloudflare. Mientras eso no se repare, toda alerta de corte de esta casa es estructuralmente de fuente única.",
+    "ooni_panel, que según ooni_definicion es la única señal de la familia OONI habilitada a abrir alerta, llega al 1/10 para Haití y tampoco alcanza el 3/10.",
+    "Que bgp y gtr sean dos mediciones distintas no aporta una segunda familia: son dos instrumentos del mismo sistema y comparten su método y su cobertura. Se consigna porque es una corroboración aparente, del tipo que la casa obliga a desarmar.",
+    "Las series de OONI que sí llegan al 4/10 no sirven para corroborar ni para refutar en Haití: ooni_confirmados y ooni_tasa valen 0 en las 60 observaciones disponibles —cero en toda la historia, no cero ese día—, y ooni_anomalias sigue al volumen de mediciones y no al fenómeno, con una razón anomalías sobre mediciones de mediana 1,29 % y poca dispersión. Es la ceguera del recuento que la propia casa anotó el 27/9. Además la cobertura de Haití es de 60 observaciones en 381 días calendario, el 16 %.",
+    "La clase de referencia estrecha —episodios con suma móvil de 14 días de 9 o más— tiene un solo caso. La ficha de la técnica ordena declarar que no aplica, y así se declara: el juicio no tiene clase de referencia propiamente comparable y por construcción se emite con confianza baja.",
+    "No se estableció la causa de las caídas. La serie mide que la conectividad se degradó, no por qué, y este analista no tiene elemento para atribuirla a infraestructura, a clima, a energía eléctrica ni a decisión de un actor. No se afirma ninguna de las cuatro.",
+    "No existe serie propia de aciertos de este analista: de las cuatro alertas anteriores en que intervino, dos fueron descartadas y dos siguen publicadas sin vencer. La banda no pudo corregirse por calibración histórica.",
+    "El calendario de la casa no registra para Haití ningún hito dentro de la ventana del 10 al 23 de octubre: la única entrada haitiana es del 30/8/2026, sin confirmar, y es un rótulo que remite a una elección de 2021. De modo que el hecho anunciado no queda cerrado por un vencimiento del propio calendario —el defecto que hundió la alerta del 2 de octubre—, pero tampoco se apoya en un hito que lo explique.",
+    "Qué elevaría la confianza a media, en concreto: que cloudflare_cortes vuelva a recolectar y cubra del 10 al 23 de octubre para Haití, de modo que una familia independiente pueda confirmar o negar las jornadas con alerta de la ventana; y que ooni_panel quede al día. Con cualquiera de las dos, el juicio deja de ser de fuente única."
+   ],
+   "prueba_del_criterio": "Se verificó que el criterio es resoluble antes de conocer el resultado, y que sus dos casillas son alcanzables, como exige L-04. La ventana del 10 al 23 de octubre no tiene ninguna fila todavía en el archivo: es enteramente futura, de modo que el pico del 3 de octubre no puede contaminar el recuento ni el marcador puede acomodarse después. La casilla ACERTADA está ocupada en la historia: 353 de 401 ventanas la cumplen. La casilla NO OCURRIDA también: 48 de 401 ventanas registran cuatro jornadas con alerta o más, y el propio Haití tuvo nueve en la ventana del 12 al 25 de julio de 2026. El archivo no tiene huecos en las 414 jornadas haitianas, así que el recuento es mecánico; y el único modo de fallar la lectura —que el robot deje de recolectar— quedó previsto con la casilla NO EVALUABLE en vez de resolverse a favor del juicio.",
+   "nota_de_alcance": "Este juicio no afirma que Haití esté estable ni que no haya problema de conectividad: afirma que el episodio del 3 de octubre no constituiría el comienzo de una disrupción sostenida dentro de la ventana medida. Es una sola variable y se resuelve con un solo recuento, conforme a L-01."
+  },
+  "contexto": {
+   "alerta": "2026-10-03-HTI-I",
+   "analista": "analista-contexto-femonoe",
+   "fecha_de_corte": "2026-10-05, 21.45 UTC",
+   "lectura_del_panel": "no_publicable",
+   "hecho_anunciado": "No corresponde anunciar un hecho sobre esta señal. La lectura de este analista es que la alerta 2026-10-03-HTI-I no es publicable: lo que el detector tomó por una señal de corte es un episodio de daño físico en la infraestructura de un operador, localizado en el departamento del Ouest, que el propio operador atribuyó públicamente a proyectiles sobre la Route Nationale n.º 1 y que ya se había recuperado antes de que el borrador naciera; y una de las tres alertas críticas que cruzaron el umbral es un patrón nocturno recurrente del propio instrumento de medición, no un hecho de Haití. Si la dirección decide publicar de todos modos, este analista aporta en «si_la_direccion_decide_publicar» el único hecho que su evidencia sostiene, con su banda medida.",
+   "probabilidad": "No corresponde — no se emite banda sobre un hecho que este analista no propone anunciar. La banda del hecho subordinado va en «si_la_direccion_decide_publicar».",
+   "confianza": "media",
+   "plazo_dias": 14,
+   "criterio_de_resolucion": "Sobre la lectura primaria no hay criterio que fijar, porque no hay hecho anunciado. El criterio que sigue rige únicamente el hecho subordinado de «si_la_direccion_decide_publicar», y se fija acá al nacer la alerta para que no pueda escribirse después: se resuelve el 20 de octubre de 2026 o después, de forma mecánica, consultando el extremo público de IODA «https://api.ioda.inetintel.cc.gatech.edu/v2/outages/alerts» con entityType=country, entityCode=HT, from = 2026-10-06 00.00 UTC y until = 2026-10-20 00.00 UTC. Se cierra ACERTADA si en ese período consta al menos un registro con level igual a «critical» y datasource igual a «bgp» o a «ping-slash24». Las alertas con datasource igual a «gtr» NO CUENTAN, por la razón medida en el fundamento: en Haití el gtr produce un ciclo nocturno de crítica y recuperación con mediana de 3,5 horas, de modo que contarlo mide el instrumento y no el país. Se cierra NO OCURRIDA si no consta ninguno. Se cierra NO RESOLUBLE, y no se estima el resultado, si el extremo de IODA no responde o devuelve serie vacía para Haití en más de siete días del período, verificado por la ausencia simultánea de registros «normal». Fecha de corte de la recolección: 5 de octubre de 2026.",
+   "fundamento": "El actor que está actuando no es una autoridad: es quien controla el corredor. El 5 de octubre de 2026 el operador Digicel comunicó que dos cables de fibra óptica internacional fueron dañados sobre la Route Nationale n.º 1 «par des projectiles» durante el fin de semana del 4 al 5 de octubre, y que «l'insécurité a ralenti l'accès des équipes techniques» [Rezo Nòdwès, 5/10/2026]. El día anterior la prensa haitiana ya registraba clientes de ese operador sin conexión «depuis près de 24 heures» [Vant Bèf Info, 4/10/2026]. La duración de un corte en Haití no la fija la ingeniería sino el control territorial del tramo donde está el cable, y el Estado no disputa ese tramo: la misma pieza del 5 de octubre reprocha que no se haya puesto en marcha «aucune stratégie crédible de sécurisation des infrastructures critiques». Es un patrón acreditado y viejo, con antecedente propio en el mismo corredor —dos cortes en Arcahaie en octubre de 2024 [Juno7, 23/10/2024]— y los dos únicos cortes de Haití anotados por Cloudflare en el registro de la casa, del 16/10/2025 y del 25/11/2025, son los dos CABLE_CUT por daño a la fibra internacional, con «deliberado: false» [cortes_anotados.json, generado 2/10/2026].\n\nEl dato que el detector leyó se descompone, y una tercera parte de él es el instrumento. Verificada la serie de doce meses contra el extremo público de IODA el 5/10/2026, de las tres críticas del 3 de octubre la de las 03.00 UTC en gtr se recuperó a las 06.00 del mismo día: es el ciclo nocturno que esa medición repite en Haití treinta y una veces en doce meses, con mediana de 3,5 horas y máximo de 16, y con doce noches corridas en julio de 2026. Las otras dos sí corresponden a un hecho: la crítica bgp de las 13.40 UTC, de −13 % en el agregado nacional, se localiza en un único sistema autónomo —AS27653, Alpha Communications Network— que cae de 88 a 2 prefijos anunciados, y en un único departamento, el Ouest, con 566 de 652; el retorno a 658 prefijos consta el 4/10 a las 17.50 UTC, unas veintiocho horas después [IODA, consultado 5/10/2026]. Un acto de autoridad no se detiene en los prefijos de un prestador privado mientras los demás siguen anunciando.\n\nQué vence, y por qué no alcanza para un anuncio. La ventana institucional es real y es estrecha: el calendario electoral 2026-2027 del órgano electoral —nota CEP/DC/028-2526 del 27 de julio de 2026— abre la campaña oficial del primer turno el 5 de octubre por 69 días, cierra la inscripción de electores el 13 de octubre tras 86 días y fija el escrutinio el 13 de diciembre; la inscripción de candidaturas, ya prorrogada dos veces, cierra el 9 de octubre. El episodio cae sobre el arranque de la campaña y a diez días del cierre de un padrón que al 25 de septiembre reunía 675.528 inscriptos contra una meta declarada del orden de los cuatro millones, operado desde 1.285 centros. Ese cuadro da motivo a una restricción deliberada, y es la única evidencia que la sostiene. Contra ella hay seis renglones de evidencia inconsistente, entre ellos dos ausencias significativas: ningún acto, decreto ni comunicado sobre telecomunicaciones en el período —la última nota del órgano electoral en su propio sitio es del 28 de septiembre y no hay ninguna entre el 1 y el 5 de octubre [cephaiti.ht, leído 5/10/2026]— y ninguna atribución a decisión de autoridad en doce meses de registro anotado. La capacidad de restringir no es la intención de restringir, y confundirlas es el error que esta casa ya pagó.\n\nY lo que quedaría para anunciar no dice nada. Medida la tasa base propia sobre doce meses de la serie, los episodios de crítica en bgp o en sondeo activo son dieciséis, con espaciamiento mediano de 19,4 días, y una ventana de catorce días contiene al menos uno en el 43 % de los casos sobre doce meses, el 38 % sobre ciento veinte días y el 35 % sobre noventa. Anunciar que Haití volvería a perder conectividad es anunciar la continuidad de una conducta del terreno a cara o ceca, y la casa ya tiene dictamen sobre esa forma: el 27 de septiembre de 2026 descartó una alerta porque las dos lecturas del panel anunciaban continuidad. Anunciar el escalón que sí importaría —una restricción decidida por autoridad— tiene tasa base cero en el registro haitiano, y la casa también tiene dictamen sobre eso. Y anunciar un nuevo acto del órgano electoral es la obviedad con banda que la dirección rechazó el 2 de octubre. De las tres salidas disponibles, ninguna da una alerta publicable, y decirlo es el resultado de este análisis, no su ausencia.",
+   "tecnica": {
+    "principal": "ACH — Análisis de Hipótesis Competidoras (doctrina/tecnicas/ach.md). Puntuación por inconsistencia: I = −1, II = −2; los positivos no puntúan para el ranking.",
+    "declaracion_de_apartamiento": "La ficha prohíbe generar hipótesis después de mirar la evidencia. H0, H1 y H2 se fijaron desde el propio encuadre de la señal —nada, infraestructura, acto de autoridad— antes de abrir la serie. H3, la hipótesis del artefacto de umbral, se agregó después de leer los doce meses del instrumento: se declara el orden real en vez de presentarlo al revés. H1 y H3 tampoco son mutuamente excluyentes, contra la regla de la ficha: H3 explica el recuento de tres críticas y H1 explica el hecho. Se consignan por separado y la lectura que sobrevive es la conjunta.",
+    "hipotesis": {
+     "H0": "Hipótesis nula: nada que altere la situación; el 3 de octubre cae dentro de la variación ordinaria del deterioro haitiano.",
+     "H1": "Daño físico a la infraestructura de uno o más operadores, con la reparación demorada por el control armado del corredor.",
+     "H2": "Restricción decidida por una autoridad haitiana, con la apertura de la campaña oficial y el cierre del padrón como motivo.",
+     "H3": "Artefacto de umbral: al menos una de las tres críticas del día no corresponde a una interrupción sino al ciclo de medición del propio instrumento."
+    },
+    "matriz": [
+     {
+      "evidencia": "E1 · gtr crítica 3/10 03.00 UTC con normal a las 06.00; el mismo ciclo nocturno 31 veces en 12 meses, mediana 3,5 h, 12 noches corridas en julio de 2026 [IODA, 5/10/2026 — B-2]",
+      "H0": "C",
+      "H1": "N",
+      "H2": "I",
+      "H3": "CC"
+     },
+     {
+      "evidencia": "E2 · bgp crítica 3/10 13.40 UTC, −13 % nacional, localizada en AS27653 que cae de 88 a 2 prefijos y en el departamento del Ouest 566/652; normal 4/10 17.50 [IODA + RIPEstat, 5/10/2026 — B-2]",
+      "H0": "I",
+      "H1": "CC",
+      "H2": "I",
+      "H3": "N"
+     },
+     {
+      "evidencia": "E3 · El operador atribuye el corte a dos cables internacionales dañados sobre la RN n.º 1 «par des projectiles», con las cuadrillas demoradas por la inseguridad [Rezo Nòdwès, 5/10/2026 — C-2]",
+      "H0": "I",
+      "H1": "CC",
+      "H2": "II",
+      "H3": "N"
+     },
+     {
+      "evidencia": "E4 · Clientes del operador sin conexión «depuis près de 24 heures» el 4/10 [Vant Bèf Info, 4/10/2026 — C-3]",
+      "H0": "I",
+      "H1": "CC",
+      "H2": "C",
+      "H3": "N"
+     },
+     {
+      "evidencia": "E5 · Ausencia significativa: ningún acto, decreto ni comunicado sobre telecomunicaciones en el período; la última nota del órgano electoral es del 28/9 y no hay ninguna del 1 al 5 de octubre [cephaiti.ht, leído 5/10/2026 — A-2]",
+      "H0": "C",
+      "H1": "C",
+      "H2": "I",
+      "H3": "N"
+     },
+     {
+      "evidencia": "E6 · Ausencia significativa: en doce meses el registro anotado de cortes de Haití tiene dos entradas, las dos CABLE_CUT y las dos con «deliberado: false»; ninguna atribuida a decisión de gobierno [cortes_anotados.json, 2/10/2026 — B-2]",
+      "H0": "C",
+      "H1": "CC",
+      "H2": "I",
+      "H3": "N"
+     },
+     {
+      "evidencia": "E7 · El episodio se recuperó antes de que naciera el borrador: bgp normal 4/10 17.50, gtr normal 4/10 18.30, y el 5/10 sin alerta [IODA, 5/10/2026 — B-2]",
+      "H0": "C",
+      "H1": "CC",
+      "H2": "I",
+      "H3": "C"
+     },
+     {
+      "evidencia": "E8 · Tasa base del umbral: sólo dos días con tres o más críticas en doce meses —28/12/2025 y 3/10/2026— [medición propia sobre IODA, 5/10/2026 — est.]",
+      "H0": "I",
+      "H1": "N",
+      "H2": "N",
+      "H3": "C"
+     },
+     {
+      "evidencia": "E9 · El día cae sobre la apertura de la campaña oficial del 5/10 y a diez días del cierre del padrón del 13/10, con 675.528 inscriptos al 25/9 contra una meta del orden de cuatro millones [CEP/DC/028-2526 del 27/7/2026 vía haitidocs.org — B-2; cifra vía OCID 25/9/2026 — C-2]",
+      "H0": "N",
+      "H1": "N",
+      "H2": "CC",
+      "H3": "N"
+     }
+    ],
+    "puntaje_por_inconsistencia": {
+     "H0": -4,
+     "H1": 0,
+     "H2": -7,
+     "H3": 0
+    },
+    "resultado": "Sobrevive H1, sin un solo renglón inconsistente, y H3 explica el recuento que cruzó el umbral. H2 es la peor puntuada, con −7, y la sostiene un único renglón, el del calendario, que es motivo y no evidencia: la capacidad no es la intención. H0 cae con −4, porque el episodio existió y está fechado.",
+    "secundaria": {
+     "nombre": "Tasa base (doctrina/tecnicas/tasa-base.md) — medición propia sobre el extremo público de IODA, país HT, del 1/10/2025 al 6/10/2026, 102 alertas únicas.",
+     "matriz": {
+      "dias_con_3_o_mas_criticas_en_12_meses": 2,
+      "dias_con_al_menos_una_critica": 44,
+      "episodios_bgp_o_sondeo_activo": 16,
+      "espaciamiento_mediano_entre_episodios_dias": 19.4,
+      "ventana_14_dias_con_al_menos_un_episodio": {
+       "12_meses": "150/349 = 43 %",
+       "180_dias": "74/167 = 44 %",
+       "120_dias": "41/107 = 38 %",
+       "90_dias": "27/77 = 35 %"
+      },
+      "ventana_17_dias": {
+       "12_meses": "51 %",
+       "90_dias": "41 %"
+      },
+      "ventana_21_dias": {
+       "12_meses": "61 %",
+       "90_dias": "49 %"
+      },
+      "recuperacion_mediana_horas": {
+       "bgp": 1.8,
+       "gtr": 3.5,
+       "ping-slash24": 1.3
+      },
+      "atribucion_a_decision_de_autoridad": "0 de 16 episodios y 0 de 2 cortes anotados en doce meses"
+     },
+     "lectura": "El umbral del detector es raro —dos días en doce meses— pero es raro en parte por coincidencia: exige que una crítica nocturna de gtr caiga el mismo día que un hecho diurno. La tasa de recurrencia no se eleva en los últimos noventa días: baja. El racimo del 21 y el 23 de septiembre y el 3 de octubre no mueve la ventana de catorce días por encima del 35 %, y eso corrige hacia abajo la tentación de leer aceleración."
+    },
+    "lecciones_de_la_casa_invocadas": "L-02 y L-07 (fuentes/lecciones.md): un instrumento que mide una parte leído como si midiera el todo. Las dos alcanzan de lleno a este caso —el ciclo nocturno de gtr y la localización del bgp en un único sistema autónomo— y es la tercera vez consecutiva que la familia de causa es el instrumento. Se nombra también el antecedente propio del 27/9/2026, en que la dirección descartó una alerta de entorno informativo porque las dos lecturas del panel anunciaban continuidad y porque el escalón que importaba tenía tasa base cero."
+   },
+   "si_la_direccion_decide_publicar": {
+    "advertencia": "Este bloque es subordinado. No es la posición de este analista, que es que la alerta no se publique. Se aporta para que la dirección tenga, si decide publicar, el único hecho que la evidencia de este analista sostiene, con su banda medida y no estimada a ojo.",
+    "hecho_anunciado": "Haití registraría, entre el 6 y el 19 de octubre de 2026 inclusive, al menos una alerta de nivel crítico de alcance nacional en las mediciones de enrutamiento o de sondeo activo del instrumento IODA.",
+    "probabilidad": "improbable",
+    "banda_medida": "35 % sobre los últimos noventa días, 38 % sobre ciento veinte, 43 % sobre doce meses, para una ventana de catorce días. Se adopta la banda inferior porque la medición más reciente es la más baja y porque el hecho afirma un suceso, no su ausencia.",
+    "confianza": "baja",
+    "por_que_baja": "Una sola familia de fuentes sostiene la serie, y la proyección descansa en un supuesto no verificado: que el corredor de la RN n.º 1 siga sin asegurar durante el período. Lo que la elevaría a media: una segunda familia de medición independiente del enrutamiento —Cloudflare Radar o la medición del propio operador— y una fuente oficial sobre el estado de reparación y protección de los enlaces internacionales.",
+    "plazo_dias": 14,
+    "vence": "2026-10-19",
+    "por_que_catorce_y_no_veintiuno": "Catorce días abrazan los tres vencimientos del calendario que caen en el período —cierre de inscripción de candidaturas el 9, cierre del padrón el 13 y lista definitiva el 14— y es el plazo más exigente para la casa. Veintiuno subiría la tasa base medida del 35 % al 49 % sin agregar un solo vencimiento: sería estirar el plazo para asegurar el acierto."
+   },
+   "vacios_declarados": "El vacío más serio no está en Haití: está en el calendario de la casa. El encargo de este analista afirma que calendario.json registra los comicios haitianos del 13 de diciembre de 2026. Leído el archivo el 5/10/2026, no los registra: su única entrada para HTI es «Elección presidencial de Haití de 2021» con fecha 2026-08-30, tomada de Wikidata y con «confirmado: false» —título equivocado, fecha equivocada y ya pasada—. El 13 de diciembre aparece en el campo «calendario» del expediente de la alerta 2026-10-02-HTI-S y en fuentes externas, no en el calendario institucional que el robot consulta. Mientras eso no se corrija, toda alerta haitiana nace sin ventana institucional y el analista la tiene que reconstruir a mano, como se hizo acá. No se verificó si el defecto alcanza a otros países del padrón; conviene suponer que sí.\n\nLo que no se pudo establecer sobre el caso. El hecho del 3 de octubre no está anotado en cortes_anotados.json, generado el 2/10, de modo que la atribución de causa descansa en el comunicado del operador difundido por prensa nacional y no en la familia de anotación curada. No se estableció la relación entre los dos operadores: el componente de enrutamiento se localiza en AS27653, Alpha Communications Network, mientras la prensa atribuye la interrupción de servicio a Digicel; no se determinó si son el mismo hecho o dos paralelos, ni se identificó el sistema autónomo de Digicel. No se consultó prensa en criollo haitiano ni radio local, exigencia de la casa para Haití por fuentes/paises.md: es el mismo vacío que declaró el expediente del 2 de octubre y sigue sin remediar, de modo que falta la lectura del terreno en la lengua de uso. El calendario electoral no se leyó en el sitio del órgano sino en un repositorio documental que reproduce la nota CEP/DC/028-2526: las entradas están citadas textualmente, pero la fuente es de segundo orden. No se estableció si el enlace internacional quedó reparado o solamente reencaminado, ni cuánto ancho de banda internacional perdió el país, porque la medición consultada cuenta prefijos y no capacidad. No hay cifra de padrón posterior al 25 de septiembre, de modo que no se pudo medir si el corte afectó la inscripción en los 1.285 centros. No se halló posición de ningún organismo de derechos digitales sobre el episodio: la única pieza de ese tipo que apareció en la búsqueda es de marzo de 2024 y no se usa.\n\nY un vacío que alcanza al propio juicio: este analista no pudo calibrarse. Ninguna alerta de FEMÓNOE tiene «resultado» cargado —las dos publicadas, 2026-09-22-PER-S y 2026-09-25-CUB-I, vencen el 18 y el 19 de octubre— de modo que no existe todavía una tasa de acierto por banda contra la cual corregir. Las bandas de esta casa son, al 5 de octubre de 2026, no calibradas, y así deben leerse.",
+   "fuentes": [
+    {
+     "que": "Serie completa de alertas de IODA para Haití del 1/10/2025 al 6/10/2026: 102 alertas únicas, 51 críticas y 51 de recuperación; composición del 3/10; localización del componente de enrutamiento en AS27653 y en el departamento del Ouest; tasas base por ventana.",
+     "donde": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/alerts",
+     "cuando": "consultado 2026-10-05",
+     "calificacion": "B-2 — instrumento académico de medición con metodología publicada, leído en origen y reproducible. Es la única familia que sostiene la serie: por §2 ter rige el descenso de credibilidad y no habilita confianza alta."
+    },
+    {
+     "que": "Identificación del titular de AS27653 como Alpha Communications Network.",
+     "donde": "https://stat.ripe.net/data/as-overview/data.json?resource=AS27653",
+     "cuando": "consultado 2026-10-05",
+     "calificacion": "A-1 — registro regional de números, dato administrativo."
+    },
+    {
+     "que": "Comunicado del operador Digicel: dos cables de fibra óptica internacional dañados sobre la Route Nationale n.º 1 «par des projectiles», fin de semana del 4 al 5 de octubre de 2026; «l'insécurité a ralenti l'accès des équipes techniques»; crítica a la ausencia de «aucune stratégie crédible de sécurisation des infrastructures critiques» y al retiro del Estado. Es la fuente nacional de tercero en la triangulación y la que transmite al actor.",
+     "donde": "https://rezonodwes.com/2026/10/digicel-les-cables-sectionnes-et-le-silence-de-letat-jusqua-quand-la-meme-histoire/",
+     "cuando": "2026-10-05",
+     "calificacion": "C-2 — portal haitiano con posición editorial declarada contra el Estado; el comunicado del operador que reproduce es verificable y coincide con la cronología medida, pero no se abrió el comunicado en primario."
+    },
+    {
+     "que": "Clientes de Digicel privados de conexión «depuis près de 24 heures»; la nota no declara causa ni cita a ninguna autoridad.",
+     "donde": "https://vantbefinfo.com/digicel-des-clients-prives-dinternet-depuis-pres-de-24-heures/",
+     "cuando": "2026-10-04",
+     "calificacion": "C-3 — medio haitiano, nota breve sin fuente atribuida; entra como corroboración de la existencia y la duración del hecho, no de su causa."
+    },
+    {
+     "que": "Calendario electoral 2026-2027 en texto: «Inscription des électeurs | 20-juil.-26 | 86 | 13-oct.-26»; «Campagne électorale du 1er tour des législatives et de la présidentielle | 5-oct.-26 | 69 | 12-déc.-26»; «Jour de scrutin du 1er tour… | 13-déc.-26»; «Publication des listes électorales (J-30) | 13-nov.-26». Documento: nota de prensa CEP/DC/028-2526 del 27 de julio de 2026.",
+     "donde": "https://www.haitidocs.org/doc/cep-calendrier-2026-07-publication-officielle",
+     "cuando": "2026-07-27, leído 2026-10-05",
+     "calificacion": "B-2 — repositorio documental que reproduce el acto del órgano; las entradas están citadas textualmente, pero no se leyó el acto en el sitio del propio órgano. Es la fuente del actor sólo de manera mediata."
+    },
+    {
+     "que": "Ausencia significativa verificada: últimas notas del órgano electoral del 28, 27, 25 y 21 de septiembre de 2026 —entre ellas «LE CONSEIL ÉLECTORAL PROVISOIRE MET EN GARDE CONTRE TOUTE CAMPAGNE ÉLECTORALE PRÉMATURÉE» del 28/9— y ninguna publicación entre el 1 y el 5 de octubre, ni mención alguna a telecomunicaciones.",
+     "donde": "https://cephaiti.ht/",
+     "cuando": "leído 2026-10-05",
+     "calificacion": "A-2 — sitio oficial del órgano electoral, parte interesada; se usa acá para acreditar una ausencia, no un hecho."
+    },
+    {
+     "que": "Registro anotado de cortes de la casa: los dos únicos de Haití en doce meses, 16/10/2025 y 25/11/2025, los dos CABLE_CUT por daño a la fibra internacional y los dos con «deliberado: false»; ninguna anotación para el 3/10/2026.",
+     "donde": "C:\\Users\\edgar\\OneDrive\\Documentos\\femonoe\\datos\\cortes_anotados.json",
+     "cuando": "generado 2026-10-02",
+     "calificacion": "B-2 — anotación de Cloudflare recogida por la casa; la causa es juicio del anotador y así se cita. El registro es curado y no censal: su silencio sobre un día no prueba que no hubo corte."
+    },
+    {
+     "que": "Antecedente del mismo corredor: dos cortes de fibra de Digicel en Arcahaie, sobre la RN n.º 1, con servicios restablecidos a la mañana siguiente y sin mención de autoridad alguna.",
+     "donde": "https://www.juno7.ht/digicel-retablit-services-apres-panne-majeure/",
+     "cuando": "2024-10-23",
+     "calificacion": "B-1 — medio haitiano con estándar editorial. Entra expresamente como antecedente de 2024 y no como hecho de 2026: la búsqueda lo devolvió entre resultados de octubre de 2026 y se verificó su fecha antes de usarlo."
+    },
+    {
+     "que": "Estado del proceso electoral haitiano al 2 de octubre de 2026 —padrón de 675.528 inscriptos al 25/9, 1.285 centros, dos prórrogas de inscripción de candidaturas, fuerza internacional en torno al 30 % de 5.550 efectivos, órgano ejecutivo único sin Parlamento— con sus propias fuentes y calificaciones.",
+     "donde": "C:\\Users\\edgar\\OneDrive\\Documentos\\femonoe\\alertas\\2026-10-02-HTI-S.json y su -contexto.json",
+     "cuando": "2026-10-02",
+     "calificacion": "Antecedente propio de la casa. Se toma el estado del proceso y se descarta expresamente la afirmación de una enmienda del 28 de septiembre, que la dirección acreditó como sustento fabricado."
+    }
+   ],
+   "para_el_registro_de_la_casa": {
+    "correccion_de_umbral_propuesta": "El umbral I-1 cuenta alertas críticas de IODA sin distinguir la medición que las produce. En Haití el gtr genera un ciclo nocturno de crítica y recuperación con mediana de 3,5 horas —treinta y una veces en doce meses, doce noches corridas en julio de 2026— de modo que un día con una caída diurna real cruza el umbral de tres sólo porque el ciclo nocturno aporta la tercera. Propuesta: contar por medición y no por alerta, exigir que al menos dos mediciones independientes coincidan dentro de la misma ventana diurna, y excluir del recuento la crítica de gtr que se recupere dentro de las seis horas. No se toca nada: queda propuesto para quien tenga el umbral a cargo.",
+    "indicador_de_vigilancia": "Lo que convertiría el entorno informativo haitiano en materia de alerta, y no lo es hoy: la primera atribución de una pérdida de conectividad a una decisión de autoridad haitiana, sea en el registro anotado de cortes, en una resolución publicada o en un comunicado del órgano regulador. Tasa base cero en doce meses. Observable en femonoe/datos/cortes_anotados.json y en cephaiti.ht, sin costo de recolección.",
+    "segundo_indicador": "La primera vez que el órgano electoral invoque públicamente una falla de telecomunicaciones como factor de la inscripción de electores o de la campaña. Tasa base cero en las notas publicadas entre el 2 y el 28 de septiembre de 2026. Si ocurre, el entorno informativo pasa de ser un problema de servicio a ser una variable del proceso electoral, y entonces sí hay alerta."
+   }
+  },
+  "divergencia": null
+ },
+ "dictamen": null,
+ "respuesta_de_la_oficina": "COMPLETAR",
+ "reserva": null,
+ "curaduria": null,
+ "resultado": null,
+ "rotulo": "Fuente única: una sola familia de fuentes sostiene esta señal. La credibilidad desciende y no sostiene confianza alta.",
+ "panel_sin_hecho": {
+  "quienes": [
+   "contexto"
+  ],
+  "por_que": [
+   "No corresponde — no se emite banda sobre un hecho que este analista no propone anunciar. La banda del hecho subordinado va en «si_la_direccion_decide_publicar»."
+  ],
+  "regla": "Manda la lectura más conservadora. Si un analista ciego no encuentra hecho publicable, el panel no emite: la alerta va a la dirección para descartarse o para que se le encargue otra pregunta, no al décimo hombre, que impugna alertas y no la ausencia de una.",
+  "fecha": "2026-10-05"
+ }
+}

@@ -266,16 +266,63 @@ def consolidar(ident):
         sys.exit(f"Faltan lecturas del panel: {', '.join(falta)}. "
                  f"Se esperan en {ALERTAS}\\{ident}-<analista>.json, "
                  "escritas a ciegas.")
-    for lectura in (uno, dos):
+    # **«No hay alerta» es un resultado del panel, no un error de carga.**
+    # La casa le pide a cada analista que, si la evidencia no sostiene un hecho
+    # publicable, lo diga —es preferible a forzar uno—. Hasta el 5/10/2026 la
+    # herramienta no sabía recibir esa respuesta: el analista de contexto de la
+    # alerta de Haití escribió que no proponía anunciar nada y la consolidación
+    # se cortó con «no es una banda de Kent». El panel no tenía cómo decir que
+    # no, que es justamente lo que existe para poder decir.
+    #
+    # Un analista dice que no de dos maneras, las dos válidas: dejando la banda
+    # vacía, o escribiendo `no_publicable: true`.
+    def _dice_que_no(lectura):
+        if lectura.get("no_publicable") is True:
+            return True
+        banda = str(lectura.get("probabilidad") or "").strip().lower()
+        return banda not in BANDAS
+
+    negativos = [q for q, lec in (("indicadores", uno), ("contexto", dos))
+                 if _dice_que_no(lec)]
+    for q, lectura in (("indicadores", uno), ("contexto", dos)):
+        if q in negativos:
+            continue
         # La banda se compara sin mirar mayúsculas ni espacios de borde, y se
         # normaliza a como la escribe la casa. «Muy probable» al principio de
         # una oración es la misma banda que «muy probable», y rechazar el
         # juicio de un analista por una mayúscula es rigor mal puesto.
-        banda = str(lectura.get("probabilidad", "")).strip().lower()
-        if banda not in BANDAS:
-            sys.exit(f"«{lectura.get('probabilidad')}» no es una banda de Kent: "
-                     + " · ".join(BANDAS))
-        lectura["probabilidad"] = banda
+        lectura["probabilidad"] = str(lectura.get("probabilidad", "")).strip().lower()
+
+    if negativos:
+        # **Manda la lectura más conservadora**, que es la regla de la casa
+        # llevada hasta el final: si la banda más baja gobierna, «ninguna» es
+        # más baja que «casi con certeza no». Un analista ciego que no encuentra
+        # hecho publicable frena la alerta; no la promedia.
+        a["estado"] = "borrador"
+        a["panel_sin_hecho"] = {
+            "quienes": negativos,
+            "por_que": [str((uno if q == "indicadores" else dos).get("probabilidad") or
+                            "declaró no publicable")[:400] for q in negativos],
+            "regla": ("Manda la lectura más conservadora. Si un analista ciego no "
+                      "encuentra hecho publicable, el panel no emite: la alerta va a "
+                      "la dirección para descartarse o para que se le encargue otra "
+                      "pregunta, no al décimo hombre, que impugna alertas y no la "
+                      "ausencia de una."),
+            "fecha": date.today().isoformat(),
+        }
+        a["juicio"]["probabilidad"] = ""
+        _guardar(a)
+        print(f"{ident} · el panel NO emite.")
+        print(f"  {', '.join(negativos)} no encontró hecho publicable.")
+        otro = "contexto" if negativos == ["indicadores"] else "indicadores"
+        if len(negativos) == 1:
+            lec = uno if otro == "indicadores" else dos
+            print(f"  {otro} sí propuso uno: «{str(lec.get('hecho_anunciado'))[:110]}…» "
+                  f"({lec.get('probabilidad')}, confianza {lec.get('confianza')}).")
+            print("  Los dos quedan en el expediente. **Decide la dirección**: descartar, "
+                  "o encargar otra pregunta sobre la misma señal.")
+        return
+
     menor = min(uno, dos, key=lambda x: BANDAS.index(x["probabilidad"]))
     confianzas = ["baja", "media", "alta"]
     j = a["juicio"]
