@@ -65,7 +65,7 @@ jobs:
           # `git add -A` sobre las rutas que este flujo toca, y nada más: así un
           # archivo nuevo que escriba cualquiera de los tres programas entra
           # solo y no vuelve a tumbar la corrida.
-          git add -A mejoras curaduria redes.json datos
+          git add -A
           git commit -m "Mejoras propuestas $(date +%F)" || echo "Sin novedades"
           git pull --rebase -X theirs
           git push
