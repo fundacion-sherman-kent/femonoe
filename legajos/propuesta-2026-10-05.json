@@ -1,0 +1,20 @@
+[
+ {
+  "letra": "?",
+  "fundamento": "Falta información suficiente sobre la continuidad, estándares editoriales y verificación de la condición oficial de Paraguay TV; solo se registran 8 mensajes de 2009 y no hay dominio propio ni datos recientes.",
+  "seguro": false,
+  "fuente": "Paraguay TV",
+  "iso3": "PRY",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Falta información sobre historial, estándares editoriales y reputación de la fuente para evaluar su fiabilidad.",
+  "seguro": false,
+  "fuente": "The Grenada Informer",
+  "iso3": "GRD",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ }
+]
