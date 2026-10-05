@@ -1,14 +1,5 @@
 [
  {
-  "iso3": "ARG",
-  "fecha": "2026-08-02",
-  "tipo": "elección",
-  "titulo": "elecciones municipales de Santiago del Estero de 2026",
-  "fuente": "Wikidata",
-  "url": "http://www.wikidata.org/entity/Q140824437",
-  "confirmado": false
- },
- {
   "iso3": "HTI",
   "fecha": "2026-08-30",
   "tipo": "elección",
@@ -24,11 +15,7 @@
   "titulo": "2026 Bahamian parliamentary election",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q110160162",
-  "confirmado": false,
-  "confirmacion": {
-   "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-09-28"
-  }
+  "confirmado": false
  },
  {
   "iso3": "BRA",
@@ -81,20 +68,6 @@
   }
  },
  {
-  "fecha": "2026-12-13",
-  "iso3": "HTI",
-  "titulo": "Haitian Presidency",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional",
-  "cuerpos": [
-   "Haitian Chamber of Deputies",
-   "Haitian Senate"
-  ]
- },
- {
   "iso3": "SLV",
   "fecha": "2027-02-28",
   "tipo": "elección",
@@ -104,18 +77,11 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-02",
+   "revisado": "2026-10-05",
    "organismos": [
     "Tribunal Supremo Electoral"
    ]
-  },
-  "se_busco": {
-   "fecha": "2026-10-02",
-   "resultado": "Se consultó tse.gob.sv el 2/10/2026. El organismo confirma que hay «Elecciones 2027» y muestra un contador de 148 días y 12 horas, que implica el 28 de febrero de 2027 —o el 27, según a qué hora del día esté fijado—. **El sitio no publica la fecha escrita**, y una fecha deducida de un contador no es una fecha confirmada. Queda sin confirmar."
-  },
-  "cuerpos": [
-   "Salvadoran Legislative Assembly"
-  ]
+  }
  },
  {
   "iso3": "MEX",
@@ -127,15 +93,12 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-02",
+   "revisado": "2026-10-05",
    "organismos": [
+    "Instituto Nacional Electoral",
     "Instituto Estatal Electoral de Chihuahua",
     "Instituto Nacional Electoral"
    ]
-  },
-  "se_busco": {
-   "fecha": "2026-10-02",
-   "resultado": "Se buscó en el Instituto Nacional Electoral y no se halló. Corresponde además al Instituto Estatal Electoral de Chihuahua, que organiza los comicios estatales: ése es el organismo a consultar y todavía no está en el padrón de fuentes."
   }
  },
  {
@@ -148,11 +111,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-10-02"
-  },
-  "se_busco": {
-   "fecha": "2026-10-02",
-   "resultado": "No se verificó. En Granada la elección general la convoca el primer ministro y no hay fecha fija: una fecha a nueve meses vista es, casi con certeza, el vencimiento del período y no una convocatoria. Se mantiene rotulada sin confirmar."
+   "revisado": "2026-10-05"
   }
  },
  {
@@ -165,7 +124,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-02",
+   "revisado": "2026-10-05",
    "organismos": [
     "Cámara Nacional Electoral"
    ]
