@@ -65,7 +65,24 @@
    "organismo": "Tribunal Superior Eleitoral (TSE)",
    "textual": "Calendario electoral, bloque «25 DE OUTUBRO - DOMINGO»: «Data em que se realizará a votação, em segundo turno, para os cargos de Presidente e Vice-Presidente da República e Governador e Vice-Governador, onde houver».",
    "fecha": "2026-10-02"
-  }
+  },
+  "cuerpos": [
+   "Brazilian Presidency"
+  ]
+ },
+ {
+  "fecha": "2026-12-13",
+  "iso3": "HTI",
+  "titulo": "Haitian Senate",
+  "confirmado": true,
+  "tipo": "eleccion",
+  "fuente": "ElectionGuide (IFES)",
+  "url": "https://www.electionguide.org/elections/type/upcoming/",
+  "origen": "nacional",
+  "cuerpos": [
+   "Haitian Presidency",
+   "Haitian Chamber of Deputies"
+  ]
  },
  {
   "iso3": "SLV",
@@ -81,7 +98,10 @@
    "organismos": [
     "Tribunal Supremo Electoral"
    ]
-  }
+  },
+  "cuerpos": [
+   "Salvadoran Legislative Assembly"
+  ]
  },
  {
   "iso3": "MEX",
