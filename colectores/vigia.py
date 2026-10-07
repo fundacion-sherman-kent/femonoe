@@ -44,6 +44,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import vocabulario as _voc
 from comun import UA, guardar_eventos, guardar_serie, pedir
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -52,19 +53,6 @@ INSTANTANEAS = VIGIA / "instantaneas"
 TOPE_CUERPO = 300 * 1024
 TOPE_PIEZA = 400
 MINIMO_TITULAR = 8
-
-# Vocabulario de calendario electoral. No es una lista de temas de interés: es
-# la lista de palabras con las que un organismo electoral anuncia o mueve una
-# fecha. Se mantiene corta a propósito —cada palabra de más es un falso
-# positivo— y se escribe sin tildes porque la comparación va sin tildes.
-CALENDARIO = (
-    "convocatoria", "convoca", "cronograma", "calendario electoral",
-    "fecha de la eleccion", "fecha de las elecciones", "dia de la eleccion",
-    "postergacion", "posterga", "aplazamiento", "aplaza", "suspension de",
-    "segunda vuelta", "balotaje", "ballotage", "eleccion extraordinaria",
-    "elecciones generales", "elecciones nacionales", "comicios",
-    "inscripcion de candidat", "cierre de listas", "padron electoral",
-)
 
 ETIQUETA = re.compile(r"<[^>]+>")
 ESPACIOS = re.compile(r"\s+")
@@ -89,14 +77,6 @@ def titulares(html: str) -> list:
                 vistos.add(t.lower())
                 salida.append(t)
     return salida
-
-
-def menciona_calendario(titular: str) -> str | None:
-    plano = titular.translate(SIN_TILDE).lower()
-    for palabra in CALENDARIO:
-        if palabra in plano:
-            return palabra
-    return None
 
 
 def _llamar(url: str, ruta: str, clave: str, cuerpo: dict | None = None):
@@ -179,7 +159,8 @@ def estado():
               f"su huella no entra en los 10 ms.")
 
 
-def _juzgar(clave_org, iso3, organismo, sitio, html, cuando, acum):
+def _juzgar(clave_org, iso3, organismo, sitio, html, cuando, acum,
+            materia="electoral", idioma="es"):
     """Compara los titulares de una portada con su instantánea y declara.
 
     Es el único juez, y lo usan los dos caminos: lo que trae el vigía de
@@ -204,20 +185,27 @@ def _juzgar(clave_org, iso3, organismo, sitio, html, cuando, acum):
         return True
 
     con_senal = 0
+    eje = _voc.eje_de(materia)
     for t in nuevos:
-        palabra = menciona_calendario(t)
+        palabra = _voc.menciona(t, materia, idioma)
         if not palabra:
+            # Lo que NO coincide también se guarda. Es lo único que muestra qué
+            # se está perdiendo el vocabulario, y una tasa de disparo no puede
+            # mostrarlo: un vocabulario demasiado angosto no dispara, y por eso
+            # parece que no pasa nada.
             acum["sin_senal"].append((iso3, t))
             continue
         con_senal += 1
+        acum["por_eje"][(iso3, eje)] = acum["por_eje"].get((iso3, eje), 0) + 1
         acum["eventos"].append({
             # El identificador lleva la hora de la mirada, no la de la corrida:
             # así dos corridas que vean lo mismo no lo cuentan dos veces.
             "id": f"vigia-{clave_org}-{cuando}-{abs(hash(t.lower())) % 10**10}",
             "fecha": str(cuando)[:10],
             "iso3": iso3, "senal": "vigia_organismo",
+            "eje": eje, "familia": "oficial", "materia": materia,
             "detalle": f"«{t[:220]}» — publicado por {organismo}; "
-                       f"coincide con «{palabra}»",
+                       f"coincide con «{palabra}» ({materia})",
             "fuente": organismo, "url": sitio})
     if nuevos:
         print(f"  {clave_org}: {len(nuevos)} titulares nuevos, "
@@ -290,7 +278,8 @@ def revision_propia(url, clave, acum, cuando):
                 if intento == 2:
                     fallados.append(f"{clave_org} ({type(e).__name__})")
                 continue
-            if _juzgar(clave_org, a["iso3"], a["nombre"], a["sitio"], html, cuando, acum):
+            if _juzgar(clave_org, a["iso3"], a["nombre"], a["sitio"], html, cuando, acum,
+                   a.get("materia", "electoral"), a.get("idioma", "es")):
                 logrados.append(clave_org)
                 visto = True
                 break
@@ -315,7 +304,7 @@ def main():
         return
     cuando = datetime.now(timezone.utc).isoformat(timespec="seconds")
     hoy = cuando[:10]
-    acum = {"eventos": [], "por_pais": {}, "sin_senal": []}
+    acum = {"eventos": [], "por_pais": {}, "sin_senal": [], "por_eje": {}}
     confirmadas = []
 
     # 1 · Lo que encontró el vigía de Cloudflare, que es el camino rápido.
@@ -336,8 +325,10 @@ def main():
             print(f"  {clave_org}: se movió pero no respondió al leerlo "
                   f"({type(e).__name__}). Queda pendiente para la próxima.")
             continue
+        ficha = _padron().get(clave_org, {})
         _juzgar(clave_org, n.get("iso3"), n.get("organismo", "el organismo"),
-                n.get("sitio", ""), html, n.get("cuando", cuando), acum)
+                n.get("sitio", ""), html, n.get("cuando", cuando), acum,
+                ficha.get("materia", "electoral"), ficha.get("idioma", "es"))
         confirmadas.append(n["llave"])
 
     # 2 · Y los que el vigía no alcanza, mirados desde acá.
@@ -345,6 +336,14 @@ def main():
 
     guardar_serie("vigia_titulares_nuevos",
                   [(hoy, iso3, n) for iso3, n in acum["por_pais"].items()])
+    # Una serie por eje: es lo que convierte al vigía en una FAMILIA que el
+    # detector puede contar, y no en un registro suelto de eventos.
+    for eje, serie in (("gobernabilidad", "oficial_gobernabilidad"),
+                       ("seguridad", "oficial_seguridad"),
+                       ("entorno informativo", "oficial_entorno")):
+        filas = [(hoy, iso3, n) for (iso3, e), n in acum["por_eje"].items() if e == eje]
+        if filas:
+            guardar_serie(serie, filas)
     guardar_eventos("vigia_organismo", acum["eventos"])
 
     # Se confirma recién ahora. Si la corrida se cayó antes de esta línea, las

@@ -2,8 +2,9 @@ name = "femonoe-vigia"
 main = "worker.js"
 compatibility_date = "2026-09-01"
 
-# Cada dos minutos, UN sitio. El padrón de quince queda barrido entero cada
-# media hora. Va de a uno porque la huella de titulares pasa dos expresiones
+# Cada dos minutos, UN sitio. El padrón —diecinueve organismos desde el
+# 7/10/2026, cuando entraron la policía y la Oficina del Primer Ministro de
+# Bahamas y el Gobierno de San Cristóbal— queda barrido entero cada 38 minutos. Va de a uno porque la huella de titulares pasa dos expresiones
 # regulares sobre hasta 300 kB y el plan gratuito da 10 ms de CPU por corrida.
 # Antes de esto la latencia de las autoridades electorales era infinita: nadie
 # las miraba.

@@ -1,7 +1,8 @@
 {
- "version": "1.1",
- "fecha": "2026-10-05",
+ "version": "1.2",
+ "fecha": "2026-10-07",
  "cambios": [
+  "1.2 · Entra la familia `oficial`: lo que publica el propio organismo del Estado. Nace para que Bahamas y San Cristóbal dejen de tener una sola familia, que es lo que impedía sostener una alerta sobre ellos con credibilidad. Se midió antes: GDELT no geolocaliza nada en Bahamas —cero en 365 días— y ACLED encuentra 2 protestas y 1 hecho de violencia en catorce meses; **no es un agujero de cobertura, es un Estado de pocos hechos**, y para eso sirve una fuente que avise cuando algo ocurre en vez de otra serie diaria. Dos reglas nuevas, G-8 y S-9, que se declaran con UNA publicación: el vocabulario persigue actos de autoridad raros —toque de queda, estado de emergencia, moción de censura—, no delitos ni reuniones. El vocabulario lo aprobó la dirección el 7/10/2026 antes de que midiera nada, y está en `revision/vocabulario-del-vigia-2026-10-07.md`. **Control comprometido**: si la familia se declara más de una vez por semana en toda la región, el vocabulario es demasiado ancho y se corrige con el mismo criterio con que se calibró I-1.",
   "1.1 · I-1: el hecho duro de corte exige ahora, además de tres alertas críticas en el día, que al menos una no se recupere en seis horas. Medido sobre los 33 Estados y 366 días de IODA: el umbral anterior se declaraba 75 veces —1,43 por semana— porque tres parpadeos de pocas horas bastaban; en Haití la medición `gtr` repite uno de esos parpadeos 31 veces al año, con mediana de 3,5 horas. Con la corrección se declara 12 veces, una por mes en toda la región, y **no se pierde ningún episodio real**: los 74 días que deja de contar eran todos parpadeos. El umbral queda congelado durante la prueba salvo corrección declarada, y ésta es una: la encontró el panel ciego de la alerta 2026-10-03-HTI-I, la Oficina la verificó contra la fuente y la calibró sobre el padrón entero antes de aplicarla.",
   "0.2 · I-2b: el bloqueo de sitios se mide contra lo habitual del país. En Venezuela, Colombia y México hay bloqueos confirmados casi todos los días (295, 283 y 234 de 400).",
   "0.3 · Jubilado el buscador de GDELT: falló dos corridas seguidas y devuelve series distintas entre consultas. Protestas y violencia pasan a los archivos diarios de hechos de GDELT (G-1 y S-1), que son fijos.",
@@ -185,6 +186,22 @@
    "familia": "ooni",
    "confirmados_minimos": 5,
    "dias_sin_previo": 28
+  },
+  "oficial_gobernabilidad": {
+   "eje": "gobernabilidad",
+   "codigo": "G-8",
+   "familia": "oficial",
+   "serie": "oficial_gobernabilidad",
+   "publicaciones_minimas": 1,
+   "que_es": "Un organismo del Estado publicó una medida de excepción de su propia materia. Alcanza con UNA: el vocabulario no persigue hechos —un homicidio, una reunión— sino actos de autoridad raros, y un toque de queda anunciado una vez es el hecho completo."
+  },
+  "oficial_seguridad": {
+   "eje": "seguridad",
+   "codigo": "S-9",
+   "familia": "oficial",
+   "serie": "oficial_seguridad",
+   "publicaciones_minimas": 1,
+   "que_es": "Un organismo del Estado publicó una medida de excepción de su propia materia. Alcanza con UNA: el vocabulario no persigue hechos —un homicidio, una reunión— sino actos de autoridad raros, y un toque de queda anunciado una vez es el hecho completo."
   }
  },
  "prioridad": [
@@ -231,6 +248,10 @@
   "cloudflare": {
    "desde": "2025-08-27",
    "nota": "Nace madura: el colector pide 400 días de historia en su primera corrida, así que tiene línea de base propia desde el día uno. No es una excepción a la regla de los 60 días: es la regla cumplida con historia real en vez de esperada."
+  },
+  "oficial": {
+   "desde": "2026-10-07",
+   "nota": "Lo que publica el propio organismo del Estado: autoridades electorales, policías, gobiernos y asambleas. Es independiente de la prensa y de los conjuntos globales de eventos, que son las otras dos maneras de saber lo mismo. Nace el 7/10/2026 y, como cualquier familia nueva, no corrobora hasta tener 60 días de recolección propia: madura el 6/12/2026."
   }
  },
  "redes_coordinado_definicion": {

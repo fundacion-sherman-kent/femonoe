@@ -7,56 +7,72 @@
    "nombre": "Cámara Nacional Electoral",
    "sitio": "https://www.electoral.gob.ar",
    "ambito": "nacional",
-   "clave": "ARG"
+   "clave": "ARG",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "BOL",
    "nombre": "Órgano Electoral Plurinacional",
    "sitio": "https://www.oep.org.bo",
    "ambito": "nacional",
-   "clave": "BOL"
+   "clave": "BOL",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "CRI",
    "nombre": "Tribunal Supremo de Elecciones",
    "sitio": "https://www.tse.go.cr",
    "ambito": "nacional",
-   "clave": "CRI"
+   "clave": "CRI",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "DOM",
    "nombre": "Junta Central Electoral",
    "sitio": "https://jce.gob.do",
    "ambito": "nacional",
-   "clave": "DOM"
+   "clave": "DOM",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "ECU",
    "nombre": "Consejo Nacional Electoral",
    "sitio": "https://www.cne.gob.ec",
    "ambito": "nacional",
-   "clave": "ECU"
+   "clave": "ECU",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "SLV",
    "nombre": "Tribunal Supremo Electoral",
    "sitio": "https://www.tse.gob.sv",
    "ambito": "nacional",
-   "clave": "SLV"
+   "clave": "SLV",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "HND",
    "nombre": "Consejo Nacional Electoral",
    "sitio": "https://www.cne.hn",
    "ambito": "nacional",
-   "clave": "HND"
+   "clave": "HND",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "MEX",
    "clave": "MEX",
    "ambito": "nacional",
    "nombre": "Instituto Nacional Electoral",
-   "sitio": "https://www.ine.mx"
+   "sitio": "https://www.ine.mx",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "MEX",
@@ -64,56 +80,102 @@
    "ambito": "subnacional",
    "nombre": "Instituto Estatal Electoral de Chihuahua",
    "sitio": "https://www.ieechihuahua.org.mx",
-   "nota": "Entró porque la única fecha mexicana del calendario son las elecciones estatales de Chihuahua de 2027, y es el organismo que la puede confirmar. No es la autoridad electoral de México: esa es el INE, que figura arriba."
+   "nota": "Entró porque la única fecha mexicana del calendario son las elecciones estatales de Chihuahua de 2027, y es el organismo que la puede confirmar. No es la autoridad electoral de México: esa es el INE, que figura arriba.",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "NIC",
    "nombre": "Consejo Supremo Electoral",
    "sitio": "https://www.cse.gob.ni",
    "ambito": "nacional",
-   "clave": "NIC"
+   "clave": "NIC",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "PRY",
    "nombre": "Tribunal Superior de Justicia Electoral",
    "sitio": "https://tsje.gov.py",
    "ambito": "nacional",
-   "clave": "PRY"
+   "clave": "PRY",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "PER",
    "nombre": "Jurado Nacional de Elecciones",
    "sitio": "https://portal.jne.gob.pe",
    "ambito": "nacional",
-   "clave": "PER"
+   "clave": "PER",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "URY",
    "nombre": "Corte Electoral",
    "sitio": "https://www.corteelectoral.gub.uy",
    "ambito": "nacional",
-   "clave": "URY"
+   "clave": "URY",
+   "idioma": "es",
+   "materia": "electoral"
   },
   {
    "iso3": "GUY",
    "nombre": "Guyana Elections Commission",
    "sitio": "https://www.gecom.org.gy",
    "ambito": "nacional",
-   "clave": "GUY"
+   "clave": "GUY",
+   "idioma": "en",
+   "materia": "electoral"
   },
   {
    "iso3": "BLZ",
    "nombre": "Elections and Boundaries Department",
    "sitio": "https://www.elections.gov.bz",
    "ambito": "nacional",
-   "clave": "BLZ"
+   "clave": "BLZ",
+   "idioma": "en",
+   "materia": "electoral"
   },
   {
    "iso3": "BRB",
    "nombre": "Electoral and Boundaries Commission",
    "sitio": "https://www.gov.bb",
    "ambito": "nacional",
-   "clave": "BRB"
+   "clave": "BRB",
+   "idioma": "en",
+   "materia": "electoral"
+  },
+  {
+   "iso3": "BHS",
+   "clave": "BHS-POL",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "seguridad",
+   "nombre": "Royal Bahamas Police Force",
+   "sitio": "https://www.royalbahamaspolice.org/",
+   "nota": "Entra el 7/10/2026 para darle a Bahamas una segunda familia. GDELT no geolocaliza nada en Bahamas —cero en 365 días— y ACLED encuentra 2 protestas y 1 hecho de violencia en catorce meses: no es un agujero de cobertura, es un Estado de pocos hechos, y para eso sirve una fuente que avise cuando algo ocurre. Probado: 68 titulares."
+  },
+  {
+   "iso3": "BHS",
+   "clave": "BHS-OPM",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "gobernabilidad",
+   "nombre": "Office of the Prime Minister (Bahamas)",
+   "sitio": "https://opm.gov.bs/",
+   "nota": "Probado el 7/10/2026: 35 titulares y feed propio."
+  },
+  {
+   "iso3": "KNA",
+   "clave": "KNA-GOB",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "gobernabilidad",
+   "nombre": "Gobierno y Asamblea Nacional de San Cristóbal y Nieves",
+   "sitio": "https://www.gov.kn/",
+   "nota": "Probado el 7/10/2026: 71 titulares y feed propio. La policía (police.kn) no respondió y el boletín SKNIS vuelve sin titulares."
   }
  ],
  "no_respondieron": [
@@ -166,5 +228,6 @@
   }
  ],
  "nota_bloqueo": "«No respondió» quiere decir que no respondió **al robot**, no que el organismo esté caído. Varios devuelven 403 a un agente automático y abren normalmente en un navegador. Confundir las dos cosas sería anotar como ausente a quien sólo cerró la puerta a la máquina.",
- "nota_ambito": "**Un Estado puede tener más de una entrada.** `clave` es el identificador único de cada organismo y `iso3` el Estado al que se le atribuye el hecho: dos organismos del mismo Estado llevan el mismo `iso3` y claves distintas. Hizo falta el 2/10/2026, cuando se corrigió México: el padrón tenía al Instituto Estatal Electoral de Chihuahua **en lugar** del INE, de modo que para cualquier elección federal mexicana vigilaba el sitio equivocado. Chihuahua no se borró —confirma la única fecha mexicana del calendario— sino que pasó a ser una entrada subnacional junto a la nacional."
+ "nota_ambito": "**Un Estado puede tener más de una entrada.** `clave` es el identificador único de cada organismo y `iso3` el Estado al que se le atribuye el hecho: dos organismos del mismo Estado llevan el mismo `iso3` y claves distintas. Hizo falta el 2/10/2026, cuando se corrigió México: el padrón tenía al Instituto Estatal Electoral de Chihuahua **en lugar** del INE, de modo que para cualquier elección federal mexicana vigilaba el sitio equivocado. Chihuahua no se borró —confirma la única fecha mexicana del calendario— sino que pasó a ser una entrada subnacional junto a la nacional.",
+ "nota_materia": "`materia` dice qué vocabulario se le aplica al organismo —electoral, gobernabilidad o seguridad— e `idioma` en qué lengua publica. Los dos campos entraron el 7/10/2026: hasta entonces el vocabulario era sólo electoral y sólo en español, de modo que Guyana, Belice y Barbados estaban vigilados y mudos."
 }

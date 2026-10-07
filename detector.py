@@ -202,6 +202,27 @@ def _hechos_duros(dia):
                            "fecha": dia.isoformat(), "valor": v, "sostenidas": sost,
                            "detalle": (f"{int(v)} alertas críticas de corte en el día, "
                                        f"{int(sost)} sin recuperarse en seis horas")})
+    # La familia `oficial`: un organismo del Estado publicó una medida de
+    # excepción de su propia materia. Alcanza con UNA, y eso no es laxitud: el
+    # vocabulario no persigue hechos —un homicidio, una reunión— sino actos de
+    # autoridad raros. Un toque de queda anunciado una vez es el hecho completo.
+    #
+    # Nace el 7/10/2026 para que Bahamas y San Cristóbal dejen de tener una
+    # sola familia. Como toda familia nueva, no corrobora hasta los 60 días:
+    # de eso se ocupa `_madura`, no esta función.
+    for clave in ("oficial_gobernabilidad", "oficial_seguridad"):
+        r = reglas.get(clave)
+        if not r:
+            continue
+        for iso, serie in leer_serie(r["serie"]).items():
+            v = serie.get(dia.isoformat(), 0)
+            if v >= r.get("publicaciones_minimas", 1):
+                salida.append({**r, "iso3": iso, "senal": clave, "clase": "hecho_duro",
+                               "fecha": dia.isoformat(), "valor": v,
+                               "detalle": (f"{int(v)} publicación(es) de un organismo "
+                                           f"del Estado con vocabulario de "
+                                           f"{r['eje']}")})
+
     # bloqueo nuevo: confirmado hoy en un país sin bloqueos en los 28 días previos
     r = reglas["ooni_bloqueo"]
     for iso, s in leer_serie("ooni_confirmados").items():

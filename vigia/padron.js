@@ -17,4 +17,7 @@ export const PADRON = [
   {"clave": "GUY", "iso3": "GUY", "nombre": "Guyana Elections Commission", "sitio": "https://www.gecom.org.gy"},
   {"clave": "BLZ", "iso3": "BLZ", "nombre": "Elections and Boundaries Department", "sitio": "https://www.elections.gov.bz"},
   {"clave": "BRB", "iso3": "BRB", "nombre": "Electoral and Boundaries Commission", "sitio": "https://www.gov.bb"},
+  {"clave": "BHS-POL", "iso3": "BHS", "nombre": "Royal Bahamas Police Force", "sitio": "https://www.royalbahamaspolice.org/"},
+  {"clave": "BHS-OPM", "iso3": "BHS", "nombre": "Office of the Prime Minister (Bahamas)", "sitio": "https://opm.gov.bs/"},
+  {"clave": "KNA-GOB", "iso3": "KNA", "nombre": "Gobierno y Asamblea Nacional de San Cristóbal y Nieves", "sitio": "https://www.gov.kn/"},
 ];
