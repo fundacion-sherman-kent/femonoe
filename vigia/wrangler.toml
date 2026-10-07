@@ -9,7 +9,12 @@ compatibility_date = "2026-09-01"
 # Antes de esto la latencia de las autoridades electorales era infinita: nadie
 # las miraba.
 [triggers]
-crons = ["*/2 * * * *"]
+# Dos relojes. El de cada dos minutos barre un organismo por corrida. El de
+# la hora -minuto 7, impar, para no caer nunca en la misma corrida que el
+# barrido- despierta al robot de GitHub, porque el reloj programado de
+# GitHub en plan gratuito entrega entre siete y diez corridas por dia y no
+# mas (medido el 7/10/2026). Ver el comentario de `despertar` en worker.js.
+crons = ["*/2 * * * *", "7 * * * *"]
 
 # El espacio de almacenamiento se crea una sola vez; su identificador lo completa
 # la acción de despliegue (ver .github/workflows/vigia-desplegar.yml).

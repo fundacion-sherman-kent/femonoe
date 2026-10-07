@@ -66,6 +66,26 @@ jobs:
       - name: Cargar la clave del vigía
         run: printf '%s' "${{ secrets.WA_ROBOT_CLAVE }}" | npx --yes wrangler@3 secret put ROBOT_CLAVE
 
+      # La llave que deja al vigía despertar al robot de GitHub cada hora.
+      #
+      # **Si todavía no existe, esto no falla.** Se avisa y se sigue: el vigía
+      # queda desplegado y barriendo, nada más que sin despertador. Así la
+      # dirección puede crear la llave cuando quiera, sin que mientras tanto el
+      # despliegue salga en rojo por algo que no es un error.
+      #
+      # Instructivo: direccion/instructivos/llave-github-para-el-vigia.md
+      - name: Cargar la llave que deja despertar al robot
+        env:
+          GH_DISPARO: ${{ secrets.GH_DISPARO }}
+        run: |
+          if [ -z "$GH_DISPARO" ]; then
+            echo "Todavía no hay llave GH_DISPARO: el vigía queda sin despertador."
+            echo "La capa horaria sigue colgada del buzón, seis corridas por día."
+            exit 0
+          fi
+          printf '%s' "$GH_DISPARO" | npx --yes wrangler@3 secret put GH_TOKEN
+          echo "Llave cargada: el vigía despierta al robot a la hora en punto."
+
       # Se comprueba que el disparador horario quedó puesto. Un vigía desplegado
       # sin cron no vigila nada, y el despliegue saldría en verde igual.
       - name: Comprobar que el disparador quedó puesto

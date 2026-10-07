@@ -1,6 +1,7 @@
 name: FEMÓNOE · corrida horaria
 
-# La primera capa del tiempo real. Baja la latencia de 24 horas a una, gratis.
+# La primera capa del tiempo real. Baja la latencia de 24 horas a cuatro sin
+# costo, y a una cuando la dirección cree la llave que deja disparar a Cloudflare.
 #
 # POR QUÉ NO CORRE TODO. El robot gratuito trae 2.000 minutos mensuales en
 # depósito privado. Medido el 1/10/2026: la corrida diaria tarda 26 minutos y
@@ -22,21 +23,33 @@ name: FEMÓNOE · corrida horaria
 # la frecuencia, nunca el estándar del juicio.
 
 on:
-  schedule:
-    # **Se pide cada diez minutos para que llegue cada hora.**
-    #
-    # Medido el 7/10/2026: con un pedido por hora, GitHub entregó **27 corridas
-    # en 141 horas, el 19 %**, con huecos de hasta nueve. Y no es que las
-    # atrase: llegan en cualquier minuto del reloj, o no llegan. El disparador
-    # programado del plan gratuito es «mejor esfuerzo» y el esfuerzo es poco.
-    #
-    # Pidiendo seis veces más seguido, el mismo 19 % de entrega alcanza para
-    # pasar de cuatro corridas por día a unas veintisiete. No es elegante: es
-    # lo que hay, y **no cuesta una llave nueva ni una cuenta nueva**. Lo
-    # elegante —que el Worker de Cloudflare, que entrega el 100 %, dispare a
-    # GitHub— necesita que la dirección cree y pegue una llave de GitHub, y eso
-    # se guarda para si esto no alcanza.
-    - cron: "*/10 * * * *"
+  # **No hay disparador programado, y es una decisión medida.**
+  #
+  # Medido el 7/10/2026 sobre las corridas reales del depósito: GitHub crea
+  # entre siete y diez corridas programadas por día en este depósito, **y no
+  # más, pidiera lo que se pidiera**. Con un pedido por hora entregó 4,4 por
+  # día. Cambiado a un pedido cada diez minutos —seis veces más— entregó las
+  # mismas 4,4. Y ninguna de las que faltan quedó cancelada ni atrasada:
+  # directamente **no se crearon**.
+  #
+  # El costo apareció donde no se lo estaba buscando. El buzón —que es lo que
+  # responde a una persona que escribe— venía entregando 6 de 6 todos los días
+  # del 22 al 29/9. El 1/10 entró esta capa horaria y el buzón cayó a 3 de 6, y
+  # ahí se quedó una semana. La capa horaria no sumó corridas: **le sacó la
+  # mitad al buzón**.
+  #
+  # Así que esta capa deja de pedirle al reloj de GitHub y se cuelga del buzón,
+  # que corre cada cuatro horas y que sí entrega. `workflow_run` no pasa por el
+  # reparto de las corridas programadas: el flujo de publicación lo usa desde
+  # el primer día y entregó las cincuenta. Resultado, sin pedir nada nuevo: el
+  # buzón recupera sus 6 y esta capa pasa de 4,4 a 6 por día.
+  #
+  # La hora de verdad —veinticuatro corridas— necesita que dispare el Worker de
+  # Cloudflare, y eso necesita una llave de GitHub que sólo puede crear la
+  # dirección: direccion/instructivos/llave-github-para-el-vigia.md
+  workflow_run:
+    workflows: ["FEMÓNOE · buzón"]
+    types: [completed]
   workflow_dispatch:
 
 # El mismo portón que los demás: nunca dos flujos empujando a main a la vez.

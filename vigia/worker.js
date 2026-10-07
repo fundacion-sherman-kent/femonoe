@@ -313,12 +313,79 @@ async function mirar(sitio, env, ahora) {
   return { clave: sitio.clave, estado: "cambio", motivo: etag ? "etag" : "cuerpo" };
 }
 
+const CRON_DESPERTADOR = "7 * * * *";
+
 function autorizado(request, env) {
   return request.headers.get("Authorization") === "Bearer " + env.ROBOT_CLAVE;
 }
 
+// ───────────────────────────────────────────────────────────────────────────
+// EL SEGUNDO OFICIO DEL VIGÍA: DESPERTAR AL ROBOT DE GITHUB.
+//
+// POR QUÉ ESTÁ ACÁ. El reloj programado de GitHub en plan gratuito no entrega.
+// Medido el 7/10/2026 sobre las corridas reales: GitHub crea entre siete y diez
+// corridas programadas por día en el depósito **y no más, se le pida una por
+// hora o seis por hora**. Las que faltan no llegan tarde: no se crean. Peor
+// todavía, pedir más seguido le saca el turno al buzón, que es lo que responde
+// a una persona que escribe.
+//
+// Este disparador, en cambio, entrega. Un pedido que un programa manda a mano
+// —`workflow_dispatch`— no pasa por ese reparto: se atiende siempre. Y el reloj
+// de Cloudflare sí cumple, que es lo mismo que ya hace cada dos minutos con el
+// barrido.
+//
+// LO QUE NO HACE. No decide nada y no toca ningún dato: dice «corré». El juicio
+// sigue donde estaba, en `detector.py` y en el panel. Se automatiza el proceso,
+// nunca el juicio.
+//
+// SIN LLAVE NO ES UN ERROR. Mientras la dirección no cree la llave, `GH_TOKEN`
+// no existe y esto no hace nada, en silencio y sin ensuciar el barrido. El
+// vigía se despliega igual. Instructivo:
+// `direccion/instructivos/llave-github-para-el-vigia.md`.
+const DESPERTAR_A = "https://api.github.com/repos/fundacion-sherman-kent/femonoe"
+  + "/actions/workflows/horaria.yml/dispatches";
+
+async function despertar(env) {
+  if (!env.GH_TOKEN) {
+    await env.VIGIA.put("diag:ultimo_despertar", JSON.stringify({
+      cuando: new Date().toISOString(), estado: 0,
+      detalle: "Sin llave de GitHub: el despertador está apagado.",
+    }));
+    return;
+  }
+  let estado = 0, detalle = "";
+  try {
+    const r = await fetch(DESPERTAR_A, {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + env.GH_TOKEN,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        // GitHub rechaza el pedido sin esto, y el error que devuelve no lo dice.
+        "User-Agent": "femonoe-vigia",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ ref: "main" }),
+    });
+    estado = r.status;                       // 204 es el éxito, y no trae cuerpo.
+    if (!r.ok) detalle = (await r.text()).slice(0, 200);
+  } catch (e) {
+    detalle = String(e).slice(0, 200);
+  }
+  // Se anota salga como salga. Un despertador que falla en silencio es
+  // exactamente el defecto que esta capa vino a corregir.
+  await env.VIGIA.put("diag:ultimo_despertar", JSON.stringify({
+    cuando: new Date().toISOString(), estado, detalle,
+  }));
+}
+
 export default {
   async scheduled(evento, env, ctx) {
+    // Dos relojes, dos oficios. El de la hora en punto despierta al robot de
+    // GitHub; el de cada dos minutos barre el padrón. Van separados porque son
+    // trabajos distintos y porque así uno no puede comerse el CPU del otro.
+    if (evento.cron === CRON_DESPERTADOR) return despertar(env);
+
     const ahora = Date.now();
     const i = indice(ahora);
     const sitios = tanda(i);
@@ -378,6 +445,7 @@ export default {
       }
       return Response.json({
         ultimo_barrido: JSON.parse((await env.VIGIA.get("diag:ultimo_barrido")) || "null"),
+        ultimo_despertar: JSON.parse((await env.VIGIA.get("diag:ultimo_despertar")) || "null"),
         pendientes: (await env.VIGIA.list({ prefix: "nov:" })).keys.length,
         padron: estados,
       });
