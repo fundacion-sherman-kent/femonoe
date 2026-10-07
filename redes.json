@@ -3599,6 +3599,78 @@
     "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
     "reversible": "poner calidad en «sin calificar» y borrar este bloque"
    }
+  },
+  {
+   "nombre": "NODAL",
+   "iso3": "REG",
+   "tipo": "prensa",
+   "url_rss": "https://www.nodal.am/feed/rss/",
+   "activo": true,
+   "calidad": "C",
+   "nota": "Portal regional de la Fundación para la Integración Latinoamericana. Declara «periodismo latinoamericano con voz propia»: tiene posición editorial integracionista y así se registra. Útil por cobertura regional y por recoger a actores que la prensa comercial no cita; no se usa sola para sostener un hecho."
+  },
+  {
+   "nombre": "Infobae México",
+   "iso3": "MEX",
+   "tipo": "prensa",
+   "url_rss": "https://www.infobae.com/arc/outboundfeeds/rss/category/mexico/",
+   "activo": true,
+   "calidad": "B",
+   "nota": "Edición mexicana del grupo Infobae; línea generalista."
+  },
+  {
+   "nombre": "Infobae Perú",
+   "iso3": "PER",
+   "tipo": "prensa",
+   "url_rss": "https://www.infobae.com/arc/outboundfeeds/rss/category/peru/",
+   "activo": true,
+   "calidad": "B",
+   "nota": "Edición peruana del grupo Infobae; línea generalista."
+  },
+  {
+   "nombre": "Infobae Colombia",
+   "iso3": "COL",
+   "tipo": "prensa",
+   "url_rss": "https://www.infobae.com/arc/outboundfeeds/rss/category/colombia/",
+   "activo": true,
+   "calidad": "B",
+   "nota": "Edición colombiana del grupo Infobae; línea generalista."
+  },
+  {
+   "nombre": "Infobae Venezuela",
+   "iso3": "VEN",
+   "tipo": "prensa",
+   "url_rss": "https://www.infobae.com/arc/outboundfeeds/rss/category/venezuela/",
+   "activo": true,
+   "calidad": "B",
+   "nota": "Edición venezolana del grupo Infobae. Se edita fuera del país: cubre Venezuela desde afuera, y eso se tiene en cuenta al leerla."
+  },
+  {
+   "nombre": "Infobae Cuba",
+   "iso3": "CUB",
+   "tipo": "prensa",
+   "url_rss": "https://www.infobae.com/arc/outboundfeeds/rss/category/cuba/",
+   "activo": true,
+   "calidad": "B",
+   "nota": "Edición cubana del grupo Infobae, editada fuera de Cuba. Es fuente de tercero sobre un Estado sin prensa independiente: vale por eso y se lee con eso en cuenta."
+  },
+  {
+   "nombre": "Infobae Centroamérica",
+   "iso3": "REG",
+   "tipo": "prensa",
+   "url_rss": "https://www.infobae.com/arc/outboundfeeds/rss/centroamerica/",
+   "activo": true,
+   "calidad": "B",
+   "nota": "Edición centroamericana del grupo Infobae. **No existe una edición «Infobae Caribe»**: se comprobó el 7/10/2026 y da 404. Medida su cobertura real sobre 92 titulares: Panamá 15, Guatemala 15, El Salvador 15, Honduras 10, República Dominicana 9, Costa Rica 7, Nicaragua 6, Jamaica 1."
+  },
+  {
+   "nombre": "Infobae América",
+   "iso3": "REG",
+   "tipo": "prensa",
+   "url_rss": "https://www.infobae.com/arc/outboundfeeds/rss/category/america/",
+   "activo": true,
+   "calidad": "B",
+   "nota": "Sección regional del grupo Infobae."
   }
  ],
  "nota_duplicados": [
@@ -3647,5 +3719,8 @@
     }
    ]
   }
+ ],
+ "nota_incorporaciones": [
+  "7/10/2026 · Entran NODAL y siete feeds del grupo Infobae, a pedido de la dirección. Todos verificados en vivo ese día. Quedan FUERA, y se dice por qué: kiosko.net publica imágenes de tapas y no texto, de modo que no hay nada que leer; prensaescrita.com tiene página por país de todo el Caribe pero sus páginas vuelven SIN UN SOLO DIARIO para Trinidad, Bahamas, San Cristóbal y Jamaica —Argentina devuelve cuatro—, así que no sirve para el hueco que teníamos. Y todas estas fuentes son de la MISMA FAMILIA: suman cobertura dentro de `redes`, no una segunda familia."
  ]
 }
