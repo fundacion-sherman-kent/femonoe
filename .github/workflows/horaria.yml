@@ -23,7 +23,20 @@ name: FEMÓNOE · corrida horaria
 
 on:
   schedule:
-    - cron: "17 * * * *"      # a los 17 de cada hora, lejos del pico en punto
+    # **Se pide cada diez minutos para que llegue cada hora.**
+    #
+    # Medido el 7/10/2026: con un pedido por hora, GitHub entregó **27 corridas
+    # en 141 horas, el 19 %**, con huecos de hasta nueve. Y no es que las
+    # atrase: llegan en cualquier minuto del reloj, o no llegan. El disparador
+    # programado del plan gratuito es «mejor esfuerzo» y el esfuerzo es poco.
+    #
+    # Pidiendo seis veces más seguido, el mismo 19 % de entrega alcanza para
+    # pasar de cuatro corridas por día a unas veintisiete. No es elegante: es
+    # lo que hay, y **no cuesta una llave nueva ni una cuenta nueva**. Lo
+    # elegante —que el Worker de Cloudflare, que entrega el 100 %, dispare a
+    # GitHub— necesita que la dirección cree y pegue una llave de GitHub, y eso
+    # se guarda para si esto no alcanza.
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 # El mismo portón que los demás: nunca dos flujos empujando a main a la vez.
@@ -32,7 +45,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # **El freno, en su propio trabajo.** Sin esto, el día que GitHub entregue de
+  # verdad el 100 % de un pedido cada diez minutos serían 144 corridas diarias
+  # y unos 4.700 minutos al mes, contra los 2.000 que da el plan. Pregunta
+  # cuándo terminó bien la última corrida y, si fue hace menos de 50 minutos,
+  # el trabajo pesado directamente no arranca.
+  freno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: read
+    outputs:
+      correr: ${{ steps.mirar.outputs.correr }}
+    steps:
+      - name: ¿Hace falta correr?
+        id: mirar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ultima=$(gh run list --workflow=horaria.yml --status=success -L 1                    --json updatedAt -q '.[0].updatedAt' -R "$GITHUB_REPOSITORY" 2>/dev/null || true)
+          if [ -z "$ultima" ]; then
+            echo "Sin corridas buenas previas: se corre."
+            echo "correr=si" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          hace=$(( ( $(date -u +%s) - $(date -u -d "$ultima" +%s) ) / 60 ))
+          echo "La última corrida buena terminó hace $hace minutos."
+          if [ "$hace" -lt 50 ]; then
+            echo "Menos de 50 minutos: no hace falta. No se corre."
+            echo "correr=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "correr=si" >> "$GITHUB_OUTPUT"
+          fi
+
   horaria:
+    needs: freno
+    if: needs.freno.outputs.correr == 'si'
     runs-on: ubuntu-latest
     # Techo duro. Un colector que se cuelga no puede vaciar el presupuesto del
     # mes: la corrida se corta y la siguiente lo intenta de nuevo. Perder una
@@ -42,6 +89,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        if: steps.freno.outputs.correr == 'si'
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
