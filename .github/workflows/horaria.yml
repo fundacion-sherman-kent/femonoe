@@ -58,41 +58,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # **El freno, en su propio trabajo.** Sin esto, el día que GitHub entregue de
-  # verdad el 100 % de un pedido cada diez minutos serían 144 corridas diarias
-  # y unos 4.700 minutos al mes, contra los 2.000 que da el plan. Pregunta
-  # cuándo terminó bien la última corrida y, si fue hace menos de 50 minutos,
-  # el trabajo pesado directamente no arranca.
-  freno:
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    permissions:
-      actions: read
-    outputs:
-      correr: ${{ steps.mirar.outputs.correr }}
-    steps:
-      - name: ¿Hace falta correr?
-        id: mirar
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          ultima=$(gh run list --workflow=horaria.yml --status=success -L 1                    --json updatedAt -q '.[0].updatedAt' -R "$GITHUB_REPOSITORY" 2>/dev/null || true)
-          if [ -z "$ultima" ]; then
-            echo "Sin corridas buenas previas: se corre."
-            echo "correr=si" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          hace=$(( ( $(date -u +%s) - $(date -u -d "$ultima" +%s) ) / 60 ))
-          echo "La última corrida buena terminó hace $hace minutos."
-          if [ "$hace" -lt 50 ]; then
-            echo "Menos de 50 minutos: no hace falta. No se corre."
-            echo "correr=no" >> "$GITHUB_OUTPUT"
-          else
-            echo "correr=si" >> "$GITHUB_OUTPUT"
-          fi
-
+  # **Acá vivía un trabajo llamado `freno`**, que preguntaba cuándo había
+  # terminado bien la última corrida y no dejaba arrancar si hacía menos de
+  # cincuenta minutos. Se fue el 7/10/2026, medido:
+  #
+  #   Hacía cinco segundos de trabajo y **costaba un minuto facturado**, porque
+  #   GitHub cobra cada trabajo redondeado al minuto entero. A veinticuatro
+  #   corridas por día son **720 minutos al mes**: más de un tercio de los 2.000
+  #   del plan, gastados en un guardia.
+  #
+  # Y ya no hace falta. Mientras el disparador sea el buzón, las corridas van
+  # separadas por cuatro horas; cuando lo sea el reloj de Cloudflare, por una
+  # hora exacta. Si alguna vez se cruzan dos, el portón de `concurrency` las
+  # pone en fila y ninguna corrompe nada: lo único que se pierde es un minuto.
   horaria:
-    needs: freno
-    if: needs.freno.outputs.correr == 'si'
     runs-on: ubuntu-latest
     # Techo duro. Un colector que se cuelga no puede vaciar el presupuesto del
     # mes: la corrida se corta y la siguiente lo intenta de nuevo. Perder una
@@ -106,32 +85,51 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: OONI · bloqueos confirmados
-        run: python ooni.py
-        working-directory: colectores
-        timeout-minutes: 1
-        continue-on-error: true
-
-      - name: IODA · cortes de conectividad
-        run: python ioda.py
-        working-directory: colectores
-        timeout-minutes: 1
-        continue-on-error: true
-
-      # El vigía propiamente dicho corre en Cloudflare cada dos minutos y no
-      # gasta ni un minuto del presupuesto de GitHub. Acá sólo se retira lo que
-      # encontró: si no se movió nada —el caso normal— es un pedido y un segundo.
-      - name: Vigía · lo que publicaron las autoridades electorales
-        # Dos caminos en un paso: retira lo que encontró el vigía de Cloudflare
-        # y mira por su cuenta los que a Cloudflare le cierran la puerta.
-        run: python vigia.py
+      # **Los tres colectores corren a la vez, y no en fila.**
+      #
+      # POR QUÉ. GitHub cobra cada trabajo redondeado al minuto entero. Medido
+      # el 7/10/2026 sobre corridas reales: en fila el trabajo tardaba 70 a 86
+      # segundos, o sea **dos** minutos facturados. En paralelo tarda lo que
+      # tarda el más lento —IODA, unos 40 segundos— y entra en **uno**. A
+      # veinticuatro corridas por día, 720 minutos al mes de diferencia.
+      #
+      # **ES SEGURO, y se verificó ANTES de hacerlo.** Los tres escriben
+      # archivos distintos: cada señal es su propio CSV —`ooni_*`, `ioda_*`,
+      # `vigia_*`, `oficial_*`— y el vigía además escribe una instantánea por
+      # organismo. No hay dos procesos tocando el mismo archivo. Si algún día
+      # un colector nuevo escribiera donde escribe otro, **vuelve a la fila**:
+      # el dato publicado vale más que el minuto ahorrado.
+      #
+      # Ninguno puede tumbar la corrida, igual que antes. Pero el que falla
+      # **deja rastro**: se dice que falló y se imprime su salida completa. Un
+      # colector que se cae en silencio es el defecto que ya costó tres días de
+      # recolección entre el 3 y el 5/10.
+      - name: Recolección horaria · OONI, IODA y el vigía a la vez
         working-directory: colectores
         env:
           WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
-        # 3 y no 2: desde el 2/10/2026 este paso además mira por su cuenta los
-        # organismos que el vigía no alcanza, y eso son hasta seis portadas más.
         timeout-minutes: 3
-        continue-on-error: true
+        run: |
+          python ooni.py  > ooni.salida  2>&1 & p_ooni=$!
+          python ioda.py  > ioda.salida  2>&1 & p_ioda=$!
+          python vigia.py > vigia.salida 2>&1 & p_vigia=$!
+          falla=0
+          for par in "ooni:$p_ooni" "ioda:$p_ioda" "vigia:$p_vigia"; do
+            nombre=${par%%:*}
+            if wait "${par##*:}"; then
+              echo "────── $nombre: bien"
+            else
+              echo "────── $nombre: FALLÓ"
+              falla=1
+            fi
+            cat "$nombre.salida" || true
+          done
+          # Se borran para que no entren al depósito por el `git add -A`.
+          rm -f ooni.salida ioda.salida vigia.salida
+          if [ "$falla" != 0 ]; then
+            echo "Algún colector falló. La corrida sigue: el detector juzga con lo que haya,"
+            echo "y la falta queda a la vista acá arriba en lugar de desaparecer."
+          fi
 
       - name: Detector
         run: python detector.py
