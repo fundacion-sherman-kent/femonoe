@@ -1,11 +1,11 @@
 {
  "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
- "traido_el": "2026-10-07T16:43:04+00:00",
+ "traido_el": "2026-10-08T16:45:48+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent",
   "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
   "licencia": "CC BY 4.0",
-  "corrida_de_siwa": "2026-10-07T16:27:35+00:00"
+  "corrida_de_siwa": "2026-10-08T16:28:50+00:00"
  },
  "cortes_del_termometro": {
   "al_dia": "≤1 año",
@@ -13,13 +13,13 @@
   "atrasado": "4 años o más"
  },
  "resumen_siwa": {
-  "indicadores_medidos": 193,
-  "mediana_antiguedad_anios": 1,
-  "al_dia_1_anio_o_menos": 120,
-  "tibio_2_a_3_anios": 60,
-  "atrasado_4_anios_o_mas": 13,
+  "indicadores_medidos": 198,
+  "mediana_antiguedad_anios": 1.0,
+  "al_dia_1_anio_o_menos": 121,
+  "tibio_2_a_3_anios": 61,
+  "atrasado_4_anios_o_mas": 16,
   "series_detenidas_declaradas": 3,
-  "archivos_leidos": 96,
+  "archivos_leidos": 98,
   "archivos_sin_json_valido": [],
   "archivos_sin_indicadores_por_anio": [
    "archivo.json",
@@ -117,6 +117,18 @@
    "fuente": "Banco Mundial"
   },
   {
+   "clave": "cultivo_coca_ondcp",
+   "rotulo": "Segunda fuente, independiente de UNODC",
+   "eje": "Sin clasificar",
+   "fuente": "ONDCP (Casa Blanca, EE.UU.)"
+  },
+  {
+   "clave": "muertes_transito",
+   "rotulo": "Muertes de tránsito",
+   "eje": "Seguridad",
+   "fuente": "Observatorio Mundial de la Salud — Organización Mundial de la Salud (OMS)"
+  },
+  {
    "clave": "patentes_residentes",
    "rotulo": "Solicitudes de patente de residentes",
    "eje": "Defensa",
@@ -153,41 +165,29 @@
    "fuente": "U.S. Energy Information Administration (EIA) — International Energy Data, base mundial de reservas, vía Our World in Data"
   },
   {
+   "clave": "suicidio",
+   "rotulo": "Suicidio",
+   "eje": "Seguridad",
+   "fuente": "Observatorio Mundial de la Salud — Organización Mundial de la Salud (OMS)"
+  },
+  {
    "clave": "agua_renovable",
    "rotulo": "Agua dulce renovable por habitante",
    "eje": "Defensa",
    "fuente": "FAO AQUASTAT, compilado por el Banco Mundial"
-  },
-  {
-   "clave": "asentamientos",
-   "rotulo": "Población en asentamientos precarios",
-   "eje": "Desarrollo",
-   "fuente": "ONU-Hábitat, compilado por el Banco Mundial"
-  },
-  {
-   "clave": "armas_incautadas",
-   "rotulo": "Armas de fuego incautadas",
-   "eje": "Sin clasificar",
-   "fuente": "UNODC — Oficina de las Naciones Unidas contra la Droga y el Delito: base de tráfico de armas de fuego (incautaciones y detenciones)"
-  },
-  {
-   "clave": "articulos_cientificos",
-   "rotulo": "Artículos científicos y técnicos publicados",
-   "eje": "Defensa",
-   "fuente": "National Science Foundation, compilado por el Banco Mundial"
   }
  ],
  "vigia": {
   "desplegado": true,
   "organismos": 19,
   "vigilados": [
+   "CRI",
    "SLV",
    "MEX-CHH",
    "NIC",
    "GUY",
    "BLZ",
    "BRB",
-   "BHS-POL",
    "BHS-OPM",
    "KNA-GOB"
   ],
@@ -199,10 +199,6 @@
    {
     "clave": "BOL",
     "por_que": "HTTP 520"
-   },
-   {
-    "clave": "CRI",
-    "por_que": "HTTP 403"
    },
    {
     "clave": "DOM",
@@ -231,6 +227,10 @@
    {
     "clave": "URY",
     "por_que": "HTTP 520"
+   },
+   {
+    "clave": "BHS-POL",
+    "por_que": "HTTP 522"
    }
   ]
  }
