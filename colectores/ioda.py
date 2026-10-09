@@ -8,7 +8,10 @@ deliberado. Eso lo decide una persona, no el robot. Sin clave."""
 import time
 from datetime import datetime, timedelta, timezone
 
-from comun import dias_atras, guardar_eventos, guardar_serie, padron, pedir_json
+from concurrent.futures import ThreadPoolExecutor
+
+from comun import (A_LA_VEZ, dias_atras, guardar_eventos, guardar_serie, padron,
+                   pedir_json, sitio_de, turno)
 
 HORAS_PARA_SOSTENIDA = 6
 
@@ -21,12 +24,27 @@ def main():
     desde = hasta - dias_atras() * 86400
     hoy = datetime.now(timezone.utc).date()
     todas, criticas_dia, sostenidas, eventos, caidos = [], [], [], [], []
-    for p in padron():
+    # **Los 33 países se consultan a la vez, no en fila.**
+    #
+    # Los 33 pedidos van al MISMO servicio académico de Georgia Tech, así que
+    # acá el freno por sitio no es un detalle: es la condición para poder
+    # paralelizar sin golpearlo. Le llegan tres pedidos a la vez y nunca dos
+    # seguidos a menos de 0,4 segundos. El regulador está en `comun.py`.
+    SITIO = sitio_de(URL)
+
+    def _un_pais(p):
+        """Lee un país y devuelve lo que encontró.
+
+        Corre en su propio hilo y **no toca ninguna lista compartida**: junta
+        lo suyo y lo entrega. Quien lo llamó lo suma, en el orden del padrón,
+        para que dos corridas iguales den el mismo archivo.
+        """
+        mis_todas, mis_criticas, mis_sostenidas, mis_eventos = [], [], [], []
         try:
-            d = pedir_json(URL.format(desde=desde, hasta=hasta, cc=p["iso2"]), segundos=60)
+            with turno(SITIO):
+                d = pedir_json(URL.format(desde=desde, hasta=hasta, cc=p["iso2"]), segundos=60)
         except Exception as e:  # noqa: BLE001 — un país que falla no tumba la corrida
-            caidos.append(f"{p['nombre']}: {type(e).__name__}")
-            continue
+            return None, f"{p['nombre']}: {type(e).__name__}"
         alertas = d.get("data") or []
         if isinstance(alertas, dict):
             alertas = alertas.get("alerts") or []
@@ -66,7 +84,7 @@ def main():
                 c[1] += 1
                 if _sostenida(a):
                     c[2] += 1
-                eventos.append({
+                mis_eventos.append({
                     "id": f"ioda-{p['iso3']}-{a.get('time')}-{a.get('datasource')}",
                     "fecha": dia, "iso3": p["iso3"], "senal": "ioda_corte",
                     "detalle": f"alerta crítica de {a.get('datasource')}",
@@ -75,10 +93,24 @@ def main():
         for k in range(dias_atras()):
             dia = (hoy - timedelta(days=k)).isoformat()
             n, c, sost = por_dia.get(dia, (0, 0, 0))
-            todas.append((dia, p["iso3"], n))
-            criticas_dia.append((dia, p["iso3"], c))
-            sostenidas.append((dia, p["iso3"], sost))
-        time.sleep(1)
+            mis_todas.append((dia, p["iso3"], n))
+            mis_criticas.append((dia, p["iso3"], c))
+            mis_sostenidas.append((dia, p["iso3"], sost))
+        return (mis_todas, mis_criticas, mis_sostenidas, mis_eventos), None
+
+    # `map` devuelve en el orden del padrón, no en el orden en que contestaron:
+    # la misma entrada da la misma salida.
+    with ThreadPoolExecutor(max_workers=A_LA_VEZ) as grupo:
+        for resultado, caida in grupo.map(_un_pais, list(padron())):
+            if caida:
+                caidos.append(caida)
+                continue
+            a, b, c, ev = resultado
+            todas += a
+            criticas_dia += b
+            sostenidas += c
+            eventos += ev
+
     guardar_serie("ioda_alertas", todas)
     guardar_serie("ioda_criticas", criticas_dia)
     guardar_serie("ioda_sostenidas", sostenidas)

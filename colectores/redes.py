@@ -28,7 +28,8 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree
 
-from comun import RAIZ, guardar_serie, padron, pedir, pedir_json
+from comun import (A_LA_VEZ, RAIZ, guardar_serie, padron, pedir, pedir_json,
+                   sitio_de, turno)
 
 # Por debajo de esto no hay mensaje que compartir, sólo un enlace.
 TEXTO_MINIMO_COORDINACION = 40
@@ -272,69 +273,6 @@ def _clasificar(m: dict) -> None:
     m["ejes"] = [e for e, pat in PATRON_EJE.items() if pat.search(t)]
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# PEDIR MUCHAS FUENTES A LA VEZ SIN DEJAR DE SER UN BUEN VECINO.
-#
-# POR QUÉ. Medido el 9/10/2026 sobre tres corridas reales, leer las 436 fuentes
-# en fila tardaba **15 a 18 minutos**: el 80 % de la corrida diaria y casi un
-# cuarto de los 2.000 minutos mensuales de toda la cuenta de la Fundación. De
-# ese tiempo, **436 segundos eran sueño puro** —un segundo después de cada
-# fuente—, y ese sueño no cuidaba a nadie: la fuente siguiente casi siempre es
-# otro sitio.
-#
-# QUÉ SE CUIDA DE VERDAD. No el ritmo total, sino **el ritmo contra cada
-# sitio**. Dos de los grupos pegan todos al mismo lugar —100 canales de YouTube
-# y 80 de Telegram—, así que sin este freno por sitio paralelizar sería
-# golpearlos. Con él, a cada sitio le llegan como máximo tres pedidos a la vez
-# y nunca dos seguidos a menos de 0,4 segundos: más suave que un lector humano
-# con varias pestañas abiertas.
-#
-# LO QUE NO CAMBIA. Qué se lee, cómo se interpreta, el deduplicado, la
-# clasificación y las series: todo eso sigue igual y sigue corriendo en un solo
-# hilo, después. Acá sólo cambia **el orden en que se pide**.
-_A_LA_VEZ = 12             # pedidos en vuelo, contando todos los sitios
-_A_LA_VEZ_POR_SITIO = 3    # pedidos en vuelo contra un mismo sitio
-_PAUSA_POR_SITIO = 0.4     # segundos mínimos entre dos pedidos al mismo sitio
-
-_sitios = {}
-_cerrojo_sitios = threading.Lock()
-
-
-def _turno_de(sitio: str):
-    """El semáforo, el cerrojo de ritmo y la hora del último pedido de un sitio.
-
-    Se crean la primera vez que aparece ese sitio. El cerrojo de ritmo se toma
-    sólo para mirar el reloj y esperar, no durante el pedido: si se tomara
-    durante el pedido, cada sitio quedaría en fila de uno y no habría paralelo.
-    """
-    with _cerrojo_sitios:
-        if sitio not in _sitios:
-            _sitios[sitio] = [threading.Semaphore(_A_LA_VEZ_POR_SITIO),
-                              threading.Lock(), 0.0]
-        return _sitios[sitio]
-
-
-def _esperar_turno(sitio: str) -> None:
-    sem, ritmo, _ = _turno_de(sitio)
-    sem.acquire()
-    with ritmo:
-        estado = _sitios[sitio]
-        falta = _PAUSA_POR_SITIO - (time.monotonic() - estado[2])
-        if falta > 0:
-            time.sleep(falta)
-        estado[2] = time.monotonic()
-
-
-def _soltar_turno(sitio: str) -> None:
-    _turno_de(sitio)[0].release()
-
-
-def _sitio_de(url: str) -> str:
-    """El dominio contra el que se va a pedir. Es la unidad que se cuida."""
-    u = url if "//" in url else "https://" + url
-    return urllib.parse.urlparse(u).netloc.lower() or url
-
-
 def main():
     ahora = datetime.now(timezone.utc)
     crudos, caidas = [], []
@@ -348,15 +286,13 @@ def main():
         Una fuente que falla **no tumba la corrida y queda anotada**: la lista
         de caídas es la que después baja la calificación de esa fuente.
         """
-        _esperar_turno(sitio)
         try:
-            leidos = lector(*args)
+            with turno(sitio):
+                leidos = lector(*args)
         except Exception as e:  # noqa: BLE001 — una fuente que falla no tumba la corrida
             with cerrojo_datos:
                 caidas.append(f"{fuente} {args[0]}: {type(e).__name__}")
             return
-        finally:
-            _soltar_turno(sitio)
         with cerrojo_datos:
             for m in leidos:
                 m.update({"fuente": fuente, "iso3_fuente": iso3})
@@ -373,11 +309,11 @@ def main():
                            telegram, c["canal"]))
     for m in CONF.get("mastodon", []):
         if m.get("activo", True):
-            tareas.append(("mastodon", m.get("iso3", "REG"), _sitio_de(m["instancia"]),
+            tareas.append(("mastodon", m.get("iso3", "REG"), sitio_de(m["instancia"]),
                            mastodon, m["instancia"]))
     for r in CONF.get("rss", []):
         if r.get("activo", True):
-            tareas.append(("rss", r["iso3"], _sitio_de(r["url_rss"]),
+            tareas.append(("rss", r["iso3"], sitio_de(r["url_rss"]),
                            rss, r["url_rss"]))
     for y in CONF.get("youtube", []):
         if y.get("activo", True):
@@ -388,7 +324,7 @@ def main():
             tareas.append(("bluesky", b.get("iso3", "REG"), "public.api.bsky.app",
                            bluesky, b["cuenta"]))
 
-    with ThreadPoolExecutor(max_workers=_A_LA_VEZ) as grupo:
+    with ThreadPoolExecutor(max_workers=A_LA_VEZ) as grupo:
         list(grupo.map(lambda tarea: juntar(*tarea), tareas))
 
     # **Se ordena a propósito.** Leyendo a la vez, los mensajes llegan en el
