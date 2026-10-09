@@ -1,11 +1,11 @@
 {
  "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
- "traido_el": "2026-10-08T16:45:48+00:00",
+ "traido_el": "2026-10-09T12:58:29+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent",
   "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
   "licencia": "CC BY 4.0",
-  "corrida_de_siwa": "2026-10-08T16:28:50+00:00"
+  "corrida_de_siwa": "2026-10-09T12:53:09+00:00"
  },
  "cortes_del_termometro": {
   "al_dia": "≤1 año",
@@ -15,9 +15,9 @@
  "resumen_siwa": {
   "indicadores_medidos": 198,
   "mediana_antiguedad_anios": 1.0,
-  "al_dia_1_anio_o_menos": 121,
-  "tibio_2_a_3_anios": 61,
-  "atrasado_4_anios_o_mas": 16,
+  "al_dia_1_anio_o_menos": 127,
+  "tibio_2_a_3_anios": 56,
+  "atrasado_4_anios_o_mas": 15,
   "series_detenidas_declaradas": 3,
   "archivos_leidos": 98,
   "archivos_sin_json_valido": [],
@@ -129,12 +129,6 @@
    "fuente": "Observatorio Mundial de la Salud — Organización Mundial de la Salud (OMS)"
   },
   {
-   "clave": "patentes_residentes",
-   "rotulo": "Solicitudes de patente de residentes",
-   "eje": "Defensa",
-   "fuente": "Organización Mundial de la Propiedad Intelectual, vía el Banco Mundial"
-  },
-  {
    "clave": "renta_gas",
    "rotulo": "Renta del gas natural",
    "eje": "Defensa",
@@ -175,6 +169,12 @@
    "rotulo": "Agua dulce renovable por habitante",
    "eje": "Defensa",
    "fuente": "FAO AQUASTAT, compilado por el Banco Mundial"
+  },
+  {
+   "clave": "asentamientos",
+   "rotulo": "Población en asentamientos precarios",
+   "eje": "Desarrollo",
+   "fuente": "ONU-Hábitat, compilado por el Banco Mundial"
   }
  ],
  "vigia": {
