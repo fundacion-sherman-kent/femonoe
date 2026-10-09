@@ -2,6 +2,14 @@
  {
   "iso3": "MEX",
   "fuente": "GDACS",
+  "nivel": "red",
+  "fecha": "2026-10-07",
+  "titulo": "Red notification for tropical cyclone SIMON-26. Population affected by Category 1 (120 km/h) wind speeds or higher is 0.708 million .",
+  "url": "https://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001335"
+ },
+ {
+  "iso3": "MEX",
+  "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
   "titulo": "Drought is on going in The Bahamas, Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Haiti, Mexico, Nicaragua, El Salvador",
