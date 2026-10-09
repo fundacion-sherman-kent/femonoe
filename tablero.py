@@ -391,10 +391,27 @@ def _marcador(alertas):
         bandas.append({"banda": banda, "de": len(de_la_banda), "ocurrieron": ok,
                        "anunciado": PUNTO_MEDIO[banda] * 100,
                        "observado": ok / len(de_la_banda) * 100})
+    # **¿La comparación contra la frecuencia base significa algo todavía?**
+    #
+    # La frecuencia base se calcula **sobre la misma muestra que se puntúa**, y
+    # con pocas alertas eso es degenerado. Apareció al resolver la primera, el
+    # 9/10/2026: el hecho no había ocurrido, así que la frecuencia base era 0 y
+    # acertaba perfecto —0,000—, y FEMÓNOE no podía empatarle **ni diciendo
+    # «casi con certeza no»**. La página imprimía «peor que anunciar siempre la
+    # frecuencia base»: aritméticamente cierto y **falso como afirmación**.
+    #
+    # La comparación recién dice algo cuando la muestra tiene de las dos cosas:
+    # al menos un hecho que ocurrió y uno que no. Hasta entonces el número NO
+    # se esconde —esconderlo sería mentir por omisión, que es justo lo que este
+    # marcador no hace—: se publica el Brier y se declara que la comparación
+    # todavía no es posible, y por qué.
+    ocurrieron = sum(1 for _, o in pares if o)
+    comparable = 0 < ocurrieron < len(pares)
     m = CONF.get("marcador", {})
     return {"de": len(puntuables),
-            "ocurrieron": sum(1 for _, o in pares if o),
+            "ocurrieron": ocurrieron,
             "sin_calificar": len(sin_calificar),
+            "comparable": comparable,
             "brier": brier, "brier_base": brier_base,
             "leyenda": m.get("leyenda", "en calibración") if len(puntuables) < 20 else "",
             "bandas": bandas}
@@ -419,8 +436,19 @@ def _bandas(alertas):
                 'mitad»</b>. Contar aciertos sin más premiaría a quien nunca se '
                 'arriesga.</p>'
                 + _rieles_vacios() + '</div>')
-    comparacion = ("mejor que" if m["brier"] < m["brier_base"] else
-                   "igual que" if abs(m["brier"] - m["brier_base"]) < 1e-9 else "peor que")
+    if m["comparable"]:
+        comparacion = ("mejor que" if m["brier"] < m["brier_base"] else
+                       "igual que" if abs(m["brier"] - m["brier_base"]) < 1e-9
+                       else "peor que")
+        contra = (f'{comparacion} anunciar siempre la frecuencia base '
+                  f'({m["brier_base"]:.3f})')
+    else:
+        # Todas las alertas puntuadas cayeron del mismo lado. Ver el comentario
+        # en `_marcador`: acá la frecuencia base no es un rival, es el mismo
+        # dato mirándose al espejo.
+        falta = "uno cuyo hecho ocurra" if not m["ocurrieron"] else "uno cuyo hecho no ocurra"
+        contra = ('todavía sin comparar contra la frecuencia base: las alertas '
+                  f'puntuadas cayeron todas del mismo lado y falta {falta}')
     filas = "".join(
         f'<li><span class="banda">{b["banda"]}</span>'
         f'<span class="riel">'
@@ -437,8 +465,7 @@ def _bandas(alertas):
     return ('<div class="marcador">'
             f'<div class="brier"><span class="rotulo">Brier</span>'
             f'<span class="cifra">{m["brier"]:.3f}</span>'
-            f'<span class="nota">{comparacion} anunciar siempre la frecuencia base '
-            f'({m["brier_base"]:.3f}) · {m["de"]} alerta'
+            f'<span class="nota">{contra} · {m["de"]} alerta'
             f'{"s" if m["de"] != 1 else ""} puntuada'
             f'{"s" if m["de"] != 1 else ""}'
             + (f' · <i>{m["leyenda"]}</i>' if m["leyenda"] else "") + '</span></div>'
