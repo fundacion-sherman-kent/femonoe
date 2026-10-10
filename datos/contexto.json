@@ -1,10 +1,18 @@
 [
  {
+  "iso3": "PAN",
+  "fuente": "GDACS",
+  "nivel": "orange",
+  "fecha": "2026-10-09",
+  "titulo": "Orange earthquake (Magnitude 7.7M, Depth:12.647km) in Panama 09/10/2026 17:56 UTC, 590 thousand (in MMI>=VII).",
+  "url": "https://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1570339"
+ },
+ {
   "iso3": "MEX",
   "fuente": "GDACS",
-  "nivel": "red",
+  "nivel": "orange",
   "fecha": "2026-10-07",
-  "titulo": "Red notification for tropical cyclone SIMON-26. Population affected by Category 1 (120 km/h) wind speeds or higher is 0.708 million .",
+  "titulo": "Orange notification for tropical cyclone SIMON-26. Population affected by Category 1 (120 km/h) wind speeds or higher is 0.618 million .",
   "url": "https://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001335"
  },
  {
@@ -102,5 +110,29 @@
   "fecha": "2026-07-03",
   "titulo": "Drought is on going in The Bahamas, Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Haiti, Mexico, Nicaragua, El Salvador",
   "url": "https://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
+ },
+ {
+  "iso3": "PAN",
+  "fuente": "USGS",
+  "nivel": "M6",
+  "titulo": "7 km N of La Tronosa, Panama",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1cf",
+  "fecha": "2026-10-10"
+ },
+ {
+  "iso3": "PAN",
+  "fuente": "USGS",
+  "nivel": "M6.6",
+  "titulo": "14 km W of Río Grande, Panama",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u19w",
+  "fecha": "2026-10-09"
+ },
+ {
+  "iso3": "PAN",
+  "fuente": "USGS",
+  "nivel": "M7.7",
+  "titulo": "12 km WSW of Pitaloza Arriba, Panama",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18k",
+  "fecha": "2026-10-09"
  }
 ]
