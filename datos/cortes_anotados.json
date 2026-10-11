@@ -1,8 +1,16 @@
 {
- "generado": "2026-10-10",
+ "generado": "2026-10-11",
  "nota": "Cortes de internet anotados por Cloudflare, con la causa que la fuente declara. «deliberado» es lo que Cloudflare atribuye a una decisión de gobierno: es su juicio, no el de la casa, y así se cita.",
  "anotaciones_sin_leer": 0,
  "cortes": [
+  {
+   "fecha": "2026-10-09",
+   "iso3": "PAN",
+   "causa": "NATURAL_DISASTER",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "A magnitude 7.7 earthquake caused a significant drop in Internet traffic across Panama"
+  },
   {
    "fecha": "2026-10-03",
    "iso3": "HTI",
