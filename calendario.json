@@ -71,6 +71,20 @@
   ]
  },
  {
+  "fecha": "2026-12-13",
+  "iso3": "HTI",
+  "titulo": "Haitian Presidency",
+  "confirmado": true,
+  "tipo": "eleccion",
+  "fuente": "ElectionGuide (IFES)",
+  "url": "https://www.electionguide.org/elections/type/upcoming/",
+  "origen": "nacional",
+  "cuerpos": [
+   "Haitian Chamber of Deputies",
+   "Haitian Senate"
+  ]
+ },
+ {
   "iso3": "SLV",
   "fecha": "2027-02-28",
   "tipo": "elección",
@@ -84,7 +98,10 @@
    "organismos": [
     "Tribunal Supremo Electoral"
    ]
-  }
+  },
+  "cuerpos": [
+   "Salvadoran Legislative Assembly"
+  ]
  },
  {
   "iso3": "MEX",
