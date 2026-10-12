@@ -1,0 +1,20 @@
+[
+ {
+  "letra": "?",
+  "fundamento": "Falta información suficiente sobre el historial de publicaciones, la verificación oficial del canal y su registro como medio regulado para determinar su fiabilidad.",
+  "seguro": false,
+  "fuente": "Paraguay TV",
+  "iso3": "PRY",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Falta información sobre historial, estándares editoriales y reputación de la fuente para determinar su fiabilidad.",
+  "seguro": false,
+  "fuente": "The Grenada Informer",
+  "iso3": "GRD",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ }
+]
