@@ -71,20 +71,6 @@
   ]
  },
  {
-  "fecha": "2026-12-13",
-  "iso3": "HTI",
-  "titulo": "Haitian Senate",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional",
-  "cuerpos": [
-   "Haitian Presidency",
-   "Haitian Chamber of Deputies"
-  ]
- },
- {
   "iso3": "SLV",
   "fecha": "2027-02-28",
   "tipo": "elección",
@@ -94,14 +80,11 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-11",
+   "revisado": "2026-10-12",
    "organismos": [
     "Tribunal Supremo Electoral"
    ]
-  },
-  "cuerpos": [
-   "Salvadoran Legislative Assembly"
-  ]
+  }
  },
  {
   "iso3": "MEX",
@@ -113,7 +96,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-11",
+   "revisado": "2026-10-12",
    "organismos": [
     "Instituto Nacional Electoral",
     "Instituto Estatal Electoral de Chihuahua",
@@ -125,13 +108,13 @@
   "iso3": "GRD",
   "fecha": "2027-06-30",
   "tipo": "elección",
-  "titulo": "2027 Grenadian general election",
+  "titulo": "2026 Grenadian general election",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q115632342",
   "confirmado": false,
   "confirmacion": {
    "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-10-11"
+   "revisado": "2026-10-12"
   }
  },
  {
@@ -144,7 +127,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-11",
+   "revisado": "2026-10-12",
    "organismos": [
     "Cámara Nacional Electoral"
    ]
