@@ -1,23 +1,33 @@
 {
- "fecha": "2026-10-05",
- "revisadas": 238,
- "vivas": 212,
- "con_problema": 26,
+ "fecha": "2026-10-12",
+ "revisadas": 246,
+ "vivas": 218,
+ "con_problema": 28,
  "detalle": [
   {
    "iso3": "BRA",
    "nombre": "Planalto notícias",
-   "estado": "quieta hace 32 días"
+   "estado": "quieta hace 39 días"
   },
   {
    "iso3": "BRA",
    "nombre": "Ministério da Defesa",
-   "estado": "quieta hace 258 días"
+   "estado": "quieta hace 266 días"
+  },
+  {
+   "iso3": "CHL",
+   "nombre": "Fiscalía CL",
+   "estado": "quieta hace 31 días"
   },
   {
    "iso3": "CHL",
    "nombre": "Subdere",
    "estado": "HTTP 403"
+  },
+  {
+   "iso3": "PRY",
+   "nombre": "Unicanal",
+   "estado": "HTTP 404"
   },
   {
    "iso3": "PRY",
@@ -37,16 +47,11 @@
   {
    "iso3": "BOL",
    "nombre": "Brújula Digital",
-   "estado": "quieta hace 1705 días"
+   "estado": "quieta hace 1713 días"
   },
   {
    "iso3": "BOL",
    "nombre": "ABI",
-   "estado": "no responde (URLError)"
-  },
-  {
-   "iso3": "BOL",
-   "nombre": "Presidencia BO",
    "estado": "no responde (URLError)"
   },
   {
@@ -57,7 +62,7 @@
   {
    "iso3": "COL",
    "nombre": "Cancillería CO",
-   "estado": "quieta hace 1679 días"
+   "estado": "quieta hace 1687 días"
   },
   {
    "iso3": "VEN",
@@ -72,7 +77,7 @@
   {
    "iso3": "GUY",
    "nombre": "Ministry of Home Affairs GY",
-   "estado": "quieta hace 32 días"
+   "estado": "quieta hace 40 días"
   },
   {
    "iso3": "BLZ",
@@ -80,19 +85,34 @@
    "estado": "no responde (URLError)"
   },
   {
-   "iso3": "BLZ",
-   "nombre": "Belize Press Office",
-   "estado": "no responde (URLError)"
+   "iso3": "SLV",
+   "nombre": "Diario El Salvador",
+   "estado": "no es un feed"
+  },
+  {
+   "iso3": "SLV",
+   "nombre": "Presidencia SV",
+   "estado": "quieta hace 34 días"
+  },
+  {
+   "iso3": "HND",
+   "nombre": "Secretaría de Seguridad HN",
+   "estado": "quieta hace 31 días"
   },
   {
    "iso3": "NIC",
    "nombre": "TN8",
-   "estado": "quieta hace 34 días"
+   "estado": "quieta hace 41 días"
   },
   {
    "iso3": "PAN",
    "nombre": "Crítica",
-   "estado": "quieta hace 527 días"
+   "estado": "quieta hace 534 días"
+  },
+  {
+   "iso3": "CUB",
+   "nombre": "Granma",
+   "estado": "no responde (URLError)"
   },
   {
    "iso3": "CUB",
@@ -102,7 +122,7 @@
   {
    "iso3": "HTI",
    "nombre": "Protection Civile HT",
-   "estado": "quieta hace 35 días"
+   "estado": "quieta hace 42 días"
   },
   {
    "iso3": "JAM",
@@ -120,19 +140,9 @@
    "estado": "no es un feed"
   },
   {
-   "iso3": "GRD",
-   "nombre": "Parliament GD",
-   "estado": "no responde (TimeoutError)"
-  },
-  {
    "iso3": "LCA",
    "nombre": "St Lucia Star",
-   "estado": "quieta hace 41 días"
-  },
-  {
-   "iso3": "VCT",
-   "nombre": "NEMO SVG",
-   "estado": "quieta hace 34 días"
+   "estado": "quieta hace 48 días"
   }
  ]
 }
