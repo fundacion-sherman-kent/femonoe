@@ -108,18 +108,33 @@ jobs:
         working-directory: colectores
         env:
           WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
-        timeout-minutes: 3
+        # **Cada colector con su propio tope, y el paso no puede tumbar la
+        # corrida.** Es la lección del 11/10/2026 a las 20:10: al juntar los
+        # tres en un paso perdieron el `timeout-minutes` y el
+        # `continue-on-error` que cada uno tenía suelto, uno se colgó, agotó
+        # los tres minutos del paso y **se llevó la corrida entera** — el
+        # detector y el tablero no corrieron—. Antes de juntarlos eso no podía
+        # pasar, así que el aislamiento se devuelve: `timeout` acota a cada uno
+        # por separado y devuelve 124, que el informe de abajo muestra como
+        # falla de ESE colector mientras los otros dos siguen.
+        timeout-minutes: 5
+        continue-on-error: true
         run: |
-          python ooni.py  > ooni.salida  2>&1 & p_ooni=$!
-          python ioda.py  > ioda.salida  2>&1 & p_ioda=$!
-          python vigia.py > vigia.salida 2>&1 & p_vigia=$!
+          timeout 100 python ooni.py  > ooni.salida  2>&1 & p_ooni=$!
+          timeout 100 python ioda.py  > ioda.salida  2>&1 & p_ioda=$!
+          timeout 170 python vigia.py > vigia.salida 2>&1 & p_vigia=$!
           falla=0
           for par in "ooni:$p_ooni" "ioda:$p_ioda" "vigia:$p_vigia"; do
             nombre=${par%%:*}
             if wait "${par##*:}"; then
               echo "────── $nombre: bien"
             else
-              echo "────── $nombre: FALLÓ"
+              codigo=$?
+              if [ "$codigo" = 124 ]; then
+                echo "────── $nombre: SE COLGÓ y se lo cortó por tiempo"
+              else
+                echo "────── $nombre: FALLÓ (código $codigo)"
+              fi
               falla=1
             fi
             cat "$nombre.salida" || true
