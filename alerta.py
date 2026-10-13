@@ -38,6 +38,44 @@ NOMBRE = {p["iso3"]: p["nombre"] for p in padron()}
 FIRMA = "Equipo de Análisis · Fundación Sherman Kent"
 BANDAS = ["casi con certeza no", "muy improbable", "improbable", "posibilidades parejas",
           "probable", "muy probable", "casi con certeza"]
+
+# El rango que `doctrina/lexico.md` §1 le asigna a cada banda. Está acá para
+# **validar** cuando un analista escribe la banda con su rango al lado —que es
+# la notación de la casa—, y no para andar tolerando cualquier cosa: si el
+# rango no es el que corresponde a la banda, eso es una contradicción y se
+# frena, no se adivina cuál de los dos quiso decir.
+RANGOS = {"casi con certeza no": (1, 5), "muy improbable": (5, 20),
+          "improbable": (20, 40), "posibilidades parejas": (40, 60),
+          "probable": (60, 80), "muy probable": (80, 95),
+          "casi con certeza": (95, 99)}
+
+
+def leer_banda(crudo):
+    """La banda de Kent que dice esta cadena, o el motivo por el que no se entiende.
+
+    Devuelve `(banda, None)` si se entendió, o `(None, motivo)` si no.
+
+    **Acepta la banda con su rango al lado** —«muy probable (80-95 %)»—, porque
+    así la escribe la doctrina, y **comprueba que el rango sea el de esa banda**.
+    Lo que no hace nunca es convertir una cadena que no entiende en un juicio:
+    eso es lo que pasó el 13/10/2026 con el panel de México.
+    """
+    s = " ".join(str(crudo or "").split()).strip().lower().rstrip(".")
+    if not s:
+        return None, "vacía"
+    if s in BANDAS:
+        return s, None
+    m = re.match(r"^(.*?)\s*\(\s*(\d{1,3})\s*[-–a]\s*(\d{1,3})\s*%?\s*\)$", s)
+    if not m:
+        return None, f"no es ninguna banda del léxico: «{str(crudo)[:60]}»"
+    nombre, desde, hasta = m.group(1).strip(), int(m.group(2)), int(m.group(3))
+    if nombre not in RANGOS:
+        return None, f"no es ninguna banda del léxico: «{nombre[:60]}»"
+    if (desde, hasta) != RANGOS[nombre]:
+        return None, (f"la banda «{nombre}» y el rango que la acompaña se contradicen: "
+                      f"el léxico le asigna {RANGOS[nombre][0]}-{RANGOS[nombre][1]} %, "
+                      f"y escribió {desde}-{hasta} %")
+    return nombre, None
 RESULTADOS = {"ocurrio": "ocurrió", "no_ocurrio": "no ocurrió",
               "sin_evidencia": "vencida sin evidencia suficiente"}
 FALTA = "COMPLETAR"
@@ -276,23 +314,38 @@ def consolidar(ident):
     #
     # Un analista dice que no de dos maneras, las dos válidas: dejando la banda
     # vacía, o escribiendo `no_publicable: true`.
+    # **«Dice que no» y «no se entiende» son dos cosas distintas, y antes eran
+    # una sola.** El 13/10/2026 el analista de contexto escribió «muy probable
+    # (80-95 %)» —la banda con el rango que le da la doctrina— y esto lo anotó
+    # como que no había encontrado hecho publicable: el expediente decía que el
+    # panel no emitía y daba como razón, textualmente, «muy probable
+    # (80-95 %)». Una notación se volvió un veredicto de método.
+    #
+    # Un analista dice que no de dos maneras, las dos válidas y las dos
+    # explícitas: dejando la banda **vacía**, o escribiendo `no_publicable:
+    # true`. Cualquier otra cosa que no se entienda **no es un «no»: es un
+    # error**, y frena acá con el texto a la vista para que una persona lo
+    # arregle. El silencio es lo único que no se permite.
     def _dice_que_no(lectura):
         if lectura.get("no_publicable") is True:
             return True
-        banda = str(lectura.get("probabilidad") or "").strip().lower()
-        return banda not in BANDAS
+        return not str(lectura.get("probabilidad") or "").strip()
+
+    for q, lectura in (("indicadores", uno), ("contexto", dos)):
+        if _dice_que_no(lectura):
+            continue
+        banda, motivo = leer_banda(lectura.get("probabilidad"))
+        if motivo:
+            sys.exit(f"{ident}: la banda del analista de {q} {motivo}.\n"
+                     f"  No se consolida nada y el expediente queda como estaba.\n"
+                     f"  Las bandas son las de doctrina/lexico.md §1: "
+                     f"{', '.join(BANDAS)}.\n"
+                     f"  Si el analista quiso decir que NO hay hecho publicable, eso se "
+                     f"escribe con la banda vacía o con `no_publicable: true`.")
+        lectura["probabilidad"] = banda
 
     negativos = [q for q, lec in (("indicadores", uno), ("contexto", dos))
                  if _dice_que_no(lec)]
-    for q, lectura in (("indicadores", uno), ("contexto", dos)):
-        if q in negativos:
-            continue
-        # La banda se compara sin mirar mayúsculas ni espacios de borde, y se
-        # normaliza a como la escribe la casa. «Muy probable» al principio de
-        # una oración es la misma banda que «muy probable», y rechazar el
-        # juicio de un analista por una mayúscula es rigor mal puesto.
-        lectura["probabilidad"] = str(lectura.get("probabilidad", "")).strip().lower()
-
     if negativos:
         # **Manda la lectura más conservadora**, que es la regla de la casa
         # llevada hasta el final: si la banda más baja gobierna, «ninguna» es
