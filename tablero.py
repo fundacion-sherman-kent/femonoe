@@ -59,6 +59,25 @@ BANDAS = ["casi con certeza", "muy probable", "probable", "posibilidades parejas
           "improbable", "muy improbable", "casi con certeza no"]
 FALTA = "COMPLETAR"
 
+
+def _o_falta(valor, en_lugar=""):
+    """El valor, o `en_lugar` cuando todavía es un marcador de pendiente.
+
+    **Por qué existe.** `COMPLETAR` es la marca con que `alerta.py` deja ver
+    qué le falta a un expediente: es una herramienta interna y **no se publica
+    nunca**. El tablero ya cuidaba cuatro campos, pero no todos. Medido el
+    13/10/2026 sobre el sitio que el robot publica, un visitante leía la
+    palabra cinco veces: «confianza COMPLETAR» en la portada, «vence
+    COMPLETAR» en la ficha de Haití, y en la página de la alerta descartada el
+    3/10 la confianza, el cuerpo entero y el criterio de resolución.
+
+    Una alerta descartada **se publica a propósito** —el disenso que la frenó
+    es parte del método—, así que la página existe y tiene que decir con
+    palabras lo que le falta y por qué, en lugar de mostrar el andamio.
+    """
+    s = str(valor if valor is not None else "")
+    return en_lugar if (not s.strip() or s.startswith(FALTA)) else valor
+
 # Paleta del manual. Ningún valor de fuera.
 COLORES = {
     "azul": "#00121E",           # azul profundo · texto y titulares
@@ -80,13 +99,40 @@ COLORES = {
 ES_ALERTA = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Z]{3}-[GSI]$")
 
 
-def _alertas():
+# **El tablero publicado no muestra borradores.**
+#
+# APARECIÓ MIDIENDO, el 13/10/2026. Quince minutos después de abrir el borrador
+# de la señal de México, el tablero que el robot publica mostraba en la portada
+# «México · seguridad · Borrador: el juicio todavía no está escrito», con enlace
+# a su página. Abrir un expediente para que lo lea el panel **publicaba que la
+# casa está escribiendo una alerta sobre ese Estado y ese eje**, antes del panel
+# ciego, antes del décimo hombre y antes de la curaduría de la dirección.
+#
+# POR QUÉ SE SACA, Y NO SE PREGUNTA PRIMERO. El método de la casa es que una
+# alerta llega al público **después** de las tres cosas. Y entre publicar
+# trabajo en curso sin que nadie lo pidiera y retenerlo hasta que alguien lo
+# pida, lo segundo es lo conservador y lo reversible.
+#
+# LO QUE SÍ SIGUE SALIENDO, y a propósito: las **descartadas**. Una alerta
+# descartada es una decisión cerrada, y el acta fija que queda en el registro
+# «porque el disenso que la frenó es parte del método». Un borrador no es una
+# decisión: es una pregunta a medio escribir.
+#
+# SI LA DIRECCIÓN QUIERE LO CONTRARIO —mostrar el taller mientras trabaja— se
+# saca `"borrador"` de esta lista y vuelve a verse. Queda en una sola línea
+# justamente para que la decisión sea fácil de revertir.
+EN_BORRADOR = ("borrador",)
+
+
+def _alertas(incluir_borradores=False):
     carpeta = RAIZ / "alertas"
     if not carpeta.exists():
         return []
-    return sorted((json.loads(f.read_text(encoding="utf-8"))
-                   for f in carpeta.glob("*.json") if ES_ALERTA.match(f.stem)),
-                  key=lambda a: a["nace"], reverse=True)
+    todas = (json.loads(f.read_text(encoding="utf-8"))
+             for f in carpeta.glob("*.json") if ES_ALERTA.match(f.stem))
+    if not incluir_borradores:
+        todas = (a for a in todas if a.get("estado") not in EN_BORRADOR)
+    return sorted(todas, key=lambda a: a["nace"], reverse=True)
 
 
 def _calendario(tope=12):
@@ -820,7 +866,8 @@ def _tarjeta(a):
             f'<p class="hecho">{hecho}</p>'
             + _banda(prob)
             + (f'<p class="meta">plazo {_escapar(plazo)} días · confianza '
-               f'{_escapar(j.get("confianza", ""))} · {_escapar(a["estado"])}</p>')
+               f'{_escapar(_o_falta(j.get("confianza"), "sin fijar"))} · '
+               f'{_escapar(a["estado"])}</p>')
             + (f'<figure class="grafico">{chispa}{pie}</figure>' if chispa else "")
             + _aviso_descarte(a) + _plazo(a) + aviso_reserva + panel + disenso
             + f'<a class="leer" href="alerta/{a["id"]}.html">Leer el dictamen &rarr;</a>'
@@ -934,7 +981,7 @@ def _fichas_zona(por_zona):
             "alertas": [{"eje": a["eje"], "estado": a["estado"],
                          "hecho": a["juicio"]["hecho_anunciado"],
                          "probabilidad": a["juicio"].get("probabilidad", ""),
-                         "vence": a["juicio"].get("vence", ""),
+                         "vence": _o_falta(a["juicio"].get("vence"), ""),
                          "resultado": (a["resultado"] or {}).get("leyenda", "")}
                         for a in suyas],
             "senales": [], "fechas": []}
@@ -957,7 +1004,7 @@ def _fichas(por_pais, calendario, senales):
                           else "Borrador: el juicio todavía no está escrito."),
                 "probabilidad": (a["juicio"]["probabilidad"]
                                  if not str(a["juicio"]["probabilidad"]).startswith(FALTA) else ""),
-                "vence": a["juicio"].get("vence", ""),
+                "vence": _o_falta(a["juicio"].get("vence"), ""),
                 "resultado": (a["resultado"] or {}).get("leyenda", ""),
             } for a in suyas],
             "senales": senales.get(p["iso3"], [])[:6],
@@ -1155,7 +1202,8 @@ def _pagina_alerta(a):
     prob = j["probabilidad"] if not str(j["probabilidad"]).startswith(FALTA) else ""
     plazo = j["plazo_dias"] if not str(j["plazo_dias"]).startswith(FALTA) else "—"
     vence = j.get("vence") or ""
-    resumen = (f"Confianza {_escapar(j.get('confianza', ''))} · plazo {_escapar(plazo)} días"
+    resumen = (f"Confianza {_escapar(_o_falta(j.get('confianza'), 'sin fijar'))} · "
+               f"plazo {_escapar(plazo)} días"
                + (f" · vence el {vence}" if vence and not str(vence).startswith(FALTA) else "")
                + (" · <b>fuente única</b>" if a["senal"].get("fuente_unica") else ""))
     primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
@@ -1172,8 +1220,12 @@ def _pagina_alerta(a):
            f'{_escapar(_nombre_senal(primera.get("senal", "")))}, 30 días. '
            f'La línea punteada es la mediana de {_escapar(a["pais"])} en ese '
            f'tramo.</figcaption>') if chispa else ""
-    fundamento = "".join(f"<p>{_negritas(x.strip())}</p>"
-                         for x in (j.get("fundamento") or "").split(chr(10)) if x.strip())
+    fundamento = "".join(
+        f"<p>{_negritas(x.strip())}</p>"
+        for x in str(_o_falta(j.get("fundamento"), "")).split(chr(10)) if x.strip())
+    if not fundamento:
+        fundamento = ('<p class="pendiente">Esta alerta no tiene fundamento publicado '
+                      'porque el juicio no se escribió. El motivo está arriba.</p>')
     d = a.get("dictamen")
     if d:
         tesis = re.sub(r"^El décimo hombre sostiene que\s*", "", (d.get("tesis") or "").strip())
@@ -1200,7 +1252,10 @@ def _pagina_alerta(a):
         "descarte": _aviso_descarte(a),
         "banda": _banda(prob), "resumen": resumen, "fundamento": fundamento,
         "chispa": chispa, "pie": pie, "plazo": _plazo(a),
-        "criterio": _negritas(a.get("criterio_de_resolucion", "")),
+        "criterio": (_negritas(a["criterio_de_resolucion"])
+                     if _o_falta(a.get("criterio_de_resolucion"), "")
+                     else '<i class="pendiente">No se fijó: el juicio no se escribió, '
+                          'así que no hay criterio que publicar.</i>'),
         "disarm": _disarm(a) + _reparto(a),
         "salvedades": _salvedades(a),
         "disenso": disenso, "tira": _tira(a["iso3"], a.get("estados")),

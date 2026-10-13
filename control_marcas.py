@@ -44,6 +44,24 @@ MARCAS = [
 ]
 
 
+# **Marcadores de trabajo interno**, que se buscan de otra manera que las
+# marcas de Markdown: **en todo el archivo y no sólo en el texto visible**.
+#
+# POR QUÉ LA DIFERENCIA, y es el hueco por el que se escapó. El tablero lleva
+# los datos de las fichas de los 33 Estados **dentro de un `<script>`**, y el
+# navegador los convierte en el texto que la persona lee al tocar un país.
+# `visible()` borra los `<script>` —para no acusar al código de usar asteriscos—
+# y por eso este control **no veía** ese texto. Medido el 13/10/2026: el sitio
+# publicado mostraba «COMPLETAR» cinco veces, y una de ellas —el «vence
+# COMPLETAR» de la ficha de Haití— vivía justamente ahí.
+#
+# `COMPLETAR` es la marca con que `alerta.py` muestra qué le falta a un
+# expediente. Es una herramienta interna y no se publica nunca.
+PENDIENTES = [
+    ("marcador de pendiente", re.compile(r"COMPLETAR")),
+]
+
+
 def visible(html):
     """Lo que de verdad lee una persona."""
     return ETIQUETA.sub(" ", COMENTARIO.sub(" ", SCRIPT.sub(" ", html)))
@@ -56,12 +74,15 @@ def revisar(carpeta):
         return 1
     total = 0
     for f in paginas:
-        texto = visible(f.read_text(encoding="utf-8"))
+        crudo = f.read_text(encoding="utf-8")
+        texto = visible(crudo)
         hallazgos = []
-        for nombre, patron in MARCAS:
-            for m in patron.finditer(texto):
-                ctx = re.sub(r"\s+", " ", texto[max(0, m.start() - 55):m.start() + 55]).strip()
-                hallazgos.append((nombre, ctx))
+        for donde, pares in ((texto, MARCAS), (crudo, PENDIENTES)):
+            for nombre, patron in pares:
+                for m in patron.finditer(donde):
+                    ctx = re.sub(r"\s+", " ",
+                                 donde[max(0, m.start() - 55):m.start() + 55]).strip()
+                    hallazgos.append((nombre, ctx))
         if hallazgos:
             total += len(hallazgos)
             print(f"\n{f.as_posix()} · {len(hallazgos)} marca(s)")
@@ -71,12 +92,14 @@ def revisar(carpeta):
                 print(f"   … y {len(hallazgos) - 8} más")
     print(f"\n{'=' * 62}")
     if total:
-        print(f"  FRENADO: {total} marca(s) de Markdown a la vista en "
+        print(f"  FRENADO: {total} marca(s) a la vista en "
               f"{len(paginas)} páginas revisadas.")
-        print(f"  El campo que las trae hay que pasarlo por `_negritas` en el "
-              f"generador que lo escribe.")
+        print("  Si es una marca de Markdown, el campo que la trae hay que pasarlo")
+        print("  por `_negritas` en el generador que lo escribe. Si es un marcador")
+        print("  de pendiente, hay que pasarlo por `_o_falta` y decir con palabras")
+        print("  qué falta: el andamio no sale a la calle.")
         return 1
-    print(f"  {len(paginas)} páginas revisadas, sin marcas crudas a la vista.")
+    print(f"  {len(paginas)} páginas revisadas: sin marcas de Markdown crudas\n  y sin marcadores de pendiente, tampoco dentro de los datos de las fichas.")
     return 0
 
 
