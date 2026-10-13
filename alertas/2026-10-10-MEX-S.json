@@ -1,6 +1,6 @@
 {
  "id": "2026-10-10-MEX-S",
- "estado": "borrador",
+ "estado": "descartada",
  "nace": "2026-10-13",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "MEX",
@@ -154,5 +154,11 @@
   "hecho_anunciado": "COMPLETAR",
   "criterio_de_resolucion": "COMPLETAR"
  },
- "reglas_aplicadas": []
+ "reglas_aplicadas": [],
+ "descarte": {
+  "por": "dirección",
+  "fecha": "2026-10-13",
+  "motivo": "La señal que abrió esta alerta es en buena parte un artefacto del instrumento, y la Oficina lo verificó por su cuenta antes de aceptar la objeción del analista. PRIMERO: la pata de redes no es un hecho mexicano. El total regional de redes_seguridad pasó de 13 o 14 registros diarios entre el 28/9 y el 1/10 a 493, 533, 545, 677 y 704 entre el 5 y el 9/10, y los Estados con valor distinto de cero pasaron de 9 a 32 en la misma semana; México pasó de 1 a 70 entre el 3 y el 5/10. Treinta Estados no empiezan a tener hechos de seguridad el mismo día: el «71 contra una mediana de 0,5» compara después del arranque de la familia contra antes, y el informe de automejora del 12/10 ya la rotula «desbordada». SEGUNDO: la pata de GDELT cruzó, pero por el umbral rebajado. 110 contra mediana 39,5 son 2,78 veces, por debajo del múltiplo de 3 de la regla S-1; cruzó porque México tenía el umbral de calendario —2 veces y z 2,5— por el aviso naranja de GDACS por el ciclón SIMON-26 del 7/10, dentro de la ventana de 21 días. Es legítimo y está en el diseño, pero conviene saber que el disparo depende de un huracán y no de la violencia. TERCERO: el pico revirtió. 112 el 9/10, 110 el 10/10 y 45 el 11/10, que es la mediana de los 28 días previos. Y 110 no es inédito en el Estado de mayor volumen de la región: es el percentil 94 del último año, alcanzado 21 de 365 jornadas en ocho episodios, uno cada 53 días. SOBRE LOS DOS JUICIOS DEL PANEL. El del analista de indicadores es FEMÓNOE prediciendo su propia serie, y el colector declara que un «hecho» es una nota codificada y que dos medios dan dos registros: mide cobertura tanto como violencia, y a un lector no le sirve. El del analista de contexto es un acto institucional real, fechado y verificable en el Diario Oficial de la Federación, pero la autoridad lo anunció para el día siguiente: avisar que mañana se publica lo que se anunció para mañana no es alerta temprana. Además el instrumento regula contenidos de plataformas, que es eje de entorno informativo y no de seguridad. El propio analista lo escribió en su advertencia de método. LO QUE NO SE PIERDE. La pregunta con incertidumbre genuina que identificó el analista de contexto se encarga como alerta nueva en el eje que le corresponde: si el Ejecutivo reemplaza el instrumento sin sanciones por una iniciativa de ley con sanciones. Esta alerta se descarta; el hallazgo, no.",
+  "veredicto_del_decimo_hombre": null
+ }
 }

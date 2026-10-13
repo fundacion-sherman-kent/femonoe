@@ -1,0 +1,70 @@
+{
+ "id": "2026-10-13-MEX-I",
+ "estado": "borrador",
+ "nace": "2026-10-13",
+ "firma": "Equipo de Análisis · Fundación Sherman Kent",
+ "iso3": "MEX",
+ "pais": "México",
+ "eje": "entorno informativo",
+ "origen": "horizonte",
+ "senal": {
+  "fecha": "2026-10-13",
+  "orden": null,
+  "hecho_duro": false,
+  "familias": [
+   "ooni_tasa"
+  ],
+  "fuente_unica": true,
+  "umbrales_version": "1.2",
+  "umbrales_huella": "no aplica · no la disparó el detector",
+  "detalle": [
+   {
+    "codigo": "H-1",
+    "senal": "ooni_tasa",
+    "familia": "hechos_gdelt",
+    "valor": 0.0,
+    "mediana": 0.0,
+    "detalle": "Horizonte: actividad baja en los dos períodos entre los últimos 90 días y los 90 previos"
+   }
+  ],
+  "por_que_no_hubo_senal": "El detector no produjo señal: no hay desvío que marcar porque el deterioro es sostenido, no repentino. Esta alerta no nace de un salto sino de una trayectoria más una fecha del calendario."
+ },
+ "calendario": [
+  {
+   "fecha": "2027-06-06",
+   "iso3": "MEX",
+   "titulo": "Elecciones estatales de Chihuahua de 2027",
+   "confirmado": false,
+   "confirmacion": {
+    "estado": "buscada y no hallada",
+    "revisado": "2026-10-12",
+    "organismos": [
+     "Instituto Nacional Electoral",
+     "Instituto Estatal Electoral de Chihuahua",
+     "Instituto Nacional Electoral"
+    ]
+   },
+   "se_busco": null
+  }
+ ],
+ "juicio": {
+  "hecho_anunciado": "COMPLETAR",
+  "probabilidad": "COMPLETAR",
+  "confianza": "COMPLETAR",
+  "plazo_dias": "COMPLETAR",
+  "vence": "COMPLETAR",
+  "fundamento": "COMPLETAR"
+ },
+ "criterio_de_resolucion": "COMPLETAR",
+ "panel": {
+  "indicadores": null,
+  "contexto": null,
+  "divergencia": null
+ },
+ "dictamen": null,
+ "respuesta_de_la_oficina": "COMPLETAR",
+ "reserva": null,
+ "curaduria": null,
+ "resultado": null,
+ "rotulo": "Nace del horizonte y no de una señal del detector: la sostiene una trayectoria y una fecha del calendario, no un desvío. Fuente única mientras lo sostenga una sola familia."
+}
