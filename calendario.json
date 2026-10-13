@@ -94,7 +94,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-12",
+   "revisado": "2026-10-13",
    "organismos": [
     "Tribunal Supremo Electoral"
    ]
@@ -113,7 +113,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-12",
+   "revisado": "2026-10-13",
    "organismos": [
     "Instituto Nacional Electoral",
     "Instituto Estatal Electoral de Chihuahua",
@@ -131,7 +131,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-10-12"
+   "revisado": "2026-10-13"
   }
  },
  {
@@ -144,7 +144,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-12",
+   "revisado": "2026-10-13",
    "organismos": [
     "Cámara Nacional Electoral"
    ]
