@@ -1,11 +1,11 @@
 {
  "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
- "traido_el": "2026-10-13T17:11:35+00:00",
+ "traido_el": "2026-10-14T13:08:25+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent",
   "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
   "licencia": "CC BY 4.0",
-  "corrida_de_siwa": "2026-10-13T13:59:41+00:00"
+  "corrida_de_siwa": "2026-10-14T07:39:14+00:00"
  },
  "cortes_del_termometro": {
   "al_dia": "≤1 año",
@@ -13,13 +13,13 @@
   "atrasado": "4 años o más"
  },
  "resumen_siwa": {
-  "indicadores_medidos": 199,
-  "mediana_antiguedad_anios": 1,
-  "al_dia_1_anio_o_menos": 127,
+  "indicadores_medidos": 200,
+  "mediana_antiguedad_anios": 1.0,
+  "al_dia_1_anio_o_menos": 128,
   "tibio_2_a_3_anios": 56,
   "atrasado_4_anios_o_mas": 16,
   "series_detenidas_declaradas": 3,
-  "archivos_leidos": 99,
+  "archivos_leidos": 100,
   "archivos_sin_json_valido": [],
   "archivos_sin_indicadores_por_anio": [
    "archivo.json",
@@ -181,8 +181,10 @@
   "desplegado": true,
   "organismos": 19,
   "vigilados": [
+   "ARG",
    "CRI",
    "SLV",
+   "MEX",
    "NIC",
    "GUY",
    "BLZ",
@@ -191,10 +193,6 @@
    "KNA-GOB"
   ],
   "no_vigilados": [
-   {
-    "clave": "ARG",
-    "por_que": "HTTP 522"
-   },
    {
     "clave": "BOL",
     "por_que": "HTTP 520"
@@ -212,10 +210,6 @@
     "por_que": "HTTP 403"
    },
    {
-    "clave": "MEX",
-    "por_que": "sin titulares: desde acá no es vigilable"
-   },
-   {
     "clave": "MEX-CHH",
     "por_que": "HTTP 525"
    },
@@ -225,11 +219,11 @@
    },
    {
     "clave": "PER",
-    "por_que": "línea de base"
+    "por_que": "HTTP 403"
    },
    {
     "clave": "URY",
-    "por_que": "HTTP 520"
+    "por_que": "HTTP 522"
    },
    {
     "clave": "BHS-POL",
