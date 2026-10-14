@@ -217,6 +217,80 @@ def _slug(nombre):
 # --------------------------------------------------------------------------
 # 1 · La chispa: la serie que disparó la alerta, con su umbral
 # --------------------------------------------------------------------------
+
+def _banda_real(valor):
+    """¿Lo que escribió este analista es una banda de Kent, o es una negativa?
+
+    Un analista ciego puede **no proponer** un hecho, y lo dice dejando la banda
+    vacía o escribiendo una frase. Distinguir las dos cosas es lo que permite que
+    el titular diga si el panel propuso algo o se negó.
+    """
+    s = " ".join(str(valor or "").split()).strip().lower().rstrip(".")
+    if "(" in s:
+        s = s.split("(")[0].strip()
+    return s if s in BANDAS else None
+
+
+def _propuestas_del_panel(a):
+    """Lo que cada analista ciego propuso anunciar, cuando propuso algo.
+
+    Devuelve [(quién, banda, hecho)], en el orden en que leyeron.
+    """
+    salida = []
+    panel = a.get("panel") or {}
+    for quien in ("indicadores", "contexto"):
+        lec = panel.get(quien) or {}
+        banda = _banda_real(lec.get("probabilidad"))
+        hecho = str(lec.get("hecho_anunciado") or "").strip()
+        if banda and hecho and not hecho.startswith(FALTA):
+            salida.append((quien, banda, hecho))
+    return salida
+
+
+def _titular_sin_juicio(a):
+    """El titular de una descartada a la que nunca se le escribió un juicio.
+
+    **Por qué existe.** Hasta el 13/10/2026 el tablero publicaba «Borrador: el
+    juicio todavía no está escrito» en esos casos. Cierto, y nada más: el lector
+    no podía saber qué se había descartado. Lo que falta no es el juicio —no
+    haberlo adoptado fue la decisión— sino **decir por qué no lo hay**, y son dos
+    motivos distintos y los dos legítimos:
+    el panel propuso hechos y la Oficina no tomó ninguno, o un analista ciego no
+    encontró hecho publicable y la regla de la casa frena la alerta ahí.
+    """
+    propuestas = _propuestas_del_panel(a)
+    if a.get("panel_sin_hecho"):
+        return ("Sin juicio: un analista ciego no encontró hecho publicable, y la casa "
+                "frena la alerta cuando eso pasa.")
+    if len(propuestas) >= 2 and propuestas[0][2] != propuestas[1][2]:
+        return ("Sin juicio: el panel propuso dos hechos distintos y la Oficina no adoptó "
+                "ninguno.")
+    if propuestas:
+        return "Sin juicio: el panel propuso un hecho y la Oficina no lo adoptó."
+    return "Sin juicio: el panel no propuso ningún hecho."
+
+
+def _bloque_propuestas(a):
+    """Lo que el panel había puesto sobre la mesa, para que el titular no quede solo.
+
+    Sólo se dibuja en una descartada sin juicio: en una alerta viva el juicio ya
+    dice lo que hay que decir, y en una descartada con juicio también.
+    """
+    if a.get("estado") != "descartada" or not str(
+            (a.get("juicio") or {}).get("hecho_anunciado", "")).startswith(FALTA):
+        return ""
+    propuestas = _propuestas_del_panel(a)
+    if not propuestas:
+        return ""
+    filas = "".join(
+        f'<li><b>{_escapar(quien)}</b> — {_escapar(banda)}: {_negritas(hecho)}</li>'
+        for quien, banda, hecho in propuestas)
+    return (f'<div class="propuestas" role="note"><p><b>Lo que el panel había propuesto '
+            f'anunciar, y no se publicó.</b> Se muestra porque la pregunta que se estaba '
+            f'haciendo es parte del registro, igual que el motivo por el que no salió.</p>'
+            f'<ul>{filas}</ul></div>')
+
+
 def _aviso_descarte(a):
     """Lo que se le dice al lector cuando una alerta fue descartada.
 
@@ -815,6 +889,8 @@ def _zonas_seccion(por_pais):
 def _tarjeta(a):
     j, d = a["juicio"], a.get("dictamen")
     hecho = (_escapar(j["hecho_anunciado"]) if not str(j["hecho_anunciado"]).startswith(FALTA)
+             else f'<i class="pendiente">{_escapar(_titular_sin_juicio(a))}</i>'
+             if a.get("estado") == "descartada"
              else '<i class="pendiente">Borrador: el juicio todavía no está escrito.</i>')
     if d:
         # La tesis suele venir con «El décimo hombre sostiene que» adentro: el
@@ -869,7 +945,8 @@ def _tarjeta(a):
                f'{_escapar(_o_falta(j.get("confianza"), "sin fijar"))} · '
                f'{_escapar(a["estado"])}</p>')
             + (f'<figure class="grafico">{chispa}{pie}</figure>' if chispa else "")
-            + _aviso_descarte(a) + _plazo(a) + aviso_reserva + panel + disenso
+            + _aviso_descarte(a) + _bloque_propuestas(a) + _plazo(a) + aviso_reserva
+            + panel + disenso
             + f'<a class="leer" href="alerta/{a["id"]}.html">Leer el dictamen &rarr;</a>'
             + '</article>')
 
@@ -979,7 +1056,11 @@ def _fichas_zona(por_zona):
             "corredores_fuente": fuente_cor,
             "que_es": z.get("que_es", ""), "estados": z["estados"], "pulso": pulso,
             "alertas": [{"eje": a["eje"], "estado": a["estado"],
-                         "hecho": a["juicio"]["hecho_anunciado"],
+                         "hecho": (a["juicio"]["hecho_anunciado"]
+                                   if not str(a["juicio"]["hecho_anunciado"]).startswith(FALTA)
+                                   else _titular_sin_juicio(a)
+                                   if a.get("estado") == "descartada"
+                                   else "Borrador: el juicio todavía no está escrito."),
                          "probabilidad": a["juicio"].get("probabilidad", ""),
                          "vence": _o_falta(a["juicio"].get("vence"), ""),
                          "resultado": (a["resultado"] or {}).get("leyenda", "")}
@@ -1001,6 +1082,7 @@ def _fichas(por_pais, calendario, senales):
                 "eje": a["eje"], "estado": a["estado"],
                 "hecho": (a["juicio"]["hecho_anunciado"]
                           if not str(a["juicio"]["hecho_anunciado"]).startswith(FALTA)
+                          else _titular_sin_juicio(a) if a.get("estado") == "descartada"
                           else "Borrador: el juicio todavía no está escrito."),
                 "probabilidad": (a["juicio"]["probabilidad"]
                                  if not str(a["juicio"]["probabilidad"]).startswith(FALTA) else ""),
@@ -1198,6 +1280,7 @@ def _pagina_alerta(a):
     j = a["juicio"]
     hecho = (_escapar(j["hecho_anunciado"])
              if not str(j["hecho_anunciado"]).startswith(FALTA)
+             else _escapar(_titular_sin_juicio(a)) if a.get("estado") == "descartada"
              else "Borrador: el juicio todavía no está escrito.")
     prob = j["probabilidad"] if not str(j["probabilidad"]).startswith(FALTA) else ""
     plazo = j["plazo_dias"] if not str(j["plazo_dias"]).startswith(FALTA) else "—"

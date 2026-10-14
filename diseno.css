@@ -1152,6 +1152,27 @@ svg.mapa .zona.viva circle { fill: var(--violeta); stroke: var(--superficie);
 .descarte p { margin: 8px 0 0; color: var(--texto2); }
 .alerta .descarte { margin-bottom: var(--aire-2); font-size: var(--t-micro); }
 
+/* Lo que el panel había propuesto en una alerta descartada sin juicio.
+   Va del mismo lado que el aviso de descarte y con la misma arquitectura, pero
+   en gris y no en naranja: el descarte es la decisión, y esto es el material
+   sobre el que se decidió. No compite con él. */
+.propuestas {
+  border: 1px solid var(--linea);
+  border-left-width: 4px;
+  border-radius: var(--radio);
+  background: color-mix(in srgb, var(--texto2) 5%, transparent);
+  padding: 13px 15px;
+  margin: 0 0 var(--aire-3);
+  font-size: var(--t-chico);
+}
+.propuestas > p { margin: 0 0 10px; color: var(--texto2); }
+.propuestas ul { margin: 0; padding-left: 18px; }
+.propuestas li { margin: 0 0 7px; color: var(--texto2); line-height: 1.5; }
+.propuestas li:last-child { margin-bottom: 0; }
+.propuestas li b { color: var(--texto); text-transform: uppercase;
+                   letter-spacing: .04em; font-size: .9em; }
+.alerta .propuestas { margin-bottom: var(--aire-2); font-size: var(--t-micro); }
+
 /* --- La serie con su escala ----------------------------------------------
    La figura era una línea sin un solo número: decía que la punteada marcaba la
    mediana y no decía cuánto valía, ni cuál era el máximo, ni qué días cubría.
