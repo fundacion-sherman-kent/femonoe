@@ -55,7 +55,59 @@ jobs:
     # en un flujo aparte y con tiempo. **Hasta entonces esto no se toca.**
     runs-on: ubuntu-24.04
     timeout-minutes: 110
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      correr: ${{ steps.ya_corrio_hoy.outputs.correr }}
     steps:
+      # **¿La edición de hoy ya salió?**
+      #
+      # La diaria tiene dos disparadores: el vigía de Cloudflare a las 09:11,
+      # que llega puntual, y el reloj de GitHub a las 09:10, que llega entre
+      # seis y diez horas tarde (medido el 13/10/2026). El de GitHub se conserva
+      # como respaldo —si el vigía cayera, la edición sale igual— y este paso
+      # evita que el que llega tarde repita lo que ya se hizo.
+      #
+      # Va acá dentro y no en un trabajo aparte: un trabajo aparte paga un
+      # minuto entero por cinco segundos de trabajo, que es lo que costaba 720
+      # minutos al mes en la capa horaria. Un paso más del trabajo que ya se
+      # está pagando no cuesta nada.
+      #
+      # **El freno gobierna el trabajo pesado y no este.** `hechos` cuesta un
+      # minuto y es idempotente —reescribe las filas del mismo día—, así que
+      # repetirlo no hace daño; `fuentes` cuesta cinco. Frenar sólo el segundo
+      # deja el desperdicio de una corrida repetida en UN minuto en lugar de
+      # seis, y evita tener que colgarle una condición a cada paso, que es
+      # donde se cuelan los olvidos.
+      #
+      # Con `workflow_dispatch` NO frena nunca: si una persona la dispara a
+      # mano, es porque quiere correrla, y una herramienta que decide que no
+      # hace falta es una herramienta que discute.
+      - name: ¿La edición de hoy ya salió?
+        id: ya_corrio_hoy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Disparada a mano: se corre, sin preguntar."
+            echo "correr=si" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          ultima=$(gh run list --workflow=femonoe.yml --status=success -L 1 \
+                     --json updatedAt -q '.[0].updatedAt' \
+                     -R "$GITHUB_REPOSITORY" 2>/dev/null || true)
+          if [ -z "$ultima" ]; then
+            echo "Sin corridas buenas previas: se corre."
+            echo "correr=si" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "${ultima%%T*}" = "$(date -u +%F)" ]; then
+            echo "La edición de hoy ya salió a las ${ultima#*T}. No se repite."
+            echo "correr=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "La última edición buena fue el ${ultima%%T*}. Se corre."
+            echo "correr=si" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
@@ -90,7 +142,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     needs: hechos
-    if: always()
+    # `always()` está a propósito: un fallo de GDELT no debe frenar el resto de
+    # la recolección. Lo que se agrega es el freno del mismo día —y nada más—:
+    # si `hechos` falló antes de contestar, la salida llega vacía, la condición
+    # se cumple y esto corre igual, que es lo que hacía antes.
+    if: always() && needs.hechos.outputs.correr != 'no'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

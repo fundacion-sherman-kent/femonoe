@@ -315,6 +315,13 @@ async function mirar(sitio, env, ahora) {
 
 const CRON_DESPERTADOR = "7 * * * *";
 
+// La diaria, a las 09:11 UTC —las 6:11 en la Argentina—. El minuto 11 es
+// impar a propósito: el barrido corre en los minutos pares y así los dos
+// relojes no caen nunca en la misma corrida. Y va después de las 09:10 que
+// pedía el reloj de GitHub, para no cambiarle la hora a nadie: SIWA corre
+// entre las 5:40 y las 7:50 UTC y la diaria lee lo que SIWA dejó.
+const CRON_DIARIA = "11 9 * * *";
+
 function autorizado(request, env) {
   return request.headers.get("Authorization") === "Bearer " + env.ROBOT_CLAVE;
 }
@@ -342,12 +349,13 @@ function autorizado(request, env) {
 // no existe y esto no hace nada, en silencio y sin ensuciar el barrido. El
 // vigía se despliega igual. Instructivo:
 // `direccion/instructivos/llave-github-para-el-vigia.md`.
-const DESPERTAR_A = "https://api.github.com/repos/fundacion-sherman-kent/femonoe"
-  + "/actions/workflows/horaria.yml/dispatches";
+const DESPERTAR_A = (flujo) =>
+  "https://api.github.com/repos/fundacion-sherman-kent/femonoe"
+  + "/actions/workflows/" + flujo + "/dispatches";
 
-async function despertar(env) {
+async function despertar(env, flujo) {
   if (!env.GH_TOKEN) {
-    await env.VIGIA.put("diag:ultimo_despertar", JSON.stringify({
+    await env.VIGIA.put("diag:ultimo_despertar:" + flujo, JSON.stringify({
       cuando: new Date().toISOString(), estado: 0,
       detalle: "Sin llave de GitHub: el despertador está apagado.",
     }));
@@ -355,7 +363,7 @@ async function despertar(env) {
   }
   let estado = 0, detalle = "";
   try {
-    const r = await fetch(DESPERTAR_A, {
+    const r = await fetch(DESPERTAR_A(flujo), {
       method: "POST",
       headers: {
         "Authorization": "Bearer " + env.GH_TOKEN,
@@ -374,8 +382,8 @@ async function despertar(env) {
   }
   // Se anota salga como salga. Un despertador que falla en silencio es
   // exactamente el defecto que esta capa vino a corregir.
-  await env.VIGIA.put("diag:ultimo_despertar", JSON.stringify({
-    cuando: new Date().toISOString(), estado, detalle,
+  await env.VIGIA.put("diag:ultimo_despertar:" + flujo, JSON.stringify({
+    cuando: new Date().toISOString(), estado, detalle, flujo,
   }));
 }
 
@@ -384,7 +392,8 @@ export default {
     // Dos relojes, dos oficios. El de la hora en punto despierta al robot de
     // GitHub; el de cada dos minutos barre el padrón. Van separados porque son
     // trabajos distintos y porque así uno no puede comerse el CPU del otro.
-    if (evento.cron === CRON_DESPERTADOR) return despertar(env);
+    if (evento.cron === CRON_DESPERTADOR) return despertar(env, "horaria.yml");
+    if (evento.cron === CRON_DIARIA) return despertar(env, "femonoe.yml");
 
     const ahora = Date.now();
     const i = indice(ahora);
@@ -445,7 +454,10 @@ export default {
       }
       return Response.json({
         ultimo_barrido: JSON.parse((await env.VIGIA.get("diag:ultimo_barrido")) || "null"),
-        ultimo_despertar: JSON.parse((await env.VIGIA.get("diag:ultimo_despertar")) || "null"),
+        ultimo_despertar: {
+          horaria: JSON.parse((await env.VIGIA.get("diag:ultimo_despertar:horaria.yml")) || "null"),
+          diaria: JSON.parse((await env.VIGIA.get("diag:ultimo_despertar:femonoe.yml")) || "null"),
+        },
         pendientes: (await env.VIGIA.list({ prefix: "nov:" })).keys.length,
         padron: estados,
       });
