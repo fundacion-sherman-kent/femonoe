@@ -1,6 +1,7 @@
 {
  "id": "2026-10-13-MEX-I-dictamen",
- "veredicto": "probabilidad_menor",
+ "veredicto": "probabilidad_subestimada",
+ "nota_de_rotulo": "El veredicto decía «probabilidad_menor» y se corrige el 13/10/2026 a pedido de la Oficina: el token estaba mal elegido y en el tablero se habría leído al revés de lo que este puesto sostiene. El décimo hombre no pide bajar la probabilidad sino subirla —de «muy improbable» (5-20 %) a «improbable» (20-40 %)—, y el rótulo público tiene que decir eso. El cambio es de palabra y no de posición: ninguna razón, ninguna fuente y ninguna banda se modificaron.",
  "probabilidad_alternativa": "improbable (20-40 %), cargada a la mitad superior de la banda",
  "tesis": "El décimo hombre sostiene que el hecho anunciado sí puede ocurrir dentro de la ventana y que la banda está subestimada: el argumento que decide el juicio —que la condición fijada por el propio Ejecutivo no puede madurar antes del 3 de noviembre— descansa en un plazo de adecuación que ninguna fuente acredita y que la única fuente oficial accesible contradice, porque el instrumento obliga desde su publicación y sin período de gracia; a lo que se suma que la Oficina publicó el hecho con el criterio más amplio de los dos que propuso el panel —el que admite la vía de reivindicación pública— y conservó la banda que el otro analista calculó para el hecho estrecho.",
  "razones": [
