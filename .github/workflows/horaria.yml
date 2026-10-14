@@ -72,7 +72,24 @@ jobs:
   # hora exacta. Si alguna vez se cruzan dos, el portón de `concurrency` las
   # pone en fila y ninguna corrompe nada: lo único que se pierde es un minuto.
   horaria:
-    runs-on: ubuntu-latest
+    # **La máquina queda fijada, y no es «la última» por azar.**
+    #
+    # Autorizado por la dirección el 14/10/2026. GitHub está cambiando lo que
+    # `ubuntu-latest` significa —de Ubuntu 24.04 a 26.04—, y textual de su
+    # anuncio: «se desplegará a lo largo de varias semanas a partir del 19 de
+    # octubre» y «la migración se completará el 19 de noviembre».
+    #
+    # El riesgo no es que el robot se rompa: las versiones del software que usa
+    # son idénticas en las dos imágenes. El riesgo es que **durante un mes cada
+    # corrida caiga en cualquiera de las dos**, de modo que una falla aparecería
+    # un día y desaparecería al siguiente, sin causa visible. Para una casa que
+    # publica juicios y promete que la misma entrada da la misma salida, eso es
+    # peor que una rotura franca. GitHub avisa además que el 21 % de los
+    # depósitos tiene al menos un trabajo que fallaría al arrancar en la nueva.
+    #
+    # Se vuelve a `ubuntu-latest` cuando la Oficina haya probado `ubuntu-26.04`
+    # en un flujo aparte y con tiempo. **Hasta entonces esto no se toca.**
+    runs-on: ubuntu-24.04
     # Techo duro. Un colector que se cuelga no puede vaciar el presupuesto del
     # mes: la corrida se corta y la siguiente lo intenta de nuevo. Perder una
     # hora de latencia es barato; quedarse sin minutos en el día 20 no lo es.
