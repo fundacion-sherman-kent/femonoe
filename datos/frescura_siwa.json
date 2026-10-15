@@ -1,11 +1,11 @@
 {
  "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
- "traido_el": "2026-10-14T13:08:25+00:00",
+ "traido_el": "2026-10-15T14:14:05+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent",
   "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
   "licencia": "CC BY 4.0",
-  "corrida_de_siwa": "2026-10-14T07:39:14+00:00"
+  "corrida_de_siwa": "2026-10-15T11:26:30+00:00"
  },
  "cortes_del_termometro": {
   "al_dia": "≤1 año",
@@ -13,13 +13,13 @@
   "atrasado": "4 años o más"
  },
  "resumen_siwa": {
-  "indicadores_medidos": 200,
-  "mediana_antiguedad_anios": 1.0,
-  "al_dia_1_anio_o_menos": 128,
+  "indicadores_medidos": 199,
+  "mediana_antiguedad_anios": 1,
+  "al_dia_1_anio_o_menos": 127,
   "tibio_2_a_3_anios": 56,
   "atrasado_4_anios_o_mas": 16,
   "series_detenidas_declaradas": 3,
-  "archivos_leidos": 100,
+  "archivos_leidos": 99,
   "archivos_sin_json_valido": [],
   "archivos_sin_indicadores_por_anio": [
    "archivo.json",
@@ -182,8 +182,6 @@
   "organismos": 19,
   "vigilados": [
    "ARG",
-   "CRI",
-   "SLV",
    "MEX",
    "NIC",
    "GUY",
@@ -198,12 +196,20 @@
     "por_que": "HTTP 520"
    },
    {
+    "clave": "CRI",
+    "por_que": "HTTP 502"
+   },
+   {
     "clave": "DOM",
     "por_que": "HTTP 405"
    },
    {
     "clave": "ECU",
     "por_que": "HTTP 403"
+   },
+   {
+    "clave": "SLV",
+    "por_que": "HTTP 523"
    },
    {
     "clave": "HND",

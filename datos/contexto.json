@@ -3,14 +3,6 @@
   "iso3": "MEX",
   "fuente": "GDACS",
   "nivel": "orange",
-  "fecha": "2026-10-07",
-  "titulo": "Orange notification for tropical cyclone SIMON-26. Population affected by Category 1 (120 km/h) wind speeds or higher is 62 .",
-  "url": "https://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001335"
- },
- {
-  "iso3": "MEX",
-  "fuente": "GDACS",
-  "nivel": "orange",
   "fecha": "2026-07-03",
   "titulo": "Drought is on going in The Bahamas, Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Haiti, Mexico, Nicaragua, El Salvador",
   "url": "https://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
@@ -123,7 +115,7 @@
   "iso3": "PAN",
   "fuente": "USGS",
   "nivel": "M6.6",
-  "titulo": "14 km W of Río Grande, Panama",
+  "titulo": "12 km W of Río Grande, Panama",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u19w",
   "fecha": "2026-10-09"
  },

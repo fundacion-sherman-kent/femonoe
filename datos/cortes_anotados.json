@@ -1,8 +1,16 @@
 {
- "generado": "2026-10-14",
+ "generado": "2026-10-15",
  "nota": "Cortes de internet anotados por Cloudflare, con la causa que la fuente declara. «deliberado» es lo que Cloudflare atribuye a una decisión de gobierno: es su juicio, no el de la casa, y así se cita.",
  "anotaciones_sin_leer": 0,
  "cortes": [
+  {
+   "fecha": "2026-10-13",
+   "iso3": "URY",
+   "causa": "CABLE_CUT",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "Fiber optic cuts on ANTEL's (AS6057) national backbone caused a near-total loss of its HTTP request traffic in eastern Uruguay."
+  },
   {
    "fecha": "2026-10-09",
    "iso3": "PAN",

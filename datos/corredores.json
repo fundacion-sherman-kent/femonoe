@@ -1,12 +1,12 @@
 {
  "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
  "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
- "traido_el": "2026-10-14T13:08:21+00:00",
+ "traido_el": "2026-10-15T14:14:01+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
   "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
   "licencia": "CC BY 4.0",
-  "medido_en": "2026-10-13T23:55:01+00:00",
+  "medido_en": "2026-10-15T10:17:25+00:00",
   "calificacion": {
    "fiabilidad": "A",
    "credibilidad": 2,
@@ -215,13 +215,13 @@
      "pais_origen": "Perú",
      "destino": "BOL",
      "pais_destino": "Bolivia",
-     "exportador_declara": 534637328,
+     "exportador_declara": 532850439,
      "importador_declara": 738122956,
-     "brecha": 203485628,
-     "brecha_pct": 38.1,
+     "brecha": 205272517,
+     "brecha_pct": 38.5,
      "sentido": "el importador declara más",
      "llama_la_atencion": true,
-     "medido_en": "2026-09-29T20:23:35+00:00"
+     "medido_en": "2026-10-14T15:59:01+00:00"
     },
     {
      "origen": "BOL",
@@ -234,20 +234,20 @@
      "brecha_pct": 23.5,
      "sentido": "el importador declara más",
      "llama_la_atencion": false,
-     "medido_en": "2026-09-29T23:12:57+00:00"
+     "medido_en": "2026-10-15T10:17:25+00:00"
     },
     {
      "origen": "PER",
      "pais_origen": "Perú",
      "destino": "CHL",
      "pais_destino": "Chile",
-     "exportador_declara": 1947489594,
+     "exportador_declara": 1899403418,
      "importador_declara": 1770587322,
-     "brecha": -176902273,
-     "brecha_pct": -9.1,
+     "brecha": -128816096,
+     "brecha_pct": -6.8,
      "sentido": "el importador declara menos",
      "llama_la_atencion": true,
-     "medido_en": "2026-09-29T22:20:10+00:00"
+     "medido_en": "2026-10-14T20:58:24+00:00"
     }
    ],
    "marcados": 2

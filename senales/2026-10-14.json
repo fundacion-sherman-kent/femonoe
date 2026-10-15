@@ -23,7 +23,7 @@
     "redes"
    ],
    "fuente_unica": true,
-   "tamano": 78.0,
+   "tamano": 0,
    "senales": [
     {
      "iso3": "COL",
@@ -51,9 +51,9 @@
      "z_robusto": 3,
      "piso": 5,
      "abre": false,
-     "valor": 39.0,
-     "mediana": 0.5,
-     "veces": 78.0,
+     "valor": 55.0,
+     "mediana": 0.0,
+     "p_poisson": 0.0,
      "sensible": false
     }
    ]
