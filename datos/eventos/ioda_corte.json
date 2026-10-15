@@ -16027,5 +16027,77 @@
   "detalle": "alerta crítica de bgp",
   "fuente": "IODA, Georgia Tech",
   "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-ARG-1792102800-ping-slash24",
+  "fecha": "2026-10-15",
+  "iso3": "ARG",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de ping-slash24",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-PRY-1792102800-ping-slash24",
+  "fecha": "2026-10-15",
+  "iso3": "PRY",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de ping-slash24",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-COL-1792102800-ping-slash24",
+  "fecha": "2026-10-15",
+  "iso3": "COL",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de ping-slash24",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-VEN-1792102800-ping-slash24",
+  "fecha": "2026-10-15",
+  "iso3": "VEN",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de ping-slash24",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-GUY-1792102800-ping-slash24",
+  "fecha": "2026-10-15",
+  "iso3": "GUY",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de ping-slash24",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-PAN-1792102800-ping-slash24",
+  "fecha": "2026-10-15",
+  "iso3": "PAN",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de ping-slash24",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-CUB-1792102800-ping-slash24",
+  "fecha": "2026-10-15",
+  "iso3": "CUB",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de ping-slash24",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-BRB-1792102800-ping-slash24",
+  "fecha": "2026-10-15",
+  "iso3": "BRB",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de ping-slash24",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
  }
 ]
