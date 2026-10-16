@@ -1,11 +1,11 @@
 {
  "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
- "traido_el": "2026-10-15T14:14:05+00:00",
+ "traido_el": "2026-10-16T09:17:03+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent",
   "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
   "licencia": "CC BY 4.0",
-  "corrida_de_siwa": "2026-10-15T11:26:30+00:00"
+  "corrida_de_siwa": "2026-10-16T04:29:52+00:00"
  },
  "cortes_del_termometro": {
   "al_dia": "≤1 año",
@@ -182,7 +182,6 @@
   "organismos": 19,
   "vigilados": [
    "ARG",
-   "MEX",
    "NIC",
    "GUY",
    "BLZ",
@@ -216,8 +215,12 @@
     "por_que": "HTTP 403"
    },
    {
+    "clave": "MEX",
+    "por_que": "sin titulares: desde acá no es vigilable"
+   },
+   {
     "clave": "MEX-CHH",
-    "por_que": "HTTP 525"
+    "por_que": "HTTP 520"
    },
    {
     "clave": "PRY",
