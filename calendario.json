@@ -71,6 +71,16 @@
   ]
  },
  {
+  "fecha": "2026-11-05",
+  "iso3": "GRD",
+  "titulo": "Grenadian House of Representatives",
+  "confirmado": true,
+  "tipo": "eleccion",
+  "fuente": "ElectionGuide (IFES)",
+  "url": "https://www.electionguide.org/elections/type/upcoming/",
+  "origen": "nacional"
+ },
+ {
   "fecha": "2026-12-13",
   "iso3": "HTI",
   "titulo": "Haitian Presidency",
@@ -94,7 +104,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-16",
+   "revisado": "2026-10-17",
    "organismos": [
     "Tribunal Supremo Electoral"
    ]
@@ -113,7 +123,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-16",
+   "revisado": "2026-10-17",
    "organismos": [
     "Instituto Nacional Electoral",
     "Instituto Estatal Electoral de Chihuahua",
@@ -131,7 +141,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-10-16"
+   "revisado": "2026-10-17"
   }
  },
  {
@@ -144,7 +154,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-16",
+   "revisado": "2026-10-17",
    "organismos": [
     "Cámara Nacional Electoral"
    ]
