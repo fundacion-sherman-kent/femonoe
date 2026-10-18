@@ -16423,5 +16423,14 @@
   "detalle": "alerta crítica de ping-slash24",
   "fuente": "IODA, Georgia Tech",
   "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-BOL-1792292100-bgp",
+  "fecha": "2026-10-18",
+  "iso3": "BOL",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
  }
 ]
