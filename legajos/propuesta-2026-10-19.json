@@ -1,0 +1,20 @@
+[
+ {
+  "letra": "B",
+  "fundamento": "Paraguay TV es la cadena estatal de Paraguay, con estándares editoriales oficiales y historial de publicaciones, lo que la convierte en una fuente habitualmente fiable.",
+  "seguro": true,
+  "fuente": "Paraguay TV",
+  "iso3": "PRY",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Falta información sobre el historial, reputación y estándares editoriales de The Grenada Informer para evaluar su fiabilidad",
+  "seguro": false,
+  "fuente": "The Grenada Informer",
+  "iso3": "GRD",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ }
+]
