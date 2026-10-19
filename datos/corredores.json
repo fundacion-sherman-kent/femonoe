@@ -1,12 +1,12 @@
 {
  "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
  "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
- "traido_el": "2026-10-18T09:16:43+00:00",
+ "traido_el": "2026-10-19T09:16:36+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
   "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
   "licencia": "CC BY 4.0",
-  "medido_en": "2026-10-17T19:43:21+00:00",
+  "medido_en": "2026-10-18T19:39:59+00:00",
   "calificacion": {
    "fiabilidad": "A",
    "credibilidad": 2,
@@ -293,7 +293,7 @@
      "brecha_pct": 70.0,
      "sentido": "el importador declara más",
      "llama_la_atencion": true,
-     "medido_en": "2026-10-02T11:20:10+00:00"
+     "medido_en": "2026-10-18T19:39:59+00:00"
     }
    ],
    "marcados": 2
@@ -428,7 +428,20 @@
    "brecha_pct": -16.1,
    "sentido": "el importador declara menos",
    "llama_la_atencion": true,
-   "medido_en": "2026-10-01T22:00:40+00:00"
+   "medido_en": "2026-10-18T14:49:08+00:00"
+  },
+  {
+   "origen": "GTM",
+   "pais_origen": "Guatemala",
+   "destino": "SLV",
+   "pais_destino": "El Salvador",
+   "exportador_declara": 1874544953,
+   "importador_declara": 1583850573,
+   "brecha": -290694380,
+   "brecha_pct": -15.5,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-10-18T09:52:41+00:00"
   },
   {
    "origen": "BRA",
@@ -548,7 +561,7 @@
   },
   {
    "que": "pares fronterizos medidos sin zona abierta en FEMÓNOE",
-   "cuantos": 18,
+   "cuantos": 19,
    "por_que": "El padrón de zonas se armó por criterio territorial, no por lo que hubiera medido. Estos pares son candidatos a discutir."
   }
  ]

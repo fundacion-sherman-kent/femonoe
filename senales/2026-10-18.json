@@ -2,6 +2,61 @@
  "fecha": "2026-10-18",
  "umbrales_version": "1.2",
  "umbrales_huella": "f5afe2e687e8",
- "cantidad": 0,
- "senales": []
+ "cantidad": 1,
+ "senales": [
+  {
+   "iso3": "BRA",
+   "eje": "gobernabilidad",
+   "pais": "Brasil",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt"
+   ],
+   "familias_en_puesta_en_marcha": [
+    "redes"
+   ],
+   "fuente_unica": true,
+   "tamano": 7.0,
+   "senales": [
+    {
+     "iso3": "BRA",
+     "senal": "eventos_protesta",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "valor": 7.0,
+     "mediana": 1.0,
+     "veces": 7.0,
+     "sensible": true
+    },
+    {
+     "iso3": "BRA",
+     "senal": "redes_gobernabilidad",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-4r",
+     "familia": "redes",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 17.0,
+     "mediana": 0.0,
+     "p_poisson": 5.8e-05,
+     "sensible": true
+    }
+   ]
+  }
+ ]
 }
