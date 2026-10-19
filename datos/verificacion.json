@@ -1,23 +1,18 @@
 {
- "fecha": "2026-10-12",
+ "fecha": "2026-10-19",
  "revisadas": 246,
- "vivas": 218,
- "con_problema": 28,
+ "vivas": 216,
+ "con_problema": 30,
  "detalle": [
   {
    "iso3": "BRA",
    "nombre": "Planalto notícias",
-   "estado": "quieta hace 39 días"
+   "estado": "quieta hace 46 días"
   },
   {
    "iso3": "BRA",
    "nombre": "Ministério da Defesa",
-   "estado": "quieta hace 266 días"
-  },
-  {
-   "iso3": "CHL",
-   "nombre": "Fiscalía CL",
-   "estado": "quieta hace 31 días"
+   "estado": "quieta hace 273 días"
   },
   {
    "iso3": "CHL",
@@ -47,7 +42,7 @@
   {
    "iso3": "BOL",
    "nombre": "Brújula Digital",
-   "estado": "quieta hace 1713 días"
+   "estado": "quieta hace 1720 días"
   },
   {
    "iso3": "BOL",
@@ -62,7 +57,12 @@
   {
    "iso3": "COL",
    "nombre": "Cancillería CO",
-   "estado": "quieta hace 1687 días"
+   "estado": "quieta hace 1694 días"
+  },
+  {
+   "iso3": "PER",
+   "nombre": "RPP",
+   "estado": "quieta hace 217 días"
   },
   {
    "iso3": "VEN",
@@ -75,54 +75,39 @@
    "estado": "no responde (URLError)"
   },
   {
-   "iso3": "GUY",
-   "nombre": "Ministry of Home Affairs GY",
-   "estado": "quieta hace 40 días"
-  },
-  {
    "iso3": "BLZ",
    "nombre": "Channel 5 Belize",
    "estado": "no responde (URLError)"
   },
   {
-   "iso3": "SLV",
-   "nombre": "Diario El Salvador",
-   "estado": "no es un feed"
-  },
-  {
-   "iso3": "SLV",
-   "nombre": "Presidencia SV",
-   "estado": "quieta hace 34 días"
+   "iso3": "BLZ",
+   "nombre": "Belize Press Office",
+   "estado": "no responde (URLError)"
   },
   {
    "iso3": "HND",
    "nombre": "Secretaría de Seguridad HN",
-   "estado": "quieta hace 31 días"
+   "estado": "quieta hace 38 días"
+  },
+  {
+   "iso3": "HND",
+   "nombre": "Policía HN",
+   "estado": "no responde (URLError)"
   },
   {
    "iso3": "NIC",
    "nombre": "TN8",
-   "estado": "quieta hace 41 días"
+   "estado": "quieta hace 48 días"
   },
   {
    "iso3": "PAN",
    "nombre": "Crítica",
-   "estado": "quieta hace 534 días"
-  },
-  {
-   "iso3": "CUB",
-   "nombre": "Granma",
-   "estado": "no responde (URLError)"
+   "estado": "quieta hace 541 días"
   },
   {
    "iso3": "CUB",
    "nombre": "Cubadebate",
    "estado": "HTTP 403"
-  },
-  {
-   "iso3": "HTI",
-   "nombre": "Protection Civile HT",
-   "estado": "quieta hace 42 días"
   },
   {
    "iso3": "JAM",
@@ -140,9 +125,34 @@
    "estado": "no es un feed"
   },
   {
+   "iso3": "GRD",
+   "nombre": "Parliament GD",
+   "estado": "quieta hace 34 días"
+  },
+  {
+   "iso3": "KNA",
+   "nombre": "The St Kitts Nevis Observer",
+   "estado": "no es un feed"
+  },
+  {
    "iso3": "LCA",
    "nombre": "St Lucia Star",
-   "estado": "quieta hace 48 días"
+   "estado": "quieta hace 55 días"
+  },
+  {
+   "iso3": "BLZ",
+   "nombre": "Love FM",
+   "estado": "no es un feed"
+  },
+  {
+   "iso3": "GRD",
+   "nombre": "The Grenada Informer",
+   "estado": "no es un feed"
+  },
+  {
+   "iso3": "GRD",
+   "nombre": "The New Today",
+   "estado": "no es un feed"
   }
  ]
 }
