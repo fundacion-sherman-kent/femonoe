@@ -1,11 +1,11 @@
 {
  "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
- "traido_el": "2026-10-19T09:16:38+00:00",
+ "traido_el": "2026-10-20T09:15:56+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent",
   "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
   "licencia": "CC BY 4.0",
-  "corrida_de_siwa": "2026-10-19T06:14:02+00:00"
+  "corrida_de_siwa": "2026-10-20T04:47:22+00:00"
  },
  "cortes_del_termometro": {
   "al_dia": "≤1 año",
@@ -13,10 +13,10 @@
   "atrasado": "4 años o más"
  },
  "resumen_siwa": {
-  "indicadores_medidos": 198,
+  "indicadores_medidos": 190,
   "mediana_antiguedad_anios": 1.0,
-  "al_dia_1_anio_o_menos": 127,
-  "tibio_2_a_3_anios": 57,
+  "al_dia_1_anio_o_menos": 126,
+  "tibio_2_a_3_anios": 50,
   "atrasado_4_anios_o_mas": 14,
   "series_detenidas_declaradas": 3,
   "archivos_leidos": 99,
@@ -186,9 +186,11 @@
    "CRI",
    "DOM",
    "NIC",
+   "URY",
    "GUY",
    "BLZ",
    "BRB",
+   "BHS-OPM",
    "KNA-GOB"
   ],
   "no_vigilados": [
@@ -221,16 +223,8 @@
     "por_que": "HTTP 403"
    },
    {
-    "clave": "URY",
-    "por_que": "HTTP 522"
-   },
-   {
     "clave": "BHS-POL",
     "por_que": "HTTP 522"
-   },
-   {
-    "clave": "BHS-OPM",
-    "por_que": "HTTP 504"
    }
   ]
  }
