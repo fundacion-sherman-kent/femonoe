@@ -1,6 +1,6 @@
 {
   "id": "2026-09-25-CUB-I",
-  "estado": "publicada",
+  "estado": "vencida",
   "nace": "2026-09-27",
   "firma": "Equipo de Análisis · Fundación Sherman Kent",
   "iso3": "CUB",
@@ -185,7 +185,22 @@
       "hecho_anunciado"
     ]
   },
-  "resultado": null,
+  "resultado": {
+    "valor": "ocurrio",
+    "leyenda": "El hecho anunciado ocurrió: el episodio de bloqueos en Cuba se sostuvo. Ninguna ventana de siete días bajó del 2 %.",
+    "cerrada": "2026-10-21",
+    "criterio": "Se resuelve el 19 de octubre de 2026 o después. Se consulta la interfaz de agregación de OONI con probe_cc=CU, test_name=web_connectivity, axis_x=measurement_start_day, since=2026-09-28 y until=2026-10-18. Para cada ventana de siete días corridos íntegramente contenida en ese período se calcula la tasa agregada: suma de confirmed_count dividida por suma de measurement_count de la ventana. La alerta se cierra NO OCURRIÓ —es decir, el episodio terminó— si alguna ventana arroja una tasa menor que 2 % con un mínimo de 700 mediciones en la ventana. Se cierra OCURRIÓ —el episodio se sostuvo— si ninguna ventana lo logra. Se cierra NO RESOLUBLE si menos de catorce de los veintiún días traen al menos cincuenta mediciones, y en ese caso no se estima el resultado.",
+    "verificacion": {
+      "cuando": "2026-10-21",
+      "donde": "api.ooni.io/api/v1/aggregation, leída en vivo con los parámetros que fijó el criterio al nacer: probe_cc=CU, test_name=web_connectivity, axis_x=measurement_start_day, since=2026-09-28, until=2026-10-18.",
+      "resolubilidad": "18 de los 21 días del período traen al menos cincuenta mediciones; el criterio pedía 14. Resoluble.",
+      "ventanas": "Quince ventanas de siete días corridos íntegramente contenidas en el período. **Ninguna** baja del 2 % con 700 mediciones: las tasas van de 14,55 % (10 al 16/10) a 23,76 % (1.º al 7/10). La más baja queda siete veces por encima del umbral.",
+      "el_dia_que_estuvo_cerca": "El 14/10 OONI midió 0 bloqueos confirmados sobre 100 mediciones —tasa 0 %—, pero el criterio exige una ventana de siete días con 700 mediciones, no un día. Se consigna porque es el único movimiento del período y porque un criterio que se resolviera por día habría cerrado al revés.",
+      "tarde": "La alerta debía resolverse el 19/10 y se resolvió el 21. Dos días de demora de la Oficina, sin efecto sobre el resultado: el período de medición cerró el 18 y los datos de OONI de esos días no cambian."
+    },
+    "brier_de_esta_entrada": 0.25,
+    "nota_del_puntaje": "La banda era «posibilidades parejas» —50 %— y el hecho ocurrió, así que el aporte al Brier es (0,50 − 1)² = 0,250: exactamente el puntaje de tirar una moneda. Es lo que esa banda se gana, y el propio tablero advierte que suele indicar análisis flojo."
+  },
   "rotulo": "Fuente única: una sola familia de fuentes sostiene esta señal. La credibilidad desciende y no sostiene confianza alta.",
   "juicio_propuesto": {
     "probabilidad": "probable",
