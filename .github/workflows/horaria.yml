@@ -290,8 +290,14 @@ jobs:
           # Hasta el 2/10/2026 anunciaba femonoe.fundacionkent.org, que todavía
           # no resuelve porque falta el registro en SiteGround: quien leía el
           # registro de la corrida creía publicado algo inalcanzable.
-          if [ -f sitio/CNAME ]; then
-            echo "Publicado en https://$(cat sitio/CNAME)"
+          # `CNAME` a secas y no `sitio/CNAME`: en este punto el paso ya hizo
+          # `cd sitio`, así que la ruta con carpeta buscaba `sitio/sitio/CNAME`
+          # y nunca existía. El 21/10/2026 el sitio ya se servía en el dominio
+          # propio y la corrida seguía anunciando la dirección de github.io.
+          # Es el mismo defecto que el acta anotó el 2/10 —el registro diciendo
+          # una dirección que no es— dado vuelta.
+          if [ -f CNAME ]; then
+            echo "Publicado en https://$(cat CNAME)"
           else
             echo "Publicado en https://fundacion-sherman-kent.github.io/femonoe-sitio/"
             echo "  (el dominio propio femonoe.fundacionkent.org espera el registro CNAME en SiteGround)"
