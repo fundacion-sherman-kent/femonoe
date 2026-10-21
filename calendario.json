@@ -78,7 +78,8 @@
   "tipo": "eleccion",
   "fuente": "ElectionGuide (IFES)",
   "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional"
+  "origen": "nacional",
+  "cuerpos": []
  },
  {
   "fecha": "2026-12-13",
@@ -104,7 +105,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-20",
+   "revisado": "2026-10-21",
    "organismos": [
     "Tribunal Supremo Electoral"
    ]
@@ -123,7 +124,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-20",
+   "revisado": "2026-10-21",
    "organismos": [
     "Instituto Nacional Electoral",
     "Instituto Estatal Electoral de Chihuahua",
@@ -141,7 +142,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-10-20"
+   "revisado": "2026-10-21"
   }
  },
  {
@@ -154,7 +155,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-10-20",
+   "revisado": "2026-10-21",
    "organismos": [
     "Cámara Nacional Electoral"
    ]

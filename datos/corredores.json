@@ -1,12 +1,12 @@
 {
  "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
  "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
- "traido_el": "2026-10-20T09:15:54+00:00",
+ "traido_el": "2026-10-21T09:17:12+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
   "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
   "licencia": "CC BY 4.0",
-  "medido_en": "2026-10-19T21:45:21+00:00",
+  "medido_en": "2026-10-21T04:28:43+00:00",
   "calificacion": {
    "fiabilidad": "A",
    "credibilidad": 2,
@@ -49,19 +49,6 @@
      "sentido": "el importador declara más",
      "llama_la_atencion": false,
      "medido_en": "2026-10-07T17:59:13+00:00"
-    },
-    {
-     "origen": "ARG",
-     "pais_origen": "Argentina",
-     "destino": "BRA",
-     "pais_destino": "Brasil",
-     "exportador_declara": 11856694695,
-     "importador_declara": 12419263153,
-     "brecha": 562568458,
-     "brecha_pct": 4.7,
-     "sentido": "el importador declara más",
-     "llama_la_atencion": false,
-     "medido_en": "2026-10-06T17:26:34+00:00"
     }
    ],
    "marcados": 0
@@ -324,7 +311,7 @@
    "brecha_pct": -87.4,
    "sentido": "el importador declara menos",
    "llama_la_atencion": true,
-   "medido_en": "2026-10-05T19:56:43+00:00"
+   "medido_en": "2026-10-20T15:50:53+00:00"
   },
   {
    "origen": "CHL",
@@ -337,7 +324,7 @@
    "brecha_pct": -75.7,
    "sentido": "el importador declara menos",
    "llama_la_atencion": true,
-   "medido_en": "2026-10-05T23:22:16+00:00"
+   "medido_en": "2026-10-20T20:51:23+00:00"
   },
   {
    "origen": "GTM",
@@ -389,7 +376,7 @@
    "brecha_pct": -20.4,
    "sentido": "el importador declara menos",
    "llama_la_atencion": true,
-   "medido_en": "2026-10-05T12:36:36+00:00"
+   "medido_en": "2026-10-20T10:24:25+00:00"
   },
   {
    "origen": "BRA",
@@ -532,7 +519,7 @@
    "brecha_pct": -3.2,
    "sentido": "el importador declara menos",
    "llama_la_atencion": false,
-   "medido_en": "2026-10-06T12:13:27+00:00"
+   "medido_en": "2026-10-21T03:45:34+00:00"
   },
   {
    "origen": "NIC",
