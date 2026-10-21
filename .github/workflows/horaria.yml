@@ -233,10 +233,15 @@ jobs:
           mkdir -p sitio/codigo/colectores sitio/codigo/flujos
           cp -r tablero/. sitio/
           rm -rf sitio/propuestas
-          # El CNAME espera al DNS. Con el archivo puesto, Pages se muda al
-          # dominio propio y **deja de servir en github.io**: si el registro
-          # todavía no existe, el sitio queda inalcanzable. Pasó el 1/10/2026.
-          # Cuando el CNAME esté en SiteGround, se renombra y vuelve solo.
+          # **El CNAME ya está puesto: FEMÓNOE vive en su dominio propio desde
+          # el 21/10/2026.** La dirección creó el registro en SiteGround ese día
+          # y la Oficina comprobó en el DNS público que `femonoe.fundacionkent.org`
+          # resuelve a `fundacion-sherman-kent.github.io` antes de poner el
+          # archivo, porque el orden importa: con el archivo puesto Pages sirve
+          # **sólo** el dominio propio y deja de responder en github.io, de modo
+          # que ponerlo antes habría dejado el sitio inalcanzable. Pasó el
+          # 1/10/2026 y por eso el archivo estuvo cinco semanas esperando con
+          # otro nombre.
           rm -f sitio/CNAME.cuando-el-dns-este
           test -f tablero/CNAME && cp tablero/CNAME sitio/CNAME || true
           cp *.py sitio/codigo/
