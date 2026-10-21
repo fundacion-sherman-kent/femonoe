@@ -47,9 +47,21 @@ on:
   # La hora de verdad —veinticuatro corridas— necesita que dispare el Worker de
   # Cloudflare, y eso necesita una llave de GitHub que sólo puede crear la
   # dirección: direccion/instructivos/llave-github-para-el-vigia.md
-  workflow_run:
-    workflows: ["FEMÓNOE · buzón"]
-    types: [completed]
+  # **El único disparador es el vigía de Cloudflare**, que llama por
+  # `workflow_dispatch`. Acá estuvo colgado del buzón entre el 7 y el 21/10,
+  # cuando el reloj programado de GitHub era lo único que había y entregaba
+  # cuatro corridas diarias a horas cualesquiera.
+  #
+  # **Se saca el 21/10/2026, autorizado, porque era repetido y costaba.** Desde
+  # que la dirección puso la llave, el 14/10, Cloudflare entregó **24 de 24 seis
+  # días seguidos**; las cuatro que agregaba el buzón eran corridas de más, a 1,5
+  # minutos facturados cada una: 6 minutos por día.
+  #
+  # LO QUE SE PIERDE, declarado: el respaldo. Si la llave se borrara o el Worker
+  # cayera, esta capa **no corre y nadie recibe un aviso**. Lo que lo haría
+  # visible es la frescura del tablero y el diagnóstico del vigía en `/estado`,
+  # que anota cada despertar. Para reponer el respaldo alcanza con devolver
+  # estas tres líneas.
   workflow_dispatch:
 
 # El mismo portón que los demás: nunca dos flujos empujando a main a la vez.

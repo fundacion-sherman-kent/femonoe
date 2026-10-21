@@ -313,7 +313,12 @@ async function mirar(sitio, env, ahora) {
   return { clave: sitio.clave, estado: "cambio", motivo: etag ? "etag" : "cuerpo" };
 }
 
-const CRON_DESPERTADOR = "7 * * * *";
+// **Cada dos horas hasta el 1.º de noviembre de 2026**, por el corte de
+// minutos autorizado el 21/10. Vuelve a "7 * * * *" ese día, **y hay que
+// cambiarlo también en `wrangler.toml`**: si los dos no dicen exactamente lo
+// mismo, Cloudflare despierta al Worker y el Worker no reconoce el reloj, así
+// que no despierta a nadie.
+const CRON_DESPERTADOR = "7 */2 * * *";
 
 // La diaria, a las 09:11 UTC —las 6:11 en la Argentina—. El minuto 11 es
 // impar a propósito: el barrido corre en los minutos pares y así los dos

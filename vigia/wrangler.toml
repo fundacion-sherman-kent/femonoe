@@ -18,7 +18,17 @@ compatibility_date = "2026-09-01"
 # -minuto 7- despierta la corrida horaria; y a las 09:11 UTC despierta la
 # corrida DIARIA, porque el reloj programado de GitHub la entregaba entre
 # seis y diez horas tarde todos los dias (medido el 13/10/2026).
-crons = ["*/2 * * * *", "7 * * * *", "11 9 * * *"]
+# **La capa horaria baja a una corrida cada dos horas HASTA EL 1.º DE
+# NOVIEMBRE DE 2026**, cuando reinicia el ciclo de minutos de GitHub.
+# Autorizado el 21/10: al dia 21 el robot llevaba 1.425 minutos de los
+# 2.000 del plan y el ritmo de 76 por dia proyectaba 2.185. Este corte
+# ahorra 21 por dia y cierra el mes en 1.920.
+#
+# **El 1.o de noviembre vuelve a `7 * * * *`**, y hay que cambiarlo en dos
+# lugares: aca y en la constante CRON_DESPERTADOR de worker.js. Si solo se
+# cambia uno, el Worker despierta y no hace nada. Anotado en el tablero de
+# vencimientos para que no dependa de que alguien se acuerde.
+crons = ["*/2 * * * *", "7 */2 * * *", "11 9 * * *"]
 
 # El espacio de almacenamiento se crea una sola vez; su identificador lo completa
 # la acción de despliegue (ver .github/workflows/vigia-desplegar.yml).
