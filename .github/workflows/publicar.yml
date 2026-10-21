@@ -16,7 +16,12 @@ name: FEMÓNOE · publicar el sitio
 
 on:
   workflow_run:
-    workflows: ["FEMÓNOE · corrida diaria", "FEMÓNOE · corrida horaria"]
+    # **Sólo la corrida diaria.** La horaria publica por su cuenta desde el
+    # 21/10/2026: colgarla de acá costaba un minuto facturado por cada una de
+    # sus 24 corridas, o 29 minutos diarios, para hacer catorce segundos de
+    # trabajo. La diaria sí se queda acá —una vez al día cuesta un minuto— para
+    # que su edición no tenga que esperar a la hora siguiente.
+    workflows: ["FEMÓNOE · corrida diaria"]
     types: [completed]
   workflow_dispatch:
 

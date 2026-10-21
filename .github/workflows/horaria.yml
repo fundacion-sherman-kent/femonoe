@@ -192,3 +192,90 @@ jobs:
           git commit -m "Horaria $(date +%F\ %H:%M)" || { echo "Sin novedades"; exit 0; }
           git pull --rebase -X theirs
           git push
+
+      # ─────────────────────────────────────────────────────────────────────
+      # PUBLICAR, QUE HASTA EL 21/10/2026 ERA UN FLUJO APARTE.
+      #
+      # POR QUÉ SE MUDÓ, con el número que lo decidió. Publicar hace catorce
+      # segundos de trabajo, pero al ser un flujo aparte era un **trabajo**
+      # aparte, y GitHub cobra un minuto entero por trabajo. Mientras la capa
+      # horaria corría seis veces por día eso costaba 180 minutos al mes y se
+      # podía tolerar; cuando la llave de la dirección la llevó a 24 corridas
+      # —el 14/10— pasó a costar **29 minutos diarios**, el renglón más caro
+      # del robot después de la corrida diaria. Acá adentro no cuesta nada: el
+      # trabajo ya se está pagando, y 41 segundos más 14 siguen entrando en un
+      # minuto facturado.
+      #
+      # LOS DOS CONTROLES SE MUDARON INTACTOS, y es lo único que importa de
+      # esta mudanza. El de datos es **la única barrera entre el corpus de
+      # 61.373 mensajes de 990 cuentas y la web**: la autorización del 20/9 que
+      # habilitó esa recolección dice que el contenido se usa como fuente y no
+      # se republica. Si alguna vez hay que elegir entre publicar rápido y ese
+      # control, **gana el control**: falla ruidosamente y no continúa.
+      #
+      # Y LA CORRIDA DIARIA SIGUE PUBLICANDO POR SU PROPIO FLUJO, una vez al
+      # día. No se le cuelga de acá para que su edición no espere hasta la hora
+      # siguiente.
+      - name: Armar lo que se publica
+        run: |
+          mkdir -p sitio/codigo/colectores sitio/codigo/flujos
+          cp -r tablero/. sitio/
+          rm -rf sitio/propuestas
+          # El CNAME espera al DNS. Con el archivo puesto, Pages se muda al
+          # dominio propio y **deja de servir en github.io**: si el registro
+          # todavía no existe, el sitio queda inalcanzable. Pasó el 1/10/2026.
+          # Cuando el CNAME esté en SiteGround, se renombra y vuelve solo.
+          rm -f sitio/CNAME.cuando-el-dns-este
+          test -f tablero/CNAME && cp tablero/CNAME sitio/CNAME || true
+          cp *.py sitio/codigo/
+          cp colectores/*.py sitio/codigo/colectores/
+          cp .github/workflows/*.yml sitio/codigo/flujos/
+          cp umbrales.json padron.json disarm.json LICENSE sitio/codigo/
+          cp LICENSE README-SITIO.md sitio/ 2>/dev/null || cp LICENSE sitio/
+          mv sitio/README-SITIO.md sitio/README.md 2>/dev/null || true
+
+      # Dos controles antes de empujar, y los dos frenan. El de marcas se
+      # agregó el 2/10/2026, después de que la dirección encontrara diecinueve
+      # asteriscos crudos a la vista leyendo una captura: ése es el peor lugar
+      # donde puede aparecer un defecto de edición.
+      - name: Control · que no quede Markdown crudo a la vista
+        run: python control_marcas.py sitio
+
+      - name: Control · que no cruce ningún dato
+        # Frena la publicación antes de empujar. Es la única barrera entre el
+        # corpus y la web, así que falla ruidosamente y no continúa.
+        run: |
+          set -e
+          for prohibido in "redes.json" "mensajes" "buzon.json" "legajos" "curaduria" "senales" "alertas/"; do
+            if find sitio -path "*$prohibido*" | grep -q .; then
+              echo "FRENADO: apareció «$prohibido» en lo que se iba a publicar."
+              find sitio -path "*$prohibido*"
+              exit 1
+            fi
+          done
+          echo "Control pasado: ni corpus, ni padrón, ni expedientes en crudo."
+
+      - name: Empujar al depósito público
+        env:
+          LLAVE: ${{ secrets.SITIO_LLAVE }}
+        run: |
+          mkdir -p ~/.ssh && echo "$LLAVE" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          cd sitio
+          git init -q
+          git config user.name "robot-femonoe"
+          git config user.email "robot-femonoe@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Sitio $(date +%F\ %H:%M)" || { echo "Sin cambios"; exit 0; }
+          git push -q --force git@github.com:fundacion-sherman-kent/femonoe-sitio.git HEAD:main
+          # El mensaje dice la dirección que FUNCIONA, no la que se desea.
+          # Hasta el 2/10/2026 anunciaba femonoe.fundacionkent.org, que todavía
+          # no resuelve porque falta el registro en SiteGround: quien leía el
+          # registro de la corrida creía publicado algo inalcanzable.
+          if [ -f sitio/CNAME ]; then
+            echo "Publicado en https://$(cat sitio/CNAME)"
+          else
+            echo "Publicado en https://fundacion-sherman-kent.github.io/femonoe-sitio/"
+            echo "  (el dominio propio femonoe.fundacionkent.org espera el registro CNAME en SiteGround)"
+          fi
