@@ -198,7 +198,7 @@ PLANTILLA = """<!doctype html>
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
   </div>
 </div>
-<div class="banda-uso" role="note"><b>Uso interno</b> · Este tablero no sale de la Fundación hasta la Beta del 20 de octubre de 2026</div>
+<div class="banda-uso" role="note"><b>Versión beta</b> · en desarrollo</div>
 
 <main class="dictamen ancho">
   <a class="volver" href="index.html">&larr; Los 33 Estados</a>
@@ -255,7 +255,7 @@ PLANTILLA = """<!doctype html>
 
 <footer>
   <b>Equipo de Análisis · Fundación Sherman Kent.</b> Horizonte generado el @@hoy@@.
-  Uso interno hasta la Beta del 20 de octubre de 2026.
+  Versión beta en desarrollo.
   <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html"
   target="_blank" rel="noopener">AGPL-3.0</a>.</p>
 </footer>
