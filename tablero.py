@@ -2317,10 +2317,13 @@ def _pulso(dias=90):
             f'<span class="cuenta">{int(s[-1]):g} hoy · máx {int(tope):g}</span></li>')
     if not bloques:
         return ""
-    return (f'<ul class="pulso-lista">{"".join(bloques)}</ul>'
-            f'<p class="como">Suma de los 33 Estados, {dias} días. Cada eje con su '
-            'propia escala: medir protestas y bloqueos con la misma vara no compara '
-            'nada. <b>La plataforma mide todos los días, anuncie o no.</b></p>')
+    # **Acá iba el pie que explicaba el pulso** —la suma de los 33 Estados, la
+    # escala propia de cada eje y que la plataforma mide todos los días—. La
+    # dirección lo sacó el 21/10/2026. Lo que explicaba sigue siendo cierto y
+    # vive en el comentario de arriba: cada eje lleva su propia escala y el
+    # número es volumen regional, no tasa. Lo que cambió es que no se dice en
+    # la portada.
+    return f'<ul class="pulso-lista">{"".join(bloques)}</ul>'
 
 
 def _serie_regional(nombre, rango):
