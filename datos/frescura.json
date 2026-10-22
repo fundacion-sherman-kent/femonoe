@@ -10,30 +10,30 @@
  },
  "series": {
   "acled_muertes": {
-   "filas": 2079,
-   "ultima_fila": "2026-10-19",
+   "filas": 330,
+   "ultima_fila": "2025-10-13",
    "ultimo_dato": "2025-10-13",
    "rezago": 374,
    "no_nulas": 112,
-   "escribe_y_no_ve": true,
+   "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "acled_protesta": {
-   "filas": 2079,
-   "ultima_fila": "2026-10-19",
+   "filas": 330,
+   "ultima_fila": "2025-10-13",
    "ultimo_dato": "2025-10-13",
    "rezago": 374,
    "no_nulas": 170,
-   "escribe_y_no_ve": true,
+   "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "acled_violencia": {
-   "filas": 2079,
-   "ultima_fila": "2026-10-19",
+   "filas": 330,
+   "ultima_fila": "2025-10-13",
    "ultimo_dato": "2025-10-13",
    "rezago": 374,
    "no_nulas": 135,
-   "escribe_y_no_ve": true,
+   "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "cloudflare_cortes": {

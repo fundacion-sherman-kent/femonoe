@@ -1,6 +1,6 @@
 {
  "id": "2026-10-15-COL-G",
- "estado": "borrador",
+ "estado": "curada",
  "nace": "2026-10-22",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "COL",
@@ -437,7 +437,12 @@
   "sobre_el_token_del_veredicto": "El dictamen usó `probabilidad_subestimada`, que no es de los tres canónicos, porque pide SUBIR la banda y no bajarla. La Oficina lo acepta e invoca el mismo precedente que él invoca: el dictamen de 2026-10-13-MEX-I, donde se corrigió el token para que el tablero no leyera al revés la posición. Queda pendiente incorporar el token al juego canónico, que es trabajo de doctrina."
  },
  "reserva": null,
- "curaduria": null,
+ "curaduria": {
+  "por": "direccion",
+  "fecha": "2026-10-22",
+  "motivo": "La direccion cura la alerta el 22/10/2026. Toma la banda tal como quedo tras el disenso: posibilidades parejas, cargada al piso, con la confianza en media y el rotulo de fuente unica. Acepta que el disenso haya SUBIDO la banda y que la Oficina haya concedido seis de las ocho objeciones, entre ellas la que corregia a la Oficina misma sobre el motivo escrito de la eleccion de hecho. Queda expresamente curado el vacio declarado: la fecha mas probable del paro, el 20 de noviembre, cae fuera del plazo maximo de la casa, de modo que un resultado de no ocurrio el 12/11 no significa que el paro no vaya a haber, y ese dia se abre alerta nueva con ventana al 20 y al 25 de noviembre.",
+  "cambios": []
+ },
  "resultado": null,
  "rotulo": "Fuente única: una sola familia de fuentes sostiene esta señal. La credibilidad desciende y no sostiene confianza alta.",
  "juicio_propuesto": {
