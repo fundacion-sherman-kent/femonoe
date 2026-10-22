@@ -201,7 +201,7 @@ jobs:
         run: python colectores/ooni_panel.py
         continue-on-error: true
       - name: Cloudflare Radar · cortes anotados, con su causa
-        timeout-minutes: 2   # medido: 1 s
+        timeout-minutes: 3   # medido: 1 s · el tope que ya tenía, más ancho que el medido
         # Segunda familia para el eje informativo, con infraestructura propia:
         # ni academica como IODA ni de voluntarios como OONI. Y anota la CAUSA,
         # que es lo que faltaba para pasar de «hubo una caida» a «y esto la
@@ -211,7 +211,6 @@ jobs:
         working-directory: colectores
         env:
           CLOUDFLARE_RADAR: ${{ secrets.CLOUDFLARE_RADAR }}
-        timeout-minutes: 3
         continue-on-error: true
       - name: IODA · cortes de conectividad
         # Se ensancha solo si la corrida pide la historia larga: `RELLENO=1`
@@ -251,23 +250,21 @@ jobs:
         continue-on-error: true
 
       - name: Calendario electoral · ElectionGuide (IFES)
-        timeout-minutes: 2   # medido: 1 s
+        timeout-minutes: 3   # medido: 1 s · el tope que ya tenía, más ancho que el medido
         # Segunda fuente del calendario. Wikidata sola daba siete fechas para
         # 33 Estados en doce meses, porque sus elecciones de la region no
         # tienen fecha cargada. Medido el 2/10/2026.
         if: inputs.solo == '' || inputs.solo == 'todas'
         run: python colectores/elecciones.py
-        timeout-minutes: 3
         continue-on-error: true
 
       - name: Calendario · cotejar las fechas contra su autoridad electoral
-        timeout-minutes: 2   # medido: 9 s
+        timeout-minutes: 5   # medido: 9 s · el tope que ya tenía, más ancho que el medido
         # Ningun dato queda congelado en el valor con que entro: la fecha se
         # vuelve a buscar en el sitio del organismo hasta que la publique.
         # Acta del 2/10/2026.
         if: inputs.solo == '' || inputs.solo == 'todas'
         run: python confirmar.py
-        timeout-minutes: 5
         continue-on-error: true
 
       # Dos lecturas de SIWA, por HTTP y en un solo sentido: no se toca su
@@ -278,13 +275,11 @@ jobs:
       - name: SIWA · corredores comerciales de las zonas
         timeout-minutes: 2   # medido: 1 s
         run: python colectores/siwa_corredores.py
-        timeout-minutes: 2
         continue-on-error: true
 
       - name: SIWA · frescura cruzada con el vigía
         timeout-minutes: 2   # medido: 2 s
         run: python colectores/siwa_frescura.py
-        timeout-minutes: 2
         continue-on-error: true
         env:
           WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
