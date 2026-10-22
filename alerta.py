@@ -623,6 +623,62 @@ def tablero():
         print(f"  {a['id']:22s} {a['pais']:22s} {a['estado']:12s}{cola}")
 
 
+def _en_lineas(x):
+    """Un campo del expediente, en líneas de texto, sea lo que sea.
+
+    **Por qué existe.** El 22/10/2026 `descartar` se cayó con
+    `expected str instance, dict found`: la tarjeta pegaba
+    `respuesta_de_la_oficina` tal cual en la lista de líneas, y ese campo había
+    pasado de ser un párrafo a ser un objeto —porque la regla 14 manda que la
+    Oficina conteste **objeción por objeción**, y eso no es un párrafo—. El
+    expediente estaba bien; la tarjeta suponía una forma. Acá se deja de suponer.
+    """
+    if x is None or x == "":
+        return []
+    if isinstance(x, str):
+        return [x]
+    if isinstance(x, (list, tuple)):
+        return [l for y in x for l in _en_lineas(y)]
+    if isinstance(x, dict):
+        salida = []
+        for k, v in x.items():
+            lineas = _en_lineas(v)
+            if not lineas:
+                continue
+            rotulo = k.replace("_", " ").capitalize()
+            if len(lineas) == 1 and len(lineas[0]) < 400:
+                salida.append(f"**{rotulo}:** {lineas[0]}")
+            else:
+                salida += [f"**{rotulo}:**"] + lineas
+        return salida
+    return [str(x)]
+
+
+def _respuesta_en_markdown(r):
+    """La respuesta de la Oficina, en la forma que exige la regla 14.
+
+    Si es un párrafo, se deja como está —así vienen los expedientes viejos—. Si
+    viene estructurada, cada objeción se imprime con su respuesta debajo, que es
+    lo que el lector tiene que poder cotejar: qué se le objetó a la casa y qué
+    contestó, una por una, sin que ninguna se pierda en un párrafo.
+    """
+    if not isinstance(r, dict):
+        return _en_lineas(r)
+    L = []
+    if r.get("resultado"):
+        L += [r["resultado"], ""]
+    for i, par in enumerate(r.get("objecion_por_objecion") or [], 1):
+        if not isinstance(par, dict):
+            L += _en_lineas(par)
+            continue
+        L += [f"**Objeción {i}.** {par.get('objecion', '')}", "",
+              f"> {par.get('respuesta', '')}", ""]
+    resto = {k: v for k, v in r.items()
+             if k not in ("resultado", "objecion_por_objecion")}
+    L += _en_lineas(resto)
+    return L
+
+
 def tarjeta(a):
     j, d = a["juicio"], a.get("dictamen")
     L = [f"# {a['pais']} · {a['eje']}", "",
@@ -656,12 +712,13 @@ def tarjeta(a):
     else:
         L += [f"El décimo hombre sostiene que {d['tesis']}", ""]
         for r in d.get("razones", []):
-            L.append(f"- {r}")
+            L += [f"- {x}" for x in _en_lineas(r)]
         alternativa = f" ({d['probabilidad_alternativa']})" if d.get("probabilidad_alternativa") else ""
         L += ["", f"Tasa base: {d.get('tasa_base')}",
               f"Veredicto: **{d.get('veredicto')}**" + alternativa,
               f"Lo que lo daría por refutado: {d.get('que_me_haria_cambiar')}", "",
-              "### Respuesta de la Oficina", "", a["respuesta_de_la_oficina"], ""]
+              "### Respuesta de la Oficina", ""] + _respuesta_en_markdown(
+                  a["respuesta_de_la_oficina"]) + [""]
     if a.get("resultado"):
         L += ["## Resultado", "",
               f"{a['resultado']['leyenda']} · cerrada el {a['resultado']['cerrada']}", ""]

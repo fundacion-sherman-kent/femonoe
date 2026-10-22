@@ -1,0 +1,81 @@
+{
+ "id": "2026-10-22-BRA-G",
+ "estado": "borrador",
+ "nace": "2026-10-22",
+ "firma": "Equipo de Análisis · Fundación Sherman Kent",
+ "iso3": "BRA",
+ "pais": "Brasil",
+ "eje": "gobernabilidad",
+ "origen": "horizonte",
+ "senal": {
+  "fecha": "2026-10-22",
+  "orden": null,
+  "hecho_duro": false,
+  "familias": [
+   "eventos_protesta"
+  ],
+  "fuente_unica": true,
+  "umbrales_version": "1.2",
+  "umbrales_huella": "no aplica · no la disparó el detector",
+  "detalle": [
+   {
+    "codigo": "H-1",
+    "senal": "eventos_protesta",
+    "familia": "hechos_gdelt",
+    "valor": 1.0,
+    "mediana": 1.0,
+    "detalle": "Horizonte: actividad baja en los dos períodos entre los últimos 90 días y los 90 previos"
+   }
+  ],
+  "por_que_no_hubo_senal": "El detector no produjo señal: no hay desvío que marcar porque el deterioro es sostenido, no repentino. Esta alerta no nace de un salto sino de una trayectoria más una fecha del calendario."
+ },
+ "calendario": [
+  {
+   "fecha": "2026-10-25",
+   "iso3": "BRA",
+   "titulo": "Segunda vuelta presidencial de Brasil de 2026 · y segunda vuelta de gobernaciones donde corresponda",
+   "confirmado": true,
+   "confirmacion": {
+    "donde": "https://www.tse.jus.br/eleicoes/calendario-eleitoral/calendario-eleitoral",
+    "organismo": "Tribunal Superior Eleitoral (TSE)",
+    "textual": "Calendario electoral, bloque «25 DE OUTUBRO - DOMINGO»: «Data em que se realizará a votação, em segundo turno, para os cargos de Presidente e Vice-Presidente da República e Governador e Vice-Governador, onde houver».",
+    "fecha": "2026-10-02"
+   },
+   "se_busco": null
+  }
+ ],
+ "juicio": {
+  "hecho_anunciado": "COMPLETAR",
+  "probabilidad": "COMPLETAR",
+  "confianza": "COMPLETAR",
+  "plazo_dias": "COMPLETAR",
+  "vence": "COMPLETAR",
+  "fundamento": "COMPLETAR"
+ },
+ "criterio_de_resolucion": "COMPLETAR",
+ "panel": {
+  "indicadores": null,
+  "contexto": null,
+  "divergencia": null
+ },
+ "dictamen": null,
+ "respuesta_de_la_oficina": "COMPLETAR",
+ "reserva": null,
+ "curaduria": null,
+ "resultado": null,
+ "rotulo": "Nace del horizonte y no de una señal del detector: la sostiene una trayectoria y una fecha del calendario, no un desvío. Fuente única mientras lo sostenga una sola familia.",
+ "juicio_propuesto": {
+  "fijado_por": "la Oficina, antes de encargar el panel",
+  "cuando": "2026-10-22",
+  "hecho_anunciado": "El Tribunal Superior Eleitoral de Brasil publicaría, entre el 23 de octubre y el 3 de noviembre de 2026 inclusive, al menos una decisión —monocrática o de pleno— que conceda o deniegue expresamente una medida cautelar o liminar **cuyo objeto pedido sea** la casación del registro de candidatura, la casación del diploma, la declaración de inelegibilidad o la inhabilitación de una de las dos fórmulas presidenciales del segundo turno, o de quienes las integran.",
+  "criterio_de_resolucion": "El criterio se aplica en DOS PASOS Y EN ESTE ORDEN, y el orden es parte del criterio: fue la falta de orden declarado lo que hizo descartar la alerta anterior.\n\nPASO 1 · LA PRUEBA DEL OBJETO. Se lee el objeto de la medida cautelar pedida, tal como la propia decisión lo describe. Cuenta únicamente si ese objeto es uno de estos cuatro: casación del registro de candidatura; casación del diploma; declaración de inelegibilidad; inhabilitación. Si el objeto no es uno de esos cuatro, el acto NO cuenta, y acá termina el examen.\n\nPASO 2 · SÓLO SI EL PASO 1 DIO POSITIVO. Se comprueba que la decisión conceda o deniegue **expresamente** la medida. Conceder y denegar cuentan por igual: la variable es que la decisión exista y esté publicada, no su sentido. NO cuentan: diferir, mandar complementar la petición, abrir vista, intimar, declarar el pedido prejudicado sin resolverlo, ni mantener la acción en instrucción sin tocar la cautelar.\n\nLA ACCIÓN DENTRO DE LA CUAL SE PIDE LA MEDIDA ES IRRELEVANTE, y esto es lo que corrige el defecto anterior. Una cautelar de propaganda pedida dentro de una acción de investigación judicial electoral NO cuenta, porque su objeto es la propaganda, aunque la acción que la contiene persiga la casación del registro. Y una cautelar de inelegibilidad SÍ cuenta, cualquiera sea la acción en que se pida. El examen es del objeto de la medida, nunca del rótulo del expediente.\n\nSE ENUMERAN, sólo para que no se discutan —ya quedan afuera por el paso 1—: remoción o suspensión de contenido de propaganda; derecho de respuesta; órdenes o multas a plataformas; autorización de empleo de fuerzas federales; decisiones sobre locales de votación o sobre canales de mensajería; medidas de preservación de datos o de prueba.\n\nDÓNDE SE LEE: portal institucional del TSE, Diário da Justiça Eletrônico, o comunicación oficial de la Corregedoria-Geral Eleitoral. Se resuelve el 4/11/2026 con «ocurrió» / «no ocurrió», nunca con «acertada» / «errada».",
+  "plazo_dias": 12,
+  "vence": "2026-11-03",
+  "que_le_toca_al_panel": "La banda de Kent, la confianza y el fundamento. El hecho y el criterio NO se discuten: los fija la Oficina para que los dos puestos califiquen la misma variable. Si un puesto considera que el hecho está mal especificado, lo dice en un campo aparte y califica igual el hecho tal como está escrito.",
+  "por_que_se_encargo_de_nuevo": "La alerta 2026-10-20-BRA-G se descartó el 22/10 porque su criterio se contradecía consigo mismo —inclusión y exclusión superpuestas, sin orden de aplicación— y porque, en su lectura literal, el hecho anunciado había ocurrido seis días antes de que la ventana abriera. No se le reescribió el criterio: el criterio se fija al nacer, no al vencer."
+ },
+ "reglas_aplicadas": [
+  "El hecho y el criterio los fija la Oficina ANTES del panel, para que los dos puestos califiquen la misma variable.",
+  "Un criterio declara el orden en que se aplican sus clausulas."
+ ]
+}

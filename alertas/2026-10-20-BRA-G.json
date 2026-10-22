@@ -1,6 +1,6 @@
 {
  "id": "2026-10-20-BRA-G",
- "estado": "borrador",
+ "estado": "descartada",
  "nace": "2026-10-21",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "BRA",
@@ -426,5 +426,11 @@
   "El criterio se fija al nacer, no al vencer: no se le reescribe el criterio a una alerta despues de saber que acto lo satisface.",
   "Elegir entre dos lecturas de un criterio es elegir el hecho, y el hecho lo juzga el panel, no la Oficina.",
   "Fuente unica declarada: ningun juicio de esta alerta va a confianza alta."
- ]
+ ],
+ "descarte": {
+  "por": "dirección",
+  "fecha": "2026-10-22",
+  "motivo": "El criterio de resolucion se contradice consigo mismo: su clausula de inclusion abarcaba toda cautelar pedida dentro de una accion de inhabilitacion, y su exclusion descontaba la materia de propaganda, que es casi todo lo que ese tribunal resuelve. El mismo acto resolvia la alerta en los dos sentidos segun cual clausula se aplicara primero, y el criterio no decia quien lo decide. El decimo hombre cerro ademas el vacio en contra del expediente: el 15 o 16/10/2026 el corregedor denego expresamente una liminar de ese tipo, de modo que en la lectura literal el hecho anunciado habia ocurrido seis dias antes de que la ventana abriera. NO se le reescribio el criterio, porque el criterio se fija al nacer y no al vencer: reescribirlo sabiendo que acto lo satisface daria una alerta que resuelve bien por construccion. La direccion resuelve descartar y encargar la pregunta de nuevo en lectura estricta. Las siete objeciones del dictamen quedan concedidas.",
+  "veredicto_del_decimo_hombre": "no_deberia_nacer"
+ }
 }
