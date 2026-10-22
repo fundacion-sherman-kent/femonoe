@@ -1,6 +1,6 @@
 {
  "id": "2026-10-15-COL-G",
- "estado": "curada",
+ "estado": "publicada",
  "nace": "2026-10-22",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "COL",
@@ -458,5 +458,6 @@
   "Fuente unica declarada: ningun juicio de esta alerta va a confianza alta.",
   "Senal de la familia `redes` descartada: salto simultaneo en 27 de 33 Estados."
  ],
- "entregada": "2026-10-22"
+ "entregada": "2026-10-22",
+ "publicada": "2026-10-22"
 }

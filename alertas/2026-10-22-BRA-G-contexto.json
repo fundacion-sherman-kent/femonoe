@@ -1,0 +1,271 @@
+{
+ "hecho_anunciado": "El Tribunal Superior Eleitoral de Brasil publicaría, entre el 23 de octubre y el 3 de noviembre de 2026 inclusive, al menos una decisión —monocrática o de pleno— que conceda o deniegue expresamente una medida cautelar o liminar **cuyo objeto pedido sea** la casación del registro de candidatura, la casación del diploma, la declaración de inelegibilidad o la inhabilitación de una de las dos fórmulas presidenciales del segundo turno, o de quienes las integran.",
+ "probabilidad": "muy improbable (5-20 %)",
+ "probabilidad_cargada": "Cargada al extremo bajo de la banda, en el orden del 8 %. No se baja a «casi con certeza no» (1-5 %) por una sola razón, declarada acá para que el décimo hombre la ataque: la intensidad de litigio de esta carrera es alta y creciente —al menos nueve acciones en trámite y presentaciones casi diarias entre el 19 y el 21/10— y el único molde brasileño de impugnación posterior a una votación presidencial muestra que, cuando la petición anómala llega, el tribunal la rechaza en veinticuatro horas. Si la parte que pierda el 25 presenta en los primeros días un pedido liminar con objeto de casación o inelegibilidad, el rechazo expreso puede caer dentro de la ventana. Ése es todo el peso que sostiene la cola.",
+ "confianza": "media",
+ "confianza_por_que": "Media, y se declara aparte de la probabilidad. A favor: el hecho diagnóstico central —cuál es el objeto de cada cautelar pedida en la acción principal— se leyó en el texto íntegro de la decisión del propio tribunal, no en prensa, y la lectura del dispositivo es literal. En contra, y es lo que impide subir: el portal institucional del TSE devolvió HTTP 403 Forbidden a este puesto el 22/10/2026, de modo que no se pudo abrir el Processo Judicial Eletrônico, ni el Diário da Justiça Eletrônico, ni la pauta de las dos sesiones plenarias de la ventana; el objeto de la tutela pedida en la acción del 21/10 se conoce por prensa nacional y no por el escrito; y la tercera pata de la triangulación —fuente de terceros, no brasileña— no se pudo leer en vivo hoy. Por regla de la casa ninguna calificación de este eje puede ir a confianza alta: `hechos_gdelt` es la única familia madura, `redes` vence el 19/11, `oficial` el 6/12 y `acled` quedó corregida hoy tras escribir ceros contra un muro de licencia de doce meses.",
+ "plazo_dias": 12,
+ "nace": "2026-10-22",
+ "vence": "2026-11-03",
+ "fecha_de_corte": "2026-10-22",
+ "no_publicable": false,
+ "criterio_de_resolucion": "Se adopta sin modificación el criterio fijado por la Oficina al nacer la alerta, en sus dos pasos y en ese orden: PASO 1, prueba del objeto —cuenta únicamente si el objeto de la medida cautelar pedida, tal como la propia decisión lo describe, es casación del registro de candidatura, casación del diploma, declaración de inelegibilidad o inhabilitación; si no lo es, el acto no cuenta y ahí termina el examen—; PASO 2, sólo si el paso 1 dio positivo, que la decisión conceda o deniegue expresamente la medida, con conceder y denegar contando por igual, y sin contar diferir, mandar complementar, abrir vista, intimar, declarar prejudicado sin resolver ni mantener la acción en instrucción. La acción dentro de la cual se pide la medida es irrelevante. Se lee en el portal institucional del TSE, el Diário da Justiça Eletrônico o comunicación oficial de la Corregedoria-Geral Eleitoral. Se resuelve el 4/11/2026 con «ocurrió» / «no ocurrió».",
+ "fundamento": "El actor es el Tribunal Superior Eleitoral, y lo que vence en la ventana no es un plazo suyo sino la votación del 25 de octubre: sus dos únicas sesiones plenarias del período —27/10 a las 19 h y 29/10 a las 10 h, confirmadas en la agenda institucional del presidente del tribunal, leída el 22/10/2026— caen después de votar y sin pauta publicada. La prueba del objeto, que es el paso 1 del criterio, falla hoy en todas las cautelares identificadas: en el texto íntegro de la decisión de la Corregedoria-Geral en la AIJE n.º 0602694-73.2026.6.00.0000, los nueve pedidos liminares son suspensión de un canal de mensajería y de un perfil, remoción de veintiséis URL, cese de impulsionamiento, preservación de datos, multa horaria, cientificación de proveedores y sigilo, mientras la casación del registro o del diploma y la inelegibilidad se piden «no mérito» —y el corregedor escribió «reservo o exame dos pedidos de tutela de urgência formulados nos itens 'a' a 'h'», es decir un cuarto diferimiento, y sólo denegó expresamente el sigilo [Corregedoria-Geral da Justiça Eleitoral, AIJE 0602694-73/DF, texto íntegro, 10/10/2026]. La acción presentada por la campaña oficialista el 21/10 repite el patrón: pide casación de la fórmula rival e inelegibilidad por ocho años en el mérito, y como tutela incidental de urgencia pide cesar la restricción de contenido, remover perfiles inauténticos y recomponer alcance [Metrópoles, O Liberal y SBT News, 21-22/10/2026]. El antecedente cierra el argumento en contra: la única impugnación brasileña de alto voltaje posterior a un segundo turno presidencial se presentó el 22/11/2022 —veintitrés días después de votar, fuera de una ventana de nueve— y su objeto era la anulación de votos de urnas, que tampoco habría pasado el paso 1 [Poder360, Jornal de Brasília y Diário do Nordeste, 23/11/2022].",
+ "la_prueba_del_objeto_cautelar_por_cautelar": {
+  "por_que_se_hace_asi": "El criterio exige leer el objeto de la medida y no el rótulo del expediente. Se relevan, entonces, las cautelares identificadas en la carrera presidencial y se las clasifica por su objeto pedido, con corte al 22/10/2026. El resultado es el dato diagnóstico principal de esta calificación, y es una ausencia: ninguna cautelar pendiente o resuelta tiene un objeto que pase el paso 1.",
+  "relevamiento": [
+   {
+    "expediente_o_acto": "AIJE n.º 0602694-73.2026.6.00.0000 — campaña opositora contra el presidente en ejercicio, el candidato a vice y un diputado federal, por el canal de mensajería y el impulsionamiento",
+    "objeto_de_los_pedidos_liminares": "a) suspensión del canal de mensajería hasta el 26/10; b) suspensión de un perfil de red; c) subsidiariamente, suspensión de la funcionalidad de publicación o abstención de publicar, con monitoreo diario por el centro antidesinformación; d) remoción de veintiséis URL e indisponibilización de contenidos equivalentes; e) cese de todo impulsionamiento y orden a la plataforma de no aceptar anuncios de propaganda negativa; f) preservación de datos y registros; g) multa de R$ 100.000 por hora; h) cientificación de otros proveedores; i) tramitación bajo sigilo.",
+    "donde_estan_los_cuatro_objetos_del_criterio": "En el mérito, no en la liminar: «No mérito, pede o reconhecimento das práticas abusivas [...] para que se declare a inelegibilidade do primeiro investigado [...] e se casse o registro ou o diploma dos candidatos beneficiados».",
+    "que_hizo_el_tribunal": "Recibió la inicial, notificó a los investigados para defensa en cinco días, intimó al investigante a aclarar en 72 horas bajo pena de no conocimiento de los pedidos liminares, mandó regularizar la prueba digital en cinco días, **reservó el examen de los pedidos de tutela de urgencia de los ítems a) a h)** y denegó el sigilo con levantamiento del secreto.",
+    "pasa_el_paso_1": "No. Y la única denegación expresa de la decisión —el sigilo— tampoco pasa."
+   },
+   {
+    "expediente_o_acto": "AIJE de la campaña opositora contra el presidente en ejercicio, el candidato a vice y dirigentes sindicales y estudiantiles — decisión del 15 o 16/10/2026",
+    "objeto_de_los_pedidos_liminares": "Prohibición de actuación política de una entidad estudiantil, de centrales sindicales y de movimientos sociales en favor de una candidatura.",
+    "donde_estan_los_cuatro_objetos_del_criterio": "En el mérito: la acción pide casación de los registros de la fórmula y inelegibilidad por ocho años.",
+    "que_hizo_el_tribunal": "Denegó la cautelar por genérica —sostuvo que ocupar un cargo de dirección no basta para atribuir responsabilidad por abuso— y abrió 72 horas para detallar las imputaciones, observando que treinta y siete de los cincuenta y cuatro dirigentes listados no estaban nombrados en la descripción de los hechos.",
+    "pasa_el_paso_1": "No. Es una denegación expresa, pero su objeto es la restricción de manifestaciones."
+   },
+   {
+    "expediente_o_acto": "AIJE presentada por la campaña oficialista el 21/10/2026 contra la fórmula opositora, por conducta de una plataforma y selectividad algorítmica",
+    "objeto_de_los_pedidos_liminares": "Tutela incidental de urgencia: cesar la restricción de contenido de la campaña, remover perfiles inauténticos y recomponer el alcance perdido, a costa de la plataforma.",
+    "donde_estan_los_cuatro_objetos_del_criterio": "En el mérito: casación de la fórmula, inelegibilidad por ocho años e impugnación del diploma en caso de victoria.",
+    "que_hizo_el_tribunal": "Sin decisión acreditada al 22/10/2026.",
+    "pasa_el_paso_1": "No."
+   },
+   {
+    "expediente_o_acto": "Decisión monocrática de un ministro del tribunal del 21/10/2026 sobre una inserción de radio de la campaña opositora",
+    "objeto_de_los_pedidos_liminares": "Suspensión de una pieza de propaganda que vinculaba una declaración del presidente en ejercicio con un delito.",
+    "donde_estan_los_cuatro_objetos_del_criterio": "No figuran.",
+    "que_hizo_el_tribunal": "Concedió la liminar.",
+    "pasa_el_paso_1": "No. Es el tipo de acto que este tribunal sí resuelve rápido, y el criterio lo excluye por objeto."
+   },
+   {
+    "expediente_o_acto": "Conflicto interno sobre la suspensión de un canal de mensajería: el presidente del tribunal la ordenó por poder de policía, el corregedor la revirtió y el presidente volvió a imponerse; el corregedor remitió la cuestión al pleno pidiendo juzgamiento en la primera sesión virtual disponible",
+    "objeto_de_los_pedidos_liminares": "Suspensión de un canal de mensajería, y en segundo plano el alcance del poder administrativo de la presidencia frente al relator.",
+    "donde_estan_los_cuatro_objetos_del_criterio": "No figuran.",
+    "que_hizo_el_tribunal": "Pendiente de pleno. Es el candidato más probable a ocupar las sesiones del 27 y del 29/10.",
+    "pasa_el_paso_1": "No."
+   },
+   {
+    "expediente_o_acto": "Decisión del 19/10/2026 que prohíbe a dos figuras de la campaña opositora volver a divulgar contenidos removidos, con restricción de impulsionamiento hasta las 23:59 del 25/10, sometida a referendo del pleno",
+    "objeto_de_los_pedidos_liminares": "Prohibición de republicación e impulsionamiento.",
+    "donde_estan_los_cuatro_objetos_del_criterio": "No figuran.",
+    "que_hizo_el_tribunal": "Concedió y remitió a referendo del pleno: otro candidato a ocupar la pauta del 27 o del 29/10.",
+    "pasa_el_paso_1": "No."
+   },
+   {
+    "expediente_o_acto": "AIJE n.º 0601427-66.2026.6.00.0000 — partido contra el presidente en ejercicio por un homenaje en un desfile de carnaval, admitida el 26/8/2026",
+    "objeto_de_los_pedidos_liminares": "No se acreditó pedido de liminar ni de tutela de urgencia en esta acción.",
+    "donde_estan_los_cuatro_objetos_del_criterio": "En el mérito: declaración de inelegibilidad.",
+    "que_hizo_el_tribunal": "Admitida a trámite; sin fecha de juzgamiento publicada. Un juzgamiento de mérito no es una cautelar y no cuenta.",
+    "pasa_el_paso_1": "No, por inexistencia de medida pedida."
+   }
+  ],
+  "la_razon_estructural_que_explica_el_patron": "El patrón no es azar procesal: es el diseño legal. En la acción de investigación judicial electoral, la medida de urgencia que la ley habilita es la suspensión del acto que dio motivo a la representación —art. 22, I, «b», de la Ley Complementaria n.º 64/90, citado por el propio corregedor en la decisión leída—, mientras la casación del registro o del diploma y la declaración de inelegibilidad son la sanción del inciso XIV, que se aplica al final y exige instrucción probatoria. Pedir liminarmente uno de los cuatro objetos del criterio es, en ese sistema, una pretensión anómala: no es que el tribunal se niegue a concederla, es que casi nadie la pide así. El hecho anunciado necesita entonces dos cosas, no una: primero que aparezca una petición que hoy no existe, y después que el tribunal la resuelva expresamente en doce días."
+ },
+ "el_comportamiento_del_organo": {
+  "la_variable_que_mas_pesa": "La conducta observada del tribunal es diferir antes de tocar el fondo cautelar, y está medida. 28/9/2026: admite una acción y abre 72 horas para completar la petición antes de analizar las liminares. 10/10/2026: en la AIJE 0602694-73 intima a aclarar en 72 horas bajo pena de no conocimiento de los pedidos liminares, manda regularizar la prueba digital y **reserva** el examen de los ítems a) a h). 15 o 16/10/2026: deniega por genérica la cautelar sobre manifestaciones y abre otras 72 horas para detallar imputaciones. Tres diferimientos en dieciocho días sobre tres expedientes, y un cuarto acto de reserva dentro del segundo. El criterio cuenta diferir como «no ocurrió».",
+  "la_otra_cara_que_no_ayuda_al_hecho": "El mismo tribunal decide en horas cuando el objeto es contenido: liminar del 21/10 sobre una inserción de radio, prohibición del 19/10 de republicar contenidos removidos, intimación a una plataforma bajo multa. Es decir: la velocidad existe, y está dirigida exactamente a los objetos que el criterio excluye en el paso 1. La capacidad de decidir rápido no es evidencia de intención de decidir rápido *esto*: confundirlas es el error clásico y acá se separa.",
+  "el_conflicto_interno_y_su_efecto": "Hay una disputa abierta entre la presidencia del tribunal, que actúa por poder de policía, y la corregeduría, que es la relatora de las acciones presidenciales; la corregeduría llevó la cuestión al pleno para que fije hasta dónde llega el poder administrativo de la presidencia cuando el mismo pedido ya está en manos de un relator, y en agosto el pleno ya se apartó de la posición de la presidencia por cinco votos a dos. El efecto esperable sobre el hecho anunciado es a la baja, no al alza: con la competencia en discusión, el órgano tiene un incentivo adicional para no resolver monocráticamente medidas de máxima consecuencia y para que todo lo grave pase por pleno, y las dos sesiones del plazo llegan sin pauta publicada y después de la votación."
+ },
+ "que_cambia_con_la_votacion_del_25": "Tres cosas, y ninguna empuja hacia el hecho dentro del plazo. Primera: las cautelares de conducta de campaña pierden objeto el 25 a las 23:59 —hay una decisión cuya restricción está expresamente fechada así—, de modo que la salida más probable del tribunal para buena parte de lo pendiente es declararlo prejudicado, que el criterio cuenta como «no ocurrió». Segunda: las dos sesiones plenarias del plazo son posteriores a votar, y lo que está remitido al pleno es materia de contenido y de competencia interna. Tercera: la vía que la parte perdedora tiene para atacar el resultado no es la cautelar en una acción de investigación, sino el recurso contra la expedición del diploma o la acción de impugnación de mandato electivo, instrumentos que se activan en torno a la diplomación de diciembre y no en los nueve días posteriores a la votación. El antecedente de 2022 lo confirma por el lado del calendario —petición el día veintitrés, rechazo el día veinticuatro— y también por el lado del objeto, porque lo que se pidió fue anular votos de urnas, que no es ninguno de los cuatro objetos del criterio.",
+ "por_que_no_se_apoya_en_la_serie": "Esta alerta no nace de un desvío: el propio registro dice que el detector no produjo señal y que la sostiene una trayectoria más una fecha del calendario. La única familia madura del eje es `hechos_gdelt`, y la serie `eventos_protesta` de Brasil termina el 20/10/2026 con 11, por rezago del colector, de modo que no hay dato de los dos días previos al corte. Esa serie, además, no mide lo que el hecho anunciado afirma: mide intensidad de cobertura codificada por día de archivo, y su perfil de octubre sigue el calendario electoral —15 el 8/10, 9 el 9/10, 8 el 10/10, caída a 1 entre el 13 y el 15, subida a 4, 5, 7, 11 y 11 entre el 16 y el 20— con un efecto de día hábil contra fin de semana ya establecido en la casa. Para una decisión judicial sobre el objeto de una cautelar, la serie no es evidencia diagnóstica ni a favor ni en contra: sirve para datar el conflicto institucional, no para anunciarlo. La familia `acled` no puede corroborar nada de la semana en curso: su muro de licencia está medido hoy en 365 días, con la propia interfaz declarando «12 Months old», y el defecto de los ceros se corrigió el 22/10. `redes` vence el 19/11 y `oficial` el 6/12. El rótulo de fuente única rige y es correcto.",
+ "actores_y_salidas": [
+  {
+   "actor": "Corregeduría-General Electoral del Tribunal Superior Eleitoral (relatoría de las acciones presidenciales)",
+   "capacidad": "Alta y acreditada: recibir la inicial, notificar para defensa, intimar bajo pena de no conocimiento, denegar por genérica, reservar el examen de la tutela, levantar el secreto de justicia, remitir al pleno. Ejerció las siete en las últimas tres semanas.",
+   "intencion": "Resolver dentro del cauce ordinario, exigiendo individualización antes de tocar el fondo cautelar, y trasladar al pleno lo de máxima consecuencia. No se observa intención de medida de excepción.",
+   "salidas_que_le_quedan": "Todas las ordinarias y todas abiertas: decidir, reservar, intimar de nuevo, declarar prejudicado, instruir, remitir. La existencia y el uso reiterado de «reservar» es la razón principal de que el hecho no suba de banda.",
+   "obligacion_que_le_vence_en_la_ventana": "Ninguna propia y fechada. Los plazos corridos son cargas del investigante —72 horas, cinco días—, no plazos del órgano para decidir, y el tribunal se reservó expresamente el momento de examinar."
+  },
+  {
+   "actor": "Presidencia del Tribunal Superior Eleitoral",
+   "capacidad": "Alta, por poder de policía: ordenó la suspensión de un canal de mensajería hasta la homologación del resultado.",
+   "intencion": "Intervenir sobre contenido y plataformas. La prensa nacional registra que ministros del propio tribunal leen esa actuación como expansiva y que el pleno ya la revisó en contra en agosto.",
+   "salidas_que_le_quedan": "Todas. Ninguna de sus actuaciones observadas tiene por objeto el registro, el diploma, la elegibilidad o la inhabilitación.",
+   "obligacion_que_le_vence_en_la_ventana": "Convocar y presidir las sesiones del 27 y del 29/10, y homologar el resultado. La homologación no es cautelar."
+  },
+  {
+   "actor": "Campaña de la coalición opositora (fórmula que encabezó el primer turno)",
+   "capacidad": "Alta en vía judicial: al menos cuatro acciones de investigación judicial electoral, con pedidos de casación de registro o diploma e inelegibilidad por ocho años en el mérito.",
+   "intencion": "Litigar dentro del sistema y pedir urgencia sobre contenido, no sobre elegibilidad. Sus nueve pedidos liminares de la acción principal son todos de contenido, plataforma o prueba.",
+   "salidas_que_le_quedan": "Todas abiertas: votación del 25, aclaratorias en curso, recurso contra la expedición del diploma y acción de impugnación de mandato electivo después de la diplomación. No perdió ninguna vía, y es la razón por la que no corresponde esperar una pretensión anómala en los próximos doce días."
+  },
+  {
+   "actor": "Campaña oficialista",
+   "capacidad": "Alta en vía judicial y alta en movilización.",
+   "intencion": "Competir y litigar. El 21/10 presentó acción pidiendo casación de la fórmula rival e inelegibilidad por ocho años en el mérito, con tutela de urgencia limitada a contenido, perfiles y alcance.",
+   "salidas_que_le_quedan": "Todas abiertas, incluidas las posteriores a la diplomación."
+  },
+  {
+   "actor": "Plataformas digitales",
+   "capacidad": "Media: cumplir, demorar o impugnar órdenes.",
+   "intencion": "Negar interferencia y atribuir los episodios a fallas técnicas.",
+   "salidas_que_le_quedan": "Todas. Se consigna porque es el destinatario real de casi todas las cautelares que el tribunal concede, y ninguna de ellas pasa el paso 1 del criterio."
+  }
+ ],
+ "hipotesis_en_competencia": {
+  "hipotesis": [
+   "H1 — El tribunal publica, entre el 23/10 y el 3/11, al menos una decisión que concede o deniega expresamente una cautelar cuyo objeto pedido es casación del registro, casación del diploma, inelegibilidad o inhabilitación de una fórmula presidencial. Es el hecho anunciado.",
+   "H2 — El tribunal publica en la ventana decisiones cautelares expresas, pero todas con objeto de contenido, propaganda, plataformas, preservación de prueba o competencia interna, y mantiene reservado o diferido el examen de lo demás.",
+   "H3 — El tribunal declara prejudicados los pedidos de urgencia por agotamiento del objeto con la votación del 25 y pasa los expedientes a instrucción, sin resolución cautelar expresa de los cuatro objetos.",
+   "H4 — La parte que pierda el 25 presenta en los primeros días una pretensión de urgencia con objeto de casación o inelegibilidad y el tribunal la rechaza de inmediato. Es el único camino realista a H1 dentro del plazo."
+  ],
+  "evidencia_diagnostica": "La que discrimina: 1) el texto íntegro de la decisión en la AIJE 0602694-73 muestra que los cuatro objetos del criterio están pedidos «no mérito» y no en la liminar, y que los nueve ítems de tutela son de contenido, plataforma, prueba y sigilo —incompatible con H1, fuertemente compatible con H2 y H3—; 2) el dispositivo «reservo o exame dos pedidos de tutela de urgência formulados nos itens a) a h)» es un acto que el criterio cuenta como «no ocurrió» y que, repetido, es la firma de H3; 3) la tutela de la acción del 21/10, según prensa nacional, es de contenido y alcance: incompatible con H1; 4) las dos sesiones plenarias del plazo son del 27 a las 19 h y del 29 a las 10 h, posteriores a votar y sin pauta publicada, y lo remitido al pleno es contenido y competencia: compatible con H2; 5) el antecedente de 2022 fija el calendario de H4 en el día veintitrés posterior a la votación, mientras la ventana sólo llega al día nueve, y fija su objeto en la anulación de votos, que tampoco pasaría el paso 1.",
+  "evidencia_que_no_discrimina_y_no_se_computa": "La intensidad de litigio, el número de acciones en trámite, el volumen de cobertura, el margen estrecho del primer turno y la velocidad del tribunal en materia de contenido. Todo eso es compatible con H1, H2, H3 y H4 por igual, y es precisamente lo que llevó la calificación anterior a una banda alta.",
+  "evidencia_contraria_computada": "El molde de 2022: presentada el 22/11 y rechazada el 23/11, es decir resolución en veinticuatro horas una vez presentada. Si en 2026 ese molde se comprime por el margen estrecho y por la existencia de acciones ya abiertas donde basta una petición incidental, H4 entra en la ventana. Esa es la cola que mantiene la banda en «muy improbable» y no en «casi con certeza no».",
+  "conclusion": "H2 y H3 absorben la masa de probabilidad. H1 queda sostenida sólo por H4, y H4 choca con el calendario del único antecedente."
+ },
+ "cono_de_plausibilidad": "El cono de este conflicto no se abre en la ventana: se abre en la diplomación de diciembre de 2026, donde convergen el recurso contra la expedición del diploma, la acción de impugnación de mandato electivo, el plazo legal para la extinción o suspensión de inelegibilidad que la reforma de 2025 ancló en la fecha de diplomación, y el mérito de las acciones de investigación judicial electoral con instrucción ya abierta. Dentro de los doce días no vence ninguna obligación propia del órgano: vence la campaña. Lo único que la ventana contiene con seguridad es la votación, dos sesiones plenarias sin pauta y el agotamiento del objeto de las cautelares de propaganda.",
+ "indicadores_de_inversion_del_juicio": [
+  "I-1 · Presentación —por cualquiera de las dos campañas, un partido o la Procuraduría Electoral— de un pedido que reclame **en carácter liminar o de tutela de urgencia** la casación del registro, la casación del diploma, la inelegibilidad o la inhabilitación de una fórmula presidencial. Es el indicador de precedencia: sin él, el hecho no tiene insumo. Se verifica en el escrito, no en el titular.",
+  "I-2 · Publicación de la pauta de las sesiones del 27 o del 29/10 que incluya un expediente de la carrera presidencial con pedido de urgencia pendiente de cuyo objeto sea uno de los cuatro.",
+  "I-3 · Decisión del corregedor sobre los ítems a) a h) reservados en la AIJE 0602694-73 cuya parte dispositiva se extienda, expresamente, a los pedidos de casación o inelegibilidad del mérito.",
+  "I-4 · Presentación, en las 72 horas posteriores al 25/10, de una impugnación del resultado por la parte perdedora: comprimiría el molde de 2022 y pondría a H4 dentro del plazo.",
+  "I-5 · En sentido contrario, confirman el juicio: un nuevo acto de reserva o de intimación para completar; una declaración de prejudicialidad por agotamiento del objeto tras el 25; o sesiones del 27 y 29/10 ocupadas por referendos de decisiones de contenido."
+ ],
+ "fuentes": [
+  {
+   "id": "F-1",
+   "fuente": "Corregedoria-Geral da Justiça Eleitoral — AIJE n.º 0602694-73.2026.6.00.0000/DF, decisión del corregedor-general electoral, texto íntegro, 14 páginas",
+   "tipo": "fuente del actor — acto propio del órgano cuya conducta se califica; documento primario",
+   "url": "https://static.poder360.com.br/uploads/2026/10/TSE-da-72-horas-para-Flavio-declaracoes-sobre-Lula-e-Janones.pdf",
+   "fecha": "2026-10-10",
+   "leida_en_vivo": "2026-10-22",
+   "calificacion": "A1 por el contenido —es el texto del propio órgano— con la reserva de que se obtuvo alojado en un portal de prensa y no en el portal institucional, que devolvió 403",
+   "que_aporta": "Es la pieza diagnóstica principal. Enumera los nueve pedidos liminares, todos de contenido, plataforma, prueba, multa y sigilo; ubica la casación del registro o del diploma y la inelegibilidad en el mérito; cita el art. 22, I, «b», de la Ley Complementaria n.º 64/90 como base de la medida de urgencia disponible; y en su conclusión recibe la inicial, notifica para defensa en cinco días, intima a aclarar en 72 horas bajo pena de no conocimiento de los pedidos liminares, manda regularizar la prueba digital, **reserva** el examen de los ítems a) a h) y deniega el sigilo.",
+   "nota": "Textual del dispositivo, ítem d): «reservo o exame dos pedidos de tutela de urgência formulados nos itens 'a' a 'h' da inicial para após a apresentação dos esclarecimentos determinados». Textual del ítem b): «sob pena de não conhecimento dos pedidos liminares naquilo que não for esclarecido»."
+  },
+  {
+   "id": "F-2",
+   "fuente": "Tribunal Superior Eleitoral — agenda institucional del presidente del tribunal",
+   "tipo": "fuente del actor",
+   "url": "https://www.tse.jus.br/institucional/ministros/agenda/agenda-do-ministro-kassio-nunes-marques",
+   "fecha": "2026-10-22",
+   "leida_en_vivo": "2026-10-22 · por índice de búsqueda, no en directo",
+   "calificacion": "B2 por el canal de lectura",
+   "que_aporta": "Confirma las dos únicas sesiones plenarias de la ventana: 27/10/2026 a las 19 h y 29/10/2026 a las 10 h. No publica la pauta.",
+   "nota": "La agenda tiene una entrada con fecha inconsistente, que no afecta las dos sesiones relevantes."
+  },
+  {
+   "id": "F-3",
+   "fuente": "Tribunal Superior Eleitoral — notas institucionales «TSE pede informações complementares antes de analisar ação de Flávio Bolsonaro contra Lula e Alckmin» (28/9/2026), «TSE determina esclarecimentos antes de analisar pedidos...» (10/10/2026) y «Corregedor do TSE afasta restrições genéricas a manifestações de sindicatos e estudantes...» (15 o 16/10/2026)",
+   "tipo": "fuente del actor",
+   "url": "https://www.tse.jus.br/comunicacao/noticias/2026/Outubro/corregedor-do-tse-afasta-restricoes-genericas-a-manifestacoes-de-sindicatos-e-estudantes-em-acao-de-flavio-contra-lula",
+   "fecha": "2026-09-28 / 2026-10-10 / 2026-10-15 o 16",
+   "leida_en_vivo": "2026-10-22 · títulos y extractos por índice de búsqueda; la lectura directa devolvió HTTP 403 Forbidden",
+   "calificacion": "B2 descendida por canal de lectura",
+   "que_aporta": "Acredita los tres diferimientos con orden de completar antes de analizar las liminares y el contenido de la denegación del 15-16/10: restricciones genéricas apartadas y 72 horas para detallar las imputaciones, con treinta y siete de cincuenta y cuatro dirigentes no nombrados en la descripción de los hechos.",
+   "nota": "El 403 es propiedad de la fuente, no defecto de la casa. Se declara como vacío."
+  },
+  {
+   "id": "F-4",
+   "fuente": "Metrópoles, O Liberal, SBT News, Brasil 247, A Rede y Plantão Brasil — cobertura de la acción presentada por la campaña oficialista el 21/10/2026",
+   "tipo": "prensa nacional, varios medios de línea editorial distinta",
+   "url": "https://www.metropoles.com/brasil/campanha-de-lula-protocola-no-tse-pedido-de-cassacao-da-chapa-de-flavio",
+   "fecha": "2026-10-21 / 2026-10-22",
+   "leida_en_vivo": "2026-10-22",
+   "calificacion": "B2",
+   "que_aporta": "Cierra el vacío V-3 de la alerta anterior: la acción se presentó la noche del 21/10. Pide en el mérito casación de la fórmula rival, inelegibilidad por ocho años e impugnación del diploma en caso de victoria; la tutela incidental de urgencia pide cesar la restricción de contenido, remover perfiles inauténticos y recomponer el alcance, a costa de la plataforma.",
+   "nota": "El objeto de la tutela se conoce por prensa y no por el escrito: es el eslabón más débil del relevamiento y está declarado como vacío."
+  },
+  {
+   "id": "F-5",
+   "fuente": "CNN Brasil, Carta Capital, Agência Brasil, Metrópoles (columna) y Jornal de Brasília — conflicto de competencia entre la presidencia y la corregeduría, remisión al pleno, decisión del 19/10 sobre republicación de contenidos removidos y liminar del 21/10 sobre una inserción de radio",
+   "tipo": "prensa nacional y agencia pública",
+   "url": "https://www.cnnbrasil.com.br/politica/tse-derruba-decisao-de-nunes-marques-sobre-video-de-flavio-contra-lula/",
+   "fecha": "2026-10-11 / 2026-10-19 / 2026-10-21",
+   "leida_en_vivo": "2026-10-22",
+   "calificacion": "B2",
+   "que_aporta": "Acredita que lo remitido al pleno es materia de contenido y de competencia interna, que la restricción de impulsionamiento está fechada hasta las 23:59 del 25/10, que la liminar del 21/10 fue sobre propaganda, y que el pleno se apartó en agosto de la posición de la presidencia por cinco votos a dos.",
+   "nota": "Veinte notas de la misma línea no son veinte fuentes: se agrupan deliberadamente y se cuenta como un haz de prensa nacional."
+  },
+  {
+   "id": "F-6",
+   "fuente": "Poder360, Jornal de Brasília, Diário do Nordeste, Money Times, Bahia Notícias y O Povo — antecedente de la impugnación posterior al segundo turno de 2022",
+   "tipo": "prensa nacional, registro histórico",
+   "url": "https://www.poder360.com.br/eleicoes/moraes-rejeita-pedido-para-invalidar-votos-e-multa-pl-em-r-22-milhoes/",
+   "fecha": "2022-11-22 / 2022-11-23",
+   "leida_en_vivo": "2026-10-22",
+   "calificacion": "B2",
+   "que_aporta": "La única impugnación de alto voltaje posterior a un segundo turno presidencial brasileño se presentó el 22/11/2022 —veintitrés días después de la votación del 30/10— y fue rechazada el 23/11 con multa a la coalición y bloqueo de fondo partidario. Su objeto era la invalidación de votos de urnas, no la casación del registro o del diploma ni la inelegibilidad.",
+   "nota": "Sirve en dos direcciones y las dos están computadas: el calendario juega contra el hecho; la velocidad del rechazo, a favor."
+  },
+  {
+   "id": "F-7",
+   "fuente": "Conjur — admisión de la AIJE n.º 0601427-66.2026.6.00.0000 por homenaje en un desfile de carnaval, y mención de la AIJE n.º 0601339-28.2026.6.00.0000",
+   "tipo": "prensa jurídica especializada",
+   "url": "https://conjur.com.br/2026-ago-26/tse-admite-acao-de-inelegibilidade-de-lula-por-desfile-de-carnaval/",
+   "fecha": "2026-08-26",
+   "leida_en_vivo": "2026-10-22",
+   "calificacion": "B2",
+   "que_aporta": "Acción admitida cuyo pedido de mérito es la declaración de inelegibilidad, sin pedido de liminar ni de tutela de urgencia acreditado y sin fecha de juzgamiento publicada. Confirma que, también acá, el objeto del criterio vive en el mérito.",
+   "nota": "Un juzgamiento de mérito no es una cautelar y no satisface el criterio."
+  },
+  {
+   "id": "F-8",
+   "fuente": "Relevamientos de portales con posición partidaria —uno de ellos cuenta nueve acciones de la carrera presidencial con corte al 19/10/2026 y otro informa que dos de tres cautelares pedidas por un lado se concedieron y ninguna de seis del otro—",
+   "tipo": "fuente interesada",
+   "url": "https://tvfloridausa.com/2026/10/20/exclusivo-tse-liminares-a-lula-pedidos-flavio-sem-resposta/",
+   "fecha": "2026-10-19 / 2026-10-20 / 2026-10-21",
+   "leida_en_vivo": "2026-10-22 · por índice de búsqueda",
+   "calificacion": "C3 — entra marcada y con credibilidad descendida conforme doctrina/fuentes.md §2 ter",
+   "que_aporta": "Sólo el orden de magnitud del número de acciones en trámite y la asimetría percibida en la concesión de cautelares.",
+   "nota": "No sostiene por sí sola ningún juicio de esta calificación, y ningún eslabón del fundamento depende de ella."
+  },
+  {
+   "id": "F-9",
+   "fuente": "Registro interno de la Fundación — datos/acled_muro.json y datos/series/eventos_protesta.csv",
+   "tipo": "instrumento propio",
+   "url": "C:\\Users\\edgar\\OneDrive\\Documentos\\femonoe\\datos",
+   "fecha": "2026-10-22",
+   "leida_en_vivo": "2026-10-22",
+   "calificacion": "no aplica — medición propia",
+   "que_aporta": "El muro de licencia de ACLED está medido hoy en 365 días, con la propia interfaz declarando «12 Months old»: la familia no puede corroborar la semana en curso. La serie `eventos_protesta` de Brasil termina el 20/10 con 11 y su perfil de octubre sigue el calendario electoral.",
+   "nota": "Se consigna para que la ausencia de corroboración quede atribuida a la licencia y no a la ausencia de hechos."
+  }
+ ],
+ "vacios": [
+  "V-1 · El portal institucional del TSE devolvió HTTP 403 Forbidden a este puesto el 22/10/2026. No se pudo abrir el Processo Judicial Eletrônico, ni el Diário da Justiça Eletrônico, ni el estado procesal certificado de ningún expediente, ni la pauta de las sesiones del 27 y del 29/10. Es propiedad de la fuente, no defecto de la casa, y es el vacío que más pesa.",
+  "V-2 · No se pudo leer el texto íntegro de la decisión del 15 o 16/10/2026 ni el de la liminar del 21/10 sobre la inserción de radio: ambos se conocen por nota institucional leída por índice y por prensa nacional. Si alguno de esos dispositivos contuviera una denegación expresa con objeto de inelegibilidad, el juicio cambiaría de banda.",
+  "V-3 · El objeto de la tutela incidental de urgencia de la acción presentada el 21/10/2026 se conoce por prensa y no por el escrito. Queda la posibilidad, no descartada por documento, de que incluya un pedido de casación o de inelegibilidad en carácter urgente.",
+  "V-4 · No se obtuvo un recuento independiente y completo de las acciones en trámite de la carrera presidencial. La cifra de nueve proviene de un relevamiento de portal con posición partidaria y entra marcada. Por lo tanto, el relevamiento de objetos de este archivo es exhaustivo respecto de lo identificado, no respecto del universo.",
+  "V-5 · No se pudo leer en vivo ninguna fuente de terceros no brasileña con cobertura del estado procesal al 22/10. La tercera pata de la triangulación queda cubierta sólo por el documento primario del propio órgano, y es una de las razones de que la confianza sea media.",
+  "V-6 · No se estableció si el pleno resolvió o pautará la cuestión de competencia remitida por la corregeduría, ni el referendo de la decisión del 19/10. Las sesiones se publican sin pauta.",
+  "V-7 · No se verificó si entre el 22/10 y el cierre de este archivo se presentó alguna petición nueva: el corte es el 22/10/2026 y la última presentación acreditada es del 21/10 por la noche."
+ ],
+ "lecciones_aplicadas": [
+  "L-01 · El hecho anunciado afirma una sola variable: la existencia y publicación de una decisión cautelar expresa con uno de cuatro objetos. No afirma además que alguien la pida, ni que el tribunal se pronuncie sobre el fondo, ni el sentido de la decisión. Se califica esa variable y nada más.",
+  "L-02 · La intención no se infiere de la capacidad. Que el tribunal pueda casar un registro y declarar una inelegibilidad —y que decida en horas cuando el objeto es contenido— no dice que vaya a resolver liminarmente uno de los cuatro objetos. El error de la calificación anterior fue exactamente ése, y acá se separa capacidad de intención en el mapa de actores.",
+  "L-03 · Ruido de prensa no es hecho: la cobertura del conflicto judicial se agrupó en haces por línea editorial y se contó como una fuente por haz, no una por nota. El relevamiento de objetos descansa en un documento primario, no en titulares.",
+  "L-04 · El plazo no se estiró: se toma el de la Oficina, doce días. Con una banda baja, cada día agregado aumenta el riesgo de errar, de modo que no hay sospecha de plazo acomodado para asegurar el acierto. El plazo abraza la votación del 25 y las dos únicas sesiones plenarias del período.",
+  "L-05 · Se lee el objeto de la medida y nunca el rótulo del expediente. Es la lección que la alerta anterior pagó, y es la razón por la que este archivo dedica un relevamiento entero a la prueba del objeto."
+ ],
+ "nota_sobre_la_especificacion_del_hecho": {
+  "se_califica_el_hecho_tal_como_esta_escrito": true,
+  "el_hecho_esta_bien_especificado": "Sí, y es mecánicamente resoluble: el orden declarado de los dos pasos elimina la bisagra que hizo descartar la alerta anterior, y la irrelevancia de la acción contenedora cierra la vía por la que un acto de propaganda entraba por el rótulo del expediente.",
+  "observaciones_que_se_dejan_asentadas_sin_modificar_nada": [
+   "Léxico: «inhabilitación» no es una categoría del derecho electoral brasileño en este contexto. Lo que la Ley Complementaria n.º 64/90 produce es la *inelegibilidade*; la *inabilitação* para función pública pertenece al proceso de impedimento de la Ley n.º 1.079/50. Como el criterio enumera los cuatro objetos y ya incluye la declaración de inelegibilidad, el defecto no cambia el conjunto de actos que cuentan. Se asienta para que al resolver el 4/11 nadie lea «inhabilitación» en sentido amplio.",
+   "No está dicho —y conviene que lo esté antes del 4/11— qué pasa con una decisión que deniegue «la tutela de urgencia» en bloque, en una acción cuyo pedido de casación o inelegibilidad figura en el mérito. Este puesto la resuelve así, y lo declara para que se pueda discrepar: no cuenta, porque el objeto de la medida pedida sigue siendo el de los ítems de urgencia y no el del mérito. Si la Oficina leyera lo contrario, la banda de esta calificación subiría.",
+   "Tampoco está dicho qué pasa con un objeto vecino pero distinto: la suspensión del registro, la suspensión de la diplomación o la anulación de votos. Ninguno de los tres figura entre los cuatro, y este puesto los cuenta como no calificantes. Importa porque el único antecedente brasileño comparable tuvo precisamente uno de esos objetos."
+  ]
+ },
+ "metodo": {
+  "tecnicas": [
+   "Indicadores y advertencia — se construyó un indicador propio del actor y de precedencia lógica: la existencia de una petición cautelar cuyo objeto pedido sea uno de los cuatro del criterio. Al 22/10/2026 el indicador está en negativo en las siete piezas relevadas, y el negativo se estableció leyendo el dispositivo del propio órgano. Indicadores de inversión enumerados aparte, en orden de precedencia.",
+   "Análisis de hipótesis en competencia — cuatro hipótesis, con la evidencia diagnóstica separada de la que no discrimina. El hallazgo del método es que casi toda la evidencia que sostenía la banda alta anterior —intensidad de litigio, número de acciones, velocidad del tribunal, margen estrecho— no discrimina entre las cuatro, y que la evidencia que sí discrimina es documental y apunta a H2 y H3.",
+   "Cono de plausibilidad — el cono se abre en la diplomación de diciembre, no en la ventana. Dentro de los doce días no vence ninguna obligación propia del órgano.",
+   "Análisis de actores — capacidad e intención declaradas por separado para cinco actores institucionales, con la salida disponible de cada uno. Ninguno perdió una vía ordinaria, y ése es el argumento que más baja la banda."
+  ],
+  "por_que_el_plazo_es_12": "Se toma el plazo de la Oficina sin tocarlo, que es lo que corresponde cuando el hecho está fijado. Abraza la votación del 25 y las dos únicas sesiones plenarias del período, 27 y 29/10. El plazo juega contra el juicio y no a favor: con banda baja, cada día agregado aumenta el riesgo de errar.",
+  "triangulacion": "Fuente del actor: texto íntegro de la decisión de la Corregedoria-Geral en la AIJE 0602694-73/DF, y agenda institucional del presidente del tribunal, ambas leídas el 22/10/2026 —la primera alojada en un portal de prensa porque el portal institucional devolvió 403—. Fuente nacional y occidental: CNN Brasil, Metrópoles, Agência Brasil, Carta Capital, SBT News, O Liberal, Poder360, Jornal de Brasília, Conjur, Extra Classe. Fuente de terceros: no se pudo leer en vivo ninguna fuente no brasileña con cobertura del estado procesal al 22/10, y se declara como vacío V-5. Fuente interesada: dos relevamientos de portales con posición partidaria, marcados C3, de los que no depende ningún eslabón del fundamento.",
+  "advertencia_de_fuente_unica_atendida": "Sí. La alerta la sostiene una sola familia madura, `hechos_gdelt`, y el juicio no se apoya en ella: el hecho anunciado es documental y judicial, y la serie no lo mide. Por regla de la casa, y por el estado de las familias del eje, esta calificación no puede ir a confianza alta y no va.",
+  "advertencia_de_acled_atendida": "Sí. El muro de licencia está medido hoy en 365 días: la familia sirve para tasa base histórica y no puede corroborar la semana en curso. El defecto de los 402 días escribiendo ceros se corrigió el 22/10 y no se usó ningún valor de esa serie en esta calificación.",
+  "bloqueo_del_portal_declarado": "El HTTP 403 Forbidden del portal del TSE del 22/10/2026 se declara como vacío V-1 y no se toma por defecto de la casa ni por ausencia de actividad del órgano.",
+  "tasa_base": "No alcanza para constituir tasa y se declara. Lectura estricta —cautelar cuyo objeto pedido sea registro, diploma, inelegibilidad o inhabilitación de una fórmula presidencial—: cero ocurrencias identificadas en Brasil. El antecedente de objeto idéntico de 2018, por envío masivo de mensajes, no produjo liminar antes del segundo turno y llegó a mérito en octubre de 2021; la única impugnación presidencial posterior a un segundo turno, la de 2022, cae veintitrés días después de votar y su objeto no es ninguno de los cuatro. Dos casos no son una tasa: se usan como ancla cualitativa del calendario y del objeto, no como frecuencia."
+ },
+ "firma": "Analista de contexto — panel ciego, posición propia; no leyó el juicio del puesto de indicadores"
+}

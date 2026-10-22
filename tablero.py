@@ -368,6 +368,39 @@ def _figura(valores, mediana=None, desde=None, hasta=None, vivo=False,
             f'{fechas}</div>')
 
 
+def _respuesta_en_prosa(r):
+    """La respuesta de la Oficina al disenso, en prosa, sea cual sea su forma.
+
+    **Por qué existe.** La regla 14 manda que la Oficina conteste **objeción por
+    objeción**, y eso no es un párrafo: desde el 22/10/2026 el campo
+    `respuesta_de_la_oficina` es un objeto con la lista de pares. Dos lugares de
+    este archivo y uno de `alerta.py` lo pegaban como si fuera texto, y el
+    tablero se cayó al construirse con `expected string or bytes-like object`.
+
+    **La lección, que costó dos caídas el mismo día:** al cambiarle la forma a un
+    campo del expediente hay que buscar **todos** sus consumidores. Se arregló
+    `alerta.py` sin buscar los demás, y el defecto reapareció una hora después en
+    otro archivo.
+
+    De la forma estructurada se toma el resultado y la banda que quedó, que es lo
+    que el lector necesita de un resumen: qué contestó la casa y en qué terminó.
+    El detalle objeción por objeción vive en la tarjeta del expediente, que es
+    donde se puede cotejar.
+    """
+    if not r:
+        return ""
+    if isinstance(r, str):
+        return r
+    if isinstance(r, dict):
+        partes = [r.get("resultado") or "", r.get("banda_resultante") or ""]
+        if not any(partes):
+            pares = r.get("objecion_por_objecion") or []
+            partes = [p.get("respuesta", "") for p in pares[:1]
+                      if isinstance(p, dict)]
+        return " ".join(p for p in partes if p)
+    return str(r)
+
+
 def _negritas(texto):
     """Escapa y convierte las **negritas** de Markdown en <b>.
 
@@ -900,7 +933,7 @@ def _tarjeta(a):
                        (d.get("tesis") or "").strip())
         # La respuesta se muestra en prosa: se le sacan las marcas de formato y se
         # toman las dos primeras oraciones, que son las que cierran el asunto.
-        prosa = re.sub(r"[*#]+", "", a.get("respuesta_de_la_oficina") or "")
+        prosa = re.sub(r"[*#]+", "", _respuesta_en_prosa(a.get("respuesta_de_la_oficina")))
         prosa = re.sub(r"\s+", " ", prosa).strip()
         oraciones = re.split(r"(?<=\.)\s", prosa)
         resumen = " ".join(oraciones[:2])[:340]
@@ -1313,7 +1346,7 @@ def _pagina_alerta(a):
     d = a.get("dictamen")
     if d:
         tesis = re.sub(r"^El décimo hombre sostiene que\s*", "", (d.get("tesis") or "").strip())
-        prosa = re.sub(r"[*#]+", "", a.get("respuesta_de_la_oficina") or "")
+        prosa = re.sub(r"[*#]+", "", _respuesta_en_prosa(a.get("respuesta_de_la_oficina")))
         prosa = re.sub(r"\s+", " ", prosa).strip()
         resumida = " ".join(re.split(r"(?<=\.)\s", prosa)[:3])[:520]
         disenso = ('<div class="dos-voces">'
