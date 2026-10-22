@@ -31,6 +31,30 @@ env:
   RELLENO: ${{ inputs.relleno && '1' || '0' }}
   PYTHONIOENCODING: utf-8
 
+# **CADA PASO CON SU PROPIO TOPE DE TIEMPO**, desde el 21/10/2026.
+#
+# El 15/10 el paso de OONI sobre el panel fijo —que tarda 72 segundos— se colgó
+# **59 minutos**, y lo mató el tope del trabajo: la corrida de las 09:11 quedó
+# cancelada y costó **62 minutos**, el 3 % de los minutos del mes en una sola
+# corrida.
+#
+# Todos los colectores ya toleraban fallar, y está bien: una fuente caída no
+# debe tumbar la recolección. Pero **un paso colgado nunca falla** —se queda
+# esperando— así que esa tolerancia no se activaba nunca. **El tope es lo que
+# convierte un cuelgue en una falla**, y recién entonces la tolerancia sirve.
+#
+# Los valores salen de medir cinco corridas buenas: unas tres veces el peor
+# tiempo observado, con piso de dos minutos. Y **la suma de los topes queda por
+# debajo del tope del trabajo**, que es la propiedad que importa: ningún paso
+# puede ya comerse lo de los demás.
+#
+# **Y UN LÍMITE QUE CONVIENE SABER:** con `RELLENO=1` los topes se ensanchan,
+# pero **la corrida completa de relleno no entra igual en el tope del trabajo**.
+# Eso ya estaba decidido el 7/10/2026: el relleno de la historia larga **corre
+# en la PC de la dirección**, donde tardó veintitrés minutos y no gastó ni un
+# minuto del robot. Los topes anchos están para que un relleno parcial no se
+# corte, no para prometer que el completo cabe.
+
 jobs:
   # Los archivos diarios de hechos van aparte: son muchos y pesados, y si el
   # colector se queda sin tiempo no arrastra al resto de la corrida.
@@ -85,6 +109,7 @@ jobs:
       # mano, es porque quiere correrla, y una herramienta que decide que no
       # hace falta es una herramienta que discute.
       - name: ¿La edición de hoy ya salió?
+        timeout-minutes: 2   # medido: 0 s
         id: ya_corrio_hoy
         env:
           GH_TOKEN: ${{ github.token }}
@@ -112,9 +137,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Hechos de GDELT · protestas y violencia
+        # Se ensancha solo si la corrida pide la historia larga: `RELLENO=1`
+        # lleva este colector de diez días a cuatrocientos.
+        timeout-minutes: ${{ inputs.relleno && 100 || 2 }}   # medido: 11 s; con relleno baja 400 archivos
         run: python colectores/eventos.py
         continue-on-error: true
       - name: Guardar
+        timeout-minutes: 3   # medido: 2 s; empuja al depósito
         run: |
           git config user.name "robot-femonoe"
           git config user.email "robot-femonoe@users.noreply.github.com"
@@ -152,19 +181,27 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Traer lo que dejaron los hechos
+        timeout-minutes: 2   # medido: 1 s
         run: git pull --ff-only
 
       - name: OONI · bloqueos
+        # Se ensancha solo si la corrida pide la historia larga: `RELLENO=1`
+        # lleva este colector de diez días a cuatrocientos.
+        timeout-minutes: ${{ inputs.relleno && 20 || 2 }}   # medido: 2 s; con relleno, 400 días
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ooni'
         run: python colectores/ooni.py
         continue-on-error: true
       - name: OONI · panel fijo de dominios
+        # Se ensancha solo si la corrida pide la historia larga: `RELLENO=1`
+        # lleva este colector de diez días a cuatrocientos.
+        timeout-minutes: ${{ inputs.relleno && 30 || 4 }}   # medido: 72 s; con relleno, 400 días
         # Compara lo comparable: sólo dominios con historia propia de medición.
         # Tarda unos cuatro minutos, dos consultas por Estado.
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ooni'
         run: python colectores/ooni_panel.py
         continue-on-error: true
       - name: Cloudflare Radar · cortes anotados, con su causa
+        timeout-minutes: 2   # medido: 1 s
         # Segunda familia para el eje informativo, con infraestructura propia:
         # ni academica como IODA ni de voluntarios como OONI. Y anota la CAUSA,
         # que es lo que faltaba para pasar de «hubo una caida» a «y esto la
@@ -177,10 +214,16 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
       - name: IODA · cortes de conectividad
+        # Se ensancha solo si la corrida pide la historia larga: `RELLENO=1`
+        # lleva este colector de diez días a cuatrocientos.
+        timeout-minutes: ${{ inputs.relleno && 20 || 2 }}   # medido: 13 s; con relleno, 400 días
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'ioda'
         run: python colectores/ioda.py
         continue-on-error: true
       - name: ACLED · protestas y violencia
+        # Se ensancha solo si la corrida pide la historia larga: `RELLENO=1`
+        # lleva este colector de diez días a cuatrocientos.
+        timeout-minutes: ${{ inputs.relleno && 30 || 4 }}   # medido: 61 s; con relleno, 400 días
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'acled'
         run: python colectores/acled.py
         continue-on-error: true
@@ -188,11 +231,13 @@ jobs:
           ACLED_USUARIO: ${{ secrets.ACLED_USUARIO }}
           ACLED_CLAVE: ${{ secrets.ACLED_CLAVE }}
       - name: Redes y mensajería · Telegram, Mastodon, Bluesky y YouTube
+        timeout-minutes: 8   # medido: 137 s · lee 436 fuentes, por eso el tope es más ancho
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'redes'
         run: python colectores/redes.py
         working-directory: .
         continue-on-error: true
       - name: Sindicación · quiénes son, en los hechos, una sola fuente
+        timeout-minutes: 2   # medido: 0 s
         # Corre DESPUÉS de redes.py, con los mensajes del día ya guardados, y
         # deja los grupos listos para la corrida siguiente. `doctrina/fuentes.md`
         # §2: tres medios que citan el mismo cable son una fuente, no tres.
@@ -200,11 +245,13 @@ jobs:
         run: python sindicacion.py --escribir
         continue-on-error: true
       - name: Contexto · desastres naturales
+        timeout-minutes: 2   # medido: 2 s
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'contexto'
         run: python colectores/contexto.py
         continue-on-error: true
 
       - name: Calendario electoral · ElectionGuide (IFES)
+        timeout-minutes: 2   # medido: 1 s
         # Segunda fuente del calendario. Wikidata sola daba siete fechas para
         # 33 Estados en doce meses, porque sus elecciones de la region no
         # tienen fecha cargada. Medido el 2/10/2026.
@@ -214,6 +261,7 @@ jobs:
         continue-on-error: true
 
       - name: Calendario · cotejar las fechas contra su autoridad electoral
+        timeout-minutes: 2   # medido: 9 s
         # Ningun dato queda congelado en el valor con que entro: la fecha se
         # vuelve a buscar en el sitio del organismo hasta que la publique.
         # Acta del 2/10/2026.
@@ -228,11 +276,13 @@ jobs:
       # a los dos Estados y no al cruce—. La frescura dice contra qué base se
       # interpretaría lo que el vigía encuentre.
       - name: SIWA · corredores comerciales de las zonas
+        timeout-minutes: 2   # medido: 1 s
         run: python colectores/siwa_corredores.py
         timeout-minutes: 2
         continue-on-error: true
 
       - name: SIWA · frescura cruzada con el vigía
+        timeout-minutes: 2   # medido: 2 s
         run: python colectores/siwa_frescura.py
         timeout-minutes: 2
         continue-on-error: true
@@ -240,11 +290,14 @@ jobs:
           WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
 
       - name: Detector
+        timeout-minutes: 2   # medido: 1 s
         run: python detector.py
       - name: Tablero
+        timeout-minutes: 2   # medido: 2 s
         run: python tablero.py
 
       - name: Guardar
+        timeout-minutes: 3   # medido: 2 s; empuja al depósito
         run: |
           git config user.name "robot-femonoe"
           git config user.email "robot-femonoe@users.noreply.github.com"
