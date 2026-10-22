@@ -12,6 +12,15 @@ dónde salió y se vuelve a hacer distinto la próxima vez. Acá los colores sal
 de la paleta del manual —los mismos que lee el tablero—, la tipografía es la
 de la casa y el texto está en un solo lugar.
 
+**Por qué está centrada, que no es una decisión estética.** WhatsApp no
+muestra la tarjeta ancha: **la recorta a un cuadrado por el centro**. Medido el
+21/10/2026 sobre la primera versión, que tenía el texto alineado a la
+izquierda: de los 1200 px de ancho, WhatsApp se queda con los de 285 a 915 y
+**descarta el 48 %**. El título arrancaba en x≈70, así que en el teléfono se
+leía «ÓNOE». Por eso **todo lo que importa vive en una columna de 620 px al
+medio**: así funciona entera en LinkedIn, Facebook y X, y funciona recortada en
+WhatsApp.
+
 **Lo que dice y lo que no.** No lleva ni «la primera» ni «la única» —el acta
 del 21/9 lo prohíbe hasta cerrar los vacíos del relevamiento— ni promesa de
 acierto —el acta del 23/9: durante la calibración se vende anticipación y
@@ -56,36 +65,39 @@ PLANTILLA = """<!doctype html>
     color: {texto};
     position: relative;
   }}
-  /* El resplandor violeta del tablero, en grande. Es el mismo gesto que la
-     portada, para que quien llegue reconozca de dónde viene la tarjeta. */
+  /* El resplandor violeta del tablero, centrado como el resto. */
   .halo {{
-    position: absolute; right: -180px; top: -220px;
-    width: 820px; height: 820px; border-radius: 50%;
+    position: absolute; left: 50%; top: -340px; transform: translateX(-50%);
+    width: 1000px; height: 1000px; border-radius: 50%;
     background: radial-gradient(circle,
-      color-mix(in srgb, {violeta} 26%, transparent) 0%,
-      color-mix(in srgb, {violeta} 7%, transparent) 42%,
+      color-mix(in srgb, {violeta} 22%, transparent) 0%,
+      color-mix(in srgb, {violeta} 6%, transparent) 44%,
       transparent 68%);
   }}
-  .cuerpo {{ position: relative; padding: 62px 70px; height: 100%;
-             display: flex; flex-direction: column; }}
-  .marca {{ display: flex; align-items: center; gap: 20px; }}
-  /* El lockup de la casa, en su versión blanca: es la que el manual manda
-     sobre fondo oscuro. No se recolorea ni se reescribe con tipografía. */
-  .marca .lockup {{ height: 40px; width: auto; display: block; }}
-  .marca .barra {{ width: 1px; height: 34px;
+  /* **La columna de 620 px.** Es la medida del recorte cuadrado de WhatsApp
+     menos un margen: todo lo que esté acá adentro sobrevive al recorte. */
+  .cuerpo {{
+    position: relative; height: 100%; width: 620px; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; gap: 0;
+  }}
+  .marca {{ display: flex; align-items: center; justify-content: center;
+            gap: 18px; }}
+  .marca .lockup {{ height: 34px; width: auto; display: block; }}
+  .marca .barra {{ width: 1px; height: 30px;
                    background: color-mix(in srgb, {texto2} 45%, transparent); }}
-  h1 {{ font-size: 104px; font-weight: 700; letter-spacing: -.025em;
-        line-height: .98; margin-top: 52px; }}
-  .bajada {{ font-size: 31px; font-weight: 500; color: {texto2};
-             margin-top: 20px; }}
-  .hechos {{ margin-top: auto; display: flex; gap: 14px; flex-wrap: wrap; }}
-  .hecho {{ background: {superficie};
-            border: 1px solid color-mix(in srgb, {violeta} 30%, transparent);
-            border-radius: 999px; padding: 13px 26px;
-            font-size: 24px; font-weight: 500; }}
-  .hecho b {{ color: {violeta}; font-weight: 700; }}
-  .regla {{ margin-top: 30px; font-size: 22px; color: {texto2};
-            border-top: 1px solid #1E3A48; padding-top: 22px; }}
+  h1 {{ font-size: 92px; font-weight: 700; letter-spacing: -.025em;
+        line-height: 1; margin-top: 34px; }}
+  .bajada {{ font-size: 26px; font-weight: 500; color: {texto2};
+             margin-top: 16px; }}
+  .hechos {{ margin-top: 36px; font-size: 21px; font-weight: 500;
+             color: {texto}; line-height: 1.9; }}
+  .hechos b {{ color: {violeta}; font-weight: 700; }}
+  .hechos .sep {{ color: color-mix(in srgb, {texto2} 60%, transparent);
+                  margin: 0 10px; }}
+  .regla {{ margin-top: 34px; font-size: 19px; color: {texto2};
+            line-height: 1.5; border-top: 1px solid #1E3A48;
+            padding-top: 20px; width: 100%; }}
   .regla b {{ color: {texto}; font-weight: 500; }}
 </style></head>
 <body>
@@ -94,11 +106,7 @@ PLANTILLA = """<!doctype html>
     <div class="marca">{lockup}<span class="barra"></span>{marca}</div>
     <h1>FEMÓNOE</h1>
     <p class="bajada">Alerta temprana · América Latina y el Caribe</p>
-    <div class="hechos">
-      <span class="hecho"><b>{estados}</b> Estados vigilados</span>
-      <span class="hecho">probabilidad declarada</span>
-      <span class="hecho">disenso publicado</span>
-    </div>
+    <p class="hechos"><b>{estados}</b> Estados vigilados<span class="sep">·</span>probabilidad declarada<br>disenso publicado<span class="sep">·</span>marcador público de aciertos</p>
     <p class="regla"><b>El criterio con que se resuelve se fija al nacer la
        alerta</b>, antes de saber el resultado.</p>
   </div>
@@ -160,6 +168,31 @@ async def armar():
         await nav.close()
     tmp.unlink(missing_ok=True)
     print(f"tarjeta escrita: {SALIDA}  ·  {SALIDA.stat().st_size // 1024} kB")
+    _control_del_recorte()
+
+
+def _control_del_recorte():
+    """Guarda el cuadrado del centro, que es lo único que muestra WhatsApp.
+
+    **No es un extra: es el control.** La primera versión de esta tarjeta se
+    veía bien en el escritorio y en el teléfono decía «ÓNOE», porque nadie
+    había mirado el recorte. Esta copia se guarda al lado para poder mirarlo
+    siempre, y **no se publica**: el paso de publicación la deja afuera por el
+    nombre.
+    """
+    try:
+        from PIL import Image
+    except ImportError:
+        print("  (sin Pillow: no se pudo guardar el recorte de control)")
+        return
+    im = Image.open(SALIDA)
+    a, h = im.size
+    lado = min(a, h)
+    x0 = (a - lado) // 2
+    recorte = RAIZ / "tablero" / "marca" / "_control-recorte-whatsapp.png"
+    im.crop((x0, 0, x0 + lado, lado)).save(recorte)
+    print(f"control del recorte: {recorte.name}  ·  {lado}×{lado} "
+          f"(WhatsApp descarta {x0} px por lado)")
 
 
 if __name__ == "__main__":

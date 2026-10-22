@@ -17,6 +17,8 @@ import json
 from datetime import date
 from pathlib import Path
 
+from tablero import direccion_de_la_tarjeta
+
 RAIZ = Path(__file__).resolve().parent
 
 # Los pasos del ciclo. Cada uno dice qué hace, quién lo hace y qué no.
@@ -108,14 +110,14 @@ PLANTILLA = """<!doctype html>
 <meta property="og:title" content="Cómo trabaja FEMÓNOE · el método">
 <meta property="og:description" content="La máquina señala, dos analistas la leen sin verse, el décimo hombre la impugna y al vencer se resuelve sola contra el criterio fijado al nacer.">
 <meta property="og:url" content="https://femonoe.fundacionkent.org/metodo.html">
-<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png">
+<meta property="og:image" content="@@tarjeta@@">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cómo trabaja FEMÓNOE · el método">
 <meta name="twitter:description" content="La máquina señala, dos analistas la leen sin verse, el décimo hombre la impugna y al vencer se resuelve sola contra el criterio fijado al nacer.">
-<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png">
+<meta name="twitter:image" content="@@tarjeta@@">
 <meta name="description" content="El ciclo de una alerta de FEMÓNOE: panel ciego,
   disenso publicado y criterio de resolución fijado antes de saber el resultado.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -305,7 +307,8 @@ def construir(salida, fundacion, punto_medio, bandas_orden):
                          "fuentes": str(d["fuentes"]),
                          "calificadas": str(d["calificadas"]),
                          "series": str(d["series"]), "tope": str(d["tope"]),
-                         "hoy": d["hoy"]}.items():
+                         "hoy": d["hoy"],
+                         "tarjeta": direccion_de_la_tarjeta()}.items():
         html = html.replace("@@" + clave + "@@", valor)
     (salida / "metodo.html").write_text(html, encoding="utf-8")
     return d

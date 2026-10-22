@@ -26,6 +26,8 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
+from tablero import direccion_de_la_tarjeta
+
 RAIZ = Path(__file__).resolve().parent
 SERIES = RAIZ / "datos" / "series"
 
@@ -184,14 +186,14 @@ PLANTILLA = """<!doctype html>
 <meta property="og:title" content="El horizonte · FEMÓNOE">
 <meta property="og:description" content="Lo que viene en los 33 Estados: calendario institucional, cómo viene cada eje y qué está mirando la plataforma.">
 <meta property="og:url" content="https://femonoe.fundacionkent.org/horizonte.html">
-<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png">
+<meta property="og:image" content="@@tarjeta@@">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="El horizonte · FEMÓNOE">
 <meta name="twitter:description" content="Lo que viene en los 33 Estados: calendario institucional, cómo viene cada eje y qué está mirando la plataforma.">
-<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png">
+<meta name="twitter:image" content="@@tarjeta@@">
 <meta name="description" content="Qué viene en los próximos doce meses en América
   Latina y el Caribe, y cómo viene cada eje. No es un pronóstico: es qué mirar.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -576,6 +578,7 @@ def construir(salida, fundacion, nombres, vivas=None):
     for clave, valor in {"fundacion": fundacion, "fechas": fechas,
                          "movimientos": por_eje,
                          "ventana": str(h["ventana_dias"]), "hoy": h["generado"],
+                         "tarjeta": direccion_de_la_tarjeta(),
                          "total": str(total), "dicen": str(len(movs))}.items():
         html = html.replace("@@" + clave + "@@", valor)
     (salida / "horizonte.html").write_text(html, encoding="utf-8")

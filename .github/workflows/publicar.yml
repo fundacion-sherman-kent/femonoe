@@ -63,6 +63,10 @@ jobs:
           mkdir -p sitio/codigo/colectores sitio/codigo/flujos
           cp -r tablero/. sitio/
           rm -rf sitio/propuestas
+          # Los archivos que empiezan con guión bajo son controles de la
+          # Oficina y no parte del sitio: hoy, el recorte cuadrado con que se
+          # comprueba cómo se ve la tarjeta en WhatsApp.
+          rm -f sitio/marca/_*
           # **El CNAME ya está puesto: FEMÓNOE vive en su dominio propio desde
           # el 21/10/2026.** La dirección creó el registro en SiteGround ese día
           # y la Oficina comprobó en el DNS público que `femonoe.fundacionkent.org`
