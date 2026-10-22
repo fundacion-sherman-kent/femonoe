@@ -27,6 +27,15 @@
   "url": "https://acleddata.com/"
  },
  {
+  "id": "acled-MEX93703",
+  "fecha": "2024-09-28",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Violence against civilians: 12 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
   "id": "acled-HTI8115",
   "fecha": "2024-10-03",
   "iso3": "HTI",
@@ -72,6 +81,15 @@
   "url": "https://acleddata.com/"
  },
  {
+  "id": "acled-MEX94505",
+  "fecha": "2024-10-21",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 10 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
   "id": "acled-HTI8197",
   "fecha": "2024-10-22",
   "iso3": "HTI",
@@ -81,11 +99,38 @@
   "url": "https://acleddata.com/"
  },
  {
+  "id": "acled-MEX94504",
+  "fecha": "2024-10-24",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 19 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
   "id": "acled-HTI8251",
   "fecha": "2024-10-29",
   "iso3": "HTI",
   "senal": "acled_hecho_grave",
   "detalle": "Violence against civilians: 10 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-MEX95239",
+  "fecha": "2024-11-06",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Violence against civilians: 11 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-MEX95585",
+  "fecha": "2024-11-09",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 10 muertes",
   "fuente": "ACLED",
   "url": "https://acleddata.com/"
  },
@@ -639,6 +684,15 @@
   "url": "https://acleddata.com/"
  },
  {
+  "id": "acled-BRA95288",
+  "fecha": "2025-03-04",
+  "iso3": "BRA",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 12 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
   "id": "acled-ECU10329",
   "fecha": "2025-03-06",
   "iso3": "ECU",
@@ -689,6 +743,15 @@
   "iso3": "HTI",
   "senal": "acled_hecho_grave",
   "detalle": "Battles: 20 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-MEX101571",
+  "fecha": "2025-03-15",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 12 muertes",
   "fuente": "ACLED",
   "url": "https://acleddata.com/"
  },
@@ -806,6 +869,15 @@
   "iso3": "HTI",
   "senal": "acled_hecho_grave",
   "detalle": "Battles: 42 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-MEX102346",
+  "fecha": "2025-04-09",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 11 muertes",
   "fuente": "ACLED",
   "url": "https://acleddata.com/"
  },
@@ -950,6 +1022,24 @@
   "iso3": "HTI",
   "senal": "acled_hecho_grave",
   "detalle": "Battles: 20 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-MEX103957",
+  "fecha": "2025-05-13",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 10 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-MEX104297",
+  "fecha": "2025-05-17",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 12 muertes",
   "fuente": "ACLED",
   "url": "https://acleddata.com/"
  },
@@ -1125,11 +1215,38 @@
   "url": "https://acleddata.com/"
  },
  {
+  "id": "acled-MEX105827",
+  "fecha": "2025-06-17",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 14 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
   "id": "acled-HTI10120",
   "fecha": "2025-06-21",
   "iso3": "HTI",
   "senal": "acled_hecho_grave",
   "detalle": "Explosions/Remote violence: 17 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-MEX106254",
+  "fecha": "2025-06-24",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Violence against civilians: 12 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-MEX106676",
+  "fecha": "2025-06-29",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Violence against civilians: 20 muertes",
   "fuente": "ACLED",
   "url": "https://acleddata.com/"
  },
@@ -1202,6 +1319,15 @@
   "iso3": "HTI",
   "senal": "acled_hecho_grave",
   "detalle": "Battles: 11 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-MEX108777",
+  "fecha": "2025-08-16",
+  "iso3": "MEX",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 13 muertes",
   "fuente": "ACLED",
   "url": "https://acleddata.com/"
  },
