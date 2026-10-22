@@ -226,10 +226,50 @@ def _texto_de_vencidas(vencidas):
     return "\n".join(lineas)
 
 
+# Cuántos días de atraso se toleran antes de avisar. El detector evalúa el día
+# de ayer, así que lo normal es 1. Dos quiere decir que una corrida no salió;
+# tres, que hay algo roto.
+DIAS_DE_ATRASO_QUE_AVISAN = 2
+
+
+def _atraso_del_robot(hoy):
+    """Hace cuántos días que el detector no evalúa un día nuevo.
+
+    **Por qué está acá y no en la portada.** Estuvo un rato en la franja de
+    arriba del sitio, y la dirección resolvió el 22/10/2026 sacarlo: el atraso
+    es una falla de la casa, no un dato del mundo, y el lector no tiene por qué
+    enterarse antes que la Oficina. Pero el dato no se tira — cambia de canal.
+    Si el robot se detiene, la fecha del sitio se congela y **la plataforma
+    sigue pareciendo al día mientras no mira nada**; eso tiene que llegarle a
+    una persona, y por acá llega.
+    """
+    dias = sorted(p.stem for p in SENALES.glob("2*.json")) if SENALES.exists() else []
+    if not dias:
+        return None, "no hay ninguna corrida registrada"
+    try:
+        atraso = (hoy - date.fromisoformat(dias[-1])).days
+    except ValueError:
+        return None, f"la última corrida tiene una fecha ilegible: {dias[-1]!r}"
+    if atraso < DIAS_DE_ATRASO_QUE_AVISAN:
+        return atraso, None
+    return atraso, (f"El último día evaluado es el {dias[-1]}: {atraso} días de atraso. "
+                    "Lo normal es uno, porque el detector evalúa el día de ayer. "
+                    "El sitio sigue mostrando esa fecha sin decir que es vieja.")
+
+
 def main():
     hoy = datetime.now(timezone.utc).date()
 
-    # Primero lo que tiene fecha cumplida, que es lo que ya está a la vista del
+    # Antes que nada, si el robot mismo se detuvo: todo lo que sigue se calcula
+    # sobre archivos que podrían tener días.
+    atraso, aviso_atraso = _atraso_del_robot(hoy)
+    if aviso_atraso:
+        print(f"ATRASO: {aviso_atraso}")
+        _mandar("FEMÓNOE · el robot se atrasó\n\n" + aviso_atraso)
+    else:
+        print(f"Atraso del robot: {atraso} día(s), que es lo normal.")
+
+    # Después lo que tiene fecha cumplida, que es lo que ya está a la vista del
     # público. Va antes que las señales porque es deuda y no novedad.
     vencidas = _vencidas_sin_resolver(hoy)
     if vencidas:

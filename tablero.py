@@ -185,36 +185,6 @@ def _ultima_corrida():
     return senales[-1].stem if senales else "sin corridas"
 
 
-# Cuántos días de atraso se toleran antes de decirlo en la cara de la portada.
-# El detector evalúa el día de ayer, así que lo normal es 1. Dos quiere decir
-# que una corrida no salió; tres, que hay algo roto.
-DIAS_ANTES_DE_DECIRLO = 2
-
-
-def _atraso_del_sitio():
-    """Si el último día evaluado es viejo, la portada lo dice.
-
-    **Por qué.** Hasta el 22/10/2026 la portada mostraba la fecha del último día
-    evaluado y nada más. Si el robot se detenía, esa fecha se congelaba y el
-    lector veía **una fecha con aire de actual**: la plataforma seguía
-    pareciendo al día mientras no miraba nada. Desde que FEMÓNOE es pública eso
-    no es un detalle interno — es lo contrario de lo que la casa vende.
-
-    No hace falta que nadie se acuerde de mirarlo: lo calcula la página cada vez
-    que se construye, contra el reloj.
-    """
-    corrida = _ultima_corrida()
-    try:
-        dias = (date.today() - date.fromisoformat(corrida)).days
-    except ValueError:
-        return ('<b class="atraso">sin corridas registradas</b>')
-    if dias < DIAS_ANTES_DE_DECIRLO:
-        return ""
-    return (f'<b class="atraso" title="Lo normal es un día de atraso, porque el '
-            f'detector evalúa el día de ayer. {dias} quiere decir que el robot no '
-            f'corrió.">· atrasado {dias} días</b>')
-
-
 def _serie(senal, iso3, hasta, dias=30):
     """Los últimos 30 días de una serie, con los huecos en cero: la serie es
     diaria y un día sin dato es un día sin novedad."""
@@ -1580,7 +1550,7 @@ def construir():
         "pulso": _pulso(), "mapa3": _REUSO,
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
         "zonas": _zonas_seccion(por_pais),
-        "marca": marca, "vigentes": str(len(vigentes)), "corrida": _ultima_corrida(), "atraso": _atraso_del_sitio(),
+        "marca": marca, "vigentes": str(len(vigentes)), "corrida": _ultima_corrida(),
         "version": CONF["version"], "hoy": date.today().isoformat(),
         "tarjeta": direccion_de_la_tarjeta(),
         "fuentes_cifra": estado_fuentes["cifra"],
@@ -1984,7 +1954,7 @@ PLANTILLA = """<!doctype html>
   </div>
   <div class="franja-derecha">
     <span><b>@@vigentes@@</b> alertas vigentes</span>
-    <span title="El detector evalúa el día de AYER, porque el de hoy todavía está incompleto y daría desvíos falsos. El robot corre cada hora.">Último día evaluado <b>@@corrida@@</b>@@atraso@@</span>
+    <span title="El detector evalúa el día de AYER, porque el de hoy todavía está incompleto y daría desvíos falsos. El robot corre cada dos horas.">Último día evaluado <b>@@corrida@@</b></span>
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
   </div>
 </div>

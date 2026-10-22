@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: read      # para que el medidor de minutos pueda contar las corridas
 
 # Todo flujo que empuja a main comparte este grupo, para que nunca corran dos
 # a la vez. No es prolijidad: tres flujos distintos escriben redes.json, y ese
@@ -304,6 +305,18 @@ jobs:
       - name: Tablero
         timeout-minutes: 2   # medido: 2 s
         run: python tablero.py
+
+      # Cuánto lleva gastado el robot este mes, y aviso si aprieta. La cuota
+      # son 2.000 minutos y cuando se acaban no se degrada nada: se para todo.
+      # Lleva libro, así que cada día pregunta sólo por las corridas nuevas.
+      - name: Minutos · cuánto lleva gastado el robot este mes
+        timeout-minutes: 6   # la primera pasada cuenta el mes entero; las demás, un día
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BUZON_REMITENTES: ${{ secrets.BUZON_REMITENTES }}
+        run: python minutos.py
 
       - name: Guardar
         timeout-minutes: 3   # medido: 2 s; empuja al depósito

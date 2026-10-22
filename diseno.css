@@ -536,11 +536,6 @@ svg.chispa { width: 100%; height: auto; display: block; }
 .plazo.vencida .lleno { background: var(--naranja); }
 .plazo.vencida small { color: var(--naranja); }
 
-/* El atraso del propio sitio, en la franja de arriba. Naranja porque es una
-   falla de la casa y no un dato del mundo, y a la vista: una plataforma de
-   alerta temprana que no mira hace tres días tiene que decirlo antes de que el
-   lector lo descubra. */
-.atraso { color: var(--naranja); margin-left: 6px; }
 .panel { font-size: .78rem; color: var(--texto2); margin: 0 0 8px; }
 ul.calendario .que { color: var(--texto2); }
 .sello { margin-left: auto; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
