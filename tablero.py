@@ -2058,6 +2058,34 @@ PLANTILLA = """<!doctype html>
     </figure>
   </section>
 
+  <h2 id="mosaico" class="revela">Los 33 Estados</h2>
+  <p class="referencia">
+    <span class="eje viva">Gob</span> gobernabilidad ·
+    <span class="eje viva">Seg</span> seguridad ·
+    <span class="eje viva">Info</span> entorno informativo.
+    La sigla se enciende cuando el Estado tiene alerta vigente en ese eje;
+    <span class="naranja"></span> señala una alerta vencida sin evidencia suficiente
+    para calificar. Cada Estado abre su ficha.</p>
+  <div class="mosaico">@@celdas@@</div>
+
+  <h2 id="zonas">Zonas transfronterizas</h2>
+  @@zonas@@
+
+  <h2 id="alertas" class="revela">Alertas</h2>
+  <div class="alertas">@@tarjetas@@</div>
+
+  <h2 id="marcador" class="revela">Marcador de aciertos</h2>
+  @@bandas@@
+
+  <h2 id="calendario">Calendario institucional</h2>
+  <ul class="calendario">@@fechas@@</ul>
+
+  <!-- **El recorrido y las tres cifras van al pie desde el 22/10/2026**, por
+       resolución de la dirección. Estaban arriba, entre el mapa y el mosaico, y
+       ahí se interponían entre lo que el lector vino a ver —los Estados, las
+       alertas— y el camino para llegar. Al pie contestan a quien ya miró y se
+       pregunta cómo se hizo y con qué respaldo, que es cuando la pregunta
+       aparece de verdad. -->
   <ol class="recorrido">
     <li><b>La máquina señala</b> cuando una serie se sale de lo normal. No emite
       alertas: la alerta la escribe una persona.</li>
@@ -2088,28 +2116,6 @@ PLANTILLA = """<!doctype html>
       <span class="cifra">@@marca_cifra@@</span></div>
 
   </div>
-
-  <h2 id="mosaico" class="revela">Los 33 Estados</h2>
-  <p class="referencia">
-    <span class="eje viva">Gob</span> gobernabilidad ·
-    <span class="eje viva">Seg</span> seguridad ·
-    <span class="eje viva">Info</span> entorno informativo.
-    La sigla se enciende cuando el Estado tiene alerta vigente en ese eje;
-    <span class="naranja"></span> señala una alerta vencida sin evidencia suficiente
-    para calificar. Cada Estado abre su ficha.</p>
-  <div class="mosaico">@@celdas@@</div>
-
-  <h2 id="zonas">Zonas transfronterizas</h2>
-  @@zonas@@
-
-  <h2 id="alertas" class="revela">Alertas</h2>
-  <div class="alertas">@@tarjetas@@</div>
-
-  <h2 id="marcador" class="revela">Marcador de aciertos</h2>
-  @@bandas@@
-
-  <h2 id="calendario">Calendario institucional</h2>
-  <ul class="calendario">@@fechas@@</ul>
 </main>
 
 <aside id="ficha" hidden aria-label="Ficha del Estado"></aside>
