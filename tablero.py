@@ -1503,6 +1503,49 @@ def _robots_y_mapa(alertas):
     print(f"robots.txt y sitemap.xml: {len(paginas)} páginas listadas")
 
 
+def _cifras_publicas(alertas, metodo):
+    """Las tres cifras de la tarjeta del ecosistema, en un archivo diminuto.
+
+    **Por qué un archivo y no la portada.** La tarjeta de la Fundación lee las
+    cifras de SIWA pidiéndole su portada en cada visita, porque pesa 5,8 KB. La
+    de FEMÓNOE pesa 419 KB: pedirla para leer tres números le cargaría ese peso
+    a cada visitante de `fundacionkent.org`. Acá van los tres números solos.
+
+    **Por qué «publicadas» y no «emitidas».** De las diez alertas abiertas hasta
+    hoy, **cinco se descartaron y nunca salieron**. Contarlas sería cierto en el
+    papeleo y falso para el lector, que entendería que la casa emitió diez
+    juicios. Se cuentan las que de verdad salieron: las vigentes y las ya
+    resueltas.
+
+    **Y por qué no están acá las otras dos cifras que se barajaron.** Las 454
+    fuentes del padrón de redes son caños de noticias sin calificar —sólo 43 lo
+    están— de una familia que todavía no corrobora; puestas al lado de las «92
+    fuentes» de SIWA, que son fuentes calificadas de indicadores, el lector
+    compara y entiende que FEMÓNOE tiene cinco veces más. Sería una cifra cierta
+    que comunica una falsedad. Y el **marcador de aciertos** no va por el acta
+    del 23/9/2026: durante la calibración se vende anticipación y alcance, nunca
+    puntería — y con dos alertas resueltas cualquier porcentaje es ruido
+    disfrazado de medida.
+    """
+    salieron = [a for a in alertas if a.get("estado") in ("publicada", "vencida")]
+    cifras = {
+        "estados": len(PADRON),
+        "alertas": len(salieron),
+        "fuentes": len(metodo.FUENTES_DE_LA_CASA),
+        "actualizado": date.today().isoformat(),
+        "que_cuenta": {
+            "estados": "Estados del padrón que la plataforma vigila.",
+            "alertas": ("Alertas que salieron: las vigentes y las ya resueltas. "
+                        "No cuenta las descartadas, que nunca se publicaron."),
+            "fuentes": "Familias de fuentes acreditadas en la página de método.",
+        },
+    }
+    (SALIDA / "cifras.json").write_text(
+        json.dumps(cifras, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"cifras.json: {cifras['estados']} Estados · {cifras['alertas']} alertas "
+          f"· {cifras['fuentes']} fuentes")
+
+
 def construir():
     alertas = _alertas()
     vigentes = [a for a in alertas if a["estado"] in ("publicada", "curada")]
@@ -1587,6 +1630,7 @@ def construir():
     import metodo
     import prospectiva
     metodo.construir(SALIDA, FUNDACION, PUNTO_MEDIO, BANDAS)
+    _cifras_publicas(alertas, metodo)
     # El horizonte necesita saber qué par (Estado, eje) tiene alerta vigente,
     # para que su figura lata igual que en la portada. No lo averigua solo: el
     # que lee los expedientes es este archivo.
