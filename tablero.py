@@ -421,7 +421,14 @@ def _negritas(texto):
     # Se toman sólo las que vienen de a pares y en un renglón: una comilla
     # suelta queda cruda a propósito, para que el control la siga acusando.
     t = _re.sub(r"`([^`\n]+)`", r"<code>\1</code>", t)
-    partes = t.split("**")
+
+    def _cursivas(x):
+        # Un asterisco solo, que es como se escribe una palabra extranjera:
+        # *inelegibilidade*. Va DESPUÉS de partir por `**`, porque si no las
+        # negritas se comen sus propios asteriscos.
+        return _re.sub(r"(?<![\w*])\*(?!\*)([^*\n]+?)\*(?!\*)", r"<i>\1</i>", x)
+
+    partes = [_cursivas(p) for p in t.split("**")]
     return "".join(x if i % 2 == 0 else f"<b>{x}</b>" for i, x in enumerate(partes))
 
 
