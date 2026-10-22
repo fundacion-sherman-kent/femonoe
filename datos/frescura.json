@@ -10,29 +10,29 @@
  },
  "series": {
   "acled_muertes": {
-   "filas": 330,
+   "filas": 1881,
    "ultima_fila": "2025-10-13",
    "ultimo_dato": "2025-10-13",
    "rezago": 374,
-   "no_nulas": 112,
+   "no_nulas": 647,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "acled_protesta": {
-   "filas": 330,
+   "filas": 1881,
    "ultima_fila": "2025-10-13",
    "ultimo_dato": "2025-10-13",
    "rezago": 374,
-   "no_nulas": 170,
+   "no_nulas": 1122,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "acled_violencia": {
-   "filas": 330,
+   "filas": 1881,
    "ultima_fila": "2025-10-13",
    "ultimo_dato": "2025-10-13",
    "rezago": 374,
-   "no_nulas": 135,
+   "no_nulas": 749,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
