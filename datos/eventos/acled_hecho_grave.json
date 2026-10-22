@@ -79,5 +79,32 @@
   "detalle": "Explosions/Remote violence: 21 muertes",
   "fuente": "ACLED",
   "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-COL34969",
+  "fecha": "2025-10-21",
+  "iso3": "COL",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 10 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-HTI12664",
+  "fecha": "2025-10-21",
+  "iso3": "HTI",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 12 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-HTI11271",
+  "fecha": "2025-10-22",
+  "iso3": "HTI",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 10 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
  }
 ]

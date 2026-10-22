@@ -12,27 +12,27 @@
   "acled_muertes": {
    "filas": 2079,
    "ultima_fila": "2026-10-19",
-   "ultimo_dato": "2025-09-15",
-   "rezago": 402,
-   "no_nulas": 75,
+   "ultimo_dato": "2025-10-13",
+   "rezago": 374,
+   "no_nulas": 112,
    "escribe_y_no_ve": true,
    "todo_en_cero": false
   },
   "acled_protesta": {
    "filas": 2079,
    "ultima_fila": "2026-10-19",
-   "ultimo_dato": "2025-09-15",
-   "rezago": 402,
-   "no_nulas": 108,
+   "ultimo_dato": "2025-10-13",
+   "rezago": 374,
+   "no_nulas": 170,
    "escribe_y_no_ve": true,
    "todo_en_cero": false
   },
   "acled_violencia": {
    "filas": 2079,
    "ultima_fila": "2026-10-19",
-   "ultimo_dato": "2025-09-15",
-   "rezago": 402,
-   "no_nulas": 93,
+   "ultimo_dato": "2025-10-13",
+   "rezago": 374,
+   "no_nulas": 135,
    "escribe_y_no_ve": true,
    "todo_en_cero": false
   },

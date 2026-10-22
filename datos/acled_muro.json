@@ -1,0 +1,13 @@
+{
+ "medido": "2026-10-22",
+ "muro": "2025-10-22",
+ "dias_de_atraso": 365,
+ "declarado_por_la_api": {
+  "quantity": 12,
+  "unit": "Months",
+  "description": "12 Months old",
+  "timestamp": 1761103449,
+  "date": "2025-10-22"
+ },
+ "que_significa": "La licencia de la Fundación sólo deja ver hechos de esta antigüedad. ACLED sirve para la tasa base histórica; no puede corroborar una señal de la semana en curso."
+}
