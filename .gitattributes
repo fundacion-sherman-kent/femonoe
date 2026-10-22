@@ -46,3 +46,22 @@ vigia/instantaneas/*.json merge=ours
 # `vigia/padron.js` NO lleva merge=ours: lo genera padron.py desde
 # autoridades.json, que sí se escribe a mano. Si alguna vez entran en conflicto,
 # la respuesta correcta es volver a generarlo, no quedarse con una de las dos.
+
+# Hallado el 22/10/2026, al chocar dos veces en el mismo día. Lo de arriba
+# protege lo que el robot regenera entero; faltaban dos cosas que también
+# regenera entero y que no estaban:
+#
+#   `sindicacion.json`  lo reescribe el colector de sindicación en cada corrida.
+#   el sitio            `tablero.py` lo vuelve a escribir completo cada vez.
+#
+# Es la misma lección que tuvo a SIWA caída cinco días por `checksums.txt`: un
+# archivo que un programa regenera entero no se fusiona línea por línea, y un
+# empuje concurrente lo deja en conflicto y frena la publicación. Sólo entra acá
+# lo GENERADO: las banderas, los mapas y la marca son material de la casa, se
+# ponen a mano y tienen que fusionarse como cualquier archivo.
+sindicacion.json       merge=ours
+tablero/*.html         merge=ours
+tablero/alerta/*.html  merge=ours
+tablero/sitemap.xml    merge=ours
+tablero/robots.txt     merge=ours
+tablero/estilos.css    merge=ours
