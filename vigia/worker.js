@@ -325,15 +325,28 @@ async function mirar(sitio, env, ahora) {
 // decisión de actuar, que vive en un solo lugar.
 const CRON_DESPERTADOR = "7 * * * *";
 
-// **Desde este día, cada hora.** Antes, sólo las horas pares: es el corte de
-// minutos que la dirección autorizó el 21/10/2026 para llegar a fin de mes.
-// Llegado el día se restaura solo, sin desplegar nada y sin que nadie se
-// acuerde.
-const DESDE_CADA_HORA = Date.UTC(2026, 10, 1);   // 1.º de noviembre de 2026
+// **Cada cuántas horas se despierta al robot. Ésta es la perilla, y está sola.**
+//
+// La dirección resolvió el 22/10/2026 quedarse en cada dos horas, sin fecha de
+// vuelta. La razón está medida: del 16 al 20 de octubre, corriendo cada hora,
+// la casa consumió 73 a 76 minutos de GitHub por día —unos 2.300 al mes contra
+// una cuota gratuita de 2.000—, y cuando los minutos se acaban no se degrada
+// nada: se para todo, la edición diaria y el buzón incluidos.
+//
+// Lo que se pierde es menos de lo que parece: **el detector evalúa siempre el
+// día de ayer**, así que correr veinticuatro veces es re-evaluar lo mismo. Lo
+// que cambia es cuánto tarda en verse una alerta nueva.
+//
+// Para cambiar la cadencia se cambia este número y nada más. El reloj de
+// `wrangler.toml` dice «cada hora» y **no se toca**: antes la cadencia vivía en
+// los dos archivos a la vez y había que acordarse de cambiar los dos, y si no
+// decían exactamente lo mismo Cloudflare despertaba al Worker, el Worker no
+// reconocía el reloj y no despertaba a nadie, sin que nada se pusiera en rojo.
+const CADA_CUANTAS_HORAS = 2;
 
 function tocaDespertar(cuando) {
-  if (cuando >= DESDE_CADA_HORA) return true;
-  return new Date(cuando).getUTCHours() % 2 === 0;
+  if (CADA_CUANTAS_HORAS <= 1) return true;
+  return new Date(cuando).getUTCHours() % CADA_CUANTAS_HORAS === 0;
 }
 
 // La diaria, a las 09:11 UTC —las 6:11 en la Argentina—. El minuto 11 es
