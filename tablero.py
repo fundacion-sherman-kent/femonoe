@@ -52,6 +52,7 @@ CONF = json.loads((RAIZ / "umbrales.json").read_text(encoding="utf-8"))
 # lector ve en todos lados es «entorno». Tres o cuatro letras entran igual en la
 # celda y se adivinan; el nombre entero sigue en el `title`.
 EJES = [("gobernabilidad", "Gob"), ("seguridad", "Seg"), ("entorno informativo", "Info")]
+SITIO_PUBLICO = "https://femonoe.fundacionkent.org"
 FUNDACION = ("https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral"
              "&amp;utm_campaign=tablero")
 SIWA = "https://siwa.fundacionkent.org/sitio/pais/{slug}.html"
@@ -1380,6 +1381,66 @@ def _estilos():
     return hoja
 
 
+
+def _robots_y_mapa(alertas):
+    """Escribe `robots.txt` y `sitemap.xml`, que es lo que Google va a buscar.
+
+    **Se generan y no se escriben a mano**, por lo mismo que todo lo demás: un
+    mapa del sitio hecho a mano queda viejo en cuanto se publica una alerta, y
+    un mapa viejo le dice al buscador que no hay nada nuevo.
+
+    La fecha de cada página sale de su archivo, así que una alerta recién
+    publicada aparece con la fecha de hoy y las viejas no se tocan: el buscador
+    vuelve a mirar lo que cambió y deja en paz lo que no.
+    """
+    from datetime import datetime, timezone
+    # **La fecha de cada página dice cuándo cambió DE VERDAD, no cuándo se
+    # regeneró el archivo.** Todos los archivos se reescriben en cada corrida,
+    # así que su fecha de modificación es siempre «hoy»: tomarla de ahí le
+    # diría al buscador que las siete páginas de alerta cambian cada hora, y es
+    # falso. Una alerta vencida no cambia más.
+    fecha_de_alerta = {}
+    for a in alertas:
+        r = a.get("resultado") or {}
+        d = a.get("descarte") or {}
+        fecha_de_alerta[a["id"]] = (r.get("cerrada") or d.get("fecha")
+                                    or a.get("publicada") or a["nace"])
+    paginas = []
+    for f in sorted(SALIDA.rglob("*.html")):
+        rel = f.relative_to(SALIDA).as_posix()
+        if rel.startswith("propuestas/"):
+            continue                      # el prototipo de diseño no se publica
+        ident = f.stem if rel.startswith("alerta/") else None
+        cuando = (fecha_de_alerta.get(ident)
+                  or datetime.fromtimestamp(f.stat().st_mtime, timezone.utc).date().isoformat())
+        # La portada se nombra por su carpeta y no por el archivo: es la misma
+        # página y nombrarla dos veces la pone a competir consigo misma.
+        ruta = "" if rel == "index.html" else rel
+        # La portada y el método cambian todos los días; una alerta vencida ya
+        # no cambia nunca. Decírselo al buscador le ahorra vueltas.
+        peso = "1.0" if ruta == "" else "0.8" if ruta.endswith(("metodo.html", "horizonte.html")) else "0.6"
+        paginas.append((f"{SITIO_PUBLICO}/{ruta}", cuando, peso))
+
+    mapa = ['<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for url, cuando, peso in paginas:
+        mapa.append(f"  <url><loc>{url}</loc><lastmod>{cuando}</lastmod>"
+                    f"<priority>{peso}</priority></url>")
+    mapa.append("</urlset>")
+    (SALIDA / "sitemap.xml").write_text("\n".join(mapa) + "\n", encoding="utf-8")
+
+    # `robots.txt`: se permite todo salvo los controles internos de la Oficina.
+    # No hay nada reservado en este sitio —el que no se publica no llega acá—,
+    # así que la lista corta es honesta y no esconde nada.
+    (SALIDA / "robots.txt").write_text(
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /propuestas/\n"
+        "\n"
+        f"Sitemap: {SITIO_PUBLICO}/sitemap.xml\n", encoding="utf-8")
+    print(f"robots.txt y sitemap.xml: {len(paginas)} páginas listadas")
+
+
 def construir():
     alertas = _alertas()
     vigentes = [a for a in alertas if a["estado"] in ("publicada", "curada")]
@@ -1474,6 +1535,15 @@ def construir():
     guia.mkdir(exist_ok=True)
     (guia / "guia-femonoe.json").write_text(
         json.dumps(_catalogo(), ensure_ascii=False, indent=1), encoding="utf-8")
+    # **Al final y no antes**: el mapa del sitio se arma mirando los archivos
+    # que hay, así que tiene que correr cuando ya están todos —el método y el
+    # horizonte los escriben las dos líneas de arriba—. Si corriera antes, el
+    # mapa diría que esas páginas no existen.
+    #
+    # En el prototipo no se escribe: tendría direcciones que no son las del
+    # sitio y le mandaría al buscador páginas que no se publican.
+    if "--propuesta" not in sys.argv:
+        _robots_y_mapa(alertas)
     print(f"Tablero escrito: {SALIDA / 'index.html'} · {len(PADRON)} Estados · "
           f"{len(vigentes)} alertas vigentes · mapa y fichas incluidos")
 
@@ -1789,6 +1859,7 @@ PLANTILLA = """<!doctype html>
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
 <meta property="og:description" content="Alerta temprana sobre los 33 Estados de América Latina y el Caribe. Cada alerta dice qué anuncia, con qué probabilidad y hasta cuándo, y el criterio con que se resuelve se fija al nacer.">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/">
 <meta property="og:url" content="https://femonoe.fundacionkent.org/">
 <meta property="og:image" content="@@tarjeta@@">
 <meta property="og:image:width" content="1200">
@@ -2170,7 +2241,8 @@ PLANTILLA_ALERTA = """<!doctype html>
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="@@pais@@ · @@eje@@ · FEMÓNOE">
 <meta property="og:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
-<meta property="og:url" content="https://femonoe.fundacionkent.org">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/alerta/@@id@@.html">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/alerta/@@id@@.html">
 <meta property="og:image" content="@@tarjeta@@">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

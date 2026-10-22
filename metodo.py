@@ -109,6 +109,7 @@ PLANTILLA = """<!doctype html>
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="Cómo trabaja FEMÓNOE · el método">
 <meta property="og:description" content="La máquina señala, dos analistas la leen sin verse, el décimo hombre la impugna y al vencer se resuelve sola contra el criterio fijado al nacer.">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/metodo.html">
 <meta property="og:url" content="https://femonoe.fundacionkent.org/metodo.html">
 <meta property="og:image" content="@@tarjeta@@">
 <meta property="og:image:width" content="1200">

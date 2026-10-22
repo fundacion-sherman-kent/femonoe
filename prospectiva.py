@@ -185,6 +185,7 @@ PLANTILLA = """<!doctype html>
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="El horizonte · FEMÓNOE">
 <meta property="og:description" content="Lo que viene en los 33 Estados: calendario institucional, cómo viene cada eje y qué está mirando la plataforma.">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/horizonte.html">
 <meta property="og:url" content="https://femonoe.fundacionkent.org/horizonte.html">
 <meta property="og:image" content="@@tarjeta@@">
 <meta property="og:image:width" content="1200">
