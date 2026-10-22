@@ -75,13 +75,54 @@ def _lunes(d: date) -> date:
     return d - timedelta(days=d.weekday())
 
 
-def _consultar(token: str, iso_num, desde: date, hasta: date) -> dict:
+POR_PAGINA = 5000      # el tope que la API aplica por consulta
+PAGINAS_MAXIMAS = 40   # 200.000 hechos: si no alcanza, algo anda mal y se dice
+
+
+def _consultar(token: str, iso_num, desde: date, hasta: date, pagina: int = 1) -> dict:
     """Una consulta, con la respuesta entera: los hechos Y lo que la API avisa."""
     params = {"iso": iso_num, "event_date": f"{desde}|{hasta}",
-              "event_date_where": "BETWEEN", "limit": 5000, "with_total": "true",
+              "event_date_where": "BETWEEN", "limit": POR_PAGINA, "page": pagina,
+              "with_total": "true",
               "fields": "event_id_cnty|event_date|event_type|fatalities"}
     return pedir_json(READ_URL + "?" + urllib.parse.urlencode(params), segundos=180,
                       cabeceras={"Authorization": "Bearer " + token}) or {}
+
+
+def _todas_las_filas(token: str, iso_num, desde: date, hasta: date):
+    """Todos los hechos de la ventana, paginando hasta llegar al total.
+
+    **Por qué existe, y es un defecto que se pagó caro.** El 22/10/2026 una
+    corrida de relleno de 400 días trajo Brasil completo las primeras 27 semanas
+    y **cero las últimas 30**: la consulta excede el tope de 5.000 filas, la API
+    devuelve sólo la primera página —que son los hechos más viejos— y el colector
+    escribía cero para las semanas que esa página no alcanzaba. Pisó con ceros
+    los datos buenos de agosto y septiembre que ya estaban en el archivo.
+
+    Es la misma falla de siempre con otra cara: **tomar la ausencia de respuesta
+    por una respuesta**. Acá se arregla donde está el conocimiento: la API
+    declara `total_count`, así que el colector pagina hasta alcanzarlo y, si no
+    lo alcanza, **devuelve None y no se escribe nada de ese Estado** — es mejor
+    un Estado sin actualizar que un Estado en cero.
+
+    Devuelve `(filas, aviso)`; si `filas` es None, el aviso dice por qué.
+    """
+    filas, total, pagina = [], None, 1
+    while pagina <= PAGINAS_MAXIMAS:
+        d = _consultar(token, iso_num, desde, hasta, pagina)
+        lote = d.get("data") or []
+        if total is None:
+            total = d.get("total_count")
+        filas += lote
+        if not lote or (total is not None and len(filas) >= int(total)):
+            break
+        pagina += 1
+    if total is None:
+        return None, "la API no declaró `total_count`: no se puede saber si faltan hechos"
+    if len(filas) < int(total):
+        return None, (f"truncado: {len(filas)} hechos de {total} en "
+                      f"{PAGINAS_MAXIMAS} páginas")
+    return filas, f"{len(filas)} hechos en {pagina} página(s)"
 
 
 def _leer_muro(respuesta: dict):
@@ -133,12 +174,19 @@ def main():
     print(f"ACLED · ventana pedida: {desde} a {hasta}")
 
     prot, viol, muertes, graves = [], [], [], []
-    sin_hechos, con_hechos = [], 0
+    sin_hechos, con_hechos, truncados = [], 0, []
     for p in padron():
         try:
-            filas = _consultar(token, p["iso_num"], desde, hasta).get("data") or []
+            filas, aviso = _todas_las_filas(token, p["iso_num"], desde, hasta)
         except Exception as e:  # noqa: BLE001
             print(f"ACLED {p['nombre']}: {type(e).__name__}")
+            continue
+        if filas is None:
+            # **No se escribe nada de este Estado.** Es mejor un Estado sin
+            # actualizar que un Estado en cero: el cero lo lee el detector como
+            # calma y lo mete en la mediana.
+            print(f"ACLED {p['nombre']}: NO SE ESCRIBE — {aviso}")
+            truncados.append(p["iso3"])
             continue
         if filas:
             con_hechos += 1
@@ -187,6 +235,9 @@ def main():
     guardar_eventos("acled_hecho_grave", graves)
     print(f"ACLED: {len(prot)} semanas-país escritas ({con_hechos} Estados con hechos, "
           f"{len(sin_hechos)} sin hechos), {len(graves)} con 10 muertes o más")
+    if truncados:
+        print(f"ACLED: {len(truncados)} Estado(s) NO escritos por respuesta incompleta: "
+              f"{', '.join(truncados)}. Conservan lo que ya tenían.")
     print(f"ACLED: la semana en curso NO se mide — el muro está en {muro}. "
           "Esta familia da la tasa base, no la señal.")
 
