@@ -56,8 +56,8 @@
   "iso3": "BRA",
   "fecha": "2026-10-25",
   "tipo": "elección",
-  "titulo": "Elecciones generales de Brasil de 2026",
-  "fuente": "Wikidata",
+  "titulo": "Segunda vuelta presidencial de Brasil de 2026 · y segunda vuelta de gobernaciones donde corresponda",
+  "fuente": "TSE (fecha hallada en Wikidata)",
   "url": "http://www.wikidata.org/entity/Q115632178",
   "confirmado": true,
   "confirmacion": {
@@ -67,7 +67,8 @@
    "fecha": "2026-10-02"
   },
   "cuerpos": [
-   "Brazilian Presidency"
+   "Brazilian Presidency",
+   "gobernaciones estaduales donde haya segunda vuelta"
   ]
  },
  {

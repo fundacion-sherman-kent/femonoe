@@ -284,6 +284,15 @@ jobs:
         env:
           WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
 
+      # Va ANTES del detector a propósito: si una serie quedó afirmando sobre
+      # días que su fuente no contestó, el defecto no debe llegar al juicio.
+      # No lleva `continue-on-error`: si se pone en rojo, la edición del día no
+      # sale y queda publicada la de ayer, que es el estado seguro. Sólo se
+      # pone en rojo ante una regresión NUEVA; lo ya declarado nunca la activa.
+      - name: Control de frescura · ninguna serie escribe sobre lo que no ve
+        timeout-minutes: 2   # medido: 1 s
+        run: python control_frescura.py
+
       - name: Detector
         timeout-minutes: 2   # medido: 1 s
         run: python detector.py
