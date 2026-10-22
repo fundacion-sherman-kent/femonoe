@@ -1,0 +1,242 @@
+{
+ "hecho_anunciado": "Colombia registraría una jornada de paro nacional convocada con ese nombre y con fecha propia por las centrales obreras —Central Unitaria de Trabajadores y Federación Colombiana de Trabajadores de la Educación, por conducto del Comando Nacional Unitario— entre el 23 de octubre y el 12 de noviembre de 2026 inclusive.",
+ "probabilidad": "improbable (20-40 %)",
+ "confianza": "media",
+ "plazo_dias": 21,
+ "nace": "2026-10-22",
+ "vence": "2026-11-12",
+ "fecha_de_corte": "2026-10-22, con los sitios propios de los dos convocantes —cut.org.co y fecode.edu.co, incluida su página de circulares 2026— leídos en vivo ese día y sin convocatoria de paro ni fecha fijada.",
+ "criterio_de_resolucion": "Se resuelve el 13 de noviembre de 2026 o después, de forma mecánica. Se tiene por OCURRIDO si, entre el 23 de octubre y el 12 de noviembre de 2026 inclusive, hora de Bogotá, se verifican las dos condiciones siguientes: (a) existe un acto propio de convocatoria publicado por la Central Unitaria de Trabajadores en cut.org.co o una circular de la Federación Colombiana de Trabajadores de la Educación en fecode.edu.co/circulares-2026 que denomine la jornada «paro nacional» y le fije una fecha comprendida en ese período; y (b) al menos dos medios nacionales colombianos de emisores distintos —entre El Tiempo, El Espectador, Semana, RCN, Caracol, La República y El País de Cali— informan que la jornada se realizó en la fecha fijada, con concentraciones o ceses de actividad en tres o más capitales de departamento. Se tiene por NO OCURRIDO si al 12 de noviembre de 2026 inclusive no se realizó una jornada que reúna (a) y (b), sea porque la fecha quedó fijada después del 12 de noviembre, porque no se fijó ninguna fecha, porque la convocatoria fue retirada, aplazada o reemplazada por otra forma de acción, o porque el paro se levantó antes de realizarse. No cuentan para este criterio: la jornada del 14 de octubre de 2026, ya ocurrida y fuera de la ventana; paros sectoriales, regionales o de un solo gremio; ceses de actividad convocados sólo por sindicatos filiales; actos conmemorativos —incluidos los de los cuarenta años de la Central Unitaria de Trabajadores y la conmemoración del 25 de noviembre de la Circular 67 de Fecode—; bloqueos o movilizaciones no convocados por los dos actores nombrados; ni la cobertura periodística de un paro anunciado que no se realice. Si un medio denomina «paro nacional» a una jornada que los propios convocantes llaman «movilización» o «jornada preparatoria», manda la denominación del convocante: ese defecto ya apareció con el 14 de octubre, al que varios medios extrarregionales llamaron «primer paro nacional contra De La Espriella» mientras la Circular 65 de Fecode lo trataba como jornada de movilización.",
+ "fundamento": "El actor que decide no es el Gobierno sino el Comando Nacional Unitario, y al 22 de octubre de 2026 ese actor no ha ejercido la decisión: ninguno de los dos convocantes publicó en su propio canal la convocatoria del paro ni su fecha —las tres entradas más recientes de cut.org.co son del 21, el 16 y el 14 de octubre, y las circulares de Fecode llegan a la n.º 67 sin ninguna que convoque en noviembre—, y la prensa nacional del 18 al 20 de octubre sigue consignando dos fechas en competencia, el 11 y el 20 de noviembre, sin definición [RCN Radio, c. 20/10/2026; Chicanoticias, 18 y 19/10/2026; Infobae, 14/09/2026]. Lo que vence en la ventana no es el paro sino la vía institucional que lo desplaza: el 1.º de octubre se instaló la Comisión de Concertación de Políticas Salariales y Laborales con la Central Unitaria de Trabajadores en la mesa y se acordó una mesa técnica y jurídica, ese mismo día el Ministerio de Educación tuvo su primera reunión con Fecode y anunció reactivar las mesas de seguimiento, y el comunicado del Comité Ejecutivo del 16 de octubre —el que instala un presidente nuevo en la central— ancla el plan de acción en esa Comisión, en la discusión del salario mínimo y en el pliego de peticiones estatal, no en la calle [CUT, 16/10/2026; El Frente, 01/10/2026]. El antecedente de conducta de este mismo actor sostiene la banda baja en dos planos: en 2021 el Comité Nacional del Paro, presidido por la Central Unitaria de Trabajadores, suspendió sus convocatorias el 15 de junio y trasladó la acción al diálogo y a proyectos de ley, para volver a la calle el 20 de julio, fecha de instalación del Congreso [France 24 y Semana, 15-16/06/2021]; y en 2026 el preaviso público de las jornadas grandes de esta coalición fue largo —el Encuentro Nacional del 11 y 12 de septiembre convocó el 14 de octubre, treinta y dos días antes [colombia.com, 15/09/2026]—, de modo que una jornada el 11 de noviembre debería estar convocada ya y no lo está. El 20 de noviembre, en cambio, cae tres días después de los cuarenta años de la central —el 16 de noviembre— y en el filo de la apertura formal de la negociación del salario mínimo de 2027, que las fuentes sitúan a mediados o fines de noviembre: es la fecha que maximiza el apalancamiento del actor, y cae a veintinueve días de hoy, fuera del plazo máximo de este instrumento.",
+ "por_que_no_se_apoya_en_las_series": "El juicio no descansa en ninguna serie. Del par que disparó la alerta se descarta de entrada `redes_gobernabilidad` (42 contra mediana 0,5): la familia `redes_*` está en puesta en marcha —el total regional pasó de 13 registros diarios a 704 entre el 1.º y el 9 de octubre— y ya hizo descartar una alerta de México el 13 de octubre; su serie de 90 días tiene mediana 0 y un único cruce en 400 días, que es el síntoma del arranque y no de un hecho. Queda `eventos_protesta`, y con ella la alerta es de fuente única: el rótulo se mantiene y el juicio no puede sostener confianza alta. Además, lo que ese pico mide es cobertura codificada y no calle. El 14 y el 15 de octubre marcaron 23 y 17 —el valor más alto del año— contra mediana 0, y ese mismo día el titular del Ejecutivo cifró la jornada en «pacífica en un 98 %» y la prensa nacional la describió como transcurrida en paz con incidentes localizados en la carrera Séptima con avenida Jiménez y en el Parque de los Periodistas [Semana y El Tiempo, 14/10/2026; EFE vía France 24, 14/10/2026: «las principales concentraciones transcurrieron sin incidentes relevantes»]. Parte del pico es la polvareda del Decreto 1525, firmado el 13 de octubre, es decir cobertura de una controversia jurídica, y el dato no distingue una cosa de la otra. Fue calle y fue cobertura, y la serie no las separa. La serie volvió a lo normal después, y la tasa base propia de la casa dice que de cuatro cruces de ese valor en 400 días sólo uno se repitió dentro de los 21 días siguientes: eso mide persistencia de la señal, no probabilidad del hecho, y no se usa como sustituto.",
+ "actores_y_salidas": "El Comando Nacional Unitario conserva cuatro salidas y la banda baja viene de que tres de las cuatro no son el hecho anunciado. Primera: convocar el paro para el 11 de noviembre, que es el hecho anunciado y exige una convocatoria pública en los próximos días. Segunda: convocarlo para el 20 de noviembre o una fecha posterior, con los cuarenta años de la central el 16 de noviembre como acto de apertura y la mesa del salario mínimo como blanco —cae fuera de esta ventana—. Tercera: sostener la amenaza sin ejecutarla y negociar en la Comisión de Concertación y en las mesas de seguimiento reactivadas por el Ministerio de Educación, que es lo que el propio Comité Ejecutivo escribió el 16 de octubre. Cuarta: reemplazar el paro por la vía judicial contra el Decreto 1525, ya abierta por congresistas de oposición ante la Sección Primera del Consejo de Estado con petición de suspensión de efectos. El Gobierno, por su parte, no tiene ninguna salida que cierre el conflicto dentro de la ventana y conserva dos que lo alimentan —defender la legalidad del decreto, que anunció que hará, y llevar la auditoría forense del FOMAG contra el modelo acordado en 2024, que es el reclamo central del magisterio— y una que lo descomprime: poner cifra o calendario al salario mínimo antes del paro. Ninguna vía ordinaria está cerrada: ni la mesa laboral, ni la mesa educativa, ni la jurisdicción contencioso administrativa, ni el Congreso. Cuando todas las salidas siguen abiertas, la alerta vale menos, y acá todas lo están. Y la observación que separa capacidad de intención: el 14 de octubre acreditó que la coalición tiene capacidad de movilizar diez ciudades; de ahí no se sigue que vaya a usarla el 11 de noviembre.",
+ "el_decreto_1525": "Hecho acreditado: el Decreto 1525 se firmó el 13 de octubre de 2026 y habilita a la Policía a intervenir contra personas concretas involucradas en actos de violencia sin esperar a que termine el diálogo con el resto de los manifestantes; una versión de prensa agrega que una ambulancia detenida en un bloqueo basta para dar por agotado el diálogo [Crónica del Quindío y Cambio, 14-15/10/2026]. Estado procesal al 22 de octubre de 2026, y es un estado incompleto: dos senadores y una representante radicaron las primeras demandas de nulidad ante la Sección Primera del Consejo de Estado y pidieron suspender los efectos del acto; otros congresistas anunciaron demanda propia y una acción de tutela; el argumento central es reserva de ley estatutaria por tratarse del derecho del artículo 37 de la Constitución; la corporación debe designar magistrado ponente para estudiar la admisión y decidir si decreta medidas cautelares de urgencia [El Nuevo Siglo, 14/10/2026]. No hay decisión. Se examinó anunciar la suspensión provisional del decreto como hecho alternativo y se descartó por dos razones: el trámite —reparto, admisión, traslado y eventual acumulación de varias demandas— no cabe en veintiún días, y el antecedente inmediato de la propia corporación muestra que entre la vigencia del acto y la cautelar median meses: los decretos 234 del 6 de marzo de 2026 y 223 de 2026 se suspendieron el 2 y el 5 de octubre, y la Sección Quinta negó el 15 de octubre una suspensión pedida contra el partido de gobierno [El Heraldo, 02/10/2026; Semana, 16/10/2026]. Con eso, ese hecho alternativo quedaría en la banda más baja y su verificación dependería de una relatoría que no se pudo consultar: incertidumbre escasa y criterio frágil, exactamente lo contrario de lo que se busca.",
+ "fuentes": [
+  {
+   "id": "F-1",
+   "fuente": "Central Unitaria de Trabajadores de Colombia — portada y comunicado del Comité Ejecutivo «LA CUT ELIGE NUEVO PRESIDENTE Y RATIFICA OPOSICIÓN AL GOBIERNO DE ABELARDO DE LA ESPRIELLA», Bogotá",
+   "tipo": "fuente del actor — acto propio del convocante, fuente interesada",
+   "url": "https://cut.org.co/",
+   "fecha": "2026-10-16",
+   "leida_en_vivo": "2026-10-22",
+   "calificacion": "B2",
+   "que_aporta": "No hay convocatoria de paro nacional ni fecha. El comunicado instala un presidente nuevo «elegido por una mayoría», pide «reforzar el plan de acción para la actual coyuntura» y cita la Comisión de Concertación de Políticas Salariales y Laborales, la discusión del salario mínimo y el pliego de peticiones estatal. Las tres entradas más recientes del sitio son del 21/10 (amenazas de muerte contra el CAJAR y el MOVICE Sucre), del 16/10 y del 14/10 («¡La protesta social es un derecho, no un acto de violencia!»): ninguna convoca el paro. El logotipo del encabezado lleva en su nombre de archivo «40anos».",
+   "nota": "Es la pieza diagnóstica principal del juicio y es una ausencia, no un hecho: el convocante principal no convocó."
+  },
+  {
+   "id": "F-2",
+   "fuente": "Federación Colombiana de Trabajadores de la Educación (Fecode) — portada y página de circulares 2026",
+   "tipo": "fuente del actor — acto propio del convocante",
+   "url": "https://www.fecode.edu.co/circulares-2026/",
+   "fecha": "2026-10-22",
+   "leida_en_vivo": "2026-10-22",
+   "calificacion": "B2",
+   "que_aporta": "Ninguna circular convoca paro nacional en noviembre de 2026 ni fija fecha. Las más recientes son la 67 (conmemoración del 25 de noviembre), la informativa 02 (Encuentro Nacional Pedagógico), la 66 (Encuentro Nacional de Cultura, Recreación y Deporte), la 65 («Medidas preventivas para la participación en la Jornada de Movilización del 14 de octubre de 2026») y la 64 (derecho a la protesta y movilización pacífica). La agenda de noviembre que sí figura es conmemorativa y pedagógica.",
+   "nota": "La Circular 22 se titula «Paro Nacional» y el portal no muestra su contenido ni su fecha: queda sin leer y se declara como vacío. El portal no publica fechas de emisión de circulares."
+  },
+  {
+   "id": "F-3",
+   "fuente": "Infobae Colombia — «Fecode y centrales obreras anunciaron jornadas de marchas contra el gobierno de Abelardo de la Espriella: convocaron a paro nacional en noviembre»",
+   "tipo": "prensa de alcance regional",
+   "url": "https://www.infobae.com/colombia/2026/09/14/fecode-y-centrales-obreras-anunciaron-jornadas-de-marchas-contra-el-gobierno-de-abelardo-de-la-espriella-convocaron-a-paro-nacional-en-noviembre/",
+   "fecha": "2026-09-14",
+   "calificacion": "B2",
+   "que_aporta": "Origen de las dos fechas: el Encuentro Nacional propuso «organizar una campaña para que la medida comience el 11 o el 20 de noviembre», sin precisar cuál. Consigna además que la CUT celebrará sus cuarenta años el 16 de noviembre, y que ese día no figura como fecha de paro."
+  },
+  {
+   "id": "F-4",
+   "fuente": "Vanguardia (Bucaramanga) — «Fecode anuncia movilizaciones contra De La Espriella y prepara un paro nacional en noviembre»",
+   "tipo": "prensa nacional colombiana — segundo emisor",
+   "url": "https://www.vanguardia.com/colombia/2026/09/16/fecode-anuncia-movilizaciones-contra-de-la-espriella-y-prepara-un-paro-nacional-en-noviembre/",
+   "fecha": "2026-09-16",
+   "calificacion": "B2",
+   "que_aporta": "Corrobora que el paro de noviembre está «en preparación» y sin día confirmado, y que la jornada programada era la del 14 de octubre."
+  },
+  {
+   "id": "F-5",
+   "fuente": "Colombia.com — «Fecode y sindicatos le pusieron fecha al Paro Nacional: esta es la jornada y las vías que estarán cerradas»",
+   "tipo": "prensa nacional colombiana",
+   "url": "https://www.colombia.com/actualidad/nacionales/fecode-y-sindicatos-le-pusieron-fecha-al-paro-nacional-esta-es-la-jornada-y-las-vias-que-estaran-cerradas-600630",
+   "fecha": "2026-09-15",
+   "calificacion": "C3",
+   "que_aporta": "Fija el preaviso del actor: la convocatoria del 14 de octubre salió del Encuentro Nacional de Bogotá del 11 y 12 de septiembre, con más de 1.500 delegados —treinta y dos días de aviso—. El titular llama «paro nacional» a lo que el cuerpo describe como «jornada de movilización preparatoria del paro nacional»: es el defecto de denominación que el criterio de resolución neutraliza."
+  },
+  {
+   "id": "F-6",
+   "fuente": "RCN Radio (newsroom) — «¿Cuándo se realizará una nueva jornada de paro nacional en Colombia?: esto confirmó Fecode»",
+   "tipo": "prensa nacional colombiana",
+   "url": "https://newsroom.rcnradio.com/colombia/cuando-se-realizara-una-nueva-jornada-de-paro-nacional-en-colombia-esto-confirmo-fecode",
+   "fecha": "c. 2026-10-20 — la página no muestra fecha de publicación; sus notas relacionadas son del 20 y 21/10/2026",
+   "leida_en_vivo": "2026-10-22",
+   "calificacion": "C3",
+   "que_aporta": "Fecode confirma que el 14 de octubre tuvo «carácter preparatorio» y que el paro va en noviembre, con dos fechas planteadas, 11 o 20, y que la indefinición «forma parte de una estrategia para ampliar la participación». Dice que el calendario se confirmó tras un encuentro de más de 1.500 representantes y no identifica acto jurídico de convocatoria.",
+   "nota": "La calificación desciende de B2 a C3 por falta de fecha de publicación verificable en la propia página."
+  },
+  {
+   "id": "F-7",
+   "fuente": "Chicanoticias (Montería) — «¡Otra vez a las calles! Colombia se prepara para posible paro el 11 y 20 de noviembre» (18/10) y «¿OTRA VEZ A LA CALLE? El 11 y el 20 de noviembre serían posibles fechas para un nuevo paro nacional» (19/10)",
+   "tipo": "prensa regional colombiana — el dato más fresco sobre el estado de indefinición",
+   "url": "https://www.chicanoticias.com/2026/10/19/noviembre-paro-calle/",
+   "fecha": "2026-10-19",
+   "leida_en_vivo": "2026-10-22",
+   "calificacion": "C3",
+   "que_aporta": "Textual: «Por ahora, no hay una fecha definitiva ni detalles confirmados sobre los puntos de concentración», y «hasta el momento no se ha confirmado oficialmente cuál de estos días sería el elegido». No menciona mesa de negociación alguna."
+  },
+  {
+   "id": "F-8",
+   "fuente": "EFE, reproducida por France 24 y por acento.com.do — «Colombia vive su primer paro nacional contra De la Espriella en medio de denuncias de intimidación»; y Diario Red y Resumen Latinoamericano sobre la misma jornada",
+   "tipo": "fuente de terceros, extrarregional — agencia",
+   "url": "https://acento.com.do/france24/colombia-vive-su-primer-paro-nacional-contra-de-la-espriella-en-medio-de-denuncias-de-intimidacion-9770547.html",
+   "fecha": "2026-10-14",
+   "calificacion": "B2",
+   "que_aporta": "Composición de la coalición el 14/10: centrales sindicales, Pacto Histórico, colectivos LGBTI, comunidades indígenas, docentes y estudiantes, con cuatro marchas confluyendo en la Plaza de Bolívar y actos en Cali, Medellín, Barranquilla, Manizales, Bucaramanga y Cúcuta. «Las principales concentraciones transcurrieron sin incidentes relevantes». Sitúa el decreto firmado el día anterior como detonante.",
+   "nota": "Tres medios reproducen el mismo despacho de agencia: es una fuente, no tres. Diario Red y Resumen Latinoamericano son medios de posición declarada y se computan en C3."
+  },
+  {
+   "id": "F-9",
+   "fuente": "Semana — minuto a minuto y balance de la jornada del 14 de octubre",
+   "tipo": "prensa nacional colombiana — contiene la posición del Gobierno por cita directa",
+   "url": "https://www.semana.com/vehiculos/articulo/manifestaciones-14-de-octubre-en-vivo-siga-el-minuto-a-minuto-de-las-marchas-programadas-en-colombia/202620/",
+   "fecha": "2026-10-14",
+   "calificacion": "B2",
+   "que_aporta": "El titular del Ejecutivo cifra la jornada en «pacífica en un 98 %» con corte a las 21:15, y el medio reporta enfrentamientos en la carrera Séptima con avenida Jiménez y en el Parque de los Periodistas. Es la pieza que separa cobertura de calle."
+  },
+  {
+   "id": "F-10",
+   "fuente": "El Tiempo — «Marchas en Bogotá: balance, daños a TransMilenio y miles de usuarios afectados»; y El País (Cali) — «Balance de las marchas en el país»",
+   "tipo": "prensa nacional colombiana — emisores distintos",
+   "url": "https://www.eltiempo.com/bogota/paro-nacional-en-bogota-balance-de-las-marchas-danos-a-transmilenio-y-miles-de-usuarios-afectados-3593615",
+   "fecha": "2026-10-14",
+   "calificacion": "B2",
+   "que_aporta": "Jornada «transcurrida en paz» con vandalismo sobre el transporte masivo; El País consigna «balance mayoritariamente pacífico» con disturbios en regiones. Confirma que el pico de la serie no corresponde a una ruptura de orden público."
+  },
+  {
+   "id": "F-11",
+   "fuente": "El Nuevo Siglo — «Decreto de protesta social enfrenta batalla judicial en el Consejo de Estado»",
+   "tipo": "prensa nacional colombiana — estado procesal",
+   "url": "https://www.elnuevosiglo.com.co/nacion/decreto-de-protesta-social-enfrenta-batalla-judicial-en-el-consejo-de-estado",
+   "fecha": "2026-10-14",
+   "leida_en_vivo": "2026-10-22",
+   "calificacion": "B2",
+   "que_aporta": "Dos senadores y una representante radicaron las primeras demandas de nulidad contra el Decreto 1525 del 13/10/2026 ante la Sección Primera y pidieron «suspender los efectos del acto administrativo». La corporación «debe designar magistrado ponente para estudiar la admisión de la demanda y decidir si decreta medidas cautelares de urgencia». Sin número de radicado y sin plazos en la nota."
+  },
+  {
+   "id": "F-12",
+   "fuente": "El Espectador, Cambio, IFM Noticias y Crónica del Quindío sobre las demandas y el contenido del Decreto 1525",
+   "tipo": "prensa nacional colombiana — corroboración del hecho procesal",
+   "url": "https://www.elespectador.com/judicial/congresistas-de-oposicion-acuden-a-la-justicia-contra-el-decreto-que-regula-la-protesta/",
+   "fecha": "2026-10-14 / 2026-10-15",
+   "calificacion": "C3",
+   "que_aporta": "Corroboran las demandas, una acción de tutela y el argumento de reserva de ley estatutaria sobre el artículo 37 de la Constitución; Cambio consigna que una ambulancia detenida en un bloqueo basta para dar por agotado el diálogo; el Gobierno anuncia que defenderá la legalidad del decreto y la Casa de Nariño sostiene que no restringe la movilización pacífica.",
+   "nota": "El hecho procesal se conoce por anuncio de los propios demandantes: fuente interesada, y la calificación desciende por eso. Se aplica la lección L-03: la vara se aplica al emisor y no al sentido del hallazgo."
+  },
+  {
+   "id": "F-13",
+   "fuente": "El Heraldo — «Consejo de Estado suspendió de forma provisional decreto sobre negociación colectiva unificada» (02/10/2026); Semana — «Aprendices del Sena volverán a tener período de prueba tras demanda» (suspensión del 05/10/2026) y «Consejo de Estado negó la suspensión provisional de Defensores de la Patria» (15/10/2026)",
+   "tipo": "prensa nacional colombiana — antecedente institucional del órgano",
+   "url": "https://www.elheraldo.co/economia/2026/10/02/consejo-de-estado-suspendio-de-forma-provisional-decreto-sobre-negociacion-colectiva-unificada/",
+   "fecha": "2026-10-02 / 2026-10-05 / 2026-10-15",
+   "calificacion": "B2",
+   "que_aporta": "La corporación está activa sobre decretos laborales —suspendió el Decreto 234 del 6 de marzo de 2026 y el Decreto 223 de 2026— y también niega cautelares: la Sección Quinta rechazó suspender la personería del partido de gobierno. Entre la vigencia del acto y la cautelar median meses, no semanas: eso descarta la suspensión del 1525 como hecho anunciable en veintiún días."
+  },
+  {
+   "id": "F-14",
+   "fuente": "El Frente (Bucaramanga) — «Gobierno realizó su primera reunión con el bloque sindical más demandante del país: Fecode»",
+   "tipo": "prensa regional colombiana — vía institucional abierta",
+   "url": "https://elfrente.com.co/gobierno-realizo-su-primera-reunion-con-el-bloque-sindical-mas-demandante-del-pais-fecode/",
+   "fecha": "2026-10-01",
+   "calificacion": "C3",
+   "que_aporta": "Primer encuentro de la titular de Educación con Fecode el 1.º de octubre sobre cuatro temas —continuidad educativa tras el terremoto, FOMAG, avance del acuerdo colectivo y garantías sindicales— con anuncio de reactivación de las mesas de seguimiento. Es la tercera salida del actor."
+  },
+  {
+   "id": "F-15",
+   "fuente": "El Universal — «Crisis de salud del magisterio: Gobierno pidió medidas y auditoría forense para el FOMAG» (20/10/2026); Infobae — auditoría al FOMAG y fuerzas de tarea (07/10/2026); El Tiempo — deudas del sistema de salud del magisterio",
+   "tipo": "prensa nacional colombiana — el reclamo de fondo",
+   "url": "https://www.eluniversal.com.co/colombia/2026/10/20/crisis-de-salud-del-magisterio-gobierno-pidio-medidas-y-auditoria-forense-para-el-fomag/",
+   "fecha": "2026-10-20 / 2026-10-07",
+   "calificacion": "B2",
+   "que_aporta": "El FOMAG cerró 2025 con patrimonio negativo de 3,2 billones de pesos y déficit operativo de 2,7 billones; el consejo directivo aprobó trasladar 859.000 millones a la salud del magisterio; el Gobierno pide auditoría forense y cuestiona el modelo del Acuerdo 003 de 2024. Es a la vez descompresión —plata y mesa— y combustible: la auditoría apunta al modelo que el magisterio defiende."
+  },
+  {
+   "id": "F-16",
+   "fuente": "Primera reunión de concertación del salario mínimo 2027 — nota agregada en co.headtopics y comentario económico de ANIF; declaraciones de la titular de Trabajo recogidas por La FM, Noticias RCN, Valora Analitik y Pulzo",
+   "tipo": "prensa económica y centro de estudios — calendario institucional",
+   "url": "https://anif.com.co/comentario-economico/salario-minimo-2027-a-la-vuelta-de-la-esquina/",
+   "fecha": "2026-10-01 y posteriores",
+   "calificacion": "C3",
+   "que_aporta": "La Comisión de Concertación sesionó el 1.º de octubre con ANDI, Fenalco, Acopi, CGT, CTC y CUT; se acordó una mesa técnica y jurídica; no hubo cifra ni postura del Gobierno. La apertura formal de la negociación se sitúa «a mediados de noviembre» en una fuente y «a finales de noviembre» en ANIF.",
+   "nota": "Discrepancia entre fuentes sobre la fecha de apertura: no se dirimió y la calificación desciende por eso. El dato se usa como anclaje aproximado, no como fecha."
+  },
+  {
+   "id": "F-17",
+   "fuente": "France 24, Semana, Portafolio y Radio Universidad de Chile — el Comité Nacional del Paro suspende temporalmente las convocatorias de protesta",
+   "tipo": "antecedente de conducta del mismo actor — prensa occidental y de terceros",
+   "url": "https://www.france24.com/es/am%C3%A9rica-latina/20210615-colombia-comite-suspende-manifestaciones-julio",
+   "fecha": "2021-06-15 / 2021-06-16",
+   "calificacion": "B2",
+   "que_aporta": "El 15 de junio de 2021 el Comité Nacional del Paro, presidido por la Central Unitaria de Trabajadores, anunció la suspensión temporal de las convocatorias —«una interrupción temporal de las movilizaciones recurrentes que veníamos haciendo los miércoles», en palabras de su presidente de entonces— y trasladó la acción al diálogo nacional y a la construcción de proyectos de ley, con regreso a la calle el 20 de julio, fecha de instalación del Congreso. Patrón: la coalición ancla sus jornadas grandes en fechas institucionales y se repliega a la mesa cuando se abre un canal."
+  },
+  {
+   "id": "F-18",
+   "fuente": "Publimetro — «Fecode anuncia la fecha de su próximo paro nacional» (18/03/2026: Junta Nacional, paro de 24 horas para el 15/04/2026) y «Paro nacional de maestros: Fecode convocó movilizaciones por 24 horas, esta es la fecha» (23/08/2023, para el 30/08/2023); Vanguardia, 18/03/2026; El País, paro de 24 horas del 30/10/2025; El Espectador, Fecode levanta el paro permanente tras el hundimiento de la ley estatutaria de educación",
+   "tipo": "antecedente de preaviso y de ejecución del actor",
+   "url": "https://www.publimetro.co/noticias/2026/03/18/fecode-anuncia-la-fecha-de-su-proximo-paro-nacional-y-elige-el-candidato-que-respaldara-para-las-proximas-elecciones/",
+   "fecha": "2026-03-18 / 2023-08-23 / 2025-10-30 / c. 2025-06",
+   "calificacion": "C3",
+   "que_aporta": "El preaviso público de Fecode varía entre 7 y 32 días: 28 días en marzo de 2026 (anuncio de Junta Nacional para el 15 de abril), 7 días en agosto de 2023 (anuncio para el 30 de agosto), 32 días para el 14 de octubre de 2026. Ésta es la evidencia que impide bajar la banda a muy improbable: una convocatoria del 4 de noviembre para el 11 todavía es posible. También acredita que Fecode ejecuta sus paros de 24 horas —el del 30 de octubre de 2025 se realizó— y que levanta los indefinidos cuando el disparador institucional se resuelve."
+  },
+  {
+   "id": "F-19",
+   "fuente": "Volcánicas — «Marchas 14-O: el Decreto 1525 se estrena con irregularidades y denuncias de abuso policial»",
+   "tipo": "medio digital de posición declarada — contrapunto al balance oficial",
+   "url": "https://volcanicas.com/decreto-1525-se-estrena-con-irregularidades-y-abuso-policial-frente-a-marchas/",
+   "fecha": "c. 2026-10-15",
+   "calificacion": "C3",
+   "que_aporta": "Denuncias de irregularidades en la primera aplicación del decreto en Bogotá, Medellín e Ibagué y pedido de suspender su aplicación ante la Mesa Nacional de Evaluación de las Garantías. Fuente interesada: se computa igual que las demás, por el emisor y no por el sentido."
+  },
+  {
+   "id": "F-20",
+   "fuente": "Expediente del robot — alertas/2026-10-15-COL-G-expediente.md",
+   "tipo": "serie propia de la casa",
+   "url": "alertas/2026-10-15-COL-G-expediente.md",
+   "fecha": "2026-10-22",
+   "calificacion": "A2 para la serie; la sección de prensa no sirve",
+   "que_aporta": "Serie de `eventos_protesta`: 90 días con mediana 0, desviación mediana 0 y máximo 23; últimos tres valores 11, 23 y 17; cuatro cruces de ese valor en 400 días y uno solo repetido dentro de los 21 días siguientes (33 %). Sin fechas institucionales en ±60 días. Sin alertas anteriores de Colombia.",
+   "nota": "La sección 5 del expediente, «prensa del país filtrada por el eje», devolvió para Colombia conversación de col.social (Mastodon) y no prensa: horóscopos, fútbol, Nobel de química y charla sobre inteligencia artificial. De cuarenta entradas, tres rozan el eje. Esta alerta se tuvo que trabajar navegando, contra el propósito del expediente, y el defecto se eleva a la Oficina."
+  }
+ ],
+ "vacios": [
+  "1) La pieza central del juicio es una ausencia y no un hecho: al 22/10/2026 ningún convocante publicó la convocatoria del paro. Una ausencia es revocable de un día para el otro y no equivale a una decisión de no convocar.",
+  "2) No se estableció la elección entre el 11 y el 20 de noviembre: ninguna fuente consultada la resuelve. Tampoco se pudo leer acto alguno del Comando Nacional Unitario, ni acta de la Junta Nacional de Fecode, ni resolución de la Junta Nacional de la CUT posterior al 16/10/2026.",
+  "3) La Circular 22 de Fecode se titula «Paro Nacional» y el portal no muestra su contenido ni su fecha. No se pudo leer. Es el vacío de mayor consecuencia: si esa circular contiene la convocatoria con fecha, el juicio queda invertido el mismo día en que se lea.",
+  "4) Supuesto declarado, y es el que sostiene la banda: que una jornada de esta escala exige preaviso público de semanas. El propio actor lo contradice en un caso —siete días en agosto de 2023—, de modo que una convocatoria a comienzos de noviembre para el 11 sigue siendo posible. Por eso la banda es improbable y no muy improbable.",
+  "5) El calendario de feriados de Colombia para noviembre de 2026 no se verificó contra fuente oficial. El razonamiento de que el lunes 16 de noviembre concentra el traslado del feriado de la Independencia de Cartagena y los cuarenta años de la central es inferencia propia sobre la Ley 51 de 1983; el dato de los cuarenta años el 16 de noviembre sí consta en prensa [Infobae, 14/09/2026].",
+  "6) No se consultó la relatoría del Consejo de Estado ni su sistema de consulta de procesos: el estado del Decreto 1525 proviene de prensa y del anuncio de los propios demandantes. No se estableció número de radicado, magistrado ponente, admisión, traslado ni acumulación, y por lo tanto tampoco se pudo descartar una cautelar de urgencia, que es la única figura capaz de caer dentro de la ventana.",
+  "7) No se estableció si existe canal directo entre el Gobierno y el Comando Nacional Unitario sobre el paro, ni si la Mesa Nacional de Evaluación de las Garantías fue convocada tras el pedido del 15/10. El texto oficial del Decreto 1525 no se leyó: todo lo que se afirma sobre su contenido viene de prensa.",
+  "8) La fecha más probable del hecho cae fuera del instrumento. El 20 de noviembre está a veintinueve días del 22 de octubre y el plazo máximo admitido es de veintiuno. Esta alerta no puede cubrir el pico que ella misma señala, y eso no se resuelve estirando el plazo: exige abrir una alerta nueva al cierre de ésta.",
+  "9) La alerta es de fuente única. Descartada la familia `redes_*` por puesta en marcha, queda `eventos_protesta`: el rótulo de credibilidad descendida se mantiene y ningún juicio de esta alerta puede sostener confianza alta.",
+  "10) No hay alertas anteriores de Colombia en el registro de la casa: no existe calibración propia por banda para este Estado y el juicio no pudo corregirse contra el desempeño histórico de la Oficina.",
+  "11) No se usó la conversación de redes que devolvió el expediente —menciones del 14 y 15/10 a «francotiradores» en una plaza, al esquema de seguridad del expresidente y a imágenes de archivo emitidas por un canal—. No se confirmó en prensa y no sostiene nada. Se consigna sólo para que no se tome por hallazgo si reaparece.",
+  "12) No se estableció la magnitud de la jornada del 14/10 en número de participantes: ninguna fuente consultada da cifra oficial de asistencia, heridos ni detenidos. Las únicas cifras duras son de afectación al transporte masivo de Bogotá, que miden otra cosa.",
+  "13) La sección de prensa del expediente no sirvió para Colombia y obligó a navegar. Si el filtro por eje depende de un padrón de fuentes que para Colombia está compuesto por conversación de Mastodon, el próximo caso colombiano va a repetir el gasto.",
+  "14) La alerta se abrió una semana tarde. El pico es del 14 y 15/10 y el juicio se emite el 22/10: todo lo observable del pico ya pasó, y lo que queda es prospectivo. Esa demora no afecta el juicio emitido, pero habría cambiado el hecho anunciable si se hubiera trabajado el 15/10."
+ ],
+ "lecciones_aplicadas": [
+  "L-01 — el hecho anunciado afirma una sola variable: la realización de una jornada de paro nacional dentro de la ventana. No afirma además que la convocatoria se formalice, ni que el decreto se suspenda, ni que el Gobierno abra mesa, ni que el paro tenga tal o cual magnitud.",
+  "L-02 — se declara el supuesto de que el repertorio del actor es el observado, y se lo somete a prueba: las cuatro salidas del Comando Nacional Unitario quedan enumeradas, incluida la que no se vio en 2026 pero sí en 2021, replegarse a la mesa y volver a la calle en fecha institucional. El juicio no supone que la calle sea el único instrumento disponible.",
+  "L-03 — escrutinio simétrico. El balance oficial de «98 % pacífico» y las denuncias de abuso policial se califican por el emisor y no por la dirección del hallazgo: ambas son fuentes interesadas y ambas descienden igual. Lo mismo se aplica al anuncio de las demandas, que se conoce por los propios demandantes.",
+  "L-04 — el criterio de resolución se escribió verificando que ambas casillas sean alcanzables con la evidencia que el caso puede producir: «ocurrió» se acredita con un acto del convocante más cobertura de dos emisores, y «no ocurrió» se acredita por la simple ausencia de esa jornada al 12/11. Ninguna de las dos exige probar una negativa general."
+ ],
+ "metodo": {
+  "tecnicas": [
+   "Indicadores y advertencia — se fijó un indicador propio del actor y se comprobó su estado: la publicación de la convocatoria en el canal del convocante. Al 22/10/2026 está en negativo en cut.org.co y en fecode.edu.co/circulares-2026. Indicadores de inversión del juicio, en orden de precedencia: (i) circular de Fecode o comunicado de la CUT que convoque paro con fecha anterior al 13/11; (ii) rueda de prensa conjunta del Comando Nacional Unitario con fecha; (iii) ruptura de la Comisión de Concertación o retiro de las centrales de la mesa; (iv) cautelar de urgencia que suspenda el Decreto 1525, que descomprimiría el reclamo y empujaría en sentido contrario.",
+   "Análisis de hipótesis en competencia — tres hipótesis: H1, el paro se realiza el 11 de noviembre o antes; H2, se convoca para el 20 de noviembre o una fecha posterior; H3, no se realiza paro y el conflicto se traslada a la mesa de concertación y a la vía contencioso administrativa. Evidencia diagnóstica, la que discrimina: la ausencia de convocatoria publicada por ambos convocantes al 21/10 es incompatible con H1 en su forma fuerte y compatible con H2 y H3; el comunicado del Comité Ejecutivo del 16/10, que instala presidente nuevo y ancla el plan de acción en la Comisión de Concertación, el salario mínimo y el pliego estatal, es compatible con H2 y H3 y adverso a H1; los cuarenta años de la central el 16/11 y la apertura de la negociación salarial a mediados o fines de noviembre favorecen H2 sobre H1; la agenda de circulares de Fecode para noviembre, conmemorativa y pedagógica, favorece H2 y H3. Evidencia que no discrimina y que por eso no se computa: el pico de la serie, la existencia del Decreto 1525 y el volumen de cobertura del 14/10, compatibles con las tres. Evidencia contraria, computada: el preaviso de siete días de agosto de 2023 mantiene H1 viva, y es la razón de que la banda sea improbable y no muy improbable.",
+   "Cono de plausibilidad — el cono de este conflicto no se abre en la ventana: se abre en la segunda quincena de noviembre, donde se superponen los cuarenta años de la central el 16, la apertura formal de la negociación del salario mínimo de 2027 y la segunda fecha candidata del 20. Dentro de la ventana de veintiún días no vence ningún plazo institucional —el expediente del robot confirma que no hay fechas en ±60 días— y lo único que puede producirse es el acto preparatorio, es decir la convocatoria. La consecuencia operativa se declara: el instrumento no alcanza al pico."
+  ],
+  "por_que_el_plazo_es_21": "Veintiún días es el máximo del rango y se elige para que la ventana abrace los primeros días de noviembre y la semana siguiente, según la orden de trabajo, y para que alcance al 11 de noviembre, que cae en el día veinte. No alcanza al 20 de noviembre, que cae en el día veintinueve, y ningún plazo admisible lo alcanza. Acá el plazo largo juega contra el juicio y no a favor: con una banda improbable, cada día que se agrega aumenta el riesgo de errar, de modo que no hay sospecha de plazo estirado para asegurar el acierto. Si el hecho se tiene por no ocurrido el 12 de noviembre, la Oficina debería abrir alerta nueva ese mismo día con ventana al 20 y al 25 de noviembre.",
+  "triangulacion": "Fuente del actor: cut.org.co y fecode.edu.co, leídos en vivo el 22/10/2026, más el comunicado del Comité Ejecutivo del 16/10. Fuente occidental y nacional: El Tiempo, El Espectador, Semana, El País de Cali, Vanguardia, El Nuevo Siglo, El Universal y RCN. Fuente de terceros: despacho de EFE reproducido por France 24. Posición del Gobierno: balance del titular del Ejecutivo del 14/10 y declaraciones de las carteras de Trabajo y Educación, todas por cita de prensa y no leídas en canal oficial propio, que es la pata más débil de la triangulación y una de las razones de que la confianza sea media y no alta.",
+  "advertencia_gdelt_atendida": "Sí. Lo que la serie vio el 14 y el 15 de octubre es, en parte, cobertura: la jornada fue mayoritariamente pacífica según el propio Ejecutivo y según la prensa nacional, y el pico coincide con la firma del Decreto 1525 el día anterior, que generó nota jurídica y política por sí misma. Se dice como corresponde: fue calle y fue cobertura, y el dato no las separa.",
+  "advertencia_redes_atendida": "Sí. La componente `redes_gobernabilidad` (42 contra mediana 0,5) se descarta por completo y no sostiene ninguna parte del juicio."
+ },
+ "no_publicable": false
+}

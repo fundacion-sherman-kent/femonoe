@@ -1,0 +1,241 @@
+{
+ "hecho_anunciado": "El Tribunal Superior Eleitoral de Brasil resolveria expresamente —concediendola o denegandola— al menos una medida cautelar pedida en una accion que reclama la inhabilitacion, la casacion del registro o del diploma, o la declaracion de inelegibilidad de una de las dos formulas presidenciales que compiten en el segundo turno, en decision publicada entre el 22 de octubre y el 2 de noviembre de 2026.",
+ "probabilidad": "probable (60-80 %)",
+ "confianza": "media",
+ "plazo_dias": 12,
+ "nace": "2026-10-21",
+ "vence": "2026-11-02",
+ "fecha_de_corte": "2026-10-22",
+ "no_publicable": false,
+ "criterio_de_resolucion": "OCURRIO si entre el 22/10/2026 y el 2/11/2026, inclusive, el Tribunal Superior Eleitoral publica en su portal institucional, en el Diario da Justica Eletronico o en la comunicacion oficial de la Corregedoria-Geral Eleitoral, al menos una decision —monocratica o de pleno— que conceda o deniegue de manera expresa una medida cautelar o liminar pedida en una accion dirigida a inhabilitar, casar el registro o el diploma, o declarar la inelegibilidad de cualquiera de las dos formulas presidenciales del segundo turno o de quienes las integran. Conceder y denegar cuentan por igual: la variable anunciada es que la decision exista y este publicada en la ventana, no su sentido. NO OCURRIO si al cierre del 2/11/2026 no hay decision publicada de ese tipo en esas fuentes, incluido el caso en que la Corte difiera el pronunciamiento, mande complementar la peticion, abra vista, declare el pedido prejudicado sin resolverlo o mantenga las acciones en instruccion ordinaria sin tocar la cautelar. NO CUENTAN, y se consignan expresamente para que no se tomen por cumplimiento: (a) las ordenes de remocion, suspension o derecho de respuesta sobre contenido de propaganda, como la remocion de publicaciones dispuesta por el ministro relator el 8/10/2026 o la negativa de remocion del video sobre el candidato opositor; (b) la orden del 19/10/2026 que intimo a la plataforma Meta a acreditar trato igualitario en 24 horas bajo multa diaria; (c) las autorizaciones de empleo de fuerzas federales para la votacion; (d) las decisiones sobre locales de votacion o sobre canales de mensajeria. Ninguno de esos actos versa sobre inhabilitacion, casacion o inelegibilidad de una formula presidencial.",
+ "fundamento": "La ventana no la abre la calle sino un expediente: las dos campanas presidenciales llevaron la disputa del segundo turno al tribunal electoral y dejaron pedidos cautelares maduros para resolver sobre el filo de la votacion del 25 de octubre. La campana del candidato de la coalicion opositora presento el 20/10/2026 una accion que pide declarar inelegibles por ocho anos al presidente en ejercicio y al ministro de Comunicacion Social por el envio masivo de mensajes de gobierno durante la campana, y acumula al menos otras acciones de investigacion judicial electoral que reclaman la casacion del registro «o eventuales diplomas» de la formula oficialista; la campana oficialista anuncio el 20/10 que pediria el 21/10 la inhabilitacion del candidato opositor por supuesta manipulacion algoritmica de una plataforma [Al Jazeera, 21/10/2026]. El corregedor-geral eleitoral ya admitio a tramite una de esas acciones, notifico a los investigados para defenderse en cinco dias y mando complementar la peticion en 72 horas antes de analizar las liminares, decision del 10/10/2026 [Tribunal Superior Eleitoral, 10/10/2026]: los plazos corrieron y las cautelares quedaron en condiciones de ser decididas. Que el tribunal resuelve rapido cuando quiere lo prueba la intimacion del 19/10 a la plataforma Meta, con 24 horas de plazo y multa diaria, cumplida al dia siguiente [Al Jazeera, 21/10/2026]. El antecedente que modera el juicio es la propia conducta de la Corte el 10/10: ante una liminar de alto voltaje electoral prefirio diferir antes que decidir, y diferir sigue siendo la salida disponible. El margen del primer turno —47,03 % contra 45,16 % el 4/10/2026 [CNN, 5/10/2026; Washington Post, 4/10/2026]— asegura que, cualquiera sea el resultado, la parte perdedora apretara esas cautelares en la semana siguiente al 25, que el plazo abraza.",
+ "por_que_no_se_apoya_en_la_serie": "El juicio no se apoya en la senal que lo disparo, y conviene decir por que. Primero, la instruccion de la Oficina excluye la familia redes_* de octubre por puesta en marcha, de modo que la senal G-4r (redes_gobernabilidad, 32 contra mediana 0) no se usa: la alerta queda sostenida por una sola familia, hechos_gdelt, y el rotulo de fuente unica rige. Segundo, la serie ACLED de protesta para Brasil marca cero en todos los registros semanales hasta el 19/10/2026 inclusive, cifra implausible para un pais con actos en mas de setenta ciudades: el colector esta ciego para Brasil, no esta midiendo ausencia, de modo que la segunda familia no puede corroborar ni refutar. Tercero, y decisivo: el 11 de octubre de 2026 se realizo la mayor movilizacion del ciclo —la llamada Marcha da Democracia, en la Avenida Paulista y en mas de setenta ciudades, con presencia del presidente en ejercicio [O Tempo, 18/10/2026; Vermelho, 14/10/2026]— y ese dia la serie eventos_protesta registro 1, el valor mas bajo del mes. La serie quedo anticorrelacionada con el acto de calle mas grande del periodo. Lo que sube no es la calle: es la cobertura codificada de dias habiles. Los dos picos de 11 del 19 y 20 de octubre caen sobre el debate del 18, la intimacion a Meta del 19 y la presentacion de la accion del 20, es decir sobre conflicto institucional cubierto por prensa, no sobre manifestaciones. Lo confirma el perfil completo: 15 el 8/10, 9 el 9/10 y 8 el 10/10, en la semana posterior al primer turno —valores mas altos que el actual—, caida a 3, 1, 1 y 1 entre el 12 y el 15 durante el valle de campana, y nueva subida a 4, 5, 7, 11 y 11 entre el 16 y el 20 al acercarse el segundo turno. La curva sigue el calendario electoral. Cuarto, la misma senal ya disparo para Brasil el 9 y el 10 de octubre, con 9 contra mediana 1 y 8 contra mediana 1, y no se abrio alerta: esta es la tercera y cuarta repeticion del mismo fenomeno de cobertura. Quinto, la mediana movil subio de 1,0 a 1,5 y a 2,0 entre el 18 y el 20 de octubre, de modo que las veces de mediana bajaron de 7,0 a 7,3 y a 5,5 con el valor crudo clavado en 11: mecanicamente la senal se esta debilitando, no fortaleciendo. Conclusion: la serie es, en este caso, un indicador de intensidad de cobertura de campana. Sirve para datar el conflicto institucional, no para anunciar calle.",
+ "actores_y_salidas": [
+  {
+   "actor": "Tribunal Superior Eleitoral",
+   "capacidad": "Alta. Dispone de remocion de contenido, intimacion a plataformas bajo multa diaria, autorizacion de fuerzas federales, casacion de registro y de diploma y declaracion de inelegibilidad. La ejercio en los ultimos diez dias en cuatro de esas formas.",
+   "intencion": "Resolver dentro del cauce ordinario y con preferencia por no interferir en la votacion. El 10/10 difirio las liminares antes que decidirlas. No se le observa intencion de medida de excepcion.",
+   "salidas_que_le_quedan": "Todas las ordinarias, abiertas. Puede decidir, diferir, declarar prejudicado o instruir. La existencia de la salida «diferir» es la razon principal por la que el hecho anunciado no se califica por encima de probable.",
+   "nota_de_composicion": "La presidencia la ejerce un ministro designado durante la gestion del padre de uno de los dos candidatos, y la vicepresidencia otro de la misma designacion. Invierte la configuracion de 2022, cuando la Corte era leida por el campo bolsonarista como adversaria. El efecto esperable es que una derrota de ese campo produzca menos relato de fraude que en 2022, y que una derrota del campo oficialista produzca mas reclamo de imparcialidad que en 2022. Se consigna como cambio estructural del mapa de actores, no como juicio sobre la conducta de la Corte."
+  },
+  {
+   "actor": "Campana de la coalicion opositora (formula que encabezo el primer turno)",
+   "capacidad": "Alta en via judicial: al menos cuatro acciones de investigacion judicial electoral presentadas, con pedidos de casacion de registro o diploma e inelegibilidad por ocho anos.",
+   "intencion": "Litigar dentro del sistema. Consta una declaracion publica del candidato de que aceptaria el resultado y confiaria en la imparcialidad del tribunal, aunque la fuente es unica, debil y anterior en unos dos meses y medio al corte, por lo que no sostiene el juicio.",
+   "salidas_que_le_quedan": "Las ordinarias, abiertas: segundo turno, cautelares en tramite, recursos. No perdio ninguna via."
+  },
+  {
+   "actor": "Campana oficialista",
+   "capacidad": "Alta en via judicial y alta en movilizacion: actos en mas de setenta ciudades el 11/10 y agenda de actos del 14 al 24/10 con entidades estudiantiles, partidos, sindicatos y movimientos sociales.",
+   "intencion": "Competir y litigar. Anuncio el 20/10 que pediria la inhabilitacion del rival el 21/10.",
+   "salidas_que_le_quedan": "Todas las ordinarias. Y una via institucional le entrego: la principal demanda legislativa concreta de la movilizacion —el fin de la jornada 6x1— fue aprobada por el Senado el 14/10/2026 por 75 votos contra 1 en dos turnos [Senado Federal, 14/10/2026; Agencia Brasil, 14/10/2026]. El canal institucional no se cerro: cumplio. Es la razon por la que la movilizacion de estos dias se lee como movilizacion electoral y no como protesta por agravio sin salida."
+  },
+  {
+   "actor": "Congreso Nacional",
+   "capacidad": "Demostrada contra el Ejecutivo: el 30/4/2026 volteo el veto presidencial integral al proyecto de dosimetria, por 318 a 144 en Diputados y 49 a 24 en Senado, con efecto de reduccion de la pena del ex presidente de 27 a 20 anos [Senado Federal, 30/4/2026].",
+   "intencion": "No se observa iniciativa de excepcion en la ventana. El Congreso esta en periodo electoral.",
+   "salidas_que_le_quedan": "Abiertas. Se consigna porque es el actor que, despues del 25, puede convertir el resultado en agenda de amnistia o de nueva dosimetria."
+  },
+  {
+   "actor": "Poder Ejecutivo federal",
+   "capacidad": "Dispone de la Garantia da Lei e da Ordem y de la Fuerza Nacional.",
+   "intencion": "No se observa. El despliegue vigente no es de excepcion: es el apoyo logistico y de seguridad ordinario que el tribunal electoral requisa eleccion por eleccion.",
+   "salidas_que_le_quedan": "Todas. Por eso una medida de excepcion se califica aparte y abajo."
+  }
+ ],
+ "hipotesis_en_competencia": [
+  {
+   "hipotesis": "H1 · La serie mide cobertura de campana y el conflicto es institucional y canalizado: el acto de autoridad esperable es una decision cautelar del tribunal electoral.",
+   "evaluacion": "Mas consistente con la evidencia. Explica el perfil de la serie, el 1 del 11 de octubre contra la mayor movilizacion del ciclo, la coincidencia de los picos con debate y presentaciones judiciales, y las repeticiones del 9 y 10 de octubre. Es la hipotesis que se anuncia."
+  },
+  {
+   "hipotesis": "H2 · Hay escalada real de calle que presionaria una medida de excepcion —Garantia da Lei e da Ordem, despliegue extraordinario, aplazamiento de la votacion—.",
+   "evaluacion": "Inconsistente. Las movilizaciones son convocadas, pacificas, de contenido electoral y con permiso; su demanda legislativa concreta fue satisfecha el 14/10; ninguna via ordinaria esta cerrada; el despliegue de fuerzas federales en curso es el rutinario por requisicion del tribunal. Se califica aparte: una medida de excepcion en la ventana seria muy improbable (5-20 %)."
+  },
+  {
+   "hipotesis": "H3 · El tribunal resolveria el fondo de alguna accion —casacion efectiva de una formula— dentro de la ventana.",
+   "evaluacion": "Descartada para el plazo. El fondo de una accion de investigacion judicial electoral se instruye por meses y la diplomacion presidencial cae en diciembre. Seria casi con certeza no (1-5 %) dentro de la ventana. Por eso el hecho anunciado se limita a la cautelar."
+  },
+  {
+   "hipotesis": "H4 · La parte perdedora rechazaria el resultado por fuera de las instituciones, como en 2022.",
+   "evaluacion": "No evaluable con lo que hay al corte, y por eso no se anuncia. Dos elementos la moderan frente a 2022: la presidencia del tribunal esta hoy en manos de una designacion del campo opositor, y ese campo eligio la via judicial con cuatro acciones en tramite. Queda como vacio declarado y como indicador a vigilar, no como juicio."
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "F-1",
+   "que": "Decision del corregedor-geral eleitoral del 10/10/2026: admite a tramite la accion de investigacion judicial electoral de la campana opositora, notifica a los investigados para presentar defensa en cinco dias y manda al peticionante complementar la peticion en 72 horas antes de analizar los pedidos de liminar. Es la pieza que deja las cautelares maduras y, a la vez, el antecedente de que el tribunal prefiere diferir.",
+   "donde": "Tribunal Superior Eleitoral — portal institucional de noticias, nota «TSE determina esclarecimentos antes de analisar pedidos de Flavio contra Lula e Janones»",
+   "url": "https://www.tse.jus.br/comunicacao/noticias/2026/Outubro/tse-determina-esclarecimentos-antes-de-analisar-pedidos-de-flavio-contra-lula-e-janones",
+   "fecha": "2026-10-10",
+   "tipo": "fuente primaria oficial — fuente del actor",
+   "idioma": "portugues",
+   "calificacion": "A2",
+   "leida_en_vivo": "no — el portal del TSE devolvio HTTP 403 Forbidden el 21/10/2026. Se dispone del titulo oficial de la nota y de su extracto; no se pudo leer el texto integro ni el expediente. Se declara como vacio V-1 y es una de las razones por las que la confianza no sube a alta."
+  },
+  {
+   "id": "F-2",
+   "que": "Estado de la disputa judicial al 21/10/2026: presentacion del 20/10 de la campana opositora pidiendo inelegibilidad por ocho anos del presidente en ejercicio y del ministro de Comunicacion Social por envio masivo de mensajes de gobierno; anuncio del 20/10 de la campana oficialista de que pediria el 21/10 la inhabilitacion del rival por supuesta manipulacion algoritmica de una plataforma, peticion aun no presentada al cierre de la nota; intimacion del tribunal del 19/10 a la plataforma Meta para acreditar trato igualitario en 24 horas bajo multa diaria de unos 200.000 dolares, y cumplimiento informado por la plataforma el 20/10. La nota no registra decision del tribunal sobre ninguno de los dos pedidos de inhabilitacion.",
+   "donde": "Al Jazeera — «Lula, Bolsonaro seek to disqualify each other ahead of Brazil runoff»",
+   "url": "https://www.aljazeera.com/news/2026/10/21/lula-bolsonaro-seek-to-disqualify-each-other-ahead-of-brazil-runoff",
+   "fecha": "2026-10-21",
+   "tipo": "fuente de terceros — tercer vertice de la triangulacion",
+   "idioma": "ingles",
+   "calificacion": "B2",
+   "leida_en_vivo": "2026-10-21"
+  },
+  {
+   "id": "F-3",
+   "que": "Aprobacion por el Senado Federal, el 14/10/2026, de la enmienda constitucional que termina con la jornada 6x1 y reduce la jornada maxima de 44 a 40 horas semanales con dos dias de descanso, por 75 votos a 1 en dos turnos. Acredita que la demanda legislativa concreta de la movilizacion fue satisfecha por via institucional once dias antes del segundo turno.",
+   "donde": "Senado Federal — Senado Noticias, «Senado aprova fim da 6x1 em primeiro turno»; y Agencia Brasil (EBC), «Senado aprova fim da escala 6x1 e reducao da jornada de trabalho»",
+   "url": "https://www12.senado.leg.br/noticias/materias/2026/10/14/senado-aprova-fim-da-6x1-em-primeiro-turno",
+   "fecha": "2026-10-14",
+   "tipo": "fuente primaria oficial — fuente del actor",
+   "idioma": "portugues",
+   "calificacion": "A1",
+   "leida_en_vivo": "2026-10-21 — por busqueda; no se abrio el portal del Senado en forma directa"
+  },
+  {
+   "id": "F-4",
+   "que": "Resultado del primer turno del 4/10/2026: 47,03 % de votos validos para la formula opositora y 45,16 % para la oficialista; pase a segundo turno el 25/10 con pronostico de disputa muy estrecha. Fija el margen del que depende la presion posterior sobre las cautelares.",
+   "donde": "CNN, «Brazil election runoff takeaways»; y The Washington Post, «Bolsonaro and Lula head to runoff: 5 takeaways from Brazil's election»",
+   "url": "https://edition.cnn.com/2026/10/05/americas/brazil-election-runoff-takeaways-intl-hnk",
+   "fecha": "2026-10-05",
+   "tipo": "fuente occidental — primer vertice de la triangulacion",
+   "idioma": "ingles",
+   "calificacion": "B2",
+   "leida_en_vivo": "2026-10-21 — por busqueda"
+  },
+  {
+   "id": "F-5",
+   "que": "Caracterizacion de la movilizacion: marchas estudiantiles y de izquierda contra el candidato opositor en Rio de Janeiro el 7/10/2026; retorno masivo de la izquierda a la calle el 16/10; debate de segundo turno del 18/10 con acusaciones cruzadas de corrupcion y mentira. Acredita que la calle existe, que es convocada y pacifica y que su contenido es electoral.",
+   "donde": "France 24 — «Thousands protest Brazilian presidential candidate Flavio Bolsonaro, fearing far-right return» (7/10); «Brazil's left rallies as Lula closes gap before runoff» (16/10); «Brazil's Lula, Bolsonaro clash in bitter debate ahead of election run-off» (19/10)",
+   "url": "https://www.france24.com/en/americas/20261019-brazil-lula-bolsonaro-debate-election-runoff",
+   "fecha": "2026-10-19",
+   "tipo": "fuente occidental",
+   "idioma": "ingles",
+   "calificacion": "B2",
+   "leida_en_vivo": "2026-10-21 — por busqueda"
+  },
+  {
+   "id": "F-6",
+   "que": "Agenda y escala de los actos: «Marcha da Democracia» del domingo 11/10/2026 en la Avenida Paulista y en mas de setenta ciudades, con presencia del presidente en ejercicio; calendario de actos del 14 al 24/10 en capitales e interior organizado por entidades estudiantiles, partidos, sindicatos, movimientos sociales y organizaciones populares; actos en capitales el 18/10 a una semana del segundo turno; banderas de fin de la jornada 6x1, soberania nacional y critica al programa economico del rival; convocatoria de contramovilizacion del campo opositor. Es la fuente que permite datar el 11/10 y contrastarlo con la serie.",
+   "donde": "O Tempo (18/10/2026); Vermelho (14/10/2026); Nexo Jornal (14/10/2026)",
+   "url": "https://www.otempo.com.br/eleicoes/2026/2026/10/18/apoiadores-de-lula-fazem-manifestacoes-em-capitais-a-uma-semana-do-segundo-turno",
+   "fecha": "2026-10-18",
+   "tipo": "prensa nacional del pais — lengua propia (condicion de cierre para Brasil, fuentes/paises.md)",
+   "idioma": "portugues",
+   "calificacion": "B3",
+   "leida_en_vivo": "2026-10-21 — por busqueda"
+  },
+  {
+   "id": "F-7",
+   "que": "Acciones judiciales de la campana opositora contra la formula oficialista: pedido de casacion del registro «o eventuales diplomas» e inelegibilidad por ocho anos del presidente y del ministro de Comunicacion Social por disparos masivos de mensajeria; accion por una red de 218 publicaciones falsas o descontextualizadas en las 62 horas posteriores al primer turno, en tramite ante la Corregedoria-Geral Eleitoral; accion por abuso de poder politico y economico vinculada al Ministerio de Cultura; accion por sobrepaso del limite legal de publicidad federal. Tambien: 26.500 militares movilizados para el primer turno.",
+   "donde": "Poder360 — «Flavio pede ao TSE cassacao de Lula por rede de desinformacao» y «Forcas Armadas mobilizam 26.500 militares para atuar nas eleicoes»",
+   "url": "https://poder360.com.br/poder-justica/flavio-pede-ao-tse-cassacao-de-lula-por-rede-de-desinformacao",
+   "fecha": "2026-10-20",
+   "tipo": "prensa nacional del pais",
+   "idioma": "portugues",
+   "calificacion": "B3",
+   "leida_en_vivo": "2026-10-21 — por busqueda. Las notas secundarias sobre estas acciones presentan fechas inconsistentes entre si; no se pudo fijar la fecha exacta de cada presentacion. Vease vacio V-2."
+  },
+  {
+   "id": "F-8",
+   "que": "Empleo de fuerzas federales en el segundo turno, autorizado por el tribunal electoral estado por estado: siete municipios de Rio Grande do Norte autorizados el 21/10/2026 en sesion virtual extraordinaria; quince municipios de Rio de Janeiro aprobados el 15/10, incluida la capital; treinta y ocho municipios y treinta y seis zonas electorales pedidos por el tribunal regional de Para, con 501 locales de votacion, veintisiete de ellos en territorios indigenas, ocho municipios que declinaron el apoyo y catorce que no lo formalizaron. Para el primer turno: 482 municipios en doce estados y 8.827 locales. Rige la prohibicion de permanencia de fuerza militar a menos de 200 metros de un local de votacion salvo requisicion de la autoridad electoral. Acredita que el despliegue es ordinario, por requisicion y ya decidido: no es el acto de autoridad que se anuncia.",
+   "donde": "Tribunal Regional Eleitoral do Para, nota oficial sobre 38 municipios; Tribuna do Norte (21/10/2026); Agenda do Poder (15/10/2026); Tribunal Superior Eleitoral, «Eleicoes 2026: Forcas Armadas apoiam logistica e seguranca do pleito»",
+   "url": "https://www.tre-pa.jus.br/comunicacao/noticias/2026/Outubro/forcas-federais-irao-atuar-em-38-municipios-no-2o-turno",
+   "fecha": "2026-10-21",
+   "tipo": "fuente primaria oficial y prensa nacional",
+   "idioma": "portugues",
+   "calificacion": "A2",
+   "leida_en_vivo": "2026-10-21 — por busqueda"
+  },
+  {
+   "id": "F-9",
+   "que": "Declaracion publica del presidente del tribunal electoral, el 20/10/2026, sobre los cambios de locales de votacion entre turnos: la competencia es de los tribunales regionales y la Corte no participa; la cifra inicial de unas 4.300 secciones afectadas bajo a unas 400 tras la actualizacion de datos, por desactualizacion del sistema de comunicacion; los cambios derivan de danos estructurales en escuelas y derrumbes por lluvias; se recomienda a los electores reconfirmar su local el domingo 25 y evitar enlaces no oficiales. Se consigna porque es un vector activo de disputa sobre la integridad del acto electoral, es decir, material disponible para una impugnacion posterior.",
+   "donde": "Times Brasil; Carta Capital; Revista Oeste — coberturas de la sesion del 20/10/2026",
+   "url": "https://timesbrasil.com.br/eleicoes-2026/tse-diz-que-mudancas-nos-locais-de-votacao-cabem-aos-tres/",
+   "fecha": "2026-10-20",
+   "tipo": "prensa nacional del pais, declaracion de autoridad",
+   "idioma": "portugues",
+   "calificacion": "B3",
+   "leida_en_vivo": "2026-10-21 — por busqueda"
+  },
+  {
+   "id": "F-10",
+   "que": "Antecedente institucional del periodo: el 30/4/2026 el Congreso volteo el veto presidencial integral al proyecto de dosimetria —318 a 144 en Diputados y 49 a 24 en Senado—, con reduccion de la pena del ex presidente de 27 a 20 anos y facilitacion de progresion de regimen para condenados por los hechos del 8 de enero; el veto habia sido opuesto el 8/1/2026. Acredita capacidad del Congreso para imponerse al Ejecutivo y fija la agenda que el resultado del 25 puede reabrir.",
+   "donde": "Senado Federal — Radio Senado, «Congresso derruba veto e reduz penas para condenados pelos atos de 8 de janeiro»; TV Brasil (EBC); Migalhas",
+   "url": "https://www12.senado.leg.br/radio/1/noticia/2026/04/30/congresso-derruba-veto-e-reduz-penas-para-condenados-pelos-atos-de-8-de-janeiro",
+   "fecha": "2026-04-30",
+   "tipo": "fuente primaria oficial — fuente del actor",
+   "idioma": "portugues",
+   "calificacion": "A2",
+   "leida_en_vivo": "2026-10-21 — por busqueda"
+  },
+  {
+   "id": "F-11",
+   "que": "Series propias de FEMONOE consultadas directamente. eventos_protesta para Brasil, valores diarios: 1 el 2/10, 2 el 3/10, 4 el 4/10, 2 el 5/10, 3 el 6/10, 4 el 7/10, 15 el 8/10, 9 el 9/10, 8 el 10/10, 1 el 11/10, 3 el 12/10, 1 el 13/10, 1 el 14/10, 1 el 15/10, 4 el 16/10, 5 el 17/10, 7 el 18/10, 11 el 19/10 y 11 el 20/10. acled_protesta para Brasil: cero en todos los registros semanales desde el 3/8/2026 hasta el 19/10/2026 inclusive. Senales previas no convertidas en alerta: 9/10 con 9 contra mediana 1 y 10/10 con 8 contra mediana 1.",
+   "donde": "femonoe/datos/series/eventos_protesta.csv y acled_protesta.csv; femonoe/senales/2026-10-09.json y senales/2026-10-10.json",
+   "fecha": "2026-10-20",
+   "tipo": "medicion propia de la casa",
+   "idioma": "n/c",
+   "calificacion": "A1 en cuanto a lo que la serie dice; sin valor probatorio sobre el hecho de calle, por lo expuesto en el apartado «por_que_no_se_apoya_en_la_serie»",
+   "leida_en_vivo": "2026-10-21"
+  },
+  {
+   "id": "F-12",
+   "que": "Declaracion atribuida al candidato opositor de que aceptaria el resultado de la eleccion presidencial y confiaria en la imparcialidad del tribunal electoral. SE CONSIGNA MARCADA Y NO SOSTIENE NINGUN JUICIO: la unica constancia hallada es la descripcion de un video, sin corroboracion en prensa, y es anterior en unos dos meses y medio a la fecha de corte. Se incluye porque su debilidad es, en si, informacion: al 22/10/2026 no se hallo declaracion reciente y verificable de ninguna de las dos campanas sobre aceptacion del resultado del segundo turno.",
+   "donde": "Descripcion de video en YouTube, sin medio periodistico identificable",
+   "url": "https://www.youtube.com/watch?v=a80ojdz3jTA",
+   "fecha": "estimada en torno al 4/8/2026, por antiguedad relativa declarada por el buscador",
+   "tipo": "fuente no calificable",
+   "idioma": "portugues",
+   "calificacion": "F6 — fiabilidad no determinable, veracidad no juzgable. Descendida por fuente unica conforme doctrina/fuentes.md 2 ter.",
+   "leida_en_vivo": "no"
+  },
+  {
+   "id": "F-13",
+   "que": "Confirmacion del calendario electoral: el 25 de octubre de 2026 es la fecha de la votacion en SEGUNDO TURNO para presidente y vicepresidente de la Republica y gobernador y vicegobernador donde corresponda; el 4 de octubre fue el primer turno. Se consigna porque el encabezado del requerimiento llama al 25 «elecciones generales»: no es una eleccion fresca sino la segunda vuelta, y de ahi que el riesgo relevante sea de impugnacion del resultado y no de organizacion del comicio.",
+   "donde": "Calendario electoral del Tribunal Superior Eleitoral, bloque «25 DE OUTUBRO - DOMINGO», registrado en femonoe/calendario.json con confirmacion del 2/10/2026; y Agencia Brasil, «Quando sera o segundo turno das eleicoes?»",
+   "url": "https://www.tse.jus.br/eleicoes/calendario-eleitoral/calendario-eleitoral",
+   "fecha": "2026-10-02",
+   "tipo": "fuente primaria oficial — fuente del actor",
+   "idioma": "portugues",
+   "calificacion": "A1",
+   "leida_en_vivo": "confirmado por la casa el 2/10/2026; no reabierto el 21/10 por el bloqueo del portal"
+  }
+ ],
+ "vacios": [
+  "V-1 · El portal del Tribunal Superior Eleitoral devolvio HTTP 403 Forbidden el 21/10/2026. No se pudo leer el texto integro de ninguna decision, ni el Diario da Justica Eletronico, ni el estado procesal de los expedientes. Todo el detalle judicial descansa en el titulo y extracto de la nota oficial mas prensa secundaria. Es la restriccion principal y la razon de que la confianza sea media y no alta.",
+  "V-2 · No se pudo fijar la fecha exacta de presentacion de cada una de las acciones de la campana opositora ni el numero de todos los expedientes. Una fuente secundaria cita el numero 0602742-32.2026.6.00.0000 para la accion por desinformacion; no se verifico. Las fechas que dan las notas secundarias son inconsistentes entre si.",
+  "V-3 · No se confirmo que la campana oficialista haya efectivamente presentado el 21/10/2026 el pedido de inhabilitacion del rival. Al cierre de la fuente estaba anunciado, no presentado.",
+  "V-4 · No se establecio si antes del 22/10/2026 alguna cautelar de inhabilitacion, casacion o inelegibilidad contra una formula presidencial ya fue resuelta expresamente. Si lo fue, el hecho anunciado tendria un antecedente inmediato que lo volveria mas facil. El criterio de resolucion se formulo exigiendo publicacion DENTRO de la ventana 22/10-2/11 precisamente para neutralizar ese riesgo.",
+  "V-5 · No se obtuvo cifra nacional consolidada de municipios con fuerzas federales para el segundo turno; solo datos estaduales parciales.",
+  "V-6 · No se confirmo la situacion de custodia del ex presidente a octubre de 2026. El ultimo dato verificable es de marzo de 2026: prision domiciliaria temporal por noventa dias concedida tras una internacion, con prohibicion de tratar con aliados politicos. Ese plazo habria vencido a fines de junio y no se hallo su desenlace. Es un vacio relevante para el eje gobernabilidad posterior al 25.",
+  "V-7 · La serie acled_protesta marca cero para Brasil en todos los registros semanales del periodo. Se interpreta como colector ciego, no como ausencia de protesta, y por lo tanto la segunda familia de fuentes no esta disponible: el rotulo de fuente unica rige y la confianza no puede ser alta.",
+  "V-8 · La familia redes_* queda excluida por instruccion de la Oficina, por estar en puesta en marcha en octubre de 2026. La senal G-4r (32 contra mediana 0) no se pondero.",
+  "V-9 · No se verificaron numeros de encuesta para el segundo turno. Las fuentes solo califican la disputa como muy estrecha. Ningun juicio descansa en encuestas.",
+  "V-10 · No se hallo declaracion reciente, atribuible y verificable de ninguna de las dos campanas sobre si aceptara el resultado del 25 de octubre. Es un vacio que impide evaluar la hipotesis H4 y se declara como tal en lugar de llenarlo con el antecedente de 2022.",
+  "V-11 · No se consulto prensa de terceros no occidental y no brasilena mas alla de una fuente, por restriccion de tiempo. La triangulacion se completo con fuente del actor, fuente occidental y una fuente de terceros, que es el minimo de la casa y no mas que el minimo."
+ ],
+ "lecciones_aplicadas": [
+  "L-01 · Un juicio afirma una sola variable. El hecho anunciado afirma unicamente que exista y este publicada una decision cautelar en la ventana. Conceder y denegar cuentan por igual, de modo que el enunciado tiene un solo valor de verdad. Las otras lecturas se emitieron como calificaciones separadas en el apartado de hipotesis en competencia, no se amontonaron en el enunciado.",
+  "L-02 · No suponer que el instrumento observado es el unico disponible. El tribunal tiene al menos cuatro instrumentos en uso y la salida «diferir» ademas de la salida «decidir». Que haya ejercido remocion de contenido e intimacion a plataformas no implica que ejercera la cautelar de inhabilitacion: la banda se fijo en probable y no mas arriba justamente por eso.",
+  "Antecedente de la casa, 13/10/2026 · Una alerta de Mexico se descarto por apoyarse en la familia redes_* durante su puesta en marcha. Se aplico: la familia no se pondero y el juicio se construyo fuera de la serie.",
+  "fuentes/paises.md · Brasil es Estado de nivel A, con piso de ocho busquedas propias, y no cierra sin al menos una fuente en lengua propia. Se cumplieron ambas condiciones: diez busquedas y dos lecturas en vivo, con fuentes en portugues del tribunal electoral, del Senado Federal y de prensa nacional."
+ ],
+ "metodo": {
+  "tecnicas": [
+   "Analisis de actores — capacidad frente a intencion, y salidas disponibles por actor. Matriz en el apartado «actores_y_salidas». El resultado central es que ningun actor perdio una via ordinaria y que a uno de ellos una via institucional le entrego lo que pedia el 14/10.",
+   "Analisis de hipotesis en competencia — cuatro hipotesis, incluida la que el disparo de la senal sugiere (H2) y la que no se puede evaluar (H4). Matriz en «hipotesis_en_competencia».",
+   "Indicadores y advertencia — validacion interna de la serie contra hecho conocido fechado. El contraste decisivo: el 11/10/2026, dia de la mayor movilizacion del ciclo en mas de setenta ciudades, la serie marco su valor mas bajo del mes.",
+   "Cono de plausibilidad — acotado por el calendario institucional: votacion del 25/10, semana posterior de impugnaciones, diplomacion presidencial fuera de la ventana. De ahi el plazo de 12 dias."
+  ],
+  "base_teorica": "Analisis de actores y de procesos politicos aplicado a la advertencia. El principio rector, segun el estandar senior de la casa: la crisis no empieza el dia del pico sino cuando vence un plazo, se cierra una via institucional o un actor pierde una salida. Aqui el examen de plazos y vias arroja lo contrario de lo que la serie sugiere: el 14/10 una via institucional entrego la demanda central de la calle, y las dos campanas eligieron litigar dentro del sistema. La advertencia se corre entonces del eje de ruptura al eje de acto de autoridad ordinario, que es donde la evidencia la sostiene.",
+  "nota_sobre_la_intencion": "Se evito el error clasico de inferir intencion de capacidad. El Ejecutivo dispone de la Garantia da Lei e da Ordem y el tribunal dispone de la casacion de registro: ninguna de las dos capacidades autoriza a anunciar su uso, y ninguna se anuncio.",
+  "fecha_de_corte": "2026-10-22",
+  "busquedas_en_vivo": "Diez busquedas en fuentes abiertas en portugues, espanol e ingles, y dos lecturas directas de pagina, el 21/10/2026. Recoleccion pasiva y de fuente abierta conforme doctrina/limites.md. Una lectura directa fallo por bloqueo del servidor (V-1).",
+  "panel": "Juicio emitido a ciegas. No se abrio ni se busco el archivo del analista de indicadores y tasa base."
+ },
+ "nota_sobre_el_encabezado_del_requerimiento": "El requerimiento describe el 25 de octubre como «elecciones generales». La confirmacion oficial asentada en el calendario de la casa dice otra cosa: el 25 es la votacion en SEGUNDO TURNO para presidente y vicepresidente y para gobernador donde corresponda, y el 4 de octubre fue el primer turno. La distincion no es nominal y cambia el objeto de la advertencia: no hay riesgo de organizacion de un comicio nuevo, hay riesgo concentrado de impugnacion de un resultado estrecho entre dos formulas que ya estan litigando la una contra la otra ante el tribunal electoral. El juicio se construyo sobre esa lectura."
+}
