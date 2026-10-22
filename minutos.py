@@ -119,6 +119,7 @@ def main():
                 continue
             try:
                 ya[cid] = {"mes": str(c.get("created_at"))[:7],
+                           "dia": str(c.get("created_at"))[:10],
                            "flujo": c.get("name") or "?",
                            "minutos": _minutos_de(cid)}
                 nuevas += 1
@@ -133,7 +134,21 @@ def main():
     dia = hoy.day
     dias_del_mes = 31 if hoy.month in (1, 3, 5, 7, 8, 10, 12) else (
         30 if hoy.month != 2 else 28 + (hoy.year % 4 == 0))
-    proyeccion = total / dia * dias_del_mes if dia else 0
+    # **La proyección se hace con los últimos días y no con el promedio del
+    # mes.** El promedio arrastra cadencias viejas: en octubre de 2026 mezcla el
+    # período de una corrida por hora con el de cada dos, y proyecta un pasado
+    # que ya no corre. Se usan los últimos siete días completos —sin el de hoy,
+    # que está a medias y siempre parece barato—.
+    por_dia = {}
+    for v in del_mes.values():
+        d = v.get("dia")
+        if d:
+            por_dia[d] = por_dia.get(d, 0) + v["minutos"]
+    completos = sorted(d for d in por_dia if d != hoy.date().isoformat())
+    recientes = completos[-7:]
+    ritmo = (sum(por_dia[d] for d in recientes) / len(recientes)) if recientes else 0
+    quedan = dias_del_mes - dia
+    proyeccion = total + ritmo * quedan if ritmo else total / max(dia, 1) * dias_del_mes
 
     por_flujo = {}
     for v in del_mes.values():
@@ -151,8 +166,15 @@ def main():
         print(f"  {f[:38]:38s} {c:4d} corridas {m:5d} min")
     print(f"  {'TOTAL':38s} {len(del_mes):4d} corridas {total:5d} min "
           f"de {CUOTA} ({total / CUOTA * 100:.0f} %)")
-    print(f"  ritmo: {total / dia:.1f} min/día · proyección a fin de mes: "
-          f"{proyeccion:.0f} min ({proyeccion / CUOTA * 100:.0f} %)")
+    if recientes:
+        print(f"  consumo por día, los últimos siete completos:")
+        for d in recientes:
+            print(f"    {d}  {por_dia[d]:4d} min")
+    print(f"  ritmo reciente: {ritmo:.1f} min/día (promedio del mes: "
+          f"{total / max(dia, 1):.1f})")
+    print(f"  proyección a fin de mes: {proyeccion:.0f} min "
+          f"({proyeccion / CUOTA * 100:.0f} %) — lo gastado más {quedan} días "
+          f"al ritmo reciente")
     print("  (el ciclo de facturación de GitHub puede no empezar el día 1; "
           "acá se cuenta por mes calendario)")
 
@@ -171,10 +193,13 @@ def main():
         texto = "\n".join([
             "FEMÓNOE · los minutos del robot aprietan", "",
             f"Van {total} de {CUOTA} minutos del mes ({total / CUOTA * 100:.0f} %).",
-            f"Al ritmo de hoy —{total / dia:.1f} por día— el mes cierra en "
+            f"Al ritmo de los últimos días —{ritmo:.1f} por día— el mes cierra en "
             f"{proyeccion:.0f}.", "",
             "Si se acaban no se degrada nada: se para todo, la edición diaria y el "
             "buzón incluidos.", "",
+            "La proyección usa los últimos siete días completos. Si la cadencia se "
+            "cambió hace poco, esos días traen la cadencia vieja y la proyección "
+            "exagera: se acomoda sola en una semana.", "",
             "Lo que más pesa:",
             *[f"  · {f}: {m} min en {c} corridas"
               for f, (c, m) in sorted(por_flujo.items(), key=lambda x: -x[1][1])[:3]],
