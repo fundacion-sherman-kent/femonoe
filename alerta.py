@@ -265,9 +265,12 @@ def abrir_horizonte(iso3, eje):
 def _pendientes(a):
     falta = []
     j = a["juicio"]
-    for campo in ("hecho_anunciado", "probabilidad", "confianza", "plazo_dias", "fundamento"):
+    for campo in ("hecho_anunciado", "probabilidad", "confianza", "plazo_dias",
+                  "vence", "fundamento"):
         if str(j.get(campo)).startswith(FALTA):
-            falta.append(f"juicio.{campo}")
+            falta.append(f"juicio.{campo}"
+                         + (" (lo fija el panel, no la publicación)"
+                            if campo == "vence" else ""))
     if j.get("probabilidad") not in BANDAS and not str(j.get("probabilidad")).startswith(FALTA):
         falta.append("juicio.probabilidad no es una banda de Kent: " + " · ".join(BANDAS))
     if str(a["criterio_de_resolucion"]).startswith(FALTA):
@@ -418,9 +421,23 @@ def consolidar(ident):
                              "hecho_anunciado": j.get("hecho_anunciado"),
                              "criterio_de_resolucion": a.get("criterio_de_resolucion")}
     a["reglas_aplicadas"] = _aplicar_reglas(a)
+    # **El vencimiento lo fija el panel, y acá.** Va después de las reglas de
+    # curaduría porque algunas ajustan el plazo, y antes de cualquier otra cosa
+    # porque el plazo corre desde que se juzgó el hecho —la fecha de corte del
+    # panel—, no desde el trámite posterior.
+    #
+    # Hasta el 22/10/2026 lo fijaba `publicar`, con `hoy + plazo_dias`. Eso
+    # quería decir que una alerta aprobada que esperaba tres días para salir
+    # **se llevaba su ventana tres días adelante**, en silencio; y cuando el
+    # hecho anunciado nombra fechas propias —«entre el 23 de octubre y el 3 de
+    # noviembre»— el vencimiento terminaba contradiciendo a la alerta misma. No
+    # se notó antes porque las dos alertas de ese día se curaron y publicaron el
+    # mismo día y las fechas coincidieron por casualidad.
+    j["vence"] = (date.today() + timedelta(days=int(j["plazo_dias"]))).isoformat()
+    j["vence_fijado_el"] = date.today().isoformat()
     _guardar(a)
     print(f"{ident}: panel consolidado · {j['probabilidad']} · confianza {j['confianza']} "
-          f"· {j['plazo_dias']} días")
+          f"· {j['plazo_dias']} días · vence {j['vence']}")
     for r in a["reglas_aplicadas"]:
         print(f"  regla de curaduría aplicada: {r}")
     print("  " + a["panel"]["divergencia"])
@@ -560,12 +577,37 @@ def publicar(ident):
     a = _cargar(ident)
     if a["estado"] != "curada":
         sys.exit(f"{ident} está en «{a['estado']}». Sin curaduría de la dirección no se publica.")
-    vence = date.today() + timedelta(days=int(a["juicio"]["plazo_dias"]))
-    a["juicio"]["vence"] = vence.isoformat()
+    # **Publicar no toca el vencimiento: lo fijó el panel.** Antes lo
+    # recalculaba con `hoy + plazo_dias`, y eso corría la ventana en silencio
+    # cada día que la alerta esperaba entre la curaduría y la salida.
+    vence = str(a["juicio"].get("vence") or "")
+    try:
+        cuando = date.fromisoformat(vence)
+    except ValueError:
+        sys.exit(f"{ident} no tiene vencimiento fijado por el panel. El plazo lo fija "
+                 "quien juzga el hecho, no el trámite de publicación: corré "
+                 f"`python alerta.py panel {ident}` o escribilo a mano con su motivo.")
+    if cuando <= date.today():
+        sys.exit(f"{ident} vence el {vence}, que ya pasó o es hoy. Una alerta no nace "
+                 "vencida: si el hecho sigue en pie hay que abrirla de nuevo con una "
+                 "ventana propia, y si no, no se publica.")
+    # El plazo declarado y el vencimiento tienen que decir lo mismo, contados
+    # desde el día en que el panel lo fijó. Si no coinciden, alguien movió uno
+    # de los dos sin el otro y el lector vería dos plazos distintos.
+    fijado = a["juicio"].get("vence_fijado_el")
+    if fijado:
+        try:
+            esperado = date.fromisoformat(fijado) + timedelta(days=int(a["juicio"]["plazo_dias"]))
+        except (TypeError, ValueError):
+            esperado = None
+        if esperado and esperado != cuando:
+            sys.exit(f"{ident}: el plazo dice {a['juicio']['plazo_dias']} días desde el "
+                     f"{fijado} —o sea el {esperado}— y el vencimiento dice {vence}. "
+                     "Son dos plazos distintos para el mismo hecho: hay que corregir uno.")
     a["estado"] = "publicada"
     a["publicada"] = date.today().isoformat()
     _guardar(a)
-    print(f"{ident}: publicada. Vence el {vence}.")
+    print(f"{ident}: publicada. Vence el {vence}, como lo fijó el panel.")
 
 
 def vencer(ident, resultado):
