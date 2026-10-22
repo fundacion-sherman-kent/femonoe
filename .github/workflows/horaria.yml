@@ -178,6 +178,25 @@ jobs:
       - name: Detector
         run: python detector.py
 
+      # **El aviso: que una señal repetida llegue a una persona el mismo día.**
+      #
+      # Va después del detector porque mira lo que el detector acaba de
+      # escribir, y antes de Guardar porque deja un archivo de estado que tiene
+      # que viajar en el mismo commit.
+      #
+      # **No juzga y no abre alertas.** Dice «mirá esto». El acta es explícita:
+      # se automatiza el proceso, nunca el juicio. Nació el 21/10/2026, cuando
+      # se midió que entre el 13 y el 21 no se abrió una sola alerta mientras
+      # el detector marcaba señales seis de nueve días, y que Brasil estuvo
+      # tres días marcado —con elecciones a cuatro— sin que nada avisara.
+      - name: Aviso · señales repetidas que nadie juzgó
+        run: python aviso.py
+        timeout-minutes: 2
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BUZON_REMITENTES: ${{ secrets.BUZON_REMITENTES }}
+
       - name: Tablero
         run: python tablero.py
 
