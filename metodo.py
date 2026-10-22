@@ -177,6 +177,12 @@ PLANTILLA = """<!doctype html>
     alta</b>. Cuando una alerta descansa en una familia sola, lo dice en la
     tarjeta.</p>
 
+  <h3>De dónde sale cada dato</h3>
+  <p class="referencia">Quién lo publica, qué entrega y bajo qué condición se usa.
+    La plataforma no recolecta datos propios de conflicto: los lee de estos
+    proyectos, y lo dice.</p>
+  <ul class="creditos">@@creditos@@</ul>
+
   <h2 class="revela">Lo que FEMÓNOE no hace</h2>
   <p class="referencia">Un producto sin vacíos declarados se rechaza. Éstos son
     los de la plataforma, no los de un informe.</p>
@@ -290,6 +296,118 @@ def _negrita(t):
                    for i, p in enumerate(partes))
 
 
+# ═══ LOS CRÉDITOS DE LAS FUENTES ════════════════════════════════════════════
+#
+# **Por qué existen y por qué se generan.** Hasta el 22/10/2026 el sitio no
+# nombraba a ninguna de las fuentes de las que vive: GDELT, OONI e IODA
+# aparecían sólo por casualidad, dentro del texto de un juicio, y ACLED y
+# Cloudflare Radar no aparecían en ninguna parte. Eso falla a dos cosas a la
+# vez: la **atribución** que la licencia de ACLED exige a quien usa sus datos, y
+# la **regla 2 de la casa** —toda afirmación es trazable—, que no admite un
+# producto cuyo lector no puede saber de dónde salió el número.
+#
+# Se generan y no se escriben a mano por lo mismo que todo lo demás: el estado
+# de cada familia —si ya puede corroborar o está en puesta en marcha— sale de
+# `umbrales.json`, y el muro de ACLED, de lo que la propia API declaró en la
+# última corrida. Un crédito escrito a mano dice el año pasado.
+FUENTES_DE_LA_CASA = [
+    ("acled", "ACLED", "https://acleddata.com/",
+     "Armed Conflict Location &amp; Event Data Project",
+     "Recuentos semanales de protesta, violencia y muertes por Estado. "
+     "No se republica el listado de hechos: sólo los recuentos.",
+     "Licencia de investigación: uso con atribución y sin fines comerciales. "
+     "Entrega con doce meses de demora, así que da la <b>tasa base histórica</b> "
+     "y nunca la señal de la semana en curso."),
+    ("hechos_gdelt", "GDELT", "https://www.gdeltproject.org/",
+     "The GDELT Project",
+     "Hechos de protesta y de violencia codificados de prensa, del archivo "
+     "diario.",
+     "Cuenta <b>notas de prensa codificadas</b>, no personas en la calle, y "
+     "fecha por el archivo de ingesta y no por el día del hecho."),
+    ("ooni", "OONI", "https://ooni.org/",
+     "Open Observatory of Network Interference",
+     "Mediciones de bloqueo de sitios y aplicaciones, y su tasa.",
+     "Datos abiertos."),
+    ("ioda", "IODA", "https://ioda.inetintel.cc.gatech.edu/",
+     "Internet Outage Detection and Analysis",
+     "Alertas de corte de conectividad, y cuáles se sostienen.",
+     "Datos abiertos."),
+    ("cloudflare", "Cloudflare Radar", "https://radar.cloudflare.com/",
+     "Cloudflare, Inc.",
+     "Cortes de internet con la causa que Cloudflare les atribuye.",
+     "La atribución de la causa es de Cloudflare, <b>no de la Fundación</b>, y "
+     "así se cita."),
+    ("oficial", "Organismos del Estado", None,
+     "Autoridades electorales, policías, gobiernos y asambleas",
+     "Lo que publica el propio organismo en su canal propio.",
+     "Documento primario, leído en la fuente y citado textual."),
+    ("redes", "Redes y mensajería", None,
+     "Recolección propia de la Fundación",
+     "Canales públicos de Telegram, Mastodon, Bluesky y YouTube de medios, organismos y organizaciones de los 33 Estados.",
+     "Es la única familia que la casa recolecta por su cuenta. Mide <b>circulación</b>, no hechos: que algo se diga mucho no es que haya pasado."),
+    (None, "Wikidata", "https://www.wikidata.org/",
+     "Wikidata",
+     "Fechas del calendario institucional, que después se cotejan contra la "
+     "autoridad electoral de cada Estado.",
+     "El título de Wikidata <b>no manda</b>: manda el textual del organismo."),
+]
+
+
+
+MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+         "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+
+def _en_castellano(iso):
+    """Una fecha como la lee una persona, no como la escribe una máquina."""
+    from datetime import date
+    try:
+        d = date.fromisoformat(str(iso)[:10])
+    except (TypeError, ValueError):
+        return str(iso)
+    return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
+def _creditos():
+    """La lista de fuentes, con el estado de cada familia sacado de la casa."""
+    import json
+    from datetime import date
+    conf = json.loads((RAIZ / "umbrales.json").read_text(encoding="utf-8"))
+    familias = conf.get("familias", {})
+    dias = familias.get("dias_para_corroborar", 60)
+    muro = None
+    f = RAIZ / "datos" / "acled_muro.json"
+    if f.exists():
+        try:
+            muro = json.loads(f.read_text(encoding="utf-8")).get("muro")
+        except ValueError:
+            muro = None
+
+    salida = []
+    for clave, nombre, url, quien, que, condicion in FUENTES_DE_LA_CASA:
+        estado = ""
+        ficha = familias.get(clave) or {}
+        desde = ficha.get("desde")
+        if desde:
+            try:
+                edad = (date.today() - date.fromisoformat(desde)).days
+            except ValueError:
+                edad = None
+            if edad is not None and edad < dias:
+                estado = ('<span class="puesta">en puesta en marcha: todavía no '
+                          'corrobora</span>')
+        if clave == "acled" and muro:
+            condicion += (f' Muro medido en la última corrida: no deja ver nada '
+                          f'posterior al <b>{_en_castellano(muro)}</b>.')
+        titulo = (f'<a href="{url}" rel="noopener">{nombre}</a>' if url
+                  else f'<b>{nombre}</b>')
+        salida.append(f'<li><h4>{titulo}{estado}</h4>'
+                      f'<p class="quien">{quien}</p>'
+                      f'<p>{que}</p>'
+                      f'<p class="condicion">{condicion}</p></li>')
+    return "".join(salida)
+
+
 def construir(salida, fundacion, punto_medio, bandas_orden):
     d = datos_del_sistema()
     ciclo = "".join(
@@ -304,7 +422,8 @@ def construir(salida, fundacion, punto_medio, bandas_orden):
     no_hace = "".join(f'<li><b>{t}</b><p>{_negrita(x)}</p></li>' for t, x in NO_HACE)
     html = PLANTILLA
     for clave, valor in {"fundacion": fundacion, "ciclo": ciclo, "bandas": bandas,
-                         "no_hace": no_hace, "version": d["version"],
+                         "no_hace": no_hace, "creditos": _creditos(),
+                         "version": d["version"],
                          "fuentes": str(d["fuentes"]),
                          "calificadas": str(d["calificadas"]),
                          "series": str(d["series"]), "tope": str(d["tope"]),

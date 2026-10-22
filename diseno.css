@@ -221,6 +221,38 @@ main h2:not(.apertura h2):not(.dictamen h2)::after {
   max-width: 78ch;
 }
 
+/* --- Los créditos de las fuentes ------------------------------------------- */
+
+/* Dos columnas en monitor y una en teléfono, porque cada crédito es un bloque
+   de texto corto y en una sola columna la lista queda larguísima. Nada de
+   tabla: en 360 px una tabla de cuatro columnas no entra, y acá hay que leer
+   de arriba a abajo y no comparar celdas. */
+.creditos {
+  list-style: none; margin: 0 0 var(--aire-4); padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--aire-3);
+}
+.creditos li {
+  border-left: 2px solid var(--linea); padding: 0 0 0 var(--aire-2);
+}
+.creditos h4 {
+  margin: 0 0 2px; font-size: var(--t-cuerpo); font-weight: 700;
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+}
+.creditos h4 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--linea); }
+.creditos h4 a:hover, .creditos h4 a:focus-visible { border-bottom-color: currentColor; }
+.creditos .quien {
+  margin: 0 0 6px; font-size: var(--t-micro); color: var(--texto2);
+  text-transform: none; letter-spacing: 0;
+}
+.creditos p { margin: 0 0 6px; font-size: var(--t-chico); }
+.creditos .condicion { color: var(--texto2); margin: 0; }
+.creditos .puesta {
+  font-size: var(--t-micro); font-weight: 500; color: var(--texto2);
+  border: 1px solid var(--linea); border-radius: var(--radio);
+  padding: 1px 7px; white-space: nowrap;
+}
+
 /* --- Los 33 Estados -------------------------------------------------------- */
 
 /* 250 y no 215: medido el 2/10/2026, con las siglas de tres letras al nombre
