@@ -1955,6 +1955,31 @@ PLANTILLA = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Medicion. Es la MISMA etiqueta de la Fundacion que ya usa SIWA: una sola
+     propiedad y un solo flujo para las tres plataformas, que se separan despues
+     por nombre de host. Si la propiedad cambia, se cambia SOLO esta linea.
+     * anonymize_ip: la IP del visitante se recorta antes de guardarse.
+     * linker.domains nombra los CUATRO dominios de la casa. Sin eso, un salto
+       entre plataformas crea un usuario nuevo y una sesion nueva, y el dato de
+       que las plataformas se alimentan entre si no se podria demostrar.
+     * El evento de entrada NO se dispara aca. La casa lo crea del lado de
+       Analytics, como `siwa_entrada`, a partir de page_view y la direccion.
+     * PENDIENTE DE LA DIRECCION: esto instala cookies de medicion; corresponde
+       el aviso de privacidad y el consentimiento (Ley 25.326). -->
+<script>
+  window.FEMONOE_GA = "G-L9ZDDH81GB";
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', window.FEMONOE_GA, {
+    anonymize_ip: true,
+    linker: { domains: ['fundacionkent.org', 'siwa.fundacionkent.org',
+                        'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] }
+  });
+</script>
 <title>FEMÓNOE · alerta temprana</title>
 <meta name="description" content="Alerta temprana sobre los 33 Estados de América Latina y el Caribe. Cada alerta dice qué anuncia, con qué probabilidad y hasta cuándo, y el criterio con que se resuelve se fija al nacer.">
 <!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
@@ -2337,6 +2362,31 @@ PLANTILLA_ALERTA = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Medicion. Es la MISMA etiqueta de la Fundacion que ya usa SIWA: una sola
+     propiedad y un solo flujo para las tres plataformas, que se separan despues
+     por nombre de host. Si la propiedad cambia, se cambia SOLO esta linea.
+     * anonymize_ip: la IP del visitante se recorta antes de guardarse.
+     * linker.domains nombra los CUATRO dominios de la casa. Sin eso, un salto
+       entre plataformas crea un usuario nuevo y una sesion nueva, y el dato de
+       que las plataformas se alimentan entre si no se podria demostrar.
+     * El evento de entrada NO se dispara aca. La casa lo crea del lado de
+       Analytics, como `siwa_entrada`, a partir de page_view y la direccion.
+     * PENDIENTE DE LA DIRECCION: esto instala cookies de medicion; corresponde
+       el aviso de privacidad y el consentimiento (Ley 25.326). -->
+<script>
+  window.FEMONOE_GA = "G-L9ZDDH81GB";
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', window.FEMONOE_GA, {
+    anonymize_ip: true,
+    linker: { domains: ['fundacionkent.org', 'siwa.fundacionkent.org',
+                        'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] }
+  });
+</script>
 <title>@@pais@@ · @@eje@@ · FEMÓNOE</title>
 <meta name="description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
 <!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
