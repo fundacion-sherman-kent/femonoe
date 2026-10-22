@@ -411,7 +411,17 @@ def _negritas(texto):
     convierte sin escapar primero, cualquier `<` del texto entraría como
     etiqueta. Se hace en ese orden, y por eso está en una sola función.
     """
-    partes = _escapar(texto).split("**")
+    import re as _re
+    t = _escapar(texto)
+    # Las comillas invertidas también. El 22/10/2026 el control de marcas frenó
+    # la publicación del sitio por veintiséis comillas crudas a la vista del
+    # lector —`cut.org.co`, `redes_gobernabilidad`, `acled`—: la Oficina nombra
+    # así las series y los dominios en todo el expediente, y la página las
+    # escupía tal cual. El control tenía razón; lo que faltaba era convertirlas.
+    # Se toman sólo las que vienen de a pares y en un renglón: una comilla
+    # suelta queda cruda a propósito, para que el control la siga acusando.
+    t = _re.sub(r"`([^`\n]+)`", r"<code>\1</code>", t)
+    partes = t.split("**")
     return "".join(x if i % 2 == 0 else f"<b>{x}</b>" for i, x in enumerate(partes))
 
 
@@ -933,7 +943,7 @@ def _tarjeta(a):
                        (d.get("tesis") or "").strip())
         # La respuesta se muestra en prosa: se le sacan las marcas de formato y se
         # toman las dos primeras oraciones, que son las que cierran el asunto.
-        prosa = re.sub(r"[*#]+", "", _respuesta_en_prosa(a.get("respuesta_de_la_oficina")))
+        prosa = re.sub(r"(?m)^\s*#{1,6}\s*", "", _respuesta_en_prosa(a.get("respuesta_de_la_oficina")))
         prosa = re.sub(r"\s+", " ", prosa).strip()
         oraciones = re.split(r"(?<=\.)\s", prosa)
         resumen = " ".join(oraciones[:2])[:340]
@@ -942,7 +952,7 @@ def _tarjeta(a):
                    f'<p>Sostiene que {_negritas(tesis)}</p>'
                    f'<p><b>{_escapar(d.get("veredicto", "").replace("_", " "))}</b></p></div>'
                    '<div><h3>La Oficina responde</h3>'
-                   f'<p>{_escapar(resumen)}</p></div></div>')
+                   f'<p>{_negritas(resumen)}</p></div></div>')
     else:
         disenso = ('<p class="disenso falta">Sin dictamen del décimo hombre: '
                    'esta alerta no puede publicarse.</p>')
@@ -1346,7 +1356,7 @@ def _pagina_alerta(a):
     d = a.get("dictamen")
     if d:
         tesis = re.sub(r"^El décimo hombre sostiene que\s*", "", (d.get("tesis") or "").strip())
-        prosa = re.sub(r"[*#]+", "", _respuesta_en_prosa(a.get("respuesta_de_la_oficina")))
+        prosa = re.sub(r"(?m)^\s*#{1,6}\s*", "", _respuesta_en_prosa(a.get("respuesta_de_la_oficina")))
         prosa = re.sub(r"\s+", " ", prosa).strip()
         resumida = " ".join(re.split(r"(?<=\.)\s", prosa)[:3])[:520]
         disenso = ('<div class="dos-voces">'
@@ -1354,7 +1364,7 @@ def _pagina_alerta(a):
                    f'<p>Sostiene que {_negritas(tesis)}</p>'
                    f'<p><b>{_escapar(str(d.get("veredicto", "")).replace("_", " "))}</b></p></div>'
                    '<div><h3>La Oficina responde</h3>'
-                   f'<p>{_escapar(resumida)}</p></div></div>')
+                   f'<p>{_negritas(resumida)}</p></div></div>')
     else:
         disenso = ('<p class="disenso falta">Sin dictamen del décimo hombre: '
                    'esta alerta no puede publicarse.</p>')
