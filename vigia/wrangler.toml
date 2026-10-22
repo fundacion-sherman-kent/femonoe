@@ -28,7 +28,7 @@ compatibility_date = "2026-09-01"
 # lugares: aca y en la constante CRON_DESPERTADOR de worker.js. Si solo se
 # cambia uno, el Worker despierta y no hace nada. Anotado en el tablero de
 # vencimientos para que no dependa de que alguien se acuerde.
-crons = ["*/2 * * * *", "7 */2 * * *", "11 9 * * *"]
+crons = ["*/2 * * * *", "7 * * * *", "11 9 * * *"]
 
 # El espacio de almacenamiento se crea una sola vez; su identificador lo completa
 # la acción de despliegue (ver .github/workflows/vigia-desplegar.yml).

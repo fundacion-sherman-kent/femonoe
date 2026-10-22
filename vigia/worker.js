@@ -313,12 +313,28 @@ async function mirar(sitio, env, ahora) {
   return { clave: sitio.clave, estado: "cambio", motivo: etag ? "etag" : "cuerpo" };
 }
 
-// **Cada dos horas hasta el 1.º de noviembre de 2026**, por el corte de
-// minutos autorizado el 21/10. Vuelve a "7 * * * *" ese día, **y hay que
-// cambiarlo también en `wrangler.toml`**: si los dos no dicen exactamente lo
-// mismo, Cloudflare despierta al Worker y el Worker no reconoce el reloj, así
-// que no despierta a nadie.
-const CRON_DESPERTADOR = "7 */2 * * *";
+// El reloj dice **cada hora** y no se vuelve a tocar. La cadencia la decide el
+// calendario, abajo.
+//
+// Antes decía "7 */2 * * *" y traía escrito «vuelve a `7 * * * *` el 1.º de
+// noviembre, **y hay que cambiarlo también en `wrangler.toml`**». Eso es un
+// paso manual con fecha, y un paso manual con fecha es un paso que alguien se
+// olvida —y si los dos archivos no dicen exactamente lo mismo, Cloudflare
+// despierta al Worker, el Worker no reconoce el reloj y no despierta a nadie,
+// sin que nada se ponga en rojo—. Ahora el reloj es fijo y lo que cambia es la
+// decisión de actuar, que vive en un solo lugar.
+const CRON_DESPERTADOR = "7 * * * *";
+
+// **Desde este día, cada hora.** Antes, sólo las horas pares: es el corte de
+// minutos que la dirección autorizó el 21/10/2026 para llegar a fin de mes.
+// Llegado el día se restaura solo, sin desplegar nada y sin que nadie se
+// acuerde.
+const DESDE_CADA_HORA = Date.UTC(2026, 10, 1);   // 1.º de noviembre de 2026
+
+function tocaDespertar(cuando) {
+  if (cuando >= DESDE_CADA_HORA) return true;
+  return new Date(cuando).getUTCHours() % 2 === 0;
+}
 
 // La diaria, a las 09:11 UTC —las 6:11 en la Argentina—. El minuto 11 es
 // impar a propósito: el barrido corre en los minutos pares y así los dos
@@ -397,7 +413,14 @@ export default {
     // Dos relojes, dos oficios. El de la hora en punto despierta al robot de
     // GitHub; el de cada dos minutos barre el padrón. Van separados porque son
     // trabajos distintos y porque así uno no puede comerse el CPU del otro.
-    if (evento.cron === CRON_DESPERTADOR) return despertar(env, "horaria.yml");
+    if (evento.cron === CRON_DESPERTADOR) {
+      // `scheduledTime` y no el reloj del Worker: es la hora que Cloudflare dice
+      // que tocaba, así que una invocación que arranque tarde no cambia de hora
+      // ni se saltea su turno.
+      const cuando = evento.scheduledTime || Date.now();
+      if (!tocaDespertar(cuando)) return;
+      return despertar(env, "horaria.yml");
+    }
     if (evento.cron === CRON_DIARIA) return despertar(env, "femonoe.yml");
 
     const ahora = Date.now();
