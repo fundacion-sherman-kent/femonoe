@@ -52,7 +52,11 @@ vigia/instantaneas/*.json merge=ours
 # regenera entero y que no estaban:
 #
 #   `sindicacion.json`  lo reescribe el colector de sindicación en cada corrida.
-#   el sitio            `tablero.py` lo vuelve a escribir completo cada vez.
+#
+# El sitio generado estuvo acá hasta el 22/10/2026 y se fue a `.gitignore`:
+# `merge=ours` vale en una fusión, pero **en un rebase los papeles se
+# invierten y no aplica**, así que seguía conflictando. Lo que un programa
+# reescribe entero y nadie lee de la copia guardada, no se versiona.
 #
 # Es la misma lección que tuvo a SIWA caída cinco días por `checksums.txt`: un
 # archivo que un programa regenera entero no se fusiona línea por línea, y un
@@ -60,8 +64,3 @@ vigia/instantaneas/*.json merge=ours
 # lo GENERADO: las banderas, los mapas y la marca son material de la casa, se
 # ponen a mano y tienen que fusionarse como cualquier archivo.
 sindicacion.json       merge=ours
-tablero/*.html         merge=ours
-tablero/alerta/*.html  merge=ours
-tablero/sitemap.xml    merge=ours
-tablero/robots.txt     merge=ours
-tablero/estilos.css    merge=ours

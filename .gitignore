@@ -6,3 +6,29 @@ __pycache__/
 buzon.json
 datos/buzon_pendientes.jsonl
 datos/buzon_estado.json
+
+# ── El sitio generado no se versiona ─────────────────────────────────────────
+#
+# Lo escribe `tablero.py` entero en cada corrida, y por eso chocaba. El 22/10/2026
+# el mismo archivo conflictó CINCO veces en un día entre dos sesiones que
+# trabajaban a la vez, y cada choque había que resolverlo a mano regenerando.
+#
+# Marcarlo `merge=ours` no alcanza: eso vale en una fusión, pero **en un rebase
+# los papeles se invierten y la marca no aplica** — que es justo lo que pasaba.
+# La salida no es resolver mejor el conflicto: es que no haya conflicto. No se
+# pierde historia, porque el sitio publicado tiene la suya en `femonoe-sitio`, y
+# no se pierde nada operativo, porque los dos flujos que lo usan —`horaria` y
+# `publicar`— corren `python tablero.py` ANTES de copiarlo.
+#
+# Entra SÓLO lo que escribe el programa. Las banderas, los mapas de `geo/` —que
+# el programa LEE, no escribe—, la marca y el prototipo de `propuestas/` son
+# material de la casa, se ponen a mano y siguen versionados.
+tablero/index.html
+tablero/metodo.html
+tablero/horizonte.html
+tablero/alerta/*.html
+tablero/cifras.json
+tablero/estilos.css
+tablero/robots.txt
+tablero/sitemap.xml
+tablero/guia/guia-femonoe.json
