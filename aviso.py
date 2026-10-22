@@ -168,8 +168,76 @@ def _mandar(texto):
     return enviados > 0
 
 
+def _vencidas_sin_resolver(hoy):
+    """Alertas publicadas que pasaron su fecha y nadie resolvió todavía.
+
+    **Por qué existe, y por qué insiste.** Desde el 22/10/2026 FEMÓNOE es
+    pública. Una alerta que pasó su plazo y sigue en el sitio sin resultado no
+    es una alerta: es información vieja a la vista de cualquiera, y la
+    plataforma vende exactamente lo contrario. Hasta hoy **nada vigilaba los
+    vencimientos**: `vencer` se corre a mano y nadie avisaba que había llegado
+    el día.
+
+    A diferencia del aviso de señal repetida, **éste repite todos los días**. La
+    señal que insiste se vuelve ruido; la alerta vencida sin resolver se vuelve
+    peor cada día que pasa, porque el sitio sigue mostrándola.
+
+    **No resuelve nada.** Leer el criterio contra el mundo y decir si ocurrió es
+    juicio, y el juicio no se automatiza. Esto dice «llegó el día».
+    """
+    salida = []
+    if not ALERTAS.exists():
+        return salida
+    for f in sorted(ALERTAS.glob("*.json")):
+        if any(x in f.name for x in ("-contexto", "-indicadores", "-dictamen")):
+            continue
+        try:
+            a = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if a.get("estado") != "publicada" or a.get("resultado"):
+            continue
+        try:
+            vence = date.fromisoformat(str((a.get("juicio") or {}).get("vence"))[:10])
+        except (TypeError, ValueError):
+            continue
+        if vence < hoy:
+            salida.append((a, (hoy - vence).days))
+    return sorted(salida, key=lambda x: -x[1])
+
+
+def _texto_de_vencidas(vencidas):
+    lineas = ["FEMÓNOE · alerta vencida sin resolver", ""]
+    for a, dias in vencidas:
+        j = a.get("juicio") or {}
+        lineas.append(f"{a.get('pais') or a.get('iso3')} · {a.get('eje')} · {a['id']}")
+        lineas.append(f"  venció el {j.get('vence')} — hace {dias} "
+                      f"{'día' if dias == 1 else 'días'}")
+        lineas.append(f"  dijo: {j.get('probabilidad')}")
+        lineas.append(f"  {str(j.get('hecho_anunciado') or '')[:220]}")
+        lineas.append("")
+    lineas.append("El sitio la muestra como «pendiente de resolución», que es la "
+                  "verdad pero no es un resultado.")
+    lineas.append("")
+    lineas.append("Se resuelve leyendo su criterio contra el mundo, y eso no lo hace "
+                  "el robot:")
+    lineas.append(f"  python alerta.py vencer {vencidas[0][0]['id']} "
+                  "ocurrio|no_ocurrio|sin_evidencia")
+    return "\n".join(lineas)
+
+
 def main():
     hoy = datetime.now(timezone.utc).date()
+
+    # Primero lo que tiene fecha cumplida, que es lo que ya está a la vista del
+    # público. Va antes que las señales porque es deuda y no novedad.
+    vencidas = _vencidas_sin_resolver(hoy)
+    if vencidas:
+        print(f"VENCIDAS SIN RESOLVER: {len(vencidas)}")
+        for a, dias in vencidas:
+            print(f"  {a['id']} · venció hace {dias} día(s)")
+        _mandar(_texto_de_vencidas(vencidas))
+
     por_dia = _senales_recientes(hoy)
     if not por_dia:
         print("Aviso: todavía no hay señales guardadas.")

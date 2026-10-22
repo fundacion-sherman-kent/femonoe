@@ -528,6 +528,19 @@ svg.chispa { width: 100%; height: auto; display: block; }
 .lleno.no-ocurrio { background: var(--acero); }
 .lleno.sin-evidencia { background: var(--naranja); }
 .plazo small { display: block; color: var(--texto2); font-size: .74rem; margin-top: 4px; }
+
+/* Una alerta que pasó su fecha y la casa todavía no resolvió. El riel va en
+   naranja —el mismo que marca «sin evidencia»— porque no es un resultado: es
+   una deuda de la Oficina, y tiene que leerse como tal y no como una alerta
+   viva. Sin animación: lo que está detenido no late. */
+.plazo.vencida .lleno { background: var(--naranja); }
+.plazo.vencida small { color: var(--naranja); }
+
+/* El atraso del propio sitio, en la franja de arriba. Naranja porque es una
+   falla de la casa y no un dato del mundo, y a la vista: una plataforma de
+   alerta temprana que no mira hace tres días tiene que decirlo antes de que el
+   lector lo descubra. */
+.atraso { color: var(--naranja); margin-left: 6px; }
 .panel { font-size: .78rem; color: var(--texto2); margin: 0 0 8px; }
 ul.calendario .que { color: var(--texto2); }
 .sello { margin-left: auto; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
