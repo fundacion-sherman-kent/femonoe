@@ -1761,6 +1761,24 @@ PLANTILLA = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FEMÓNOE · alerta temprana</title>
+<meta name="description" content="Alerta temprana sobre los 33 Estados de América Latina y el Caribe. Cada alerta dice qué anuncia, con qué probabilidad y hasta cuándo, y el criterio con que se resuelve se fija al nacer.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta property="og:description" content="Alerta temprana sobre los 33 Estados de América Latina y el Caribe. Cada alerta dice qué anuncia, con qué probabilidad y hasta cuándo, y el criterio con que se resuelve se fija al nacer.">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:description" content="Alerta temprana sobre los 33 Estados de América Latina y el Caribe. Cada alerta dice qué anuncia, con qué probabilidad y hasta cuándo, y el criterio con que se resuelve se fija al nacer.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="@@estilos@@">
@@ -2124,6 +2142,24 @@ PLANTILLA_ALERTA = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@@pais@@ · @@eje@@ · FEMÓNOE</title>
+<meta name="description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="@@pais@@ · @@eje@@ · FEMÓNOE">
+<meta property="og:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<meta property="og:url" content="https://femonoe.fundacionkent.org">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@@pais@@ · @@eje@@ · FEMÓNOE">
+<meta name="twitter:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="@@estilos@@">

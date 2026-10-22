@@ -174,6 +174,24 @@ PLANTILLA = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El horizonte · FEMÓNOE</title>
+<meta name="description" content="Lo que viene en los 33 Estados: calendario institucional, cómo viene cada eje y qué está mirando la plataforma.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="El horizonte · FEMÓNOE">
+<meta property="og:description" content="Lo que viene en los 33 Estados: calendario institucional, cómo viene cada eje y qué está mirando la plataforma.">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/horizonte.html">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="El horizonte · FEMÓNOE">
+<meta name="twitter:description" content="Lo que viene en los 33 Estados: calendario institucional, cómo viene cada eje y qué está mirando la plataforma.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png">
 <meta name="description" content="Qué viene en los próximos doce meses en América
   Latina y el Caribe, y cómo viene cada eje. No es un pronóstico: es qué mirar.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

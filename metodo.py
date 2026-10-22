@@ -98,6 +98,24 @@ PLANTILLA = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cómo trabaja FEMÓNOE · método</title>
+<meta name="description" content="La máquina señala, dos analistas la leen sin verse, el décimo hombre la impugna y al vencer se resuelve sola contra el criterio fijado al nacer.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Cómo trabaja FEMÓNOE · el método">
+<meta property="og:description" content="La máquina señala, dos analistas la leen sin verse, el décimo hombre la impugna y al vencer se resuelve sola contra el criterio fijado al nacer.">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/metodo.html">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cómo trabaja FEMÓNOE · el método">
+<meta name="twitter:description" content="La máquina señala, dos analistas la leen sin verse, el décimo hombre la impugna y al vencer se resuelve sola contra el criterio fijado al nacer.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png">
 <meta name="description" content="El ciclo de una alerta de FEMÓNOE: panel ciego,
   disenso publicado y criterio de resolución fijado antes de saber el resultado.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
