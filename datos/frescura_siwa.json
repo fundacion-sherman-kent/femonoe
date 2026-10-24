@@ -1,11 +1,11 @@
 {
  "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
- "traido_el": "2026-10-23T09:18:08+00:00",
+ "traido_el": "2026-10-24T09:18:19+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent",
   "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
   "licencia": "CC BY 4.0",
-  "corrida_de_siwa": "2026-10-23T07:29:38+00:00"
+  "corrida_de_siwa": "2026-10-24T05:50:53+00:00"
  },
  "cortes_del_termometro": {
   "al_dia": "≤1 año",
@@ -182,9 +182,6 @@
   "organismos": 19,
   "vigilados": [
    "DOM",
-   "MEX-CHH",
-   "URY",
-   "GUY",
    "BRB",
    "BHS-OPM",
    "KNA-GOB"
@@ -200,7 +197,7 @@
    },
    {
     "clave": "CRI",
-    "por_que": "HTTP 403"
+    "por_que": "HTTP 520"
    },
    {
     "clave": "ECU",
@@ -219,6 +216,10 @@
     "por_que": "sin titulares: desde acá no es vigilable"
    },
    {
+    "clave": "MEX-CHH",
+    "por_que": "HTTP 525"
+   },
+   {
     "clave": "NIC",
     "por_que": "HTTP 523"
    },
@@ -231,12 +232,20 @@
     "por_que": "HTTP 403"
    },
    {
+    "clave": "URY",
+    "por_que": "HTTP 530"
+   },
+   {
+    "clave": "GUY",
+    "por_que": "HTTP 520"
+   },
+   {
     "clave": "BLZ",
     "por_que": "HTTP 500"
    },
    {
     "clave": "BHS-POL",
-    "por_que": "HTTP 409"
+    "por_que": "HTTP 429"
    }
   ]
  }

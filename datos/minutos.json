@@ -4529,14 +4529,134 @@
    "dia": "2026-10-22",
    "flujo": "FEMÓNOE · publicar el sitio",
    "minutos": 1
+  },
+  "40076793527": {
+   "mes": "2026-10",
+   "dia": "2026-10-24",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "minutos": 1
+  },
+  "40068932931": {
+   "mes": "2026-10",
+   "dia": "2026-10-24",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "minutos": 1
+  },
+  "40062232789": {
+   "mes": "2026-10",
+   "dia": "2026-10-24",
+   "flujo": "FEMÓNOE · buzón",
+   "minutos": 1
+  },
+  "40061076325": {
+   "mes": "2026-10",
+   "dia": "2026-10-24",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "minutos": 1
+  },
+  "40052827140": {
+   "mes": "2026-10",
+   "dia": "2026-10-24",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "minutos": 1
+  },
+  "40043358465": {
+   "mes": "2026-10",
+   "dia": "2026-10-24",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "minutos": 1
+  },
+  "40037366676": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · buzón",
+   "minutos": 1
+  },
+  "40031517033": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "minutos": 1
+  },
+  "40016733677": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "minutos": 1
+  },
+  "40015130805": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · buzón",
+   "minutos": 1
+  },
+  "40000688600": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "minutos": 1
+  },
+  "39984094628": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "minutos": 1
+  },
+  "39967748282": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · publicar el sitio",
+   "minutos": 1
+  },
+  "39967668664": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · corrida diaria",
+   "minutos": 1
+  },
+  "39966923159": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "minutos": 1
+  },
+  "39960212320": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · buzón",
+   "minutos": 1
+  },
+  "39950953088": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "minutos": 1
+  },
+  "39936817413": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "minutos": 1
+  },
+  "39930975302": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · publicar el sitio",
+   "minutos": 1
+  },
+  "39930126099": {
+   "mes": "2026-10",
+   "dia": "2026-10-23",
+   "flujo": "FEMÓNOE · corrida diaria",
+   "minutos": 8
   }
  },
- "medido": "2026-10-23T09:18:10+00:00",
+ "medido": "2026-10-24T09:18:23+00:00",
  "resumen": {
   "mes": "2026-10",
-  "minutos": 1313,
+  "minutos": 1340,
   "cuota": 2000,
   "sin_contar": 0,
-  "proyeccion": 1930
+  "proyeccion": 1832
  }
 }

@@ -1,5 +1,7 @@
 # FEMÓNOE · señales del 2026-10-23
 
-Umbrales versión 1.2 (huella f5afe2e687e8). **0 señales** pasaron el umbral. Ninguna es una alerta todavía: la alerta la escribe una persona.
+Umbrales versión 1.2 (huella f5afe2e687e8). **1 señal** pasó el umbral. Ninguna es una alerta todavía: la alerta la escribe una persona.
 
-Sin señales. Ningún país de los 33 se salió de lo habitual.
+1. **El Salvador** · seguridad · familias: hechos_gdelt, redes · **fuente única**
+   - S-1 `eventos_violencia`: valor 17.0 contra mediana 3.0
+   - S-5r `redes_seguridad`: valor 43.0 contra mediana 0.0

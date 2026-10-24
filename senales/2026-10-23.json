@@ -2,6 +2,61 @@
  "fecha": "2026-10-23",
  "umbrales_version": "1.2",
  "umbrales_huella": "f5afe2e687e8",
- "cantidad": 0,
- "senales": []
+ "cantidad": 1,
+ "senales": [
+  {
+   "iso3": "SLV",
+   "eje": "seguridad",
+   "pais": "El Salvador",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt"
+   ],
+   "familias_en_puesta_en_marcha": [
+    "redes"
+   ],
+   "fuente_unica": true,
+   "tamano": 5.7,
+   "senales": [
+    {
+     "iso3": "SLV",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 17.0,
+     "mediana": 3.0,
+     "veces": 5.7,
+     "sensible": false
+    },
+    {
+     "iso3": "SLV",
+     "senal": "redes_seguridad",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-5r",
+     "familia": "redes",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 43.0,
+     "mediana": 0.0,
+     "p_poisson": 0.0,
+     "sensible": false
+    }
+   ]
+  }
+ ]
 }
