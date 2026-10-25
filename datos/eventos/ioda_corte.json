@@ -16549,5 +16549,32 @@
   "detalle": "alerta crítica de bgp",
   "fuente": "IODA, Georgia Tech",
   "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-DMA-1792901100-bgp",
+  "fecha": "2026-10-25",
+  "iso3": "DMA",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-KNA-1792901100-bgp",
+  "fecha": "2026-10-25",
+  "iso3": "KNA",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-KNA-1792901400-ping-slash24",
+  "fecha": "2026-10-25",
+  "iso3": "KNA",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de ping-slash24",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
  }
 ]
