@@ -1,6 +1,6 @@
 {
- "version": "1.2",
- "fecha": "2026-10-07",
+ "version": "1.3",
+ "fecha": "2026-10-26",
  "cambios": [
   "1.2 · Entra la familia `oficial`: lo que publica el propio organismo del Estado. Nace para que Bahamas y San Cristóbal dejen de tener una sola familia, que es lo que impedía sostener una alerta sobre ellos con credibilidad. Se midió antes: GDELT no geolocaliza nada en Bahamas —cero en 365 días— y ACLED encuentra 2 protestas y 1 hecho de violencia en catorce meses; **no es un agujero de cobertura, es un Estado de pocos hechos**, y para eso sirve una fuente que avise cuando algo ocurre en vez de otra serie diaria. Dos reglas nuevas, G-8 y S-9, que se declaran con UNA publicación: el vocabulario persigue actos de autoridad raros —toque de queda, estado de emergencia, moción de censura—, no delitos ni reuniones. El vocabulario lo aprobó la dirección el 7/10/2026 antes de que midiera nada, y está en `revision/vocabulario-del-vigia-2026-10-07.md`. **Control comprometido**: si la familia se declara más de una vez por semana en toda la región, el vocabulario es demasiado ancho y se corrige con el mismo criterio con que se calibró I-1.",
   "1.1 · I-1: el hecho duro de corte exige ahora, además de tres alertas críticas en el día, que al menos una no se recupere en seis horas. Medido sobre los 33 Estados y 366 días de IODA: el umbral anterior se declaraba 75 veces —1,43 por semana— porque tres parpadeos de pocas horas bastaban; en Haití la medición `gtr` repite uno de esos parpadeos 31 veces al año, con mediana de 3,5 horas. Con la corrección se declara 12 veces, una por mes en toda la región, y **no se pierde ningún episodio real**: los 74 días que deja de contar eran todos parpadeos. El umbral queda congelado durante la prueba salvo corrección declarada, y ésta es una: la encontró el panel ciego de la alerta 2026-10-03-HTI-I, la Oficina la verificó contra la fuente y la calibró sobre el padrón entero antes de aplicarla.",
@@ -10,7 +10,8 @@
   "0.3 · Cortes de internet: hacen falta 3 alertas críticas en el día. Con 1 sola disparaban 10 veces por semana; con 3, 1,3.",
   "0.4 · Bloqueo nuevo: hacen falta 5 sitios bloqueados, no 1. Con 1, Venezuela disparaba por un solo sitio tras 28 días quietos (6 avisos en 90 días contra 2).",
   "0.5 · Nueva familia «redes»: Telegram, Mastodon, Bluesky y YouTube, clasificados por país y eje. Confirma, no dispara. Suma I-5, difusión coordinada: el mismo texto el mismo día en tres cuentas o más.",
-  "0.6 · 24/9/2026 · Una familia no corrobora hasta tener 60 días de recolección propia (familias.desde). Lo encontró el analista de indicadores en la primera alerta: la familia de redes figuraba como segunda fuente tres días después de arrancar."
+  "0.6 · 24/9/2026 · Una familia no corrobora hasta tener 60 días de recolección propia (familias.desde). Lo encontró el analista de indicadores en la primera alerta: la familia de redes figuraba como segunda fuente tres días después de arrancar.",
+  "1.3 · 26/10/2026 · La fecha de madurez de una familia se cuenta desde que tiene línea de base, no desde que empezó a recolectar. `redes` pasa del 20/9 al 17/10 y madura el 16/12 en lugar del 19/11. Lo encontró la Oficina midiendo por qué `redes` cruzaba 274 veces en treinta días contra 27 de todas las familias maduras juntas, y el décimo hombre precisó la causa: no es una rampa sino un escalón del colector, de ×39 a ×58 en un día."
  ],
  "estado": "PROPUESTA de la Oficina (direccion/ideas/I-08-umbrales.md). No se mueve durante la prueba salvo una corrección declarada.",
  "comun": {
@@ -238,8 +239,8 @@
    "nota": "atrasada 12 meses en origen"
   },
   "redes": {
-   "desde": "2026-09-20",
-   "nota": "arrancó el 20/9/2026 y saltó en los 33 Estados a la vez; el 24/9 se corrigió además la lectura de fechas, que descartaba en silencio la mayoría de los feeds"
+   "desde": "2026-10-17",
+   "nota": "La fecha se corre al 17/10/2026 por resolución de la dirección del 26/10. No cuenta desde que la familia empezó a recolectar, sino desde que tuvo con qué comparar: el 17/10 el colector dio un ESCALÓN, no una rampa. Medido sobre el total regional diario, comparando los siete días siguientes contra los siete previos: gobernabilidad ×39 (9 → 360 por día), seguridad ×39 (15 → 586), informativo ×58 (1 → 75). Eso no es un cambio en América Latina: es el instrumento. Y un escalón no se corrige solo — envenena la línea de base durante los 28 días que dura la ventana—, así que contar desde el 20/9 medía el tiempo transcurrido y no lo que la regla quiere asegurar, que es que EXISTA línea de base. Con la fecha nueva, `redes` corrobora desde el 16/12/2026. Antes figuraba: arrancó el 20/9/2026 y saltó en los 33 Estados a la vez; el 24/9 se corrigió además la lectura de fechas, que descartaba en silencio la mayoría de los feeds."
   },
   "ooni_panel_historia": {
    "desde": "2026-06-01",
