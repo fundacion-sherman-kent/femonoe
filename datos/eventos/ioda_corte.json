@@ -16594,5 +16594,23 @@
   "detalle": "alerta crítica de gtr",
   "fuente": "IODA, Georgia Tech",
   "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-BOL-1793044500-bgp",
+  "fecha": "2026-10-26",
+  "iso3": "BOL",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-BOL-1793050200-bgp",
+  "fecha": "2026-10-26",
+  "iso3": "BOL",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
  }
 ]
