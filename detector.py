@@ -47,6 +47,44 @@ def _poisson_cola(k, lam):
     return max(0.0, 1 - acumulado)
 
 
+def _admite_mediana_cero(familia: str, dia: date) -> bool:
+    """¿Se le permite a esta familia cruzar por la rama de mediana cero?
+
+    **Por qué existe.** La regla tiene dos caminos. Con mediana mayor que cero
+    exige múltiplo **y** z robusto, que son pruebas exigentes. Con mediana cero
+    no puede usar ninguna de las dos y cae en una cola de Poisson contra la
+    media — y una serie que viene de ceros y hoy marca decenas da p≈0 siempre.
+
+    Medido el 25/10/2026 sobre treinta días con la regla exacta del detector:
+    **`redes` cruzaba 274 veces y todas las familias maduras juntas, 27.** Diez
+    a uno. Y **el 85 % de esos cruces salía por esta rama**, porque su línea de
+    base está contaminada por su propio arranque: el total regional diario de
+    `redes_seguridad` pasó de 0 el 10/9 a 578 el 24/10 —el colector creciendo,
+    no la región— y la mediana de los 28 días previos sigue en cero para 25 de
+    los 33 Estados.
+
+    Hoy eso no hacía daño porque `redes` entra marcada «en puesta en marcha» y
+    no corrobora. **Pero al madurar pasa a contar como segunda fuente**, y con
+    esa frecuencia casi cualquier señal tendría «dos familias»: el rótulo de
+    fuente única dejaría de significar algo, que es la defensa central del
+    método.
+
+    **Lo que hace este guardián, y lo que deliberadamente NO hace.** Una familia
+    sin línea de base no cruza por la rama que justamente no tiene con qué
+    probar nada. Nada más. **No toca a ninguna familia madura** —les quita seis
+    cruces en treinta días y a `redes` le quita 232—, no apaga `redes`, que
+    sigue entrando como evidencia, y es reversible: el día que la familia tenga
+    base, la rama vuelve sola.
+
+    **Y no resuelve el defecto de fondo**, que es otro y está elevado a
+    doctrina: Poisson supone varianza igual a la media, y estas series tienen
+    dispersión de 22 a 32 —son conteos agrupados—. Eso le pega también a
+    `eventos_violencia`, que es de familia madura. Cambiarlo afecta a todas las
+    familias y no se toca sin disenso.
+    """
+    return _madura(familia, dia)
+
+
 def _sensibles(dia: date) -> set:
     """Países con calendario institucional o desastre natural grave en la ventana."""
     salida = set()
@@ -79,6 +117,8 @@ def _desvio_diario(senal, reglas, dia, sensibles):
             if iso in sensibles:
                 veces, zmin = CONF["calendario"]["veces_mediana"], CONF["calendario"]["z_robusto"]
             if med == 0:
+                if not _admite_mediana_cero(reglas.get("familia", ""), d):
+                    return None
                 p = _poisson_cola(v, statistics.mean(base))
                 return {"valor": v, "mediana": med, "p_poisson": round(p, 6)} if p < C["poisson_p"] else None
             z = (v - med) / (1.4826 * mad) if mad else float("inf")
@@ -118,6 +158,8 @@ def _desvio_zona(senal, reglas, dia):
                 return None
             med, mad = _mediana_mad(base)
             if med == 0:
+                if not _admite_mediana_cero(reglas.get("familia", ""), d):
+                    return None
                 p = _poisson_cola(v, statistics.mean(base))
                 return ({"valor": v, "mediana": med, "p_poisson": round(p, 6)}
                         if p < C["poisson_p"] else None)
