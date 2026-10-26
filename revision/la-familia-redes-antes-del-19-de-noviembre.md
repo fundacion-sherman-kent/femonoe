@@ -125,3 +125,81 @@ permite **corroborar**, no que exista.
 `herramientas/medir_familias.py` replica la regla del detector exactamente
 —ventana de 28 días, persistencia de dos corridas, Poisson con p < 0,001— y no
 escribe nada. Se corre con `python herramientas/medir_familias.py`.
+
+---
+
+# Respuesta de la Oficina al dictamen · 26 de octubre de 2026
+
+**La Oficina retira la propuesta de reemplazar Poisson por una binomial
+negativa, y concede el dictamen entero.** No hay objeción por objeción porque no
+hay nada que objetar: el disenso encontró un error de medición de la Oficina y
+dos hechos del registro que invierten la recomendación.
+
+## El error de la Oficina, verificado con programa
+
+Las cifras de dispersión que fundaban la propuesta —32, 25 y 22— **se calcularon
+agregando los 33 Estados**. El detector nunca agrega: **evalúa Estado por
+Estado**. Rehecho como corresponde:
+
+| Serie | Agregando los 33 | Por Estado (mediana) |
+|---|---|---|
+| `redes_seguridad` | 20,1 | **1,95** |
+| `redes_gobernabilidad` | 17,2 | **1,76** |
+| `eventos_violencia` | 22,8 | **4,28** |
+
+Lo que la Oficina midió como sobredispersión era, en su mayor parte,
+**heterogeneidad entre Estados**: México y Bahamas no son la misma serie, y
+juntarlos fabrica varianza que ningún Estado tiene.
+
+Poisson sigue mal especificada —2 y 4 están por encima de 1— pero por un factor
+de dos a cuatro, no de veintidós a treinta y dos. **Y en `redes_seguridad` hay
+cinco Estados con dispersión por debajo de 1**, donde la binomial negativa no
+tiene estimación admisible: el remedio no se podría aplicar justo donde la
+Oficina decía que hacía falta.
+
+## Los dos hechos del registro que invierten la recomendación
+
+**La única alerta de la casa resuelta «ocurrió» la disparó esta rama.**
+`2026-09-25-CUB-I`, cerrada el 21/10: su señal de apertura es `ooni_confirmados`
+con valor 127 contra **mediana cero**, de la familia `ooni`, que es **madura**.
+Verificado en el expediente.
+
+**Y la rama produce la mitad de todo lo que la casa detectó.** En el registro
+completo de señales: **22 patas por la rama de mediana cero contra 21 por el
+múltiplo**. De esas 22, once son de familias maduras —ocho de `ooni`, tres de
+`hechos_gdelt`—.
+
+Una propuesta que removía esa rama removía el único acierto confirmado del
+registro. La Oficina no lo había mirado.
+
+## Lo que la Oficina adopta del dictamen
+
+1. **El criterio de aceptación previo y vinculante**, que es el mejor aporte del
+   dictamen: todo candidato a reemplazar la rama **se corre hacia atrás y debe
+   conservar Cuba 19–25/9 y Colombia 14–15/10, o se rechaza**. Es la misma
+   disciplina que la casa ya aplica a las alertas —el criterio se fija antes de
+   saber el resultado— y hasta hoy no se le aplicaba al detector.
+2. **Declarar los quiebres de instrumento y contar la base desde ahí.** El
+   dictamen muestra que no es una rampa sino un **escalón** —×14 en un día—, y
+   un escalón no se corrige solo: envenena la base durante 28 días. Esto es,
+   además, lo que la Oficina ya proponía para la fecha de madurez, y el dictamen
+   lo concede como «la mayor parte del remedio».
+3. **Estudiar** el percentil 99 de la historia propia en lugar del *p*, y el
+   piso como cuantil por Estado. Ninguna de las dos se toca sin volver a pasar
+   por el criterio de aceptación.
+
+## Lo que queda en pie de lo ya hecho
+
+El guardián instalado el 25/10 —que una familia **en puesta en marcha** no cruce
+por la rama de mediana cero— **sobrevive al dictamen intacto**, y conviene decir
+por qué: las dos alertas que llegaron a producto, Cuba y Colombia, salieron de
+familias **maduras**, que el guardián no toca. Quita once patas de `redes` y
+ninguna de `ooni` ni de `hechos_gdelt`.
+
+## Lo que el dictamen declara de sí mismo, y la Oficina confirma
+
+El dictamen declara que **no tuvo intérprete en su corrida**: midió leyendo los
+CSV y haciendo aritmética a mano, y pidió que se rehiciera con programa antes de
+decidir. **La Oficina lo rehizo**, y las cifras centrales se confirman —1,95
+contra su 1,50; 20,1 agregando contra su 19,3—. Las diferencias son de ventana,
+no de sustancia.
