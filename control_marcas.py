@@ -31,6 +31,7 @@ RAIZ = Path(__file__).resolve().parent
 
 # Lo que el lector no ve no se controla: un `**` dentro de un comentario o de un
 # programa es legítimo y marcarlo sería gritar por nada.
+CITA_LITERAL = re.compile(r'(?is)<q class="literal">.*?</q>')
 SCRIPT = re.compile(r"(?is)<(script|style)[^>]*>.*?</\1>")
 COMENTARIO = re.compile(r"(?s)<!--.*?-->")
 ETIQUETA = re.compile(r"<[^>]+>")
@@ -75,6 +76,13 @@ def revisar(carpeta):
     total = 0
     for f in paginas:
         crudo = f.read_text(encoding="utf-8")
+        # **Una cita no es un andamio.** Un analista puede declarar como vacío
+        # que otro archivo estaba «en plantilla con el texto COMPLETAR»: ahí la
+        # palabra es el hecho que se denuncia, no un marcador olvidado. Se marca
+        # con `<q class="literal">` al escribirla y el control la descuenta —
+        # sólo para los marcadores de pendiente, nunca para las marcas de
+        # Markdown, que crudas se ven mal venga de donde venga.
+        crudo = CITA_LITERAL.sub(" ", crudo)
         texto = visible(crudo)
         hallazgos = []
         for donde, pares in ((texto, MARCAS), (crudo, PENDIENTES)):

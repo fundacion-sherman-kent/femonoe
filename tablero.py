@@ -310,7 +310,11 @@ def _aviso_descarte(a):
         return ""
     quien = _escapar(d.get("por", "la dirección"))
     cuando = _escapar(d.get("fecha", ""))
-    motivo = _negritas(d.get("motivo", ""))
+    # El motivo del descarte es prosa que narra un hecho, y a veces el hecho
+    # ES que otro archivo quedó con la palabra de andamio. Se marca como
+    # cita, para que el lector la lea como lo que es y el control no la
+    # confunda con un marcador olvidado de esta página.
+    motivo = _citas_literales(_negritas(d.get("motivo", "")))
     return ('<div class="descarte" role="note">'
             '<b>Esta alerta no se publicó: fue descartada antes de salir.</b> '
             f'La descartó <b>{quien}</b>{f" el {cuando}" if cuando else ""}. '
@@ -1414,6 +1418,7 @@ def _pagina_alerta(a):
         "disarm": _disarm(a) + _reparto(a),
         "salvedades": _salvedades(a),
         "disenso": disenso, "tira": _tira(a["iso3"], a.get("estados")),
+        "vacios": _bloque_de_vacios(a),
         "estilos": "../estilos.css", "base": "../", "fundacion": FUNDACION,
         "hoy": date.today().isoformat(),
         "tarjeta": direccion_de_la_tarjeta(),
@@ -1561,6 +1566,122 @@ def _como_corroboran(senal):
                  f"{enumerar(presentes)} sólo registr"
                  f"{'ó' if len(presentes) == 1 else 'aron'} volumen")
     return " · " + _escapar(frase)
+
+
+def _lado(ident, quien):
+    """El archivo de un puesto del panel, si existe."""
+    f = RAIZ / "alertas" / f"{ident}-{quien}.json"
+    if not f.exists():
+        return {}
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except ValueError:
+        return {}
+
+
+# Cómo se llama cada puesto para el lector, y en qué orden se muestra.
+PUESTOS = (("indicadores", "el analista de indicadores"),
+           ("contexto", "el analista de contexto"),
+           ("dictamen", "el décimo hombre"))
+
+
+def _vacios_declarados(a):
+    """Lo que la casa NO pudo cerrar, dicho por quien lo declaró.
+
+    **Por qué existe.** La regla 4 de la casa es que *«los vacíos se declaran; un
+    informe sin brechas declaradas se rechaza»*. Los puestos las declaran —en la
+    alerta de Brasil, ocho entre los tres— y hasta el 26/10/2026 **ninguna
+    llegaba a la página**: se quedaban en el expediente. El lector veía un juicio
+    sin saber qué no se pudo mirar.
+
+    Y hay una ironía que conviene no repetir: el décimo hombre pudo impugnar a la
+    Oficina **porque leyó esos vacíos**. El lector no tenía esa posibilidad.
+
+    **Cada puesto los guarda a su manera** —lista, texto corrido, y el disenso
+    bajo otro nombre, `lo_que_no_se_hallo`—, así que se normaliza sin deformar y
+    se atribuye a quien lo dijo, que es parte del dato: no es lo mismo que el
+    vacío lo declare quien sostiene el juicio o quien lo impugna.
+    """
+    salida = []
+    for quien, nombre in PUESTOS:
+        d = _lado(a["id"], quien)
+        crudo = d.get("vacios") or d.get("lo_que_no_se_hallo")
+        if not crudo:
+            continue
+        if isinstance(crudo, str):
+            partes = [crudo]
+        elif isinstance(crudo, dict):
+            partes = [f"{k}: {v}" for k, v in crudo.items()]
+        else:
+            partes = [x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)
+                      for x in crudo]
+        for p in partes:
+            p = re.sub(r"\s+", " ", str(p)).strip()
+            if p:
+                salida.append((nombre, p))
+    return salida
+
+
+def _fecha_de_corte(a):
+    """Hasta cuándo se miró, que es la fecha que manda.
+
+    **Por qué la más vieja y no la más nueva.** Un juicio descansa en los tres
+    puestos a la vez, así que la información está completa sólo hasta el corte
+    **más temprano** de ellos. Publicar el más reciente diría que se miró hasta
+    un día en que uno de los tres ya no estaba mirando.
+    """
+    fechas = []
+    for quien, _ in PUESTOS:
+        d = _lado(a["id"], quien)
+        f = d.get("fecha_de_corte") or (d.get("juicio") or {}).get("fecha_de_corte")
+        if isinstance(f, str) and re.match(r"\d{4}-\d{2}-\d{2}", f):
+            fechas.append(f[:10])
+    return min(fechas) if fechas else ""
+
+
+def _citas_literales(html):
+    """Marca como cita las palabras de andamio que un vacío denuncia.
+
+    Un analista declara, por ejemplo, que otro archivo quedó «en plantilla con
+    el texto COMPLETAR». Esa palabra es el hecho denunciado, no un marcador
+    olvidado — pero el lector no puede distinguirlo y el control tampoco. Se la
+    marca como cita: el lector la ve entrecomillada y el control la descuenta.
+    """
+    # El patrón lleva límites de palabra ESCRITOS, no los bytes de control.
+    # Un generador anterior metió el carácter de retroceso real (0x08) en
+    # lugar de las dos letras de escape, y el patrón dejó de encontrar nada
+    # —en silencio, y **invisible en la terminal**, porque el retroceso
+    # borra el carácter anterior al imprimirse—. Se descubrió el 26/10/2026
+    # mirando las constantes del código compilado, no el archivo.
+    return re.sub(r"\bCOMPLETAR\b", '<q class="literal">COMPLETAR</q>', html)
+
+
+def _bloque_de_vacios(a):
+    """El apartado de vacíos de la página de alerta.
+
+    Va **después del disenso y antes del pie**, que es donde corresponde: el
+    lector llega habiendo leído el juicio y la impugnación, y recién ahí se le
+    dice qué no se pudo mirar. Si no hay vacíos declarados **también se dice**,
+    porque la regla 7 de la casa es que sin novedades se dice, no se omite.
+    """
+    v = _vacios_declarados(a)
+    corte = _fecha_de_corte(a)
+    pie = (f'<p class="corte">La información se cerró el <b>{_escapar(corte)}</b>. '
+           'Es el corte más temprano de los tres puestos: el juicio descansa en los '
+           'tres a la vez.</p>') if corte else ""
+    if not v:
+        return ('<section class="vacios"><h2>Lo que no se pudo cerrar</h2>'
+                '<p>Ningún puesto declaró vacíos en esta alerta.</p>'
+                + pie + '</section>')
+    filas = "".join(
+        f'<li>{_citas_literales(_negritas(texto))}'
+        f'<span class="quien">lo declaró {_escapar(quien)}</span></li>'
+        for quien, texto in v)
+    return ('<section class="vacios"><h2>Lo que no se pudo cerrar</h2>'
+            '<p class="referencia">Un juicio sin sus brechas declaradas no se publica. '
+            'Éstas son las de esta alerta, con el puesto que las declaró — no es lo '
+            'mismo que el vacío lo diga quien sostiene el juicio o quien lo '
+            f'impugna.</p><ul>{filas}</ul>' + pie + '</section>')
 
 
 def _cifras_publicas(alertas, metodo):
@@ -2521,6 +2642,8 @@ PLANTILLA_ALERTA = """<!doctype html>
   @@disarm@@
 
   @@disenso@@
+
+  @@vacios@@
 
   <div class="tira" title="Los 33 Estados; en violeta, el de esta alerta">@@tira@@</div>
 </main>

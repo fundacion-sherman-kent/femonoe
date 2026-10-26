@@ -257,6 +257,26 @@ b code, h2 code, h3 code, h4 code { color: inherit; }
 }
 .creditos p { margin: 0 0 6px; font-size: var(--t-chico); }
 .creditos .condicion { color: var(--texto2); margin: 0; }
+/* --- Lo que no se pudo cerrar -------------------------------------------- */
+
+/* Va al final de la alerta, después del disenso. En naranja sobrio: no es una
+   falla del mundo sino el límite de lo que la casa pudo mirar, y tiene que
+   leerse con la misma seriedad que el juicio, no como letra chica. */
+.vacios { margin: var(--aire-4) 0 0; }
+.vacios ul { list-style: none; margin: 0 0 var(--aire-3); padding: 0; }
+.vacios li {
+  border-left: 2px solid var(--naranja); padding: 0 0 0 var(--aire-2);
+  margin: 0 0 var(--aire-2); font-size: var(--t-chico);
+}
+.vacios .quien {
+  display: block; margin-top: 3px; font-size: var(--t-micro);
+  color: var(--texto2);
+}
+.vacios .corte {
+  font-size: var(--t-chico); color: var(--texto2);
+  border-top: 1px solid var(--linea); padding-top: var(--aire-2); margin: 0;
+}
+
 .creditos .puesta {
   font-size: var(--t-micro); font-weight: 500; color: var(--texto2);
   border: 1px solid var(--linea); border-radius: var(--radio);

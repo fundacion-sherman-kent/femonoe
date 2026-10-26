@@ -44,7 +44,7 @@ def main():
             # WhatsApp no conserva de qué canal viene un reenvío (probado el 22/9/2026: sólo
             # marca "forwarded"). El enlace que trae el texto identifica al medio: se usa ese.
             "enlace": (re.search(r"https?://\S+", m.get("texto") or "") or [f"whatsapp-buzon-{m.get('id')}"])[0],
-            "iso3_fuente": (re.search(r"#([A-Z]{3})", m.get("texto") or "") or [None, "REG"])[1],
+            "iso3_fuente": (re.search(r"#([A-Z]{3})\b", m.get("texto") or "") or [None, "REG"])[1],
             "contexto": m.get("contexto"),
         }
         if m.get("remitente") not in autorizados:
