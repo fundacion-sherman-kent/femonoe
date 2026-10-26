@@ -1609,7 +1609,13 @@ def _vacios_declarados(a):
         if not crudo:
             continue
         if isinstance(crudo, str):
-            partes = [crudo]
+            # Un puesto puede entregar sus vacíos numerados dentro de UNA sola
+            # cadena —«V-1 · … V-2 · …»—. Publicarla entera da un muro de texto
+            # de media página que nadie lee, que es casi lo mismo que no
+            # publicarla. Se parte por su propia numeración, que es del autor y
+            # no inventada; si no la tiene, queda como vino.
+            partes = re.split(r"(?=\bV-\d+\s*[·.:-])", crudo)
+            partes = [p for p in partes if p.strip()] or [crudo]
         elif isinstance(crudo, dict):
             partes = [f"{k}: {v}" for k, v in crudo.items()]
         else:

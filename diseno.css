@@ -1317,3 +1317,48 @@ svg.mapa .zona.viva circle { fill: var(--violeta); stroke: var(--superficie);
 .corr .pct { font-variant-numeric: tabular-nums; font-weight: 600; }
 .corr small { grid-column: 1 / -1; color: var(--texto2); font-size: var(--t-micro); }
 .corr small i { font-style: normal; }
+
+/* ═══ LA CUARTA LECTURA: EL PAPEL ══════════════════════════════════════════
+ *
+ * La regla 15 de la casa pide las cuatro lecturas —teléfono, tableta, monitor
+ * y papel— con márgenes de impresión estándar, y hasta el 26/10/2026 este
+ * archivo no tenía NI UNA regla de impresión. Imprimir una alerta sacaba el
+ * fondo oscuro a toda la hoja, la cabecera fija repetida, el botón de tema, la
+ * burbuja de la guía y los gráficos animados congelados a mitad de camino.
+ *
+ * Una alerta impresa tiene que poder llevarse a una reunión: sin eso, la
+ * plataforma no sirve en la mitad de las mesas donde se decide.
+ */
+@media print {
+  /* Fondo blanco y tinta negra pase lo que pase: el tema oscuro en papel
+     gasta tóner y se lee peor. */
+  :root, :root[data-tema="oscuro"] {
+    --fondo: #fff; --superficie: #fff; --texto: #000; --texto2: #333;
+    --linea: #bbb; --tenue: #666;
+  }
+  body { background: #fff !important; color: #000 !important; }
+
+  @page { margin: 2cm; }
+
+  /* Lo que no existe en papel: controles, navegación y la guía. */
+  .tema, #ficha, .volver, .gf-lanzador, .gf-globo, .gf-card, .gf-pop,
+  [class^="gf-"], [class*=" gf-"] { display: none !important; }
+
+  /* La cabecera no se repite en cada hoja: se imprime una vez, arriba. */
+  .franja { position: static !important; }
+  .franja-derecha { display: none !important; }
+
+  /* Nada late ni se revela: en papel el movimiento no existe y una animación
+     a medio camino deja el elemento invisible. */
+  *, *::before, *::after {
+    animation: none !important; transition: none !important;
+    opacity: 1 !important; transform: none !important;
+  }
+
+  /* Que no se parta lo que se lee junto. */
+  .alerta, .vacios, .dictamen, .dos-voces, figure, .creditos li { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+
+  /* Un enlace en papel no se puede tocar: se imprime su dirección. */
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; color: #555; }
+}
