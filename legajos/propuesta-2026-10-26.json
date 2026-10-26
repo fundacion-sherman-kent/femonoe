@@ -1,0 +1,20 @@
+[
+ {
+  "letra": "C",
+  "fundamento": "Paraguay TV es un medio oficial de difusión estatal, lo que le otorga una línea editorial conocida y verificable, aunque el legajo muestra escasa actividad reciente y pocos mensajes, lo que impide calificarla como totalmente fiable.",
+  "seguro": true,
+  "fuente": "Paraguay TV",
+  "iso3": "PRY",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Falta información sobre la trayectoria, reputación editorial y estándares de verificación de The Grenada Informer para poder calificar su fiabilidad.",
+  "seguro": false,
+  "fuente": "The Grenada Informer",
+  "iso3": "GRD",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ }
+]
