@@ -1456,5 +1456,14 @@
   "detalle": "Battles: 10 muertes",
   "fuente": "ACLED",
   "url": "https://acleddata.com/"
+ },
+ {
+  "id": "acled-HTI12693",
+  "fecha": "2025-10-26",
+  "iso3": "HTI",
+  "senal": "acled_hecho_grave",
+  "detalle": "Battles: 18 muertes",
+  "fuente": "ACLED",
+  "url": "https://acleddata.com/"
  }
 ]
