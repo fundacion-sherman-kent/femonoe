@@ -1004,9 +1004,17 @@ def _tarjeta(a):
             f'<span>{_escapar(a["eje"])}</span></header>'
             f'<p class="hecho">{hecho}</p>'
             + _banda(prob)
+            # **El respaldo va en la tarjeta y no sólo en la página de la
+            # alerta.** La doctrina pide que el lector lo sepa al leerlo, y la
+            # tarjeta de la portada es donde la mayoría se queda: hasta el
+            # 26/10/2026 decía plazo, confianza y estado, y no decía si la
+            # alerta se apoyaba en una familia o en dos — con las tres alertas
+            # vivas siendo de fuente única.
             + (f'<p class="meta">plazo {_escapar(plazo)} días · confianza '
                f'{_escapar(_o_falta(j.get("confianza"), "sin fijar"))} · '
-               f'{_escapar(a["estado"])}</p>')
+               f'{_escapar(a["estado"])}'
+               + ('<b> · fuente única</b>' if a["senal"].get("fuente_unica")
+                  else _como_corroboran(a["senal"])) + '</p>')
             + (f'<figure class="grafico">{chispa}{pie}</figure>' if chispa else "")
             + _aviso_descarte(a) + _bloque_propuestas(a) + _plazo(a) + aviso_reserva
             + panel + disenso
@@ -1351,7 +1359,8 @@ def _pagina_alerta(a):
     resumen = (f"Confianza {_escapar(_o_falta(j.get('confianza'), 'sin fijar'))} · "
                f"plazo {_escapar(plazo)} días"
                + (f" · vence el {vence}" if vence and not str(vence).startswith(FALTA) else "")
-               + (" · <b>fuente única</b>" if a["senal"].get("fuente_unica") else ""))
+               + (" · <b>fuente única</b>" if a["senal"].get("fuente_unica")
+                  else _como_corroboran(a["senal"])))
     primera = a["senal"]["detalle"][0] if a["senal"]["detalle"] else {}
     valores = _serie(primera.get("senal", ""), a["iso3"], date.fromisoformat(a["senal"]["fecha"]))
     _hasta = a["senal"]["fecha"]
@@ -1501,6 +1510,57 @@ def _robots_y_mapa(alertas):
         "\n"
         f"Sitemap: {SITIO_PUBLICO}/sitemap.xml\n", encoding="utf-8")
     print(f"robots.txt y sitemap.xml: {len(paginas)} páginas listadas")
+
+
+# Los nombres internos de las familias, como los lee una persona.
+NOMBRE_DE_FAMILIA = {
+    "hechos_gdelt": "GDELT", "ooni": "OONI", "ioda": "IODA",
+    "cloudflare": "Cloudflare Radar", "acled": "ACLED",
+    "redes": "redes y mensajería", "oficial": "organismos del Estado",
+}
+
+
+def _como_corroboran(senal):
+    """Cuando hay dos familias, con qué fuerza corroboró cada una.
+
+    **Por qué existe.** La dirección resolvió el 26/10/2026 que **la
+    corroboración por presencia cuenta como segunda fuente**: una familia se
+    suma cuando la suma de su ventana llega al piso, sin que su serie tenga que
+    haberse desviado de lo normal. La decisión está dentro de la regla escrita,
+    que exige que las fuentes sean **independientes** y no legisla sobre la
+    fuerza del indicio.
+
+    Pero el lector veía «dos familias» y no podía saber si la segunda se había
+    desviado o sólo había tenido volumen, **y esas dos cosas no valen igual**.
+    La doctrina pide que el lector lo sepa al leerlo, y el dato ya estaba en el
+    expediente sin que nadie lo mostrara. Desde el 16/12/2026, cuando `redes`
+    madure, esto va a pasar en una de cada cuatro señales — medido.
+
+    **Cómo se distingue, y no es una etiqueta puesta a mano.** Una familia que
+    se desvió deja su pata en el detalle de la señal; la que entró por presencia
+    no deja ninguna. Se lee de ahí.
+    """
+    corroboran = senal.get("familias_que_corroboran") or []
+    if len(corroboran) < 2:
+        return ""
+    con_desvio = {d.get("familia") for d in senal.get("detalle") or []}
+
+    def enumerar(xs):
+        xs = [NOMBRE_DE_FAMILIA.get(x, x) for x in xs]
+        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1]
+
+    desviadas = [f for f in corroboran if f in con_desvio]
+    presentes = [f for f in corroboran if f not in con_desvio]
+    if not presentes:
+        frase = f"{enumerar(desviadas)} se desviaron"
+    elif not desviadas:
+        frase = f"{enumerar(presentes)} sólo registraron volumen"
+    else:
+        frase = (f"{enumerar(desviadas)} se desvi"
+                 f"{'ó' if len(desviadas) == 1 else 'aron'}; "
+                 f"{enumerar(presentes)} sólo registr"
+                 f"{'ó' if len(presentes) == 1 else 'aron'} volumen")
+    return " · " + _escapar(frase)
 
 
 def _cifras_publicas(alertas, metodo):
