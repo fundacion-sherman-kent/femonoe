@@ -1,8 +1,16 @@
 {
- "generado": "2026-10-27",
+ "generado": "2026-11-01",
  "nota": "Cortes de internet anotados por Cloudflare, con la causa que la fuente declara. «deliberado» es lo que Cloudflare atribuye a una decisión de gobierno: es su juicio, no el de la casa, y así se cita.",
  "anotaciones_sin_leer": 0,
  "cortes": [
+  {
+   "fecha": "2026-10-30",
+   "iso3": "GUY",
+   "causa": "POWER_OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "A transmission line trip on the national grid caused a significant drop in Internet traffic across coastal Demerara and Berbice."
+  },
   {
    "fecha": "2026-10-13",
    "iso3": "URY",
