@@ -1,23 +1,18 @@
 {
- "fecha": "2026-10-26",
+ "fecha": "2026-11-02",
  "revisadas": 246,
- "vivas": 215,
- "con_problema": 31,
+ "vivas": 221,
+ "con_problema": 25,
  "detalle": [
   {
    "iso3": "BRA",
-   "nombre": "G1 Globo",
-   "estado": "no es un feed"
-  },
-  {
-   "iso3": "BRA",
    "nombre": "Planalto notícias",
-   "estado": "quieta hace 1393 días"
+   "estado": "quieta hace 1400 días"
   },
   {
    "iso3": "BRA",
    "nombre": "Ministério da Defesa",
-   "estado": "quieta hace 280 días"
+   "estado": "quieta hace 1615 días"
   },
   {
    "iso3": "PRY",
@@ -32,7 +27,7 @@
   {
    "iso3": "URY",
    "nombre": "Parlamento UY",
-   "estado": "no responde (RemoteDisconnected)"
+   "estado": "HTTP 403"
   },
   {
    "iso3": "BOL",
@@ -42,17 +37,12 @@
   {
    "iso3": "BOL",
    "nombre": "Brújula Digital",
-   "estado": "quieta hace 1727 días"
+   "estado": "quieta hace 1734 días"
   },
   {
    "iso3": "BOL",
    "nombre": "ABI",
    "estado": "no responde (URLError)"
-  },
-  {
-   "iso3": "COL",
-   "nombre": "Ejército CO",
-   "estado": "HTTP 403"
   },
   {
    "iso3": "COL",
@@ -63,11 +53,6 @@
    "iso3": "ECU",
    "nombre": "Expreso",
    "estado": "no es un feed"
-  },
-  {
-   "iso3": "PER",
-   "nombre": "RPP",
-   "estado": "quieta hace 194 días"
   },
   {
    "iso3": "VEN",
@@ -85,24 +70,24 @@
    "estado": "no responde (URLError)"
   },
   {
+   "iso3": "CRI",
+   "nombre": "El Mundo CR",
+   "estado": "HTTP 403"
+  },
+  {
    "iso3": "HND",
    "nombre": "Secretaría de Seguridad HN",
-   "estado": "quieta hace 45 días"
+   "estado": "quieta hace 52 días"
   },
   {
    "iso3": "NIC",
    "nombre": "TN8",
-   "estado": "quieta hace 55 días"
+   "estado": "quieta hace 62 días"
   },
   {
    "iso3": "PAN",
    "nombre": "Crítica",
-   "estado": "quieta hace 548 días"
-  },
-  {
-   "iso3": "CUB",
-   "nombre": "Presidencia CU",
-   "estado": "HTTP 500"
+   "estado": "quieta hace 555 días"
   },
   {
    "iso3": "CUB",
@@ -117,7 +102,7 @@
   {
    "iso3": "TTO",
    "nombre": "Government News TT",
-   "estado": "quieta hace 32 días"
+   "estado": "quieta hace 40 días"
   },
   {
    "iso3": "BHS",
@@ -137,27 +122,12 @@
   {
    "iso3": "GRD",
    "nombre": "Parliament GD",
-   "estado": "quieta hace 41 días"
-  },
-  {
-   "iso3": "KNA",
-   "nombre": "The St Kitts Nevis Observer",
-   "estado": "no es un feed"
-  },
-  {
-   "iso3": "LCA",
-   "nombre": "St Lucia Star",
-   "estado": "quieta hace 62 días"
+   "estado": "quieta hace 48 días"
   },
   {
    "iso3": "BRA",
    "nombre": "CBN Radio",
    "estado": "no es un feed"
-  },
-  {
-   "iso3": "SLV",
-   "nombre": "Ministerio de Gobernación",
-   "estado": "quieta hace 33 días"
   }
  ]
 }
