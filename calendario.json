@@ -1,14 +1,5 @@
 [
  {
-  "iso3": "HTI",
-  "fecha": "2026-08-30",
-  "tipo": "elección",
-  "titulo": "Elección presidencial de Haití de 2021",
-  "fuente": "Wikidata",
-  "url": "http://www.wikidata.org/entity/Q83977465",
-  "confirmado": false
- },
- {
   "iso3": "BHS",
   "fecha": "2026-09-30",
   "tipo": "elección",
@@ -72,31 +63,6 @@
   ]
  },
  {
-  "fecha": "2026-11-05",
-  "iso3": "GRD",
-  "titulo": "Grenadian House of Representatives",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional",
-  "cuerpos": []
- },
- {
-  "fecha": "2026-12-13",
-  "iso3": "HTI",
-  "titulo": "Haitian Presidency",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional",
-  "cuerpos": [
-   "Haitian Senate",
-   "Haitian Chamber of Deputies"
-  ]
- },
- {
   "iso3": "SLV",
   "fecha": "2027-02-28",
   "tipo": "elección",
@@ -110,10 +76,7 @@
    "organismos": [
     "Tribunal Supremo Electoral"
    ]
-  },
-  "cuerpos": [
-   "Salvadoran Legislative Assembly"
-  ]
+  }
  },
  {
   "iso3": "MEX",
@@ -145,20 +108,6 @@
    "estado": "sin autoridad electoral en el padrón",
    "revisado": "2026-11-02"
   }
- },
- {
-  "fecha": "2027-07-18",
-  "iso3": "HTI",
-  "titulo": "Haitian Chamber of Deputies",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional",
-  "cuerpos": [
-   "Haitian Senate",
-   "Haitian Presidency"
-  ]
  },
  {
   "iso3": "ARG",
