@@ -40,6 +40,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 LIBRO = RAIZ / "datos" / "minutos.json"
 DEPOSITO = os.environ.get("GITHUB_REPOSITORY", "fundacion-sherman-kent/femonoe")
+CUENTA = DEPOSITO.split("/")[0]
 API = "https://api.github.com"
 
 # La cuota del plan Free, en minutos por mes.
@@ -48,6 +49,27 @@ CUOTA = 2000
 AVISA_CONSUMIDO = 0.70
 # O cuánto tiene que proyectar el ritmo actual a fin de mes.
 AVISA_PROYECCION = 0.90
+
+# **Lo que gastan los OTROS depósitos de la casa, que comparten esta cuota.**
+#
+# La cuota de 2.000 minutos es **de la cuenta**, no del depósito, y la casa
+# tiene otros dos depósitos privados con robots propios: `vigilancia-fusk` y
+# `ysyry-registro`. El token con que corre este medidor sólo puede leer su
+# propio depósito, así que no los puede contar: se declara lo medido.
+#
+# Medido el 3/11/2026 sobre octubre: 66 corridas de `vigilancia-fusk` y 287 de
+# `ysyry-registro`, **600 minutos entre los dos** —y es un piso, porque se midió
+# por reloj de pared y GitHub redondea por trabajo—.
+#
+# **Por qué esto importa y no es un detalle.** Del 28 al 31 de octubre de 2026
+# la plataforma estuvo caída entera: los trabajos fallaban en dos segundos y sin
+# un solo paso, que es GitHub negándose a correrlos, y se recuperó sola el 1 de
+# noviembre cuando el mes se reinició. Este medidor marcaba 1.440 de 2.000 —el
+# 72 %— mientras la cuenta iba por 2.040. **Contaba bien el número equivocado.**
+#
+# Se vuelve a medir cada vez que cambie el ritmo de esos robots.
+RESERVA_OTROS_DEPOSITOS = 600
+MEDIDA_EL = "2026-11-03"
 
 # Cuántas corridas nuevas se cuentan como mucho en una pasada. Cada una es un
 # pedido a la API, y la primera pasada de un mes tiene que contar el mes entero
@@ -71,9 +93,9 @@ def _pedir(ruta):
         return json.load(r)
 
 
-def _minutos_de(run_id):
+def _minutos_de(run_id, deposito=None):
     """Los minutos que factura una corrida: cada TRABAJO redondeado hacia arriba."""
-    d = _pedir(f"/repos/{DEPOSITO}/actions/runs/{run_id}/jobs?per_page=100")
+    d = _pedir(f"/repos/{deposito or DEPOSITO}/actions/runs/{run_id}/jobs?per_page=100")
     total = 0
     for j in d.get("jobs", []):
         a, b = j.get("started_at"), j.get("completed_at")
@@ -86,6 +108,40 @@ def _minutos_de(run_id):
             continue
         total += max(1, math.ceil(seg / 60))
     return total
+
+
+def _depositos():
+    """Todos los depósitos privados de la cuenta, porque la cuota es de la cuenta.
+
+    **Por qué existe, y costó cuatro días de caída.** Este medidor contaba sólo
+    FEMÓNOE. Del 28 al 31 de octubre de 2026 la plataforma estuvo **caída
+    entera** —los trabajos fallaban en dos segundos y sin un solo paso, que es
+    GitHub negándose a correrlos— y se recuperó sola el 1 de noviembre, cuando
+    el mes se reinició. Medido después: FEMÓNOE gastó 1.440 minutos y los otros
+    dos depósitos privados de la casa —`vigilancia-fusk` y `ysyry-registro`—
+    al menos 600 más. **Total 2.040 contra una cuota de 2.000.**
+
+    El medidor marcaba 72 % y la cuenta estaba en el 102 %. Contaba bien el
+    número equivocado.
+
+    Los depósitos **públicos** no se cuentan: GitHub no los factura.
+    """
+    # La cuenta puede ser una persona o una organización, y cada una tiene su
+    # camino en la API. Se prueban los dos antes de darse por vencido: dar por
+    # vencido acá significa volver a contar un solo depósito, que es el error
+    # que costó la caída.
+    for ruta in (f"/orgs/{CUENTA}/repos?per_page=100&type=private",
+                 f"/users/{CUENTA}/repos?per_page=100&type=owner"):
+        try:
+            d = _pedir(ruta)
+        except urllib.error.HTTPError:
+            continue
+        privados = [r["full_name"] for r in d if r.get("private")]
+        if privados:
+            return privados
+    print("  OJO: no se pudo listar los depósitos de la cuenta; se cuenta sólo "
+          f"{DEPOSITO}, y la cuota es de la CUENTA. El total de abajo es un piso.")
+    return [DEPOSITO]
 
 
 def _libro():
@@ -103,9 +159,11 @@ def main():
     libro = _libro()
     ya = libro.setdefault("corridas", {})
 
-    nuevas, faltan, pagina = 0, 0, 1
-    while pagina <= 10:                      # 1.000 corridas, de sobra para un mes
-        d = _pedir(f"/repos/{DEPOSITO}/actions/runs"
+    nuevas, faltan = 0, 0
+    for deposito in _depositos():
+      pagina = 1
+      while pagina <= 10:                    # 1.000 corridas, de sobra para un mes
+        d = _pedir(f"/repos/{deposito}/actions/runs"
                    f"?per_page=100&page={pagina}&created=>={mes}-01")
         corridas = d.get("workflow_runs") or []
         if not corridas:
@@ -121,7 +179,8 @@ def main():
                 ya[cid] = {"mes": str(c.get("created_at"))[:7],
                            "dia": str(c.get("created_at"))[:10],
                            "flujo": c.get("name") or "?",
-                           "minutos": _minutos_de(cid)}
+                           "deposito": deposito.split("/")[-1],
+                           "minutos": _minutos_de(cid, deposito)}
                 nuevas += 1
             except urllib.error.HTTPError as e:
                 print(f"  no se pudo contar la corrida {cid}: HTTP {e.code}")
@@ -130,7 +189,9 @@ def main():
         pagina += 1
 
     del_mes = {k: v for k, v in ya.items() if v.get("mes") == mes}
-    total = sum(v["minutos"] for v in del_mes.values())
+    propio = sum(v["minutos"] for v in del_mes.values())
+    # El total que se compara con la cuota es el de la CUENTA, no el propio.
+    total = propio + RESERVA_OTROS_DEPOSITOS
     dia = hoy.day
     dias_del_mes = 31 if hoy.month in (1, 3, 5, 7, 8, 10, 12) else (
         30 if hoy.month != 2 else 28 + (hoy.year % 4 == 0))
@@ -152,7 +213,8 @@ def main():
 
     por_flujo = {}
     for v in del_mes.values():
-        f = por_flujo.setdefault(v["flujo"], [0, 0])
+        etiq = (v.get("deposito") or "femonoe") + " · " + v["flujo"]
+        f = por_flujo.setdefault(etiq, [0, 0])
         f[0] += 1
         f[1] += v["minutos"]
 
@@ -164,7 +226,10 @@ def main():
               f"total del mes; se completa en las próximas corridas.")
     for f, (c, m) in sorted(por_flujo.items(), key=lambda x: -x[1][1]):
         print(f"  {f[:38]:38s} {c:4d} corridas {m:5d} min")
-    print(f"  {'TOTAL':38s} {len(del_mes):4d} corridas {total:5d} min "
+    print(f"  {'este depósito':38s} {len(del_mes):4d} corridas {propio:5d} min")
+    print(f"  {'los otros de la casa (declarado ' + MEDIDA_EL + ')':38s} "
+          f"{'':4s}          {RESERVA_OTROS_DEPOSITOS:5d} min")
+    print(f"  {'TOTAL DE LA CUENTA':38s} {'':4s}          {total:5d} min "
           f"de {CUOTA} ({total / CUOTA * 100:.0f} %)")
     if recientes:
         print(f"  consumo por día, los últimos siete completos:")
