@@ -1,12 +1,12 @@
 {
  "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
  "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
- "traido_el": "2026-11-02T09:17:03+00:00",
+ "traido_el": "2026-11-03T09:17:09+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
   "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
   "licencia": "CC BY 4.0",
-  "medido_en": "2026-11-01T21:23:09+00:00",
+  "medido_en": "2026-11-03T00:03:14+00:00",
   "calificacion": {
    "fiabilidad": "A",
    "credibilidad": 2,
@@ -280,10 +280,23 @@
      "brecha_pct": 137.5,
      "sentido": "el importador declara más",
      "llama_la_atencion": true,
-     "medido_en": "2026-10-19T17:47:07+00:00"
+     "medido_en": "2026-11-03T00:03:14+00:00"
+    },
+    {
+     "origen": "HND",
+     "pais_origen": "Honduras",
+     "destino": "SLV",
+     "pais_destino": "El Salvador",
+     "exportador_declara": 464051446,
+     "importador_declara": 788709294,
+     "brecha": 324657848,
+     "brecha_pct": 70.0,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": true,
+     "medido_en": "2026-11-02T20:55:01+00:00"
     }
    ],
-   "marcados": 1
+   "marcados": 2
   }
  },
  "fuera_de_zona": [

@@ -1,8 +1,16 @@
 {
- "generado": "2026-11-02",
+ "generado": "2026-11-03",
  "nota": "Cortes de internet anotados por Cloudflare, con la causa que la fuente declara. «deliberado» es lo que Cloudflare atribuye a una decisión de gobierno: es su juicio, no el de la casa, y así se cita.",
  "anotaciones_sin_leer": 0,
  "cortes": [
+  {
+   "fecha": "2026-11-01",
+   "iso3": "PER",
+   "causa": "POWER_OUTAGE",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": " A failure on Peru's national power grid cut electricity across northern Peru on November 1, impacting Internet traffic in Piura starting around 19:45 UTC (14:45 local)."
+  },
   {
    "fecha": "2026-10-30",
    "iso3": "GUY",
