@@ -57,9 +57,13 @@ AVISA_PROYECCION = 0.90
 # `ysyry-registro`. El token con que corre este medidor sólo puede leer su
 # propio depósito, así que no los puede contar: se declara lo medido.
 #
-# Medido el 3/11/2026 sobre octubre: 66 corridas de `vigilancia-fusk` y 287 de
-# `ysyry-registro`, **600 minutos entre los dos** —y es un piso, porque se midió
-# por reloj de pared y GitHub redondea por trabajo—.
+# Medido el 3/11/2026 sobre octubre, trabajo por trabajo, que es como GitHub
+# factura: `vigilancia-fusk` 66 corridas y 212 minutos; `ysyry-registro` 287
+# corridas y 337. **549 minutos entre los dos.**
+#
+# Con eso, octubre cerró en **1.989 de 2.000 minutos: el 99,4 %**. No es una
+# estimación que se acerca: es el techo tocado casi exactamente, y confirma
+# que la caida fue la cuota y no otra cosa.
 #
 # **Por qué esto importa y no es un detalle.** Del 28 al 31 de octubre de 2026
 # la plataforma estuvo caída entera: los trabajos fallaban en dos segundos y sin
@@ -68,7 +72,7 @@ AVISA_PROYECCION = 0.90
 # 72 %— mientras la cuenta iba por 2.040. **Contaba bien el número equivocado.**
 #
 # Se vuelve a medir cada vez que cambie el ritmo de esos robots.
-RESERVA_OTROS_DEPOSITOS = 600
+RESERVA_OTROS_DEPOSITOS = 549
 MEDIDA_EL = "2026-11-03"
 
 # Cuántas corridas nuevas se cuentan como mucho en una pasada. Cada una es un

@@ -5402,12 +5402,12 @@
    "minutos": 7
   }
  },
- "medido": "2026-11-03T23:40:54+00:00",
+ "medido": "2026-11-03T23:42:23+00:00",
  "resumen": {
   "mes": "2026-11",
-  "minutos": 788,
+  "minutos": 737,
   "cuota": 2000,
   "sin_contar": 0,
-  "proyeccion": 2489
+  "proyeccion": 2438
  }
 }
