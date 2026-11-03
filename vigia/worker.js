@@ -342,7 +342,13 @@ const CRON_DESPERTADOR = "7 * * * *";
 // los dos archivos a la vez y había que acordarse de cambiar los dos, y si no
 // decían exactamente lo mismo Cloudflare despertaba al Worker, el Worker no
 // reconocía el reloj y no despertaba a nadie, sin que nada se pusiera en rojo.
-const CADA_CUANTAS_HORAS = 2;
+// Pasa de 2 a 4 el 3/11/2026, por resolución de la dirección. La razón está
+// medida y costó una caída: la cuota de 2.000 minutos es de la CUENTA, y en
+// octubre la casa cerró en 1.989 —el 99,4 %— entre FEMÓNOE (1.440) y los
+// otros dos depósitos con robots propios (549). Del 28 al 31 de octubre
+// GitHub dejó de correr los trabajos y la plataforma estuvo caída cuatro
+// días. A cada dos horas, noviembre proyectaba 2.438 minutos: 122 %.
+const CADA_CUANTAS_HORAS = 4;
 
 function tocaDespertar(cuando) {
   if (CADA_CUANTAS_HORAS <= 1) return true;
