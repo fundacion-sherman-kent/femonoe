@@ -16765,5 +16765,23 @@
   "detalle": "alerta crítica de gtr",
   "fuente": "IODA, Georgia Tech",
   "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-ECU-1793653200-gtr",
+  "fecha": "2026-11-02",
+  "iso3": "ECU",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de gtr",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-SLV-1793651400-gtr",
+  "fecha": "2026-11-02",
+  "iso3": "SLV",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de gtr",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
  }
 ]
