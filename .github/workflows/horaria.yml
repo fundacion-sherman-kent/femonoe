@@ -133,10 +133,35 @@ jobs:
       # **deja rastro**: se dice que falló y se imprime su salida completa. Un
       # colector que se cae en silencio es el defecto que ya costó tres días de
       # recolección entre el 3 y el 5/10.
-      - name: Recolección horaria · OONI, IODA y el vigía a la vez
+      # LA PASADA LIVIANA, resuelta por la dirección el 4/11/2026.
+      #
+      # El mandato era llegar a tiempo real en cada uno de los 33 Estados. De
+      # las seis familias, cuatro ya se recolectaban acá; las dos que faltaban
+      # vivían sólo en la corrida diaria, y eran justo las dos que el 4/11
+      # dejaron de atrasarse: **los hechos de GDELT** —gobernabilidad y
+      # seguridad, los ejes que abren casi todas las alertas— y **Cloudflare**.
+      #
+      # POR QUÉ ACÁ Y NO EN UN TRABAJO APARTE. GitHub factura **por trabajo y
+      # redondeando al minuto entero**, así que un trabajo nuevo cuesta un
+      # minuto por corrida aunque tarde dos segundos. Metidos en este paso
+      # corren **en paralelo con el vigía**, que ya se lleva hasta 170
+      # segundos: si terminan antes que él, el paso no se alarga y el cambio
+      # no cuesta ningún minuto. Y hay una razón mejor que el precio: acá
+      # corren **antes del detector y del tablero**, así que lo que se
+      # recolecta se juzga y se publica en la misma corrida. En un trabajo
+      # aparte el dato fresco esperaría cuatro horas para aparecer, que es
+      # exactamente lo que el mandato vino a corregir.
+      #
+      # GDELT va en MODO LIVIANO —`SOLO_EN_CURSO=1`—: sólo el día de hoy,
+      # armado con sus porciones de quince minutos. Los días cerrados los
+      # sigue trayendo la corrida diaria, que es la única que puede escribir
+      # el cierre autoritativo de un día.
+      - name: Recolección horaria · OONI, IODA, GDELT, Cloudflare y el vigía a la vez
         working-directory: colectores
         env:
           WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
+          CLOUDFLARE_RADAR: ${{ secrets.CLOUDFLARE_RADAR }}
+          SOLO_EN_CURSO: "1"
         # **Cada colector con su propio tope, y el paso no puede tumbar la
         # corrida.** Es la lección del 11/10/2026 a las 20:10: al juntar los
         # tres en un paso perdieron el `timeout-minutes` y el
@@ -149,11 +174,17 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: |
-          timeout 100 python ooni.py  > ooni.salida  2>&1 & p_ooni=$!
-          timeout 100 python ioda.py  > ioda.salida  2>&1 & p_ioda=$!
-          timeout 170 python vigia.py > vigia.salida 2>&1 & p_vigia=$!
+          timeout 100 python ooni.py    > ooni.salida    2>&1 & p_ooni=$!
+          timeout 100 python ioda.py    > ioda.salida    2>&1 & p_ioda=$!
+          timeout 170 python vigia.py   > vigia.salida   2>&1 & p_vigia=$!
+          # Medidos el 4/11/2026: Cloudflare 1 s; GDELT en modo liviano, 1,48 s
+          # por porción de quince minutos, unas dieciséis por corrida a cuatro
+          # horas, así que ~25 s. Los dos topes quedan por DEBAJO de los 170 s
+          # del vigía, para que ninguno de los dos pueda alargar el paso.
+          timeout 60  python radar.py   > radar.salida   2>&1 & p_radar=$!
+          timeout 120 python eventos.py > eventos.salida 2>&1 & p_hechos=$!
           falla=0
-          for par in "ooni:$p_ooni" "ioda:$p_ioda" "vigia:$p_vigia"; do
+          for par in "ooni:$p_ooni" "ioda:$p_ioda" "vigia:$p_vigia" "radar:$p_radar" "eventos:$p_hechos"; do
             nombre=${par%%:*}
             if wait "${par##*:}"; then
               echo "────── $nombre: bien"
@@ -169,7 +200,7 @@ jobs:
             cat "$nombre.salida" || true
           done
           # Se borran para que no entren al depósito por el `git add -A`.
-          rm -f ooni.salida ioda.salida vigia.salida
+          rm -f ooni.salida ioda.salida vigia.salida radar.salida eventos.salida
           if [ "$falla" != 0 ]; then
             echo "Algún colector falló. La corrida sigue: el detector juzga con lo que haya,"
             echo "y la falta queda a la vista acá arriba en lugar de desaparecer."

@@ -55,20 +55,20 @@
    "todo_en_cero": true
   },
   "eventos_protesta": {
-   "filas": 14652,
-   "ultima_fila": "2026-11-03",
-   "ultimo_dato": "2026-11-03",
-   "rezago": 1,
-   "no_nulas": 3880,
+   "filas": 14685,
+   "ultima_fila": "2026-11-04",
+   "ultimo_dato": "2026-11-04",
+   "rezago": 0,
+   "no_nulas": 3890,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "eventos_violencia": {
-   "filas": 14652,
-   "ultima_fila": "2026-11-03",
-   "ultimo_dato": "2026-11-03",
-   "rezago": 1,
-   "no_nulas": 9497,
+   "filas": 14685,
+   "ultima_fila": "2026-11-04",
+   "ultimo_dato": "2026-11-04",
+   "rezago": 0,
+   "no_nulas": 9520,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },

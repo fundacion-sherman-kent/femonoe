@@ -17,6 +17,7 @@ El país sale del nombre del lugar de la acción, que GDELT escribe en inglés."
 import csv
 import io
 import json
+import os
 import re
 import time
 import unicodedata
@@ -198,6 +199,29 @@ def _dia_en_curso(nombres):
 def main():
     estados = padron()
     nombres = {_clave(p["nombre_en"]): p["iso3"] for p in estados}
+
+    # MODO LIVIANO, PARA LA CORRIDA HORARIA.
+    #
+    # Con `SOLO_EN_CURSO=1` se saltean los dias cerrados y se arma unicamente
+    # el dia de hoy con sus porciones de 15 minutos. Es lo que necesita la
+    # capa horaria —que juzga y publica cada cuatro horas— y cuesta unos
+    # segundos en vez de bajar diez archivos de 7 MB.
+    #
+    # Los dias cerrados los sigue trayendo la corrida diaria, que es la unica
+    # que puede escribir el cierre autoritativo de un dia: el archivo diario de
+    # un dia recien existe cuando ese dia termino.
+    if os.environ.get("SOLO_EN_CURSO") == "1":
+        curso = _dia_en_curso(nombres)
+        if not curso:
+            return
+        hoy_iso = f"{curso['dia'][:4]}-{curso['dia'][4:6]}-{curso['dia'][6:8]}"
+        prot = [(hoy_iso, e["iso3"], curso["protesta"].get(e["iso3"], 0)) for e in estados]
+        viol = [(hoy_iso, e["iso3"], curso["violencia"].get(e["iso3"], 0)) for e in estados]
+        guardar_serie("eventos_protesta", prot)
+        guardar_serie("eventos_violencia", viol)
+        print(f"Hechos GDELT: modo liviano, solo el dia en curso ({hoy_iso})")
+        return
+
     arranque = time.time()
     hoy = date.today()
     # el archivo del día en curso todavía no está cerrado: se empieza por ayer
