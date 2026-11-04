@@ -72,13 +72,12 @@ AVISA_PROYECCION = 0.90
 # 72 %— mientras la cuenta iba por 2.040. **Contaba bien el número equivocado.**
 #
 # Se vuelve a medir cada vez que cambie el ritmo de esos robots.
-# DESDE CUÁNDO CORRE LA CADENCIA DE HOY.
+# CUÁNTO SE LE PERDONA A UN DÍA PARA SEGUIR SIENDO DE LA MISMA CADENCIA.
 #
-# Se actualiza **a mano, el mismo día que se cambia la cadencia**, con el
-# primer día que va a correr entera. Es una fecha escrita, no deducida: el
-# medidor no puede leer el reloj del Worker, y deducirla de los datos sería
-# adivinar justo cuando más caro sale equivocarse.
-CADENCIA_DESDE = "2026-11-04"   # cada cuatro horas, resuelto el 3/11/2026
+# Una corrida que falla o que GitHub saltea deja el día con una menos. Un día
+# en que la cadencia cambió al mediodía queda con un número intermedio, y ése
+# SÍ tiene que quedar afuera porque no corre ninguna de las dos.
+TOLERANCIA_CORRIDAS = 1
 RESERVA_OTROS_DEPOSITOS = 549
 MEDIDA_EL = "2026-11-03"
 
@@ -119,6 +118,72 @@ def _minutos_de(run_id, deposito=None):
             continue
         total += max(1, math.ceil(seg / 60))
     return total
+
+
+def _ventana_de_la_cadencia(del_mes, dias_del_mes, hoy_iso):
+    """Los días que corren la cadencia de hoy, incluido hoy si ya la cumplió.
+
+    **Por qué se deduce y no se declara.** El 4/11/2026 el medidor proyectó
+    2.411 minutos —el 121 %— porque promedió los tres únicos días completos del
+    mes, que eran los tres de la cadencia vieja; la de cuatro horas había
+    empezado el día anterior. Sobre ese número la Oficina le dijo a la
+    dirección que una mejora no cabía en noviembre. **Cabía: 1.683, el 84 %.**
+
+    El primer arreglo fue una fecha escrita a mano. La dirección lo corrigió el
+    mismo día: *«siempre actualizá y publicá; recordá que debe ser automático
+    para no quedar atrasado»*. Una fecha a mano es justamente lo que se queda
+    atrasado: la próxima vez que cambie la cadencia, si nadie la toca, el
+    medidor vuelve a proyectar el período equivocado y en silencio.
+
+    **La cadencia está en la hora de las corridas.** El espacio entre dos
+    corridas horarias consecutivas dice cada cuántas horas corre el robot, y
+    eso se lee **hoy mismo**, sin esperar a que el día cierre. Con la cadencia
+    en la mano, un día está terminado cuando **ya juntó las corridas que le
+    tocaban** —24 dividido la cadencia—, y no cuando cambia la fecha: esperar
+    el cambio de fecha es lo que dejaba al medidor un día atrás justo el día en
+    que más importaba.
+
+    Se perdona una corrida de diferencia, por las que fallan. El día en que la
+    cadencia cambió al mediodía queda afuera solo, porque su cuenta no es ni
+    una ni la otra.
+    """
+    horas, cuenta = {}, {}
+    for v in del_mes.values():
+        if "horaria" not in v["flujo"] or not v.get("dia"):
+            continue
+        cuenta[v["dia"]] = cuenta.get(v["dia"], 0) + 1
+        if v.get("hora"):
+            horas.setdefault(v["dia"], []).append(v["hora"])
+
+    # El espacio típico entre las ÚLTIMAS corridas, no entre las de los
+    # últimos días. Promediar días enteros hace que el día viejo gane por
+    # cantidad: el 4/11 tenía cinco espacios de cuatro horas y el 3/11 once de
+    # dos, y la mediana de los dieciséis daba dos horas — justo la cadencia que
+    # se acababa de cambiar. Se miran las últimas CORRIDAS, que es donde está
+    # la cadencia de ahora.
+    ULTIMAS = 7
+    marcas = sorted((d, h) for d in horas for h in horas[d])[-ULTIMAS:]
+    minutos_de = [int(h[:2]) * 60 + int(h[3:]) for _, h in marcas]
+    espacios = [(b - a) % 1440 for (da, a), (db, b) in zip(
+        zip([d for d, _ in marcas], minutos_de),
+        zip([d for d, _ in marcas][1:], minutos_de[1:]))]
+    espacios = [e for e in espacios if e > 0]
+    if not espacios:
+        return [], "sin hora anotada todavía"
+    espacios.sort()
+    cadencia = max(1, round(espacios[len(espacios) // 2] / 60))
+    esperadas = max(1, round(24 / cadencia))
+
+    # Terminados: los que juntaron sus corridas. Hoy entra si ya las juntó.
+    terminados = [d for d in sorted(cuenta)
+                  if cuenta[d] >= esperadas - TOLERANCIA_CORRIDAS
+                  and cuenta[d] <= esperadas + TOLERANCIA_CORRIDAS
+                  and (d != hoy_iso or cuenta[d] >= esperadas)]
+    ventana = []
+    for d in reversed(terminados):
+        if d in dias_del_mes:
+            ventana.append(d)
+    return sorted(ventana), f"cada {cadencia} h, {esperadas} corridas por día"
 
 
 def _depositos():
@@ -181,14 +246,28 @@ def main():
             break
         for c in corridas:
             cid = str(c["id"])
-            if cid in ya or c.get("status") != "completed":
+            if cid in ya:
+                # Se cura solo: las corridas anotadas antes del 5/11/2026 no
+                # tienen hora, y sin hora no se puede leer la cadencia. El
+                # listado ya está en la mano, así que se completa de paso en
+                # vez de pedir que alguien rellene nada.
+                if not ya[cid].get("hora") and c.get("created_at"):
+                    ya[cid]["hora"] = str(c["created_at"])[11:16]
+                continue
+            if c.get("status") != "completed":
                 continue
             if nuevas >= TOPE_POR_PASADA:
                 faltan += 1
                 continue
             try:
+                # La HORA se guarda porque de ahí sale la cadencia: el
+                # espacio entre dos corridas consecutivas dice cada cuántas
+                # horas corre el robot, y eso se puede leer sin esperar a que
+                # el día termine. Las corridas anotadas antes del 5/11/2026 no
+                # la tienen, y la deducción las saltea sin fallar.
                 ya[cid] = {"mes": str(c.get("created_at"))[:7],
                            "dia": str(c.get("created_at"))[:10],
+                           "hora": str(c.get("created_at"))[11:16],
                            "flujo": c.get("name") or "?",
                            "deposito": deposito.split("/")[-1],
                            "minutos": _minutos_de(cid, deposito)}
@@ -225,19 +304,23 @@ def main():
     #
     # El aviso ya advertía por escrito que «si la cadencia se cambió hace poco
     # la proyección sobra». **No alcanza con advertirlo al pie: hay que
-    # medirlo bien.** Desde el cambio, la ventana arranca en CADENCIA_DESDE y
-    # sólo si no hay ningún día completo todavía se cae a los siete, y lo dice.
+    # medirlo bien.** La ventana son los días completos que corren la MISMA
+    # cadencia que el último de ellos, **deducida de los datos** —ver
+    # `_ventana_de_la_cadencia`—, y sólo si no hay ningún día completo se cae a
+    # los siete, y lo dice en la línea del listado, no en una nota al pie.
     por_dia = {}
     for v in del_mes.values():
         d = v.get("dia")
         if d:
             por_dia[d] = por_dia.get(d, 0) + v["minutos"]
     completos = sorted(d for d in por_dia if d != hoy.date().isoformat())
-    de_la_cadencia = [d for d in completos if d >= CADENCIA_DESDE]
+    de_la_cadencia, cadencia = _ventana_de_la_cadencia(
+        del_mes, set(por_dia), hoy.date().isoformat())
     recientes = de_la_cadencia or completos[-7:]
-    ventana = ("la cadencia vigente" if de_la_cadencia
-               else "los últimos siete completos · OJO: CADENCIA VIEJA, la "
-                    "proyección sobra hasta que cierre el primer día nuevo")
+    ventana = (f"los días que corren la cadencia de hoy, {cadencia}"
+               if de_la_cadencia
+               else "los últimos siete completos · OJO: ningún día completo "
+                    "todavía, la proyección puede traer una cadencia vieja")
     ritmo = (sum(por_dia[d] for d in recientes) / len(recientes)) if recientes else 0
     quedan = dias_del_mes - dia
     proyeccion = total + ritmo * quedan if ritmo else total / max(dia, 1) * dias_del_mes
@@ -293,7 +376,7 @@ def main():
             f"{proyeccion:.0f}.", "",
             "Si se acaban no se degrada nada: se para todo, la edición diaria y el "
             "buzón incluidos.", "",
-            f"La proyección usa {ventana}, desde el {CADENCIA_DESDE}: "
+            f"La proyección usa {ventana}: "
             f"{len(recientes)} día(s) completo(s).", "",
             "Lo que más pesa:",
             *[f"  · {f}: {m} min en {c} corridas"
