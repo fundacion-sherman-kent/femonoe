@@ -72,6 +72,13 @@ AVISA_PROYECCION = 0.90
 # 72 %— mientras la cuenta iba por 2.040. **Contaba bien el número equivocado.**
 #
 # Se vuelve a medir cada vez que cambie el ritmo de esos robots.
+# DESDE CUÁNDO CORRE LA CADENCIA DE HOY.
+#
+# Se actualiza **a mano, el mismo día que se cambia la cadencia**, con el
+# primer día que va a correr entera. Es una fecha escrita, no deducida: el
+# medidor no puede leer el reloj del Worker, y deducirla de los datos sería
+# adivinar justo cuando más caro sale equivocarse.
+CADENCIA_DESDE = "2026-11-04"   # cada cuatro horas, resuelto el 3/11/2026
 RESERVA_OTROS_DEPOSITOS = 549
 MEDIDA_EL = "2026-11-03"
 
@@ -199,18 +206,38 @@ def main():
     dia = hoy.day
     dias_del_mes = 31 if hoy.month in (1, 3, 5, 7, 8, 10, 12) else (
         30 if hoy.month != 2 else 28 + (hoy.year % 4 == 0))
-    # **La proyección se hace con los últimos días y no con el promedio del
-    # mes.** El promedio arrastra cadencias viejas: en octubre de 2026 mezcla el
-    # período de una corrida por hora con el de cada dos, y proyecta un pasado
-    # que ya no corre. Se usan los últimos siete días completos —sin el de hoy,
-    # que está a medias y siempre parece barato—.
+    # **La proyección se hace con los días que corren la cadencia de hoy.**
+    #
+    # El promedio del mes arrastra cadencias viejas: en octubre de 2026 mezcla
+    # el período de una corrida por hora con el de cada dos, y proyecta un
+    # pasado que ya no corre. Por eso se usaban los últimos siete días
+    # completos, sin el de hoy, que está a medias y siempre parece barato.
+    #
+    # **Siete no alcanzaba, y la casa pagó el error el 4/11/2026.** La cadencia
+    # bajó a cuatro horas el 3/11. Al día siguiente los siete días completos
+    # eran tres, los tres de la cadencia vieja, y el medidor proyectó **2.411
+    # minutos, el 121 %**. Con eso la Oficina le dijo a la dirección que una
+    # mejora de 180 minutos al mes «no cabe en noviembre». El primer día
+    # completo con la cadencia nueva dio **35 minutos contra 63**, y la
+    # proyección real es **1.683, el 84 %**. El medidor no se equivocó en la
+    # cuenta: midió el período equivocado, que es el mismo modo de falla que
+    # le costó a la casa cuatro días de caída en octubre.
+    #
+    # El aviso ya advertía por escrito que «si la cadencia se cambió hace poco
+    # la proyección sobra». **No alcanza con advertirlo al pie: hay que
+    # medirlo bien.** Desde el cambio, la ventana arranca en CADENCIA_DESDE y
+    # sólo si no hay ningún día completo todavía se cae a los siete, y lo dice.
     por_dia = {}
     for v in del_mes.values():
         d = v.get("dia")
         if d:
             por_dia[d] = por_dia.get(d, 0) + v["minutos"]
     completos = sorted(d for d in por_dia if d != hoy.date().isoformat())
-    recientes = completos[-7:]
+    de_la_cadencia = [d for d in completos if d >= CADENCIA_DESDE]
+    recientes = de_la_cadencia or completos[-7:]
+    ventana = ("la cadencia vigente" if de_la_cadencia
+               else "los últimos siete completos · OJO: CADENCIA VIEJA, la "
+                    "proyección sobra hasta que cierre el primer día nuevo")
     ritmo = (sum(por_dia[d] for d in recientes) / len(recientes)) if recientes else 0
     quedan = dias_del_mes - dia
     proyeccion = total + ritmo * quedan if ritmo else total / max(dia, 1) * dias_del_mes
@@ -236,7 +263,7 @@ def main():
     print(f"  {'TOTAL DE LA CUENTA':38s} {'':4s}          {total:5d} min "
           f"de {CUOTA} ({total / CUOTA * 100:.0f} %)")
     if recientes:
-        print(f"  consumo por día, los últimos siete completos:")
+        print(f"  consumo por día, {ventana}:")
         for d in recientes:
             print(f"    {d}  {por_dia[d]:4d} min")
     print(f"  ritmo reciente: {ritmo:.1f} min/día (promedio del mes: "
@@ -266,9 +293,8 @@ def main():
             f"{proyeccion:.0f}.", "",
             "Si se acaban no se degrada nada: se para todo, la edición diaria y el "
             "buzón incluidos.", "",
-            "La proyección usa los últimos siete días completos. Si la cadencia se "
-            "cambió hace poco, esos días traen la cadencia vieja y la proyección "
-            "exagera: se acomoda sola en una semana.", "",
+            f"La proyección usa {ventana}, desde el {CADENCIA_DESDE}: "
+            f"{len(recientes)} día(s) completo(s).", "",
             "Lo que más pesa:",
             *[f"  · {f}: {m} min en {c} corridas"
               for f, (c, m) in sorted(por_flujo.items(), key=lambda x: -x[1][1])[:3]],
