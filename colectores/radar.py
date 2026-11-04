@@ -33,7 +33,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -59,8 +59,9 @@ def _llave():
 
 
 def _pedir(token, desde, hasta):
+    """`hasta` es un instante, no un dia: el corte de hoy tiene que entrar."""
     q = urllib.parse.urlencode({"dateStart": desde.isoformat() + "T00:00:00Z",
-                                "dateEnd": hasta.isoformat() + "T00:00:00Z",
+                                "dateEnd": hasta.strftime("%Y-%m-%dT%H:%M:%SZ"),
                                 "limit": 1000, "format": "json"})
     req = urllib.request.Request(f"{BASE}?{q}", headers={
         "User-Agent": UA, "Authorization": f"Bearer {token}"})
@@ -85,10 +86,22 @@ def main():
               "nada: un archivo vacío se lee después como «no hubo cortes», y "
               "eso sería mentir. Cargar el secreto CLOUDFLARE_RADAR.")
         return
-    # La fuente rechaza cualquier fecha futura: «Must be before now (utc)».
-    # Se pide hasta ayer, que ademas evita el dia parcial en curso.
-    hasta = date.today() - timedelta(days=1)
-    desde = hasta - timedelta(days=DIAS)
+    # LA FUENTE SOLO RECHAZA EL FUTURO: «Must be before now (utc)».
+    #
+    # Pedir «hasta ayer a las 00:00» era pedir el dia ANTERIOR a ayer: la
+    # ventana cerraba al empezar ayer, asi que el ultimo dia entero que
+    # entraba era el anteanterior. Medido el 4/11/2026: la serie llegaba al
+    # 1/11 con el robot corriendo el 4. **Dos de esos tres dias de atraso eran
+    # nuestros, no de Cloudflare.**
+    #
+    # Ahora se pide hasta hace un minuto. El dia en curso entra parcial, y eso
+    # es correcto por dos motivos: un corte es un hecho con su fecha, no un
+    # total diario que haya que esperar a que cierre; y `guardar_serie`
+    # reemplaza la fecha repetida, de modo que cada corrida deja el dia mas
+    # completo que la anterior. El detector evalua AYER, asi que el parcial de
+    # hoy no entra en ningun juicio ni en la ventana que le sirve de base.
+    hasta = datetime.now(timezone.utc) - timedelta(minutes=1)
+    desde = hasta.date() - timedelta(days=DIAS)
     try:
         d = _pedir(token, desde, hasta)
     except urllib.error.HTTPError as e:

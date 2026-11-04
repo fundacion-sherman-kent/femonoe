@@ -1,0 +1,30 @@
+{
+ "dia": "20261104",
+ "ultimo_sello": "20261104113000",
+ "protesta": {
+  "BLZ": 2,
+  "PER": 1,
+  "CUB": 3,
+  "ATG": 1,
+  "CHL": 2
+ },
+ "violencia": {
+  "MEX": 29,
+  "VEN": 8,
+  "SLV": 7,
+  "DOM": 1,
+  "GTM": 7,
+  "CUB": 1,
+  "HTI": 4,
+  "PAN": 1,
+  "JAM": 4,
+  "ARG": 6,
+  "ATG": 1,
+  "BRA": 5,
+  "COL": 5,
+  "PER": 2,
+  "CRI": 2
+ },
+ "porciones_contadas": 47,
+ "medido": "2026-11-04T11:34:15+00:00"
+}

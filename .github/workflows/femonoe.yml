@@ -140,7 +140,11 @@ jobs:
       - name: Hechos de GDELT · protestas y violencia
         # Se ensancha solo si la corrida pide la historia larga: `RELLENO=1`
         # lleva este colector de diez días a cuatrocientos.
-        timeout-minutes: ${{ inputs.relleno && 100 || 2 }}   # medido: 11 s; con relleno baja 400 archivos
+        # Medido el 4/11/2026: los dias cerrados, 11 s; el dia en curso, 1,48 s por
+        # porcion de 15 minutos, y la corrida de las 09:11 UTC baja unas 37 — asi
+        # que el paso pasa de 11 s a poco mas de un minuto. El tope sube a 5 para
+        # que una fuente lenta no lo corte justo cuando el dia en curso se arma.
+        timeout-minutes: ${{ inputs.relleno && 100 || 5 }}   # medido: 11 s + ~55 s de porciones
         # `solo` no lo gobernaba, y `solo` existe justamente para correr un
         # colector: una corrida de relleno de otra fuente arrastraba la bajada
         # de 400 archivos de GDELT, que son veinte minutos del robot que nadie
