@@ -5571,14 +5571,46 @@
    "deposito": "femonoe",
    "minutos": 5,
    "hora": "09:12"
+  },
+  "41992051694": {
+   "mes": "2026-11",
+   "dia": "2026-11-05",
+   "hora": "08:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "41965790539": {
+   "mes": "2026-11",
+   "dia": "2026-11-05",
+   "hora": "04:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "41944359470": {
+   "mes": "2026-11",
+   "dia": "2026-11-05",
+   "hora": "00:50",
+   "flujo": "FEMÓNOE · buzón",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "41938927719": {
+   "mes": "2026-11",
+   "dia": "2026-11-05",
+   "hora": "00:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
   }
  },
- "medido": "2026-11-04T23:44:59+00:00",
+ "medido": "2026-11-05T09:17:31+00:00",
  "resumen": {
   "mes": "2026-11",
-  "minutos": 773,
+  "minutos": 786,
   "cuota": 2000,
   "sin_contar": 0,
-  "proyeccion": 1683
+  "proyeccion": 1661
  }
 }
