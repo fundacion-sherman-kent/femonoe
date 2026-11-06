@@ -1,6 +1,6 @@
 {
  "dia": "20261106",
- "ultimo_sello": "20261106073000",
+ "ultimo_sello": "20261106090000",
  "protesta": {
   "BLZ": 4,
   "CUB": 1,
@@ -13,17 +13,18 @@
   "PER": 14,
   "HTI": 18,
   "SLV": 8,
-  "CUB": 4,
+  "CUB": 6,
   "COL": 6,
-  "PRY": 9,
-  "MEX": 15,
+  "PRY": 10,
+  "MEX": 16,
   "TTO": 3,
-  "BRA": 11,
+  "BRA": 12,
   "CHL": 1,
   "VEN": 3,
   "GRD": 3,
-  "JAM": 1
+  "JAM": 1,
+  "ARG": 3
  },
- "porciones_contadas": 31,
- "medido": "2026-11-06T08:07:29+00:00"
+ "porciones_contadas": 37,
+ "medido": "2026-11-06T09:12:27+00:00"
 }
