@@ -1,6 +1,6 @@
 {
  "dia": "20261106",
- "ultimo_sello": "20261106161500",
+ "ultimo_sello": "20261106163000",
  "protesta": {
   "BLZ": 4,
   "CUB": 1,
@@ -13,7 +13,7 @@
  },
  "violencia": {
   "SUR": 2,
-  "PER": 15,
+  "PER": 16,
   "HTI": 21,
   "SLV": 8,
   "CUB": 8,
@@ -28,8 +28,9 @@
   "JAM": 8,
   "ARG": 5,
   "NIC": 1,
-  "BLZ": 3
+  "BLZ": 3,
+  "GUY": 10
  },
- "porciones_contadas": 66,
- "medido": "2026-11-06T16:07:32+00:00"
+ "porciones_contadas": 67,
+ "medido": "2026-11-06T16:44:41+00:00"
 }
