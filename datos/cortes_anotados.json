@@ -4,6 +4,14 @@
  "anotaciones_sin_leer": 0,
  "cortes": [
   {
+   "fecha": "2026-11-06",
+   "iso3": "DOM",
+   "causa": "TECHNICAL_PROBLEM",
+   "deliberado": false,
+   "alcance": null,
+   "descripcion": "A network fault caused a near-total loss of Internet traffic from Claro Dominicana (AS6400), affecting fixed and mobile services."
+  },
+  {
    "fecha": "2026-11-01",
    "iso3": "PER",
    "causa": "POWER_OUTAGE",
