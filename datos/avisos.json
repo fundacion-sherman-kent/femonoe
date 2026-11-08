@@ -1,1 +1,10 @@
-{}
+{
+ "PRY|gobernabilidad": {
+  "cuando": "2026-11-08",
+  "dias": 2
+ },
+ "PRY|seguridad": {
+  "cuando": "2026-11-08",
+  "dias": 2
+ }
+}
