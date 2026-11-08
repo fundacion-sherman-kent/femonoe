@@ -6,45 +6,6 @@
  "senales": [
   {
    "iso3": "PRY",
-   "eje": "gobernabilidad",
-   "pais": "Paraguay",
-   "zona": false,
-   "estados": null,
-   "hecho_duro": false,
-   "dos_ejes": true,
-   "familias": [
-    "hechos_gdelt",
-    "redes"
-   ],
-   "familias_que_corroboran": [
-    "hechos_gdelt"
-   ],
-   "familias_en_puesta_en_marcha": [
-    "redes"
-   ],
-   "fuente_unica": true,
-   "tamano": 0,
-   "senales": [
-    {
-     "iso3": "PRY",
-     "senal": "eventos_protesta",
-     "clase": "desvio",
-     "eje": "gobernabilidad",
-     "codigo": "G-1",
-     "familia": "hechos_gdelt",
-     "veces_mediana": 3,
-     "z_robusto": 3,
-     "piso": 5,
-     "valor": 6.0,
-     "mediana": 0.0,
-     "p_poisson": 7.6e-05,
-     "sensible": false
-    }
-   ],
-   "redes_por_presencia": 509
-  },
-  {
-   "iso3": "PRY",
    "eje": "seguridad",
    "pais": "Paraguay",
    "zona": false,
@@ -74,13 +35,52 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 8,
-     "valor": 8.0,
+     "valor": 10.0,
      "mediana": 0.0,
-     "p_poisson": 0.000144,
+     "p_poisson": 3e-06,
      "sensible": false
     }
    ],
-   "redes_por_presencia": 91
+   "redes_por_presencia": 148
+  },
+  {
+   "iso3": "PRY",
+   "eje": "gobernabilidad",
+   "pais": "Paraguay",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt"
+   ],
+   "familias_en_puesta_en_marcha": [
+    "redes"
+   ],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "iso3": "PRY",
+     "senal": "eventos_protesta",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "valor": 7.0,
+     "mediana": 0.0,
+     "p_poisson": 7e-06,
+     "sensible": false
+    }
+   ],
+   "redes_por_presencia": 562
   }
  ]
 }
