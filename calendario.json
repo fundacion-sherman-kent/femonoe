@@ -63,15 +63,13 @@
   ]
  },
  {
-  "fecha": "2026-11-05",
   "iso3": "GRD",
-  "titulo": "Grenadian House of Representatives",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional",
-  "cuerpos": []
+  "fecha": "2026-11-05",
+  "tipo": "elección",
+  "titulo": "2026 Grenadian general election",
+  "fuente": "Wikidata",
+  "url": "http://www.wikidata.org/entity/Q115632342",
+  "confirmado": false
  },
  {
   "iso3": "SLV",
@@ -87,10 +85,7 @@
    "organismos": [
     "Tribunal Supremo Electoral"
    ]
-  },
-  "cuerpos": [
-   "Salvadoran Legislative Assembly"
-  ]
+  }
  },
  {
   "iso3": "MEX",
@@ -109,33 +104,6 @@
     "Instituto Nacional Electoral"
    ]
   }
- },
- {
-  "iso3": "GRD",
-  "fecha": "2027-06-30",
-  "tipo": "elección",
-  "titulo": "2026 Grenadian general election",
-  "fuente": "Wikidata",
-  "url": "http://www.wikidata.org/entity/Q115632342",
-  "confirmado": false,
-  "confirmacion": {
-   "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-11-09"
-  }
- },
- {
-  "fecha": "2027-07-18",
-  "iso3": "HTI",
-  "titulo": "Haitian Chamber of Deputies",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional",
-  "cuerpos": [
-   "Haitian Senate",
-   "Haitian Presidency"
-  ]
  },
  {
   "iso3": "ARG",
