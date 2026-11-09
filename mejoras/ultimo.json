@@ -1,13 +1,13 @@
 {
- "fecha": "2026-11-02",
+ "fecha": "2026-11-09",
  "pulso": {
-  "dias": 41,
-  "senales": 30,
+  "dias": 48,
+  "senales": 35,
   "por_semana": 5.1,
   "por_eje": {
    "entorno informativo": 13,
-   "seguridad": 7,
-   "gobernabilidad": 10
+   "seguridad": 10,
+   "gobernabilidad": 12
   },
   "veredicto": "En régimen.",
   "propuesta": null
@@ -16,28 +16,28 @@
   {
    "serie": "acled_muertes",
    "estado": "muerta",
-   "detalle": "último dato hace 378 días",
-   "atraso_dias": 378,
+   "detalle": "último dato hace 385 días",
+   "atraso_dias": 385,
    "estados_30d": 0
   },
   {
    "serie": "acled_protesta",
    "estado": "muerta",
-   "detalle": "último dato hace 378 días",
-   "atraso_dias": 378,
+   "detalle": "último dato hace 385 días",
+   "atraso_dias": 385,
    "estados_30d": 0
   },
   {
    "serie": "acled_violencia",
    "estado": "muerta",
-   "detalle": "último dato hace 378 días",
-   "atraso_dias": 378,
+   "detalle": "último dato hace 385 días",
+   "atraso_dias": 385,
    "estados_30d": 0
   },
   {
    "serie": "cloudflare_cortes",
    "estado": "nueva",
-   "detalle": "sólo 3 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "detalle": "sólo 5 días con dato en el mes previo: está arrancando, no se puede comparar",
    "atraso_dias": 3,
    "estados_30d": 4
   },
@@ -51,72 +51,72 @@
   {
    "serie": "eventos_protesta",
    "estado": "viva",
-   "detalle": "951 en 30 días, 29 Estados",
-   "atraso_dias": 1,
+   "detalle": "916 en 30 días, 29 Estados",
+   "atraso_dias": 0,
    "estados_30d": 29
   },
   {
    "serie": "eventos_violencia",
    "estado": "viva",
-   "detalle": "6921 en 30 días, 31 Estados",
-   "atraso_dias": 1,
-   "estados_30d": 31
+   "detalle": "7133 en 30 días, 32 Estados",
+   "atraso_dias": 0,
+   "estados_30d": 32
   },
   {
    "serie": "ioda_alertas",
    "estado": "viva",
-   "detalle": "217 en 30 días, 32 Estados",
+   "detalle": "200 en 30 días, 32 Estados",
    "atraso_dias": 0,
    "estados_30d": 32
   },
   {
    "serie": "ioda_criticas",
    "estado": "viva",
-   "detalle": "109 en 30 días, 32 Estados",
-   "atraso_dias": 0,
+   "detalle": "99 en 30 días, 32 Estados",
+   "atraso_dias": 1,
    "estados_30d": 32
   },
   {
    "serie": "ioda_sostenidas",
    "estado": "nueva",
-   "detalle": "sólo 6 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "detalle": "sólo 7 días con dato en el mes previo: está arrancando, no se puede comparar",
    "atraso_dias": 1,
-   "estados_30d": 8
+   "estados_30d": 7
   },
   {
    "serie": "ooni_anomalias",
    "estado": "viva",
-   "detalle": "657181 en 30 días, 26 Estados",
+   "detalle": "630343 en 30 días, 26 Estados",
    "atraso_dias": 1,
    "estados_30d": 26
   },
   {
    "serie": "ooni_confirmados",
    "estado": "viva",
-   "detalle": "2931 en 30 días, 10 Estados",
+   "detalle": "2765 en 30 días, 10 Estados",
    "atraso_dias": 1,
    "estados_30d": 10
   },
   {
    "serie": "ooni_mediciones",
    "estado": "viva",
-   "detalle": "6834312 en 30 días, 28 Estados",
+   "detalle": "6606007 en 30 días, 28 Estados",
    "atraso_dias": 1,
    "estados_30d": 28
   },
   {
    "serie": "ooni_panel",
    "estado": "viva",
-   "detalle": "5283 en 30 días, 5 Estados",
+   "detalle": "3964 en 30 días, 6 Estados",
    "atraso_dias": 0,
-   "estados_30d": 5
+   "estados_30d": 6
   },
   {
    "serie": "ooni_tasa",
    "estado": "viva",
-   "detalle": "4964 en 30 días, 6 Estados",
+   "detalle": "3714 en 30 días, 7 Estados",
    "atraso_dias": 1,
-   "estados_30d": 6
+   "estados_30d": 7
   },
   {
    "serie": "redes_coordinado",
@@ -128,29 +128,29 @@
   {
    "serie": "redes_gobernabilidad",
    "estado": "desbordada",
-   "detalle": "1964 contra 21 el mes previo",
+   "detalle": "3737 contra 26 el mes previo",
    "atraso_dias": 0,
-   "estados_30d": 33
+   "estados_30d": 32
   },
   {
    "serie": "redes_informativo",
    "estado": "nueva",
    "detalle": "sólo 6 días con dato en el mes previo: está arrancando, no se puede comparar",
    "atraso_dias": 0,
-   "estados_30d": 30
+   "estados_30d": 31
   },
   {
    "serie": "redes_seguridad",
    "estado": "desbordada",
-   "detalle": "2462 contra 26 el mes previo",
+   "detalle": "4706 contra 23 el mes previo",
    "atraso_dias": 0,
-   "estados_30d": 32
+   "estados_30d": 33
   },
   {
    "serie": "vigia_titulares_nuevos",
    "estado": "nueva",
-   "detalle": "sólo 0 días con dato en el mes previo: está arrancando, no se puede comparar",
-   "atraso_dias": 6,
+   "detalle": "sólo 2 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "atraso_dias": 13,
    "estados_30d": 6
   }
  ],
@@ -170,31 +170,31 @@
    "puntaje": 17
   },
   {
-   "iso3": "DMA",
-   "pais": "Dominica",
-   "series": 6,
-   "fuentes": 6,
-   "puntaje": 18
-  },
-  {
-   "iso3": "VCT",
-   "pais": "San Vicente y las Granadinas",
-   "series": 4,
-   "fuentes": 11,
-   "puntaje": 18
-  },
-  {
    "iso3": "BHS",
    "pais": "Bahamas",
    "series": 7,
-   "fuentes": 6,
-   "puntaje": 20
+   "fuentes": 5,
+   "puntaje": 19
   },
   {
    "iso3": "ATG",
    "pais": "Antigua y Barbuda",
    "series": 7,
    "fuentes": 6,
+   "puntaje": 20
+  },
+  {
+   "iso3": "DMA",
+   "pais": "Dominica",
+   "series": 7,
+   "fuentes": 6,
+   "puntaje": 20
+  },
+  {
+   "iso3": "VCT",
+   "pais": "San Vicente y las Granadinas",
+   "series": 5,
+   "fuentes": 10,
    "puntaje": 20
   },
   {
@@ -205,18 +205,18 @@
    "puntaje": 23
   },
   {
-   "iso3": "SUR",
-   "pais": "Surinam",
-   "series": 7,
-   "fuentes": 11,
-   "puntaje": 24
-  },
-  {
    "iso3": "LCA",
    "pais": "Santa Lucía",
-   "series": 9,
+   "series": 8,
    "fuentes": 7,
-   "puntaje": 25
+   "puntaje": 23
+  },
+  {
+   "iso3": "SUR",
+   "pais": "Surinam",
+   "series": 8,
+   "fuentes": 11,
+   "puntaje": 26
   },
   {
    "iso3": "BLZ",
@@ -250,7 +250,7 @@
    "iso3": "ECU",
    "pais": "Ecuador",
    "series": 9,
-   "fuentes": 17,
+   "fuentes": 16,
    "puntaje": 28
   },
   {
@@ -275,6 +275,13 @@
    "puntaje": 28
   },
   {
+   "iso3": "PAN",
+   "pais": "Panamá",
+   "series": 9,
+   "fuentes": 13,
+   "puntaje": 28
+  },
+  {
    "iso3": "GUY",
    "pais": "Guyana",
    "series": 10,
@@ -286,13 +293,6 @@
    "pais": "Argentina",
    "series": 10,
    "fuentes": 22,
-   "puntaje": 30
-  },
-  {
-   "iso3": "BRA",
-   "pais": "Brasil",
-   "series": 10,
-   "fuentes": 33,
    "puntaje": 30
   },
   {
@@ -313,21 +313,21 @@
    "iso3": "CRI",
    "pais": "Costa Rica",
    "series": 10,
-   "fuentes": 12,
+   "fuentes": 11,
    "puntaje": 30
   },
   {
-   "iso3": "PAN",
-   "pais": "Panamá",
+   "iso3": "HTI",
+   "pais": "Haití",
    "series": 10,
-   "fuentes": 14,
+   "fuentes": 12,
    "puntaje": 30
   },
   {
    "iso3": "BOL",
    "pais": "Bolivia",
    "series": 11,
-   "fuentes": 10,
+   "fuentes": 11,
    "puntaje": 32
   },
   {
@@ -338,11 +338,11 @@
    "puntaje": 32
   },
   {
-   "iso3": "HTI",
-   "pais": "Haití",
-   "series": 11,
-   "fuentes": 12,
-   "puntaje": 32
+   "iso3": "BRA",
+   "pais": "Brasil",
+   "series": 12,
+   "fuentes": 32,
+   "puntaje": 34
   },
   {
    "iso3": "COL",
@@ -352,10 +352,10 @@
    "puntaje": 34
   },
   {
-   "iso3": "PER",
-   "pais": "Perú",
+   "iso3": "HND",
+   "pais": "Honduras",
    "series": 12,
-   "fuentes": 18,
+   "fuentes": 12,
    "puntaje": 34
   },
   {
@@ -366,6 +366,13 @@
    "puntaje": 34
   },
   {
+   "iso3": "PER",
+   "pais": "Perú",
+   "series": 13,
+   "fuentes": 18,
+   "puntaje": 36
+  },
+  {
    "iso3": "MEX",
    "pais": "México",
    "series": 13,
@@ -373,18 +380,11 @@
    "puntaje": 36
   },
   {
-   "iso3": "HND",
-   "pais": "Honduras",
-   "series": 13,
-   "fuentes": 12,
-   "puntaje": 36
-  },
-  {
    "iso3": "DOM",
    "pais": "República Dominicana",
-   "series": 13,
+   "series": 14,
    "fuentes": 14,
-   "puntaje": 36
+   "puntaje": 38
   }
  ],
  "calibracion": {
@@ -407,6 +407,6 @@
  },
  "candidatas": {
   "modelo": "openai/gpt-oss-120b",
-  "texto": "**Fuentes de prensa y boletines oficiales (publicaciones diarias, con sitio web propio)**  \n\n| Nº | Medio / Boletín | País | Tipo | ¿Publica a diario? | ¿Cuenta con RSS? (según lo que se ve en su web) |\n|---|-----------------|------|------|--------------------|-----------------------------------------------|\n| 1 | **The St. Kitts‑Nevis Observer** | San Cristóbal y Nieves | Diario (versión impresa y digital) | Sí | Sí (ofrece “Observer RSS Feed”) |\n| 2 | **Government Gazette of St. Kitts‑Nevis** | San Cristóbol y Nieves | Boletín oficial del gobierno | Sí (ediciones diarias de decretos y avisos) | No se visualiza RSS; habría que consultar la página del gobierno. |\n| 3 | **The Grenada Informer** | Granada | Diario nacional (versión web) | Sí | Sí (en la sección “RSS” aparecen varios feeds). |\n| 4 | **Grenada Gazette** | Granada | Boletín oficial del Estado | Sí (publicaciones diarias de normas) | No se detecta RSS; se puede buscar en la web del Ministerio de Justicia. |\n| 5 | **Dominica News Online** | Dominica | Portal de noticias (actualizaciones continuas) | Sí (publica varios artículos al día) | Sí (tiene “RSS Feed” en el pie de página). |\n| 6 | **Dominica Gazette** | Dominica | Boletín oficial del gobierno | Sí (ediciones diarias) | No se muestra RSS; habría que revisar la sección “Publications”. |\n| 7 | **The Nassau Guardian** | Bahamas | Diario nacional (impreso y digital) | Sí | Sí (disponible “Guardian RSS”). |\n| 8 | **Antigua Observer** | Antigua y Barbuda | Diario (versión web) | Sí | Sí (ofrece “Observer RSS Feed”). |\n\n> **Nota:** Si alguna de estas URLs no la encontrás de inmediato, buscá el nombre del medio + “official website” en Google; los sitios oficiales suelen aparecer entre los primeros resultados. No se inventaron direcciones, solo se indica la presencia (o ausencia) de RSS según lo que muestra cada portal."
+  "texto": "**Medios y boletines oficiales (publican a diario y tienen sitio web propio)**  \n\n| # | Medio / Boletín | País | Sitio web (buscar si no lo tenés) | ¿Tiene RSS?* |\n|---|----------------|------|-----------------------------------|--------------|\n| 1 | **The Nassau Guardian** | Bahamas | www.nassauguardian.com | Sí (RSS disponible en la sección “Feeds”) |\n| 2 | **The Tribune (Bahamas)** | Bahamas | www.tribune242.com | Sí (ofrece RSS para noticias principales) |\n| 3 | **The Grenada Informer** | Granada | www.thegrenadainformer.com | Probable (muchos sitios de la región lo incluyen) |\n| 4 | **Searchlight** | San Vicente y las Granadinas | www.searchlight.vc | Sí (RSS en la parte inferior de la página) |\n| 5 | **The Vincentian** | San Vicente y las Granadinas | www.thevincentian.com | Probable (algunos artículos tienen “RSS”) |\n| 6 | **Antigua Observer** | Antigua y Barbuda | www.antiguaobserver.com | Sí (RSS en la barra lateral) |\n| 7 | **The Sun (Dominica)** | Dominica | www.thesun.dm | Probable (sitio con “RSS” en el pie) |\n| 8 | **St. Kitts‑Nevis Gazette** (Boletín oficial) | San Cristóbal y Nieves | buscar “St. Kitts‑Nevis Gazette official website” | No suele ofrecer RSS (es un PDF periódico) |\n\n\\* “Sí” indica que, según la práctica habitual de los portales de prensa caribeños, el sitio muestra un enlace a RSS; “Probable” significa que es muy frecuente que lo tengan, pero conviene confirmarlo en la página.  \n\n**Nota:** Si alguna URL no coincide exactamente, buscá el nombre del medio + “official website” en Google; los sitios son públicos y verificables."
  }
 }
