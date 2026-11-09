@@ -94,29 +94,5 @@
   "titulo": "15 km W of Río Grande, Panama",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1wn",
   "fecha": "2026-10-12"
- },
- {
-  "iso3": "PAN",
-  "fuente": "USGS",
-  "nivel": "M6",
-  "titulo": "4 km NNE of La Tronosa, Panama",
-  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1cf",
-  "fecha": "2026-10-10"
- },
- {
-  "iso3": "PAN",
-  "fuente": "USGS",
-  "nivel": "M6.6",
-  "titulo": "13 km WSW of Río Grande, Panama",
-  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u19w",
-  "fecha": "2026-10-09"
- },
- {
-  "iso3": "PAN",
-  "fuente": "USGS",
-  "nivel": "M7.7",
-  "titulo": "10 km WSW of Pitaloza Arriba, Panama",
-  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18k",
-  "fecha": "2026-10-09"
  }
 ]
