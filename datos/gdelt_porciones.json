@@ -1,8 +1,27 @@
 {
  "dia": "20261110",
- "ultimo_sello": "",
- "protesta": {},
- "violencia": {},
- "porciones_contadas": 0,
- "medido": "2026-11-10T00:07:33+00:00"
+ "ultimo_sello": "20261110041500",
+ "protesta": {
+  "PRY": 1,
+  "MEX": 1,
+  "CHL": 2,
+  "BLZ": 1,
+  "CUB": 2
+ },
+ "violencia": {
+  "MEX": 9,
+  "CUB": 4,
+  "COL": 1,
+  "VEN": 7,
+  "HTI": 1,
+  "SLV": 1,
+  "ECU": 5,
+  "HND": 2,
+  "ARG": 4,
+  "BLZ": 1,
+  "PER": 1,
+  "CHL": 1
+ },
+ "porciones_contadas": 18,
+ "medido": "2026-11-10T04:07:34+00:00"
 }
