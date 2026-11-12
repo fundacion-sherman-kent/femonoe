@@ -88,11 +88,59 @@
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
  },
  {
+  "iso3": "BRA",
+  "fuente": "GDACS",
+  "nivel": "orange",
+  "fecha": "2026-07-03",
+  "titulo": "Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+  "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
+ },
+ {
+  "iso3": "COL",
+  "fuente": "GDACS",
+  "nivel": "orange",
+  "fecha": "2026-07-03",
+  "titulo": "Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+  "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
+ },
+ {
+  "iso3": "VEN",
+  "fuente": "GDACS",
+  "nivel": "orange",
+  "fecha": "2026-07-03",
+  "titulo": "Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+  "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
+ },
+ {
+  "iso3": "GUY",
+  "fuente": "GDACS",
+  "nivel": "orange",
+  "fecha": "2026-07-03",
+  "titulo": "Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+  "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
+ },
+ {
+  "iso3": "SUR",
+  "fuente": "GDACS",
+  "nivel": "orange",
+  "fecha": "2026-07-03",
+  "titulo": "Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+  "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
+ },
+ {
+  "iso3": "CRI",
+  "fuente": "GDACS",
+  "nivel": "orange",
+  "fecha": "2026-07-03",
+  "titulo": "Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+  "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
+ },
+ {
   "iso3": "PAN",
-  "fuente": "USGS",
-  "nivel": "M6.1",
-  "titulo": "15 km W of Río Grande, Panama",
-  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1wn",
-  "fecha": "2026-10-12"
+  "fuente": "GDACS",
+  "nivel": "orange",
+  "fecha": "2026-07-03",
+  "titulo": "Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+  "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
  }
 ]
