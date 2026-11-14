@@ -1,12 +1,12 @@
 {
  "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
  "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
- "traido_el": "2026-11-13T09:16:54+00:00",
+ "traido_el": "2026-11-14T09:17:37+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
   "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
   "licencia": "CC BY 4.0",
-  "medido_en": "2026-11-12T22:52:08+00:00",
+  "medido_en": "2026-11-13T22:51:35+00:00",
   "calificacion": {
    "fiabilidad": "A",
    "credibilidad": 2,
@@ -135,7 +135,7 @@
      "brecha_pct": 28.4,
      "sentido": "el importador declara más",
      "llama_la_atencion": true,
-     "medido_en": "2026-10-27T21:29:37+00:00"
+     "medido_en": "2026-11-13T22:51:35+00:00"
     },
     {
      "origen": "BRA",
