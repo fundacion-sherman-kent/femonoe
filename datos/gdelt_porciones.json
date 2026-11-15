@@ -1,8 +1,19 @@
 {
  "dia": "20261115",
- "ultimo_sello": "20261115001500",
- "protesta": {},
- "violencia": {},
- "porciones_contadas": 2,
- "medido": "2026-11-15T00:07:34+00:00"
+ "ultimo_sello": "20261115041500",
+ "protesta": {
+  "SLV": 1
+ },
+ "violencia": {
+  "TTO": 3,
+  "SLV": 2,
+  "COL": 1,
+  "ARG": 1,
+  "CUB": 7,
+  "CRI": 1,
+  "PAN": 3,
+  "MEX": 1
+ },
+ "porciones_contadas": 18,
+ "medido": "2026-11-15T04:07:35+00:00"
 }
