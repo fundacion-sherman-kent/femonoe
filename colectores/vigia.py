@@ -302,6 +302,26 @@ def main():
     url, clave = configuracion()
     if not url:
         return
+    # PRESUPUESTO PROPIO DE TIEMPO, PORQUE SER MATADO DESDE AFUERA PIERDE DATO.
+    #
+    # El flujo lo corre con `timeout 170`. Entre el 4 y el 5/11/2026 se lo cortó
+    # por tiempo en cinco corridas seguidas verificadas, y el 16/11 llevaba diez
+    # corridas en «bien» **sin que nadie lo hubiera arreglado**: la causa es
+    # externa —uno o varios organismos lentos—, así que va a volver.
+    #
+    # El diseño ya cuidaba lo importante: las novedades se confirman al vigía
+    # **recién después** de escribir, así que una corrida cortada no pierde
+    # novedades, las deja en la cola. **Pero sí perdía lo ya leído**, porque
+    # todo se escribe al final y un proceso matado no escribe nada.
+    #
+    # Con presupuesto propio deja de leer antes de que lo maten, **escribe lo
+    # que juntó** y declara cuántos quedaron sin mirar. Los que no miró no se
+    # confirman, así que la corrida siguiente los vuelve a tomar: la propiedad
+    # buena se conserva. Es el mismo recurso que ya usa el colector de hechos.
+    SEGUNDOS = 140          # por debajo de los 170 del flujo, con margen
+    arranque = time.time()
+    sin_tiempo = 0
+
     cuando = datetime.now(timezone.utc).isoformat(timespec="seconds")
     hoy = cuando[:10]
     acum = {"eventos": [], "por_pais": {}, "sin_senal": [], "por_eje": {}}
@@ -319,6 +339,9 @@ def main():
         print("Vigía: sin novedades. El padrón quedó quieto desde la última corrida.")
     for n in pendientes:
         clave_org = n.get("clave") or n.get("iso3")
+        if time.time() - arranque > SEGUNDOS:
+            sin_tiempo += 1     # no se mira y no se confirma: vuelve en la próxima
+            continue
         try:
             html = pedir(n["sitio"], segundos=60)[:TOPE_CUERPO].decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001
@@ -331,8 +354,14 @@ def main():
                 ficha.get("materia", "electoral"), ficha.get("idioma", "es"))
         confirmadas.append(n["llave"])
 
-    # 2 · Y los que el vigía no alcanza, mirados desde acá.
-    revision_propia(url, clave, acum, cuando)
+    # 2 · Y los que el vigía no alcanza, mirados desde acá. Si el presupuesto
+    # ya se agotó con la cola, esto se saltea: vale más escribir lo juntado que
+    # morir a mitad de camino sin escribir nada.
+    if time.time() - arranque <= SEGUNDOS:
+        revision_propia(url, clave, acum, cuando)
+    else:
+        print("Vigía: se agotó el presupuesto de tiempo con la cola; la revisión "
+              "propia se saltea esta corrida y queda declarado acá.")
 
     guardar_serie("vigia_titulares_nuevos",
                   [(hoy, iso3, n) for iso3, n in acum["por_pais"].items()])
@@ -358,7 +387,9 @@ def main():
                   f"porque el identificador lleva la hora de la mirada.")
 
     print(f"Total: {len(acum['eventos'])} hechos de calendario · "
-          f"{len(acum['sin_senal'])} titulares nuevos sin vocabulario de calendario")
+          f"{len(acum['sin_senal'])} titulares nuevos sin vocabulario de calendario"
+          + (f" · {sin_tiempo} organismos quedaron sin mirar por tiempo y "
+             "vuelven en la próxima corrida" if sin_tiempo else ""))
     for iso3, t in acum["sin_senal"][:10]:
         print(f"    sin señal · {iso3} · {t[:110]}")
 
