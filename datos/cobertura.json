@@ -1,5 +1,484 @@
 {
  "medido": "2026-11-16",
+ "senales_por_ano_por_estado": {
+  "CUB": 72.9,
+  "COL": 43.4,
+  "VEN": 32.5,
+  "MEX": 20.8,
+  "ECU": 15.2,
+  "HTI": 15.2,
+  "BRA": 13.4,
+  "ARG": 12.8,
+  "PAN": 9.6,
+  "CHL": 8.0,
+  "JAM": 8.0,
+  "BOL": 7.2,
+  "TTO": 7.2,
+  "SLV": 7.2,
+  "GTM": 5.6,
+  "HND": 5.6,
+  "URY": 5.0,
+  "PER": 4.8,
+  "PRY": 4.0,
+  "CRI": 4.0,
+  "GRD": 4.0,
+  "DOM": 3.9,
+  "BLZ": 2.4,
+  "NIC": 2.4,
+  "SUR": 1.6,
+  "DMA": 1.6,
+  "BRB": 0.8,
+  "VCT": 0.8
+ },
+ "no_pueden_senalar": [
+  [
+   "ATG",
+   "Antigua y Barbuda"
+  ],
+  [
+   "BHS",
+   "Bahamas"
+  ],
+  [
+   "GUY",
+   "Guyana"
+  ],
+  [
+   "KNA",
+   "San Cristóbal y Nieves"
+  ],
+  [
+   "LCA",
+   "Santa Lucía"
+  ]
+ ],
+ "sin_llegar_al_piso": [],
+ "sin_llegar_al_piso_maduro": [],
+ "series_al_alcance_por_estado": {
+  "ARG": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados",
+   "ooni_tasa",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
+  ],
+  "BRA": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ooni_confirmados",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
+  ],
+  "CHL": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ooni_confirmados",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
+  ],
+  "PRY": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
+  ],
+  "URY": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
+  ],
+  "BOL": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
+  ],
+  "COL": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
+  ],
+  "ECU": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
+  ],
+  "PER": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
+  ],
+  "VEN": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
+  ],
+  "GUY": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_seguridad"
+  ],
+  "SUR": [
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "MEX": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
+  ],
+  "BLZ": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_seguridad"
+  ],
+  "CRI": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
+  ],
+  "SLV": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
+  ],
+  "GTM": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
+  ],
+  "HND": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados",
+   "redes_gobernabilidad",
+   "redes_seguridad"
+  ],
+  "NIC": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
+  ],
+  "PAN": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
+  ],
+  "CUB": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados",
+   "ooni_panel",
+   "ooni_tasa",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
+  ],
+  "DOM": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
+  ],
+  "HTI": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
+  ],
+  "JAM": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados",
+   "ooni_tasa",
+   "redes_seguridad"
+  ],
+  "TTO": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "redes_gobernabilidad",
+   "redes_seguridad"
+  ],
+  "BHS": [
+   "ioda_alertas"
+  ],
+  "BRB": [
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_seguridad"
+  ],
+  "ATG": [
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "DMA": [
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "GRD": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "KNA": [
+   "ioda_alertas"
+  ],
+  "LCA": [
+   "cloudflare_cortes",
+   "ioda_alertas"
+  ],
+  "VCT": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
+  ]
+ },
+ "series_maduras_al_alcance_por_estado": {
+  "ARG": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados",
+   "ooni_tasa"
+  ],
+  "BRA": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ooni_confirmados"
+  ],
+  "CHL": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ooni_confirmados"
+  ],
+  "PRY": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "URY": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "BOL": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "COL": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados"
+  ],
+  "ECU": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "PER": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "VEN": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados"
+  ],
+  "GUY": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "SUR": [
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "MEX": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados"
+  ],
+  "BLZ": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "CRI": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "SLV": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "GTM": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "HND": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados"
+  ],
+  "NIC": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "PAN": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "CUB": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados",
+   "ooni_panel",
+   "ooni_tasa"
+  ],
+  "DOM": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "HTI": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "JAM": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas",
+   "ooni_confirmados",
+   "ooni_tasa"
+  ],
+  "TTO": [
+   "eventos_protesta",
+   "eventos_violencia"
+  ],
+  "BHS": [
+   "ioda_alertas"
+  ],
+  "BRB": [
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "ATG": [
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "DMA": [
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "GRD": [
+   "cloudflare_cortes",
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ],
+  "KNA": [
+   "ioda_alertas"
+  ],
+  "LCA": [
+   "cloudflare_cortes",
+   "ioda_alertas"
+  ],
+  "VCT": [
+   "eventos_protesta",
+   "eventos_violencia",
+   "ioda_alertas"
+  ]
+ },
  "estados_del_padron": 33,
  "familias_al_dia": 4,
  "estados_con_alguna_lectura_al_dia": 33,
@@ -181,6 +660,9 @@
   "atraso_dias": "días entre hoy y la última fila que escribió la familia.",
   "estados_con_lectura": "Estados que tienen fila en esa última fecha.",
   "estados_con_algun_valor": "Estados que alguna vez registraron un valor mayor que cero. Un Estado con filas siempre en cero está medido, no ciego: la diferencia importa.",
+  "no_pueden_senalar": "Corrida la regla COMPLETA hacia atrás sobre toda la serie —piso, múltiplo, z robusto o Poisson, y persistencia de dos días—, no producirían ninguna señal. Es la cuenta que importa para el mandato del 100 %: llegar al piso es necesario y no alcanza.",
+  "sin_llegar_al_piso_maduro": "No alcanzan el piso de ninguna serie de familia MADURA, así que no pueden sostener un juicio de confianza alta. Es la cuenta que importa para el mandato del 100 %.",
+  "mudos_por_construccion": "Leídos, pero su máximo histórico no llega al piso de ninguna serie: no pueden producir una señal nunca. Lo que les falta es volumen, no que alguien los mire.",
   "estados_con_una_sola_familia_al_dia": "No pueden sostener un juicio de confianza alta: la regla 10 de la casa pide dos fuentes."
  }
 }

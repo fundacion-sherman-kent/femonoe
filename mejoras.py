@@ -282,16 +282,52 @@ def _llama(pregunta, sistema):
 
 
 def candidatas(peor_cubiertos):
-    nombres = ", ".join(f["pais"] for f in peor_cubiertos)
+    """A QUIÉN LE BUSCA FUENTES, Y POR QUÉ A ÉSOS.
+
+    **Antes buscaba para «los peor cubiertos», que mide otra cosa.** La dirección
+    fijó el 16/11/2026 que FEMÓNOE debe cubrir el 100 % de los 33 Estados, y al
+    medirlo apareció que **la cobertura ya está**: los 33 se leen todos los días,
+    cada uno por tres o cuatro familias, ninguno por una sola. Lo que no está es
+    la **capacidad de señalar**: corrida la regla completa hacia atrás, cinco
+    Estados no producirían ninguna señal nunca.
+
+    Y lo que les falta no es que alguien los mire: es **volumen**. Guyana cruzó 22
+    días y nunca dos seguidos, así que la persistencia se la come entera. Pedir
+    «medios para los peor cubiertos» no ataca eso; pedir fuentes que publiquen
+    **varias piezas por día** sobre esos Estados, sí.
+
+    El blanco se lee de `datos/cobertura.json`, que el robot deja escrito en cada
+    corrida diaria. Si el archivo no está, se cae al criterio viejo y lo dice.
+    """
+    objetivo, motivo = [], "los peor cubiertos por series y padrón"
+    try:
+        c = json.loads((RAIZ / "datos" / "cobertura.json").read_text(encoding="utf-8"))
+        objetivo = [n for _, n in c.get("no_pueden_senalar") or []]
+        if objetivo:
+            motivo = ("los que no pueden producir una señal nunca, corrida la "
+                      "regla completa hacia atrás")
+    except (OSError, ValueError):
+        pass
+    nombres = ", ".join(objetivo or [f["pais"] for f in peor_cubiertos])
     sistema = ("Sos un documentalista de una fundación de análisis. Proponés fuentes de "
                "prensa públicas y verificables. Nunca inventás una dirección: si no estás "
                "seguro de la URL, das el nombre del medio y decís que hay que buscarla. "
                "Respondés en español rioplatense, en una lista corta.")
-    pregunta = (f"Para vigilar gobernabilidad, seguridad y entorno informativo en estos "
-                f"Estados del Caribe y América Latina: {nombres}. Nombrá hasta ocho medios "
-                f"o boletines oficiales nacionales, con su país, que publiquen a diario y "
-                f"tengan sitio web propio. Decí cuáles creés que ofrecen RSS.")
-    return _llama(pregunta, sistema)
+    pregunta = (f"Una plataforma de alerta temprana ya lee a diario estos Estados, "
+                f"pero recibe tan pocas piezas por día de cada uno que su detector "
+                f"nunca puede distinguir un día raro de un día normal: {nombres}. "
+                f"El problema es el VOLUMEN, no la ausencia de cobertura. Nombrá "
+                f"hasta ocho fuentes públicas —diarios nacionales, boletines "
+                f"oficiales, cuentas institucionales, radios con portal— que "
+                f"publiquen VARIAS piezas por día sobre esos Estados, con su país. "
+                f"Decí cuáles creés que ofrecen RSS y cuáles habría que leer del "
+                f"sitio. Si de un Estado no conocés ninguna que publique a diario, "
+                f"decilo en vez de completar la lista.")
+    salida = _llama(pregunta, sistema)
+    if isinstance(salida, dict):
+        salida["blanco"] = nombres
+        salida["por_que_esos"] = motivo
+    return salida
 
 
 # --------------------------------------------------------------------------
@@ -354,6 +390,13 @@ def escribir(datos):
             L += ["", f"> **Propuesta.** {k['propuesta']}"]
     L += ["", "## 5 · Fuentes candidatas", ""]
     c = datos["candidatas"] or {"modelo": "sin clave", "texto": ""}
+    if c.get("blanco"):
+        L += [f"**A quién se le buscan:** {c['blanco']} — {c.get('por_que_esos', '')}.",
+              "", "Lo que les falta no es que alguien los mire: es **volumen**. "
+              "Los 33 Estados se leen todos los días, cada uno por tres o cuatro "
+              "familias. Lo que estos no pueden es **pasar la regla**, y por eso "
+              "se piden fuentes que publiquen varias piezas por día y no "
+              "simplemente «una fuente más».", ""]
     if c["modelo"] == "sin clave":
         L.append("Sin clave del modelo gratuito: este tramo no corrió. "
                  "Se carga `GROQ_CLAVE` en los secretos del depósito y vuelve a correr solo.")
