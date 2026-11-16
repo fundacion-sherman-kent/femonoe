@@ -143,10 +143,28 @@ def main():
         alcance = _campo(a, "scope", "asnsDetails", "asns")
         for iso3 in codigos:
             por_dia[(inicio, iso3)] += 1
+            # QUÉ SE GUARDA, Y POR QUÉ ESTOS CAMPOS.
+            #
+            # El décimo hombre dictaminó el 16/11/2026, y se verificó, que el
+            # colector **tiraba el enlace a la nota en que la fuente basa su
+            # atribución de causa**: un hecho sin enlace a su origen no es
+            # trazable, y la regla 2 de la casa pide que toda afirmación lo sea.
+            # También tiraba la escala —`alcance` llega **nulo en 29 de 29**
+            # anotaciones—, mientras las descripciones de la propia fuente
+            # nombran alcance parcial en al menos nueve casos. Sin escala, una
+            # anotación provincial se lee igual que una nacional.
+            #
+            # Es puro agregado: ningún programa los lee todavía, así que esto no
+            # cambia qué dispara. Se guardan para que lo que se construya mañana
+            # sobre este campo pueda ser trazable y declarar su escala.
             expediente.append({
                 "fecha": inicio, "iso3": iso3, "causa": causa or "sin declarar",
                 "deliberado": any(x in causa for x in DELIBERADO),
                 "alcance": alcance if isinstance(alcance, (str, int)) else None,
+                "tipo": _campo(corte, "outageType", "type"),
+                "escala": _campo(corte, "scope") or _campo(a, "scope"),
+                "redes": _campo(a, "asns", "asnsDetails"),
+                "enlace": _campo(a, "linkedUrl", "url", "link"),
                 "descripcion": str(_campo(a, "description", "title") or "")[:300],
             })
 
