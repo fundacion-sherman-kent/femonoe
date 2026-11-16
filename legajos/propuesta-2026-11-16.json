@@ -1,0 +1,20 @@
+[
+ {
+  "letra": "?",
+  "fundamento": "Falta información sobre el historial de publicaciones, estándares editoriales y registro oficial de la fuente.",
+  "seguro": false,
+  "fuente": "Paraguay TV",
+  "iso3": "PRY",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Falta información sobre la trayectoria, reputación editorial y procesos de verificación de The Grenada Informer; no se dispone de datos suficientes para evaluar su fiabilidad.",
+  "seguro": false,
+  "fuente": "The Grenada Informer",
+  "iso3": "GRD",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ }
+]
