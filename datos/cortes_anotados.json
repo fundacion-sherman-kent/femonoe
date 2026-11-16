@@ -9,6 +9,12 @@
    "causa": "TECHNICAL_PROBLEM",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NETWORK",
+   "escala": null,
+   "redes": [
+    6400
+   ],
+   "enlace": "https://x.com/CloudflareRadar/status/2119021204161826981",
    "descripcion": "A network fault caused a near-total loss of Internet traffic from Claro Dominicana (AS6400), affecting fixed and mobile services."
   },
   {
@@ -17,6 +23,10 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "REGIONAL",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://x.com/CloudflareRadar/status/2117189060469117378",
    "descripcion": " A failure on Peru's national power grid cut electricity across northern Peru on November 1, impacting Internet traffic in Piura starting around 19:45 UTC (14:45 local)."
   },
   {
@@ -25,6 +35,10 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://x.com/CloudflareRadar/status/2116288520268480627",
    "descripcion": "A transmission line trip on the national grid caused a significant drop in Internet traffic across coastal Demerara and Berbice."
   },
   {
@@ -33,6 +47,12 @@
    "causa": "CABLE_CUT",
    "deliberado": false,
    "alcance": null,
+   "tipo": "REGIONAL",
+   "escala": null,
+   "redes": [
+    6057
+   ],
+   "enlace": "https://x.com/CloudflareRadar/status/2110310890503372955",
    "descripcion": "Fiber optic cuts on ANTEL's (AS6057) national backbone caused a near-total loss of its HTTP request traffic in eastern Uruguay."
   },
   {
@@ -41,6 +61,10 @@
    "causa": "NATURAL_DISASTER",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://x.com/CloudflareRadar/status/2108654882206990551",
    "descripcion": "A magnitude 7.7 earthquake caused a significant drop in Internet traffic across Panama"
   },
   {
@@ -49,6 +73,12 @@
    "causa": "CABLE_CUT",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NETWORK",
+   "escala": null,
+   "redes": [
+    27653
+   ],
+   "enlace": "https://x.com/CloudflareRadar/status/2107094371652813271",
    "descripcion": "Fiber optic cable damage on Route Nationale #1 caused a complete loss of Internet traffic from Digicel (AS27653), Haiti's largest mobile operator."
   },
   {
@@ -57,6 +87,12 @@
    "causa": "CABLE_CUT",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NETWORK",
+   "escala": null,
+   "redes": [
+    19863
+   ],
+   "enlace": "https://x.com/CloudflareRadar/status/2103049216960393689",
    "descripcion": "A cut fibre-optic cable caused a significant drop in Internet traffic from One Communications (AS19863) in Guyana."
   },
   {
@@ -65,6 +101,12 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [
+    27725
+   ],
+   "enlace": "https://x.com/CloudflareRadar/status/2101037781480869890",
    "descripcion": "Disruptions due to nationwide power outage"
   },
   {
@@ -73,6 +115,10 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://x.com/CloudflareRadar/status/2098418866971980245",
    "descripcion": "A failure in Central America's regional power interconnection system caused a significant drop in Internet traffic across multiple providers in Honduras."
   },
   {
@@ -81,6 +127,10 @@
    "causa": "NATURAL_DISASTER",
    "deliberado": false,
    "alcance": null,
+   "tipo": "REGIONAL",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://x.com/CloudflareRadar/status/2086860135805186094",
    "descripcion": "A 7.4-magnitude earthquake in western Colombia has caused widespread destruction across the region, with building collapses, injuries, and mass evacuations reported."
   },
   {
@@ -89,6 +139,12 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [
+    27725
+   ],
+   "enlace": "https://x.com/CloudflareRadar/status/2084204544569770118",
    "descripcion": "Grid failure plunges Cuba into nationwide blackout"
   },
   {
@@ -97,6 +153,10 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://x.com/CloudflareRadar/status/2077831365467230649",
    "descripcion": "An island-wide power outage caused a near-total loss of Internet traffic across Saint Lucia."
   },
   {
@@ -105,6 +165,12 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [
+    27725
+   ],
+   "enlace": "https://x.com/CloudflareRadar/status/2077173331137003602",
    "descripcion": "Nationwide power grid collapse due to fuel shortages and aging infrastructure"
   },
   {
@@ -113,6 +179,12 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [
+    27725
+   ],
+   "enlace": "https://x.com/CloudflareRadar/status/2074191710314221956",
    "descripcion": "Nationwide power grid collapse due to fuel shortages and aging infrastructure"
   },
   {
@@ -121,6 +193,14 @@
    "causa": "NATURAL_DISASTER",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [
+    263703,
+    264628,
+    8048
+   ],
+   "enlace": "https://x.com/CloudflareRadar/status/2070138173452075056",
    "descripcion": "Magnitude 7.5 earthquake"
   },
   {
@@ -129,6 +209,12 @@
    "causa": "CABLE_CUT",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NETWORK",
+   "escala": null,
+   "redes": [
+    15344
+   ],
+   "enlace": null,
    "descripcion": "Damaged subsea fibre disrupts Flow services in Saint Lucia"
   },
   {
@@ -137,6 +223,12 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [
+    27725
+   ],
+   "enlace": "https://bsky.app/profile/radar.cloudflare.com/post/3mhofpn2yhf25",
    "descripcion": "A total disconnection of Cuba's National Electric System"
   },
   {
@@ -145,6 +237,10 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://x.com/CloudflareRadar/status/2033606366393200845?s=20",
    "descripcion": "Total disconnection of the National Electric Power System"
   },
   {
@@ -153,6 +249,10 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://bsky.app/profile/radar.cloudflare.com/post/3mgazlklonk2p",
    "descripcion": "A disconnection occurred in the National Electroenergy System from Camagüey to Pinar del Río."
   },
   {
@@ -161,6 +261,10 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://x.com/ETED_RD/status/2025971028141433113?s=20",
    "descripcion": "Major failure occurred in the Interconnected National Electric System (SENI)"
   },
   {
@@ -169,6 +273,10 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://www.reuters.com/world/paraguay-outage-knocks-out-power-capital-large-parts-country-2026-02-18/",
    "descripcion": "Widespread power outage after key transmission lines went out of service"
   },
   {
@@ -177,6 +285,12 @@
    "causa": "TECHNICAL_PROBLEM",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NETWORK",
+   "escala": null,
+   "redes": [
+    46650
+   ],
+   "enlace": "https://www.facebook.com/HelloFlowGrenada/posts/pfbid02Qt4Wtc5sEWwiCSyLnCk2Hv54vy31BRwFavApbboF3eYg3iRsuU4xRuFJdGNRwcsol",
    "descripcion": "Island-wide service disruption"
   },
   {
@@ -185,6 +299,14 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "REGIONAL",
+   "escala": null,
+   "redes": [
+    16814,
+    27747,
+    7303
+   ],
+   "enlace": "https://x.com/midoluz/status/2011868003076276644?s=20",
    "descripcion": "Power outage in Buenos Aires during summer heat wave"
   },
   {
@@ -193,6 +315,12 @@
    "causa": "CABLE_CUT",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NETWORK",
+   "escala": null,
+   "redes": [
+    6400
+   ],
+   "enlace": "https://x.com/ClaroRD/status/1998468046311002183",
    "descripcion": "Multiple fiber optic outages impacting fixed and mobile Internet services"
   },
   {
@@ -201,6 +329,12 @@
    "causa": "CABLE_CUT",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NETWORK",
+   "escala": null,
+   "redes": [
+    27653
+   ],
+   "enlace": "https://bsky.app/profile/radar.cloudflare.com/post/3m6hehqck6d2q",
    "descripcion": "Damage to international fiber optic infrastructure"
   },
   {
@@ -209,6 +343,12 @@
    "causa": "WEATHER",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NETWORK",
+   "escala": null,
+   "redes": [
+    25620
+   ],
+   "enlace": "https://www.facebook.com/photo?fbid=1299803605516873&set=a.655399009957339",
    "descripcion": "Outage caused by heavy rains"
   },
   {
@@ -217,6 +357,10 @@
    "causa": "POWER_OUTAGE",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://bsky.app/profile/radar.cloudflare.com/post/3m5ezuvl6fl2u",
    "descripcion": "Transmission line outage causing disruption in electrical service"
   },
   {
@@ -225,6 +369,10 @@
    "causa": "WEATHER",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://x.com/CloudflareRadar/status/1983188999461319102",
    "descripcion": "Hurricane Melissa causing power and Internet outages in Jamaica"
   },
   {
@@ -233,6 +381,12 @@
    "causa": "CABLE_CUT",
    "deliberado": false,
    "alcance": null,
+   "tipo": "NETWORK",
+   "escala": null,
+   "redes": [
+    27653
+   ],
+   "enlace": "https://noc.social/@cloudflareradar/115386212945178170",
    "descripcion": "Damage to international fiber infrastructure"
   }
  ]
