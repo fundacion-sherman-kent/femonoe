@@ -310,6 +310,18 @@ jobs:
         timeout-minutes: 2   # medido: 2 s
         run: python tablero.py
 
+      # CUÁNTO DE LOS 33 ESTADOS CUBRE CADA FAMILIA, calculado por el robot.
+      #
+      # La dirección fijó el 16/11/2026 que FEMÓNOE debe cubrir el 100 % de los
+      # 33 Estados, y en la misma orden que el trabajo lo hagan los robots y no
+      # los tokens de la casa. Hasta ese día la cobertura se midió a mano tres
+      # veces en doce días, escribiendo el mismo programa de nuevo cada vez.
+      # Ahora queda escrita en `datos/cobertura.json` y se lee.
+      - name: Cobertura · cuántos Estados lee cada familia, y cuáles faltan
+        timeout-minutes: 2   # medido: 1 s, lee las series que ya están en disco
+        continue-on-error: true
+        run: python cobertura.py
+
       # Cuánto lleva gastado el robot este mes, y aviso si aprieta. La cuota
       # son 2.000 minutos y cuando se acaban no se degrada nada: se para todo.
       # Lleva libro, así que cada día pregunta sólo por las corridas nuevas.

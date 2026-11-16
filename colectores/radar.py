@@ -42,6 +42,7 @@ from comun import RAIZ, guardar_serie, padron  # noqa: E402
 BASE = "https://api.cloudflare.com/client/v4/radar/annotations/outages"
 SECRETO = ("CLOUDFLARE_RADAR", "CF_RADAR_TOKEN", "CLOUDFLARE_TOKEN")
 DIAS = 400          # la historia que se pide, para que la familia nazca madura
+TOPE_ANOTACIONES = 1000   # el `limit` que se le pide a la fuente, en un solo lugar
 UA = ("FEMONOE-robot/0.1 (Fundacion Sherman Kent; +https://fundacionkent.org)")
 
 # Causas que Cloudflare declara. Sólo las dos primeras hablan de una decisión;
@@ -62,7 +63,7 @@ def _pedir(token, desde, hasta):
     """`hasta` es un instante, no un dia: el corte de hoy tiene que entrar."""
     q = urllib.parse.urlencode({"dateStart": desde.isoformat() + "T00:00:00Z",
                                 "dateEnd": hasta.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                                "limit": 1000, "format": "json"})
+                                "limit": TOPE_ANOTACIONES, "format": "json"})
     req = urllib.request.Request(f"{BASE}?{q}", headers={
         "User-Agent": UA, "Authorization": f"Bearer {token}"})
     with urllib.request.urlopen(req, timeout=120) as r:
@@ -149,7 +150,41 @@ def main():
                 "descripcion": str(_campo(a, "description", "title") or "")[:300],
             })
 
-    dias = sorted({k[0] for k in por_dia})
+    # LOS DÍAS SIN CORTE TAMBIÉN SON DATO, Y SIN ELLOS LA FAMILIA NO SERVÍA.
+    #
+    # **El defecto.** Esto escribía fila **sólo los días en que empezó un
+    # corte**: un día sin cortes no quedaba en cero, no quedaba. Medido el
+    # 5/11/2026: **30 fechas en 433 días de calendario**, contra 445 de 445 de
+    # IODA. Corrida la regla exacta del detector, que pide al menos 14 de los
+    # 28 días previos presentes, la familia tenía **0 de 990 días-Estado con
+    # base usable — el 0 %**, contra el 97 % de IODA y de los hechos de GDELT.
+    # La familia que se adoptó el 1/10/2026 para ser la **segunda fuente** del
+    # eje informativo **no podía producir una señal, y nadie lo había medido**.
+    #
+    # **Qué cambia y qué no.** Ahora escribe fila para todos los días de la
+    # ventana pedida. Corrido el criterio de aceptación de la casa —hacia atrás,
+    # conservando Cuba 19–25/9 y Colombia 14–15/10— **pasa y agrega CERO
+    # señales**: en 432 días Cloudflare anotó 30 cortes, todos de uno solo, y la
+    # cola de Poisson pide tres el mismo día y dos días seguidos. Así que esto
+    # **corrige la forma del archivo, no la cobertura**, y así se declaró a la
+    # dirección antes de autorizarlo.
+    #
+    # **EL REPARO QUE ENSEÑÓ ACLED.** Una ausencia sólo es un cero si la
+    # respuesta estaba completa. Si la fuente llegó al tope de anotaciones, lo
+    # que falta puede estar truncado, y entonces **no se escriben ceros**: se
+    # escriben nada más los días con corte y se declara. Es la misma lección que
+    # costó 400 días de ceros falsos en ACLED.
+    completa = len(crudas) < TOPE_ANOTACIONES
+    if completa:
+        dias = [(desde + timedelta(days=k)).isoformat()
+                for k in range((hasta.date() - desde).days + 1)]
+    else:
+        dias = sorted({k[0] for k in por_dia})
+        print(f"Cloudflare Radar: la fuente devolvió {len(crudas)} anotaciones, "
+              f"el tope es {TOPE_ANOTACIONES}: la respuesta puede estar truncada, "
+              "así que **no se escriben los días en cero** — una ausencia que "
+              "quizá esté truncada no es un cero. Se escriben sólo los días con "
+              "corte, como antes, y queda declarado acá.")
     if not dias:
         print(f"Cloudflare Radar: la fuente respondió pero no trajo ningún corte "
               f"de los 33 Estados en {DIAS} días. {sin_entender} anotaciones no "
@@ -176,7 +211,8 @@ def main():
     from collections import Counter as _C
     causas = _C(e["causa"] for e in expediente)
     print(f"Cloudflare Radar: {len(expediente)} cortes en los 33 Estados sobre "
-          f"{len(dias)} días · {len(deliberados)} atribuidos a decisión de gobierno")
+          f"{len(dias)} días {'de ventana entera, con sus ceros' if completa else 'con corte'}"
+          f" · {len(deliberados)} atribuidos a decisión de gobierno")
     print(f"   causas: {dict(causas.most_common(8))}")
     print(f"   {fuera} cortes de otros Estados del mundo, descartados por padrón"
           + (f" · {sin_entender} anotaciones sin fecha legible, declaradas"

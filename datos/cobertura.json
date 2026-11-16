@@ -1,0 +1,186 @@
+{
+ "medido": "2026-11-16",
+ "estados_del_padron": 33,
+ "familias_al_dia": 4,
+ "estados_con_alguna_lectura_al_dia": 33,
+ "estados_sin_ninguna_lectura": [],
+ "estados_con_una_sola_familia_al_dia": [],
+ "familias_por_estado_al_dia": {
+  "ARG": 4,
+  "BRA": 4,
+  "CHL": 4,
+  "PRY": 4,
+  "URY": 4,
+  "BOL": 3,
+  "COL": 4,
+  "ECU": 4,
+  "PER": 3,
+  "VEN": 4,
+  "GUY": 3,
+  "SUR": 3,
+  "MEX": 4,
+  "BLZ": 3,
+  "CRI": 4,
+  "SLV": 4,
+  "GTM": 3,
+  "HND": 3,
+  "NIC": 3,
+  "PAN": 3,
+  "CUB": 4,
+  "DOM": 4,
+  "HTI": 3,
+  "JAM": 4,
+  "TTO": 3,
+  "BHS": 3,
+  "BRB": 3,
+  "ATG": 3,
+  "DMA": 3,
+  "GRD": 3,
+  "KNA": 3,
+  "LCA": 4,
+  "VCT": 3
+ },
+ "familias": {
+  "hechos_gdelt": {
+   "ultima_fila": "2026-11-16",
+   "atraso_dias": 0,
+   "estados_con_lectura": 33,
+   "estados_sin_lectura": [],
+   "estados_con_algun_valor": 32,
+   "estados_sin_ningun_valor": [
+    "BHS"
+   ],
+   "eje": [
+    "gobernabilidad",
+    "seguridad"
+   ],
+   "series": [
+    "eventos_protesta",
+    "eventos_violencia"
+   ]
+  },
+  "ooni": {
+   "ultima_fila": "2026-11-16",
+   "atraso_dias": 0,
+   "estados_con_lectura": 15,
+   "estados_sin_lectura": [
+    "ATG",
+    "BHS",
+    "BLZ",
+    "BOL",
+    "BRB",
+    "DMA",
+    "GRD",
+    "GTM",
+    "GUY",
+    "HND",
+    "HTI",
+    "KNA",
+    "NIC",
+    "PAN",
+    "PER",
+    "SUR",
+    "TTO",
+    "VCT"
+   ],
+   "estados_con_algun_valor": 18,
+   "estados_sin_ningun_valor": [
+    "ATG",
+    "BHS",
+    "BLZ",
+    "BRB",
+    "CRI",
+    "DMA",
+    "GRD",
+    "GUY",
+    "HTI",
+    "KNA",
+    "LCA",
+    "NIC",
+    "PAN",
+    "TTO",
+    "VCT"
+   ],
+   "eje": [
+    "entorno informativo"
+   ],
+   "series": [
+    "ooni_confirmados",
+    "ooni_panel",
+    "ooni_tasa"
+   ]
+  },
+  "ioda": {
+   "ultima_fila": "2026-11-16",
+   "atraso_dias": 0,
+   "estados_con_lectura": 33,
+   "estados_sin_lectura": [],
+   "estados_con_algun_valor": 33,
+   "estados_sin_ningun_valor": [],
+   "eje": [
+    "entorno informativo"
+   ],
+   "series": [
+    "ioda_alertas"
+   ]
+  },
+  "cloudflare": {
+   "ultima_fila": "2026-11-06",
+   "atraso_dias": 10,
+   "estados_con_lectura": 33,
+   "estados_sin_lectura": [],
+   "estados_con_algun_valor": 16,
+   "estados_sin_ningun_valor": [
+    "ATG",
+    "BHS",
+    "BLZ",
+    "BRA",
+    "BRB",
+    "CHL",
+    "CRI",
+    "DMA",
+    "ECU",
+    "GTM",
+    "KNA",
+    "MEX",
+    "NIC",
+    "SLV",
+    "SUR",
+    "TTO",
+    "VCT"
+   ],
+   "eje": [
+    "entorno informativo"
+   ],
+   "series": [
+    "cloudflare_cortes",
+    "cloudflare_deliberados"
+   ]
+  },
+  "redes": {
+   "ultima_fila": "2026-11-16",
+   "atraso_dias": 0,
+   "estados_con_lectura": 33,
+   "estados_sin_lectura": [],
+   "estados_con_algun_valor": 33,
+   "estados_sin_ningun_valor": [],
+   "eje": [
+    "entorno informativo",
+    "gobernabilidad",
+    "seguridad"
+   ],
+   "series": [
+    "redes_coordinado",
+    "redes_gobernabilidad",
+    "redes_informativo",
+    "redes_seguridad"
+   ]
+  }
+ },
+ "que_cuenta": {
+  "atraso_dias": "días entre hoy y la última fila que escribió la familia.",
+  "estados_con_lectura": "Estados que tienen fila en esa última fecha.",
+  "estados_con_algun_valor": "Estados que alguna vez registraron un valor mayor que cero. Un Estado con filas siempre en cero está medido, no ciego: la diferencia importa.",
+  "estados_con_una_sola_familia_al_dia": "No pueden sostener un juicio de confianza alta: la regla 10 de la casa pide dos fuentes."
+ }
+}
