@@ -371,6 +371,38 @@ def reguladores():
     return _llama(pregunta, sistema)
 
 
+def probar_urls(texto):
+    """PRUEBA CUÁL DE LAS DIRECCIONES PROPUESTAS EXISTE DE VERDAD.
+
+    **Por qué.** La lista de reguladores la propone un modelo gratuito, y una
+    lista así trae errores: en la primera corrida, del 17/11/2026, nombró
+    «INTEL» como regulador de Venezuela —es CONATEL— y el «IFT» de México, que
+    una reforma de 2025 reemplazó. La regla de la casa es que nada se incorpora
+    sin comprobar, y la de la dirección del 17/11 es que **lo compruebe el robot
+    y no una persona**.
+
+    Esto no dice si el organismo es el correcto —eso es juicio y queda humano—.
+    Dice algo más chico y verificable: **si la dirección responde**. Una que no
+    responde se descarta sin discutirla; una que responde pasa a la cola de
+    curaduría con una prueba menos por hacer.
+
+    No incorpora nada. Sólo marca.
+    """
+    urls = sorted(set(re.findall(r"https?://[^\s|)>\]]+", texto or "")))
+    salida = []
+    for u in urls[:60]:
+        u = u.rstrip(".,;")
+        try:
+            req = urllib.request.Request(u, method="HEAD", headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                salida.append((u, r.status))
+        except urllib.error.HTTPError as e:
+            salida.append((u, e.code))      # 403/405 igual prueban que existe
+        except Exception as e:  # noqa: BLE001
+            salida.append((u, type(e).__name__))
+    return salida
+
+
 # --------------------------------------------------------------------------
 def escribir(datos):
     INFORMES.mkdir(exist_ok=True)
@@ -460,6 +492,17 @@ def escribir(datos):
         L.append(f"**El tramo no pudo correr.** {r.get('texto', '')}")
     else:
         L += [f"Propuestos por **{r['modelo']}**, gratis.", "", r["texto"]]
+        pruebas = datos.get("urls_probadas") or []
+        if pruebas:
+            vivas = [u for u, c in pruebas if isinstance(c, int) and c < 500]
+            L += ["", f"### Cuáles de esas direcciones responden · {len(vivas)} de "
+                      f"{len(pruebas)}", "",
+                  "Lo probó el robot, no una persona. **Esto no dice si el organismo "
+                  "es el correcto** —eso es juicio y queda humano—: dice si la "
+                  "dirección existe. Una que no responde se descarta sin discutirla.",
+                  "", "| Dirección | Respuesta |", "|---|---|"]
+            for u, c in pruebas:
+                L.append(f"| {u} | {c} |")
 
     L += ["", "---", "",
           "Motor de automejora de FEMÓNOE · corre gratis, sin gastar tokens. "
@@ -479,7 +522,9 @@ def main():
     c = cobertura()
     datos = {"pulso": pulso(), "fuentes": fuentes(), "cobertura": c,
              "calibracion": calibracion(), "candidatas": candidatas(c[:6]),
-             "reguladores": reguladores()}
+             "reguladores": None}
+    datos["reguladores"] = reguladores()
+    datos["urls_probadas"] = probar_urls((datos["reguladores"] or {}).get("texto", ""))
     ruta = escribir(datos)
     p = datos["pulso"]
     print(f"Motor de automejora: {ruta.name}")
