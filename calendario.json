@@ -72,23 +72,53 @@
   "confirmado": false
  },
  {
+  "iso3": "HTI",
+  "fecha": "2026-12-15",
+  "tipo": "proceso electoral",
+  "titulo": "Publicación de la lista provisional de candidaturas por el Consejo Electoral Provisional, con 48 horas de impugnación",
+  "fuente": "Calendario electoral revisado del 28/10/2026, sobre el decreto electoral del 6/10/2026",
+  "url": "https://www.cep.ht/",
+  "confirmado": false,
+  "nota": "NO CONFIRMADA EN PRIMARIO. La trajo el analista de contexto al juzgar la alerta 2026-11-10-HTI-G, que además declaró no haber abierto Le Moniteur ni la Primature. El mismo analista la señaló como **el disparador institucional más cargado del trimestre** —unas 8.600 candidaturas registradas y 48 horas para impugnar— y recomendó una alerta sucesora que la abrace. Entra rotulada y pide confirmación contra el CEP o Le Moniteur antes de sostener un juicio."
+ },
+ {
+  "iso3": "HTI",
+  "fecha": "2027-01-11",
+  "tipo": "proceso electoral",
+  "titulo": "Publicación de la lista definitiva de candidaturas por el Consejo Electoral Provisional",
+  "fuente": "Calendario electoral revisado del 28/10/2026",
+  "url": "https://www.cep.ht/",
+  "confirmado": false,
+  "nota": "Mismo origen y mismo rótulo que la entrada del 15/12. Queda una discrepancia de fuentes sin resolver, declarada por el analista: si la inscripción de candidaturas cerró el 15/11/2026 o corre hasta el 9/2/2027."
+ },
+ {
+  "iso3": "BLZ",
+  "fecha": "2027-02-22",
+  "tipo": "audiencia judicial",
+  "titulo": "Audiencias orales ante la Corte Internacional de Justicia · Guatemala c. Belice · Guatemala expone el 22, Belice el 24, hasta el 26",
+  "fuente": "San Pedro Sun 24/9/2026 y Love FM 18/9/2026",
+  "url": "https://www.icj-cij.org/case/177",
+  "confirmado": false,
+  "nota": "NO CONFIRMADA EN PRIMARIO, y el motivo importa. La página del propio caso 177 en icj-cij.org se abrió en vivo el 17/11/2026 y **no menciona 2027 ni ninguna audiencia**: su listado no registra acto alguno posterior a la providencia de junio de 2022 y no refleja la carta del Secretario de septiembre de 2026 que fijó estas fechas, que la prensa beliceña sí publicó. Es decir: la fuente que debería confirmarla está rezagada. Lo halló el décimo hombre al dictaminar la alerta 2026-11-11-BLZ-S y la Oficina lo verificó por su cuenta. Entra porque es el nodo institucional que ordena todo el expediente Belice-Guatemala del trimestre, y entra rotulada."
+ },
+ {
+  "iso3": "GTM",
+  "fecha": "2027-02-22",
+  "tipo": "audiencia judicial",
+  "titulo": "Audiencias orales ante la Corte Internacional de Justicia · Guatemala c. Belice · Guatemala expone el 22",
+  "fuente": "San Pedro Sun 24/9/2026 y Love FM 18/9/2026",
+  "url": "https://www.icj-cij.org/case/177",
+  "confirmado": false,
+  "nota": "La misma audiencia, cargada también para Guatemala: el detector trabaja por Estado y un hecho bilateral tiene que bajar el umbral de los dos. Mismo rótulo y mismo motivo que la entrada de Belice."
+ },
+ {
   "iso3": "SLV",
   "fecha": "2027-02-28",
   "tipo": "elección",
   "titulo": "Elecciones legislativas de El Salvador de 2027",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q134540736",
-  "confirmado": false,
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-11-17",
-   "organismos": [
-    "Tribunal Supremo Electoral"
-   ]
-  },
-  "cuerpos": [
-   "Salvadoran Legislative Assembly"
-  ]
+  "confirmado": false
  },
  {
   "iso3": "MEX",
@@ -97,30 +127,7 @@
   "titulo": "Elecciones estatales de Chihuahua de 2027",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q140155791",
-  "confirmado": false,
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-11-17",
-   "organismos": [
-    "Instituto Nacional Electoral",
-    "Instituto Estatal Electoral de Chihuahua",
-    "Instituto Nacional Electoral"
-   ]
-  }
- },
- {
-  "fecha": "2027-07-18",
-  "iso3": "HTI",
-  "titulo": "Haitian Chamber of Deputies",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional",
-  "cuerpos": [
-   "Haitian Senate",
-   "Haitian Presidency"
-  ]
+  "confirmado": false
  },
  {
   "iso3": "ARG",
@@ -129,13 +136,6 @@
   "titulo": "2027 Argentine general election",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q135654575",
-  "confirmado": false,
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-11-17",
-   "organismos": [
-    "Cámara Nacional Electoral"
-   ]
-  }
+  "confirmado": false
  }
 ]

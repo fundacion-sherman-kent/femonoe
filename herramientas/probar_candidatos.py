@@ -85,7 +85,13 @@ def _piso_por_estado(s_iso, u):
     return max(1, min(u["piso"], math.ceil(cuantil)))
 
 
-def correr(persistencia_flexible=False, piso_propio=False):
+# Los Estados que la persistencia deja mudos, medidos con la regla completa el
+# 17/11/2026 sobre 458 dias y con las series de `redes` ya reparadas. Guyana es
+# el caso escandaloso: cruza el umbral 25 veces y NUNCA dos dias seguidos.
+SOLO_LOS_MUDOS = ("GUY", "BHS", "ATG", "KNA", "LCA")
+
+
+def correr(persistencia_flexible=False, piso_propio=False, solo_mudos=False):
     """Devuelve (señales por año y Estado, pares que sobreviven del criterio)."""
     series = {n: (_serie(n), u) for n, u in (CONF.get("diarias") or {}).items()
               if u.get("familia") != "redes"}
@@ -105,9 +111,11 @@ def correr(persistencia_flexible=False, piso_propio=False):
                 d = date.fromisoformat(f)
                 if not _cruza(s_iso, d, u, piso):
                     continue
+                flexible = persistencia_flexible and (
+                    not solo_mudos or iso in SOLO_LOS_MUDOS)
                 if _cruza(s_iso, d - timedelta(days=1), u, piso):
                     ok = True
-                elif persistencia_flexible and (
+                elif flexible and (
                         _cruza(s_iso, d - timedelta(days=2), u, piso)
                         or _cruza(s_iso, d - timedelta(days=3), u, piso)):
                     ok = True
@@ -124,15 +132,15 @@ def correr(persistencia_flexible=False, piso_propio=False):
 
 
 def main():
-    casos = [("hoy, sin cambios", False, False),
-             ("persistencia flexible: dos cruces en cuatro días", True, False),
-             ("piso propio de cada Estado", False, True),
-             ("los dos juntos", True, True)]
+    casos = [("hoy, sin cambios", False, False, False),
+             ("persistencia flexible SÓLO en los 5 mudos", True, False, True),
+             ("persistencia flexible en los 33", True, False, False),
+             ("piso propio de cada Estado", False, True, False)]
     base = None
     print(f"  Criterio de aceptación, fijado antes de medir: conservar "
           f"{' y '.join(f'{i} {e}' for i, e, _, _ in DEBE_CONSERVAR)}.\n")
-    for nombre, pf, pp in casos:
-        por, cons = correr(pf, pp)
+    for nombre, pf, pp, sm in casos:
+        por, cons = correr(pf, pp, sm)
         mudos = [k for k, v in por.items() if v == 0]
         tot = sum(por.values())
         falta = [f"{i}/{e}" for i, e, _, _ in DEBE_CONSERVAR if (i, e) not in cons]

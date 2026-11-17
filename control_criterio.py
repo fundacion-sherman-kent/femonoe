@@ -267,12 +267,130 @@ def c5_fuente_ciega(a, con_red):
     return None
 
 
+MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+         "agosto", "septiembre", "setiembre", "octubre", "noviembre", "diciembre")
+
+
+def _fechas_citadas(texto, anio_por_defecto=None):
+    """Toda fecha que el texto nombre.
+
+    **Con y sin año.** El fundamento de la alerta de Haití decía «15 de
+    diciembre» a secas, sin el año, y la primera versión de esto lo perdía: el
+    control no se disparaba sobre el caso que lo motivó. Una fecha sin año se
+    resuelve al año que la vuelve posterior a la referencia, que es como la
+    escribe cualquiera que habla del futuro inmediato.
+    """
+    plano = _plano(texto)
+    salida = set()
+    for m in re.finditer(r"(\d{1,2}) de ([a-z]+) de (20\d\d)", plano):
+        dia, mes, anio = m.groups()
+        if mes in MESES:
+            n = MESES.index(mes) + 1
+            if n >= 12:
+                n = 12
+            try:
+                salida.add(date(int(anio), min(n, 12), int(dia)))
+            except ValueError:
+                pass
+    for m in re.finditer(r"(20\d\d)-(\d\d)-(\d\d)", plano):
+        try:
+            salida.add(date(*map(int, m.groups())))
+        except ValueError:
+            pass
+    if anio_por_defecto:
+        for m in re.finditer(r"\b(\d{1,2}) de ([a-z]+)\b(?! de 20)", plano):
+            dia, mes = m.groups()
+            if mes not in MESES:
+                continue
+            n = MESES.index(mes) + 1
+            n = 12 if n >= 12 else n
+            for anio in (anio_por_defecto, anio_por_defecto + 1):
+                try:
+                    salida.add(date(anio, min(n, 12), int(dia)))
+                except ValueError:
+                    pass
+    return salida
+
+
+def c7_plazo_mas_corto_que_el_proceso(a):
+    """El plazo tiene que abrazar el proceso que se mide, o lo resuelve el
+    calendario y no el análisis.
+
+    **Pagada en `2026-10-15-COL-G`, resuelta el 17/11/2026 como NO OCURRIÓ.** El
+    hecho era un paro nacional convocado por la CUT o Fecode dentro de una
+    ventana de 21 días. **La central lo convocó para siete días después del
+    cierre.** Y lo peor: el fundamento **ya advertía** que la fecha más probable
+    caía fuera del plazo. No se leyó mal a los actores — se los leyó bien y se
+    fijó un plazo más corto que el proceso. Un paro nacional se convoca con
+    semanas de anticipación; la ventana cerraba antes de que el calendario
+    sindical pudiera expresarse.
+
+    El mismo defecto en `2026-11-10-HTI-G`: el analista señaló que el nodo
+    institucional más cargado del trimestre —la lista provisional de
+    candidaturas— caía **28 días después del nacimiento** y el plazo máximo era
+    21, y recomendó una alerta sucesora que lo abrazara.
+
+    **Dos maneras de detectarlo, las dos mecánicas.** Una: el propio expediente
+    nombra una fecha posterior al vencimiento. Otra: el calendario institucional
+    tiene un nodo de ese Estado poco después de vencer.
+    """
+    j = a.get("juicio") or {}
+    vence = j.get("vence")
+    if not vence:
+        return None
+    try:
+        vence = date.fromisoformat(vence)
+    except ValueError:
+        return None
+    texto = " ".join(str(j.get(k) or "") for k in
+                     ("hecho_anunciado", "fundamento")) + " " +         str(a.get("criterio_de_resolucion") or "")
+    AVISA = ("fuera del plazo", "fuera de la ventana", "despues del cierre",
+             "mas alla del plazo", "posterior al vencimiento", "excede el plazo",
+             "fuera del periodo", "despues de que venza")
+    dicho = [x for x in AVISA if x in _plano(texto)]
+    posteriores = sorted(f for f in _fechas_citadas(texto, vence.year)
+                         if vence < f <= vence.replace(year=vence.year + 1))
+    avisos = []
+    if dicho:
+        avisos.append("**el propio expediente lo dice con todas las letras** "
+                      "(«{}»): un analista ya advirtió que el hecho cae fuera "
+                      "del plazo, y el plazo se fijó igual".format(dicho[0]))
+    if posteriores:
+        avisos.append("el expediente nombra {} fecha(s) POSTERIORES al "
+                      "vencimiento ({}): {}".format(
+                          len(posteriores), vence,
+                          ", ".join(str(f) for f in posteriores[:4])))
+    # el calendario institucional, que desde el 17/11 ya tiene fechas cargadas
+    try:
+        cal = json.loads((RAIZ / "calendario.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cal = []
+    cerca = [e for e in cal if e.get("iso3") == a.get("iso3")
+             and e.get("fecha") and vence < date.fromisoformat(e["fecha"])
+             <= vence + __import__("datetime").timedelta(days=45)]
+    if cerca:
+        avisos.append("el calendario institucional trae {} nodo(s) de este "
+                      "Estado dentro de los 45 días POSTERIORES al vencimiento: "
+                      "{}".format(len(cerca),
+                                  "; ".join(f'{e["fecha"]} {e["titulo"][:60]}'
+                                            for e in cerca[:3])))
+    if not avisos:
+        return None
+    return ("**El plazo puede ser más corto que el proceso que se mide.** "
+            + " Y ".join(avisos) + ". Si el hecho depende de un proceso con su "
+            "propio tiempo de maduración, el plazo tiene que abrazarlo: si no, "
+            "el juicio se resuelve por el calendario y no por el análisis. Es lo "
+            "que pasó con la alerta de Colombia del 15/10/2026, cuyo fundamento "
+            "ya advertía que la fecha caería fuera del plazo.")
+
+
 CONTROLES = [
     ("actor sin gaceta", c1_actor_sin_gaceta),
     ("sin dirección exacta", c6_sin_direccion_exacta),
     ("sin ventana", c2_sin_ventana),
     ("no puede fallar", c3_no_puede_fallar),
     ("sobre la propia serie", c4_sobre_la_propia_serie),
+    ("plazo más corto que el proceso", c7_plazo_mas_corto_que_el_proceso),
 ]
 
 
