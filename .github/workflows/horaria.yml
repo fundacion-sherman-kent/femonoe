@@ -209,6 +209,35 @@ jobs:
       - name: Detector
         run: python detector.py
 
+      # LA PASADA GRATUITA QUE ABRE EL BORRADOR. No juzga.
+      #
+      # **Por qué existe.** Medido el 17/11/2026: en 56 días el detector produjo
+      # 37 señales en 15 Estados y la casa abrió 10 alertas. **Desde el 22 de
+      # octubre —26 días— produjo 12 señales más en 7 Estados y no se abrió ni
+      # una.** No fallaba el detector ni la cobertura ni el tope de cinco por
+      # semana: fallaba que **el paso que convierte una señal en alerta no
+      # corría solo**. Todo lo demás de FEMÓNOE corre cada cuatro horas sin que
+      # nadie lo toque; el panel sólo corría cuando alguien lo corría a mano.
+      #
+      # **Qué automatiza, y qué no.** Un modelo gratuito de Groq hace de oficial
+      # de guardia y dice si la señal amerita panel o es ruido; para las que
+      # ameritan, abre el borrador y arma el expediente —serie, tasa base,
+      # calendario y prensa del país— sin gastar un token de la casa. **No fija
+      # el hecho anunciado, ni banda, ni plazo, y no publica nada**: eso sigue
+      # siendo del panel ciego, del décimo hombre y de la dirección. Abrir el
+      # expediente es proceso; decir qué va a pasar es juicio.
+      #
+      # **Falla hacia abrir.** Sin clave, sin modelo o con una respuesta que no
+      # se entiende, la señal pasa igual. Un filtro que descarta en silencio
+      # cuando su modelo está caído es peor que no tener filtro.
+      - name: Triage · pasada gratuita que abre el borrador
+        timeout-minutes: 5   # unas pocas llamadas a un servicio gratuito
+        continue-on-error: true
+        env:
+          GROQ_CLAVE: ${{ secrets.GROQ_CLAVE }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python triage.py
+
       # **El aviso: que una señal repetida llegue a una persona el mismo día.**
       #
       # Va después del detector porque mira lo que el detector acaba de
