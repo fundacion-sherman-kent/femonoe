@@ -82,6 +82,16 @@ jobs:
           test -s url.txt || { echo "No se obtuvo la dirección del receptor"; exit 1; }
           echo "Dirección para pegar en Meta: $(cat url.txt)/webhook"
           git checkout wrangler.toml
+          # EL DRIVER DE `merge=ours`, SIN EL CUAL LAS MARCAS SON INERTES.
+          #
+          # `.gitattributes` marca `merge=ours` los archivos que un programa
+          # reescribe enteros, y es la segunda línea de defensa que la casa
+          # escribió después de los cinco días de caída de SIWA del 21/9.
+          # **Pero Git no trae ese driver: hay que definirlo, y ningún flujo
+          # lo definía.** Hallado el 17/11/2026 al chocar un `git pull` con
+          # tres archivos regenerados. Sin esta línea, cada marca del
+          # `.gitattributes` no hacía nada y Git caía en la fusión normal.
+          git config merge.ours.driver true
           git config user.name "robot-femonoe"
           git config user.email "robot-femonoe@users.noreply.github.com"
           git add url.txt

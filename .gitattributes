@@ -64,3 +64,8 @@ vigia/instantaneas/*.json merge=ours
 # lo GENERADO: las banderas, los mapas y la marca son material de la casa, se
 # ponen a mano y tienen que fusionarse como cualquier archivo.
 sindicacion.json       merge=ours
+
+# `senales/AAAA-MM-DD.json` — el detector reescribe el archivo del día ENTERO en
+# cada corrida, y no lleva ninguna decisión escrita a mano: el juicio vive en
+# `alertas/`, que queda afuera a propósito. Faltaba, y el 17/11/2026 chocó.
+senales/*.json  merge=ours

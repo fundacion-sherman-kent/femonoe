@@ -70,6 +70,16 @@ jobs:
 
       - name: Guardar
         run: |
+          # EL DRIVER DE `merge=ours`, SIN EL CUAL LAS MARCAS SON INERTES.
+          #
+          # `.gitattributes` marca `merge=ours` los archivos que un programa
+          # reescribe enteros, y es la segunda línea de defensa que la casa
+          # escribió después de los cinco días de caída de SIWA del 21/9.
+          # **Pero Git no trae ese driver: hay que definirlo, y ningún flujo
+          # lo definía.** Hallado el 17/11/2026 al chocar un `git pull` con
+          # tres archivos regenerados. Sin esta línea, cada marca del
+          # `.gitattributes` no hacía nada y Git caía en la fusión normal.
+          git config merge.ours.driver true
           git config user.name "robot-femonoe"
           git config user.email "robot-femonoe@users.noreply.github.com"
           # `datos` estaba faltando, y por eso este flujo se cayó el 28/9/2026 y
