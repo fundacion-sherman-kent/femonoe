@@ -2233,7 +2233,6 @@ PLANTILLA = """<!doctype html>
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
   </div>
 </div>
-<div class="banda-uso" role="note"><b>Versión beta</b> · en desarrollo</div>
 
 <main>
   <section class="apertura">
@@ -2486,7 +2485,7 @@ PLANTILLA = """<!doctype html>
 
 <footer>
   <b>Equipo de Análisis · Fundación Sherman Kent.</b>
-  Página generada el @@hoy@@. Versión beta en desarrollo.
+  Página generada el @@hoy@@.
   Ninguna alerta se publica sin el dictamen del décimo hombre al lado ni sin la
   curaduría de la dirección. El naranja señala una sola cosa: alerta vencida sin
   evidencia suficiente para calificar.
@@ -2660,7 +2659,6 @@ PLANTILLA_ALERTA = """<!doctype html>
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
   </div>
 </div>
-<div class="banda-uso" role="note"><b>Versión beta</b> · en desarrollo</div>
 
 <main class="dictamen">
   <a class="volver" href="@@base@@index.html">&larr; Los 33 Estados</a>
@@ -2712,7 +2710,7 @@ PLANTILLA_ALERTA = """<!doctype html>
 
 <footer>
   <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta @@id@@, página generada el @@hoy@@.
-  Versión beta en desarrollo.
+
   <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
   rel="noopener">AGPL-3.0</a> · código en
   <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """La página de método de FEMÓNOE.
 
-**Por qué existe.** La Beta del 20 de octubre se presenta por el método y no
+**Por qué existe.** La plataforma se presenta por el método y no
 por el marcador, porque el marcador va a estar casi vacío y decir otra cosa
 sería vender un historial que no hay. Lo que FEMÓNOE sí puede mostrar desde el
 primer día es **cómo** produce un juicio: dos analistas que no se ven, un
@@ -168,7 +168,6 @@ PLANTILLA = """<!doctype html>
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
   </div>
 </div>
-<div class="banda-uso" role="note"><b>Versión beta</b> · en desarrollo</div>
 
 <main class="dictamen">
   <a class="volver" href="index.html">&larr; Los 33 Estados</a>
@@ -228,7 +227,7 @@ PLANTILLA = """<!doctype html>
 
 <footer>
   <b>Equipo de Análisis · Fundación Sherman Kent.</b> Página generada el @@hoy@@.
-  Versión beta en desarrollo.
+
   <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html"
   target="_blank" rel="noopener">AGPL-3.0</a> · código en
   <a href="https://github.com/fundacion-sherman-kent/femonoe-sitio" target="_blank"
@@ -393,6 +392,43 @@ def _en_castellano(iso):
     return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
+def _cobertura_declarada():
+    """LOS ESTADOS QUE NO PUEDEN PRODUCIR UNA SEÑAL, DICHOS EN LA PÁGINA.
+
+    **Por qué está acá y no en una nota interna.** La Oficina midió el 26/10/2026
+    que algunos Estados **no pueden producir una señal nunca** —no por falta de
+    cobertura, sino porque su volumen no alcanza para que la regla distinga un
+    día raro de uno normal— y recomendó entonces: *«Una beta que sale sin
+    declarar eso sale con un vacío sin declarar»*. **La dirección retiró la
+    etiqueta de beta el 17/11/2026, así que la declaración entra ahora**, en la
+    sección de vacíos de la propia plataforma, que es donde la regla 4 de la casa
+    la pone.
+
+    **Se calcula, no se escribe.** Sale de `datos/cobertura.json`, que el robot
+    rehace en cada corrida diaria corriendo la regla completa hacia atrás. Si
+    mañana un Estado deja de estar mudo, la página lo refleja sola; si aparece
+    otro, también. Una lista escrita a mano envejecería en una semana y mentiría
+    sin que nadie lo note, que es exactamente lo que esta página dice de sí misma
+    unas líneas más abajo.
+    """
+    try:
+        d = json.loads((RAIZ / "datos" / "cobertura.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    mudos = d.get("no_pueden_senalar") or []
+    if not mudos:
+        return []
+    nombres = ", ".join(n for _, n in mudos)
+    return [("No alcanza en todos los Estados por igual",
+             f"**{len(mudos)} de los {d.get('estados_del_padron', 33)} Estados se "
+             f"leen todos los días y aun así no pueden producir una alerta: "
+             f"{nombres}.** No es falta de cobertura —los 33 se miran, cada uno "
+             f"por tres o cuatro familias de fuentes— sino de volumen: llegan tan "
+             f"pocas piezas por día que la regla no puede distinguir un día raro "
+             f"de uno normal. Medido corriendo la regla completa hacia atrás sobre "
+             f"toda la serie, y recalculado en cada corrida.")]
+
+
 def _creditos():
     """La lista de fuentes, con el estado de cada familia sacado de la casa."""
     import json
@@ -444,7 +480,8 @@ def construir(salida, fundacion, punto_medio, bandas_orden):
         f'style="left:{punto_medio[b] * 100:.0f}%"></span></span>'
         f'<span class="cuenta">punto medio {punto_medio[b] * 100:.0f} %</span></li>'
         for b in bandas_orden if b in punto_medio)
-    no_hace = "".join(f'<li><b>{t}</b><p>{_negrita(x)}</p></li>' for t, x in NO_HACE)
+    no_hace = "".join(f'<li><b>{t}</b><p>{_negrita(x)}</p></li>'
+                      for t, x in NO_HACE + _cobertura_declarada())
     html = PLANTILLA
     for clave, valor in {"fundacion": fundacion, "ciclo": ciclo, "bandas": bandas,
                          "no_hace": no_hace, "creditos": _creditos(),
