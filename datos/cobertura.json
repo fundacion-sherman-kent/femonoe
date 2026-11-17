@@ -1,29 +1,29 @@
 {
  "medido": "2026-11-17",
  "senales_por_ano_por_estado": {
-  "CUB": 72.8,
+  "CUB": 72.6,
   "COL": 43.3,
-  "VEN": 32.0,
+  "VEN": 31.2,
   "MEX": 20.8,
+  "HTI": 15.6,
   "ECU": 15.2,
-  "HTI": 15.2,
-  "BRA": 13.4,
+  "BRA": 13.0,
   "ARG": 12.8,
-  "PAN": 9.6,
+  "PAN": 9.8,
   "CHL": 8.0,
   "JAM": 8.0,
+  "SLV": 7.3,
   "BOL": 7.2,
   "TTO": 7.2,
-  "SLV": 7.2,
   "HND": 5.6,
-  "GTM": 5.4,
-  "PER": 4.8,
+  "PER": 4.9,
+  "GTM": 4.8,
   "URY": 4.8,
-  "PRY": 4.0,
-  "CRI": 4.0,
-  "GRD": 4.0,
-  "DOM": 3.8,
-  "BLZ": 2.4,
+  "PRY": 4.2,
+  "CRI": 4.2,
+  "GRD": 4.1,
+  "DOM": 3.3,
+  "BLZ": 2.5,
   "NIC": 2.4,
   "SUR": 1.6,
   "DMA": 1.6,
@@ -88,6 +88,7 @@
    "eventos_violencia",
    "ioda_alertas",
    "redes_gobernabilidad",
+   "redes_informativo",
    "redes_seguridad"
   ],
   "URY": [
@@ -96,6 +97,7 @@
    "eventos_violencia",
    "ioda_alertas",
    "redes_gobernabilidad",
+   "redes_informativo",
    "redes_seguridad"
   ],
   "BOL": [
@@ -148,11 +150,14 @@
    "eventos_protesta",
    "eventos_violencia",
    "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
    "redes_seguridad"
   ],
   "SUR": [
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_seguridad"
   ],
   "MEX": [
    "eventos_protesta",
@@ -167,6 +172,7 @@
    "eventos_protesta",
    "eventos_violencia",
    "ioda_alertas",
+   "redes_gobernabilidad",
    "redes_seguridad"
   ],
   "CRI": [
@@ -189,6 +195,7 @@
    "eventos_violencia",
    "ioda_alertas",
    "redes_gobernabilidad",
+   "redes_informativo",
    "redes_seguridad"
   ],
   "HND": [
@@ -198,6 +205,7 @@
    "ioda_alertas",
    "ooni_confirmados",
    "redes_gobernabilidad",
+   "redes_informativo",
    "redes_seguridad"
   ],
   "NIC": [
@@ -205,6 +213,7 @@
    "eventos_violencia",
    "ioda_alertas",
    "redes_gobernabilidad",
+   "redes_informativo",
    "redes_seguridad"
   ],
   "PAN": [
@@ -267,28 +276,35 @@
   "BRB": [
    "eventos_violencia",
    "ioda_alertas",
+   "redes_gobernabilidad",
    "redes_seguridad"
   ],
   "ATG": [
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_seguridad"
   ],
   "DMA": [
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
   ],
   "GRD": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad"
   ],
   "KNA": [
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_seguridad"
   ],
   "LCA": [
    "cloudflare_cortes",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_seguridad"
   ],
   "VCT": [
    "eventos_protesta",
