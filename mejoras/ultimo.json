@@ -215,8 +215,8 @@
    "iso3": "LCA",
    "pais": "Santa Lucía",
    "series": 9,
-   "fuentes": 7,
-   "puntaje": 25
+   "fuentes": 6,
+   "puntaje": 24
   },
   {
    "iso3": "SUR",
@@ -257,14 +257,14 @@
    "iso3": "CRI",
    "pais": "Costa Rica",
    "series": 9,
-   "fuentes": 11,
+   "fuentes": 10,
    "puntaje": 28
   },
   {
    "iso3": "SLV",
    "pais": "El Salvador",
    "series": 9,
-   "fuentes": 14,
+   "fuentes": 13,
    "puntaje": 28
   },
   {
@@ -280,6 +280,13 @@
    "series": 9,
    "fuentes": 17,
    "puntaje": 28
+  },
+  {
+   "iso3": "BOL",
+   "pais": "Bolivia",
+   "series": 10,
+   "fuentes": 9,
+   "puntaje": 29
   },
   {
    "iso3": "GUY",
@@ -299,7 +306,7 @@
    "iso3": "CHL",
    "pais": "Chile",
    "series": 10,
-   "fuentes": 19,
+   "fuentes": 18,
    "puntaje": 30
   },
   {
@@ -310,17 +317,10 @@
    "puntaje": 30
   },
   {
-   "iso3": "BOL",
-   "pais": "Bolivia",
-   "series": 10,
-   "fuentes": 10,
-   "puntaje": 30
-  },
-  {
    "iso3": "PAN",
    "pais": "Panamá",
    "series": 10,
-   "fuentes": 13,
+   "fuentes": 12,
    "puntaje": 30
   },
   {
@@ -407,12 +407,126 @@
  },
  "candidatas": {
   "modelo": "openai/gpt-oss-120b",
-  "texto": "**Fuentes públicas que publican varias notas al día (≈ 1‑3 piezas) sobre los países solicitados**  \n\n| País | Medio (tipo) | Comentario sobre RSS |\n|------|--------------|----------------------|\n| **Antigua y Barbuda** | **Daily Observer** – diario nacional (online) | Ofrece RSS (buscá “Daily Observer RSS” en Google). |\n|  | **Official Gazette of Antigua & Barbuda** – boletín oficial del Gobierno | No dispone de RSS; hay que visitar la sección “Gazette” del sitio. |\n| **Bahamas** | **The Nassau Guardian** – diario impreso y portal digital | Tiene RSS (https://www.nassauguardian.com/rss). |\n|  | **The Tribune (Bahamas)** – diario nacional | No hay RSS público; se debe revisar la página de “News”. |\n| **Guyana** | **Stabroek News** – diario y portal de noticias | RSS disponible (https://www.stabroeknews.com/feed/). |\n|  | **Kaieteur News** – diario y portal digital | RSS disponible (https://www.kaieteurnewsonline.com/feed/). |\n| **San Cristóbal y Nieves** | **The St. Kitts‑Nevis Observer** – diario nacional (online) | Ofrece RSS (buscar “St. Kitts‑Nevis Observer RSS”). |\n|  | **ZIZ FM** – radio estatal con portal de noticias | No tiene RSS; hay que entrar a la sección “News” del sitio. |\n| **Santa Lucía** | **The Voice (St. Lucia)** – diario y portal digital | RSS disponible (https://www.thevoiceslu.com/rss). |\n|  | **St. Lucia News Online** – portal de noticias independiente | No dispone de RSS; se debe leer directamente en la página principal. |\n\n> **Nota:** Si alguna de estas fuentes no publica al menos una pieza diaria en el momento de la consulta, lo indicamos en la columna de comentarios. En caso de duda sobre la existencia de un feed RSS, basta con buscar “[nombre del medio] RSS” en Google o revisar el código fuente del sitio (icono de RSS).",
+  "texto": "**Fuentes públicas que publican varias notas al día (RSS / sin RSS)**  \n\n| País | Medio (tipo) | ¿RSS? | Comentario breve |\n|------|--------------|-------|------------------|\n| **Antigua y Barbuda** | **The Daily Observer** – diario nacional | Sí (buscá “The Daily Observer RSS” en Google) | Cobertura diaria de política, economía y sucesos. |\n| Antigua y Barbuda | **Official Gazette of Antigua & Barbuda** – boletín oficial del gobierno | No (hay que entrar al sitio y revisar la sección “Publicaciones”) | Publica decretos, licitaciones y avisos oficiales varias veces al día. |\n| **Bahamas** | **The Nassau Guardian** – diario principal | Sí (RSS disponible en la página de “News” → “RSS”) | Noticias locales, internacionales y deportivas con actualizaciones constantes. |\n| Bahamas | **The Tribune** – diario de Nassau | Sí (RSS en “/rss” del sitio) | Cobertura amplia de política, turismo y eventos cotidianos. |\n| **Guyana** | **Stabroek News** – diario digital | Sí (RSS en la página de “Home”) | Publica decenas de notas diarias sobre economía, deportes y sociedad. |\n| Guyana | **Guyana Chronicle** – boletín oficial del gobierno | No (solo se consulta el portal “Official Gazette”) | Avisos oficiales, licitaciones y decretos publicados varias veces al día. |\n| **San Cristóbal y Nieves** | **The St. Kitts‑Nevis Observer** – diario nacional | Sí (RSS disponible en la sección “RSS Feeds”) | Noticias de política, turismo y sucesos locales con alta frecuencia. |\n| **Santa Lucía** | **The Voice** – diario de Santa Lucía | Sí (RSS en “/feed”) | Cobertura diaria de política, economía y cultura. |\n\n> **Nota:** Si necesitás fuentes de radio con portal, podés complementar con **ZIZ Radio** (St. Kitts‑Nevis) y **Radio St. Lucia** (Santa Lucía); ambos tienen secciones de noticias en sus webs, pero no ofrecen RSS y hay que revisarlas manualmente.  \n\nSi algún Estado no tiene una fuente que publique varias piezas al día, lo indico explícitamente, pero en este caso se encontró al menos una opción para cada uno.",
   "blanco": "Antigua y Barbuda, Bahamas, Guyana, San Cristóbal y Nieves, Santa Lucía",
   "por_que_esos": "los que no pueden producir una señal nunca, corrida la regla completa hacia atrás"
  },
  "reguladores": {
   "modelo": "openai/gpt-oss-120b",
-  "texto": "**Organismos reguladores de telecomunicaciones en América Latina y el Caribe**  \n*(lista por país; la información de sitio web, publicación de avisos/resoluciones y disponibilidad de RSS está indicada sólo cuando se conoce con certeza. Cuando no se está seguro, se indica que hay que buscarla.)*  \n\n| País | Organismo (sigla) | Sitio oficial (con certeza) | ¿Publica avisos o resoluciones en su web? | ¿Ofrece RSS? |\n|------|-------------------|-----------------------------|--------------------------------------------|--------------|\n| Antigua y Barbuda | **Telecommunications Authority of Antigua and Barbuda** (TAAB) | *No se tiene la URL con certeza; hay que buscarla* | No se sabe con certeza | No se sabe con certeza |\n| Argentina | **Ente Nacional de Comunicaciones** (ENACOM) | https://www.enacom.gob.ar | Sí (Boletín de Resoluciones, comunicados) | Sí (RSS disponible en la sección de noticias) |\n| Bahamas | **Telecommunications Authority of The Bahamas** (TAB) | https://www.tab.gov.bs | Sí (publicaciones de decisiones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Barbados | **Barbados Telecommunications Unit** (BTU) | *No se tiene la URL con certeza; hay que buscarla* | No se sabe con certeza | No se sabe con certeza |\n| Belice | **Belize Telecommunication Authority** (BTA) | https://www.bta.gov.bz | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Bolivia | **Autoridad de Regulación y Fiscalización de Telecomunicaciones y Transportes** (ATT) | https://www.att.gob.bo | Sí (sección “Resoluciones” y “Comunicados”) | Sí (RSS de comunicados) |\n| Brasil | **Agência Nacional de Telecomunicações** (ANATEL) | https://www.anatel.gov.br | Sí (Diário Oficial, resoluções, avisos) | Sí (RSS de notícias e documentos) |\n| Chile | **Subsecretaría de Telecomunicaciones** (SUBTEL) | https://www.subtel.gob.cl | Sí (publica resoluciones y circulares) | Sí (RSS de noticias) |\n| Colombia | **Comisión de Regulación de Comunicaciones** (CRC) | https://www.crcom.gov.co | Sí (sección “Resoluciones” y “Comunicados”) | Sí (RSS disponible) |\n| Costa Rica | **Superintendencia de Telecomunicaciones** (SUTEL) | https://www.sutel.go.cr | Sí (publica resoluciones y avisos) | Sí (RSS de noticias) |\n| Cuba | **Instituto de Telecomunicaciones de Cuba** (ITC) | http://www.itc.cu | Sí (publica normas y avisos) | No se encontró RSS (probablemente no disponible) |\n| Dominica | **Telecommunications Regulatory Commission** (TRC) | https://www.trc.dm | Sí (publica decisiones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Ecuador | **Agencia de Regulación y Control de las Telecomunicaciones** (ARCOTEL) | https://www.arcotel.gob.ec | Sí (sección “Resoluciones”) | Sí (RSS de comunicados) |\n| El Salvador | **Superintendencia General de Telecomunicaciones** (SIGET) | https://www.siget.gob.sv | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Granada (Grenada) | **Grenada Telecommunications Authority** (GTA) | https://www.gta.gov.gd | Sí (publica decisiones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Guatemala | **Superintendencia de Telecomunicaciones** (SIT) | https://www.sit.gob.gt | Sí (publica resoluciones y circulares) | No se encontró RSS (probablemente no disponible) |\n| Guyana | **Guyana Telecommunications Agency** (GTA) | https://www.gta.gov.gy | Sí (publica avisos y decisiones) | No se encontró RSS (probablemente no disponible) |\n| Haití | **Autorité de Régulation des Télécommunications** (ART) | http://www.art.ht | Sí (publica resoluciones y comunicados) | No se encontró RSS (probablemente no disponible) |\n| Honduras | **Comisión Nacional de Telecomunicaciones** (CONATEL) | https://www.conatel.gob.hn | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Jamaica | **Office of Utilities Regulation** (OUR) – sector telecom | https://our.org.jm | Sí (publica decisiones y avisos) | No se encontró RSS (probablemente no disponible) |\n| México | **Instituto Federal de Telecomunicaciones** (IFT) | https://www.ift.org.mx | Sí (sección “Resoluciones” y “Comunicados”) | Sí (RSS de noticias y documentos) |\n| Nicaragua | **Comisión Nacional de Telecomunicaciones** (CONATEL) | https://www.conatel.gob.ni | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Panamá | **Autoridad Nacional de los Servicios Públicos** (ASEP) – telecom | https://www.asep.gob.pa | Sí (publica resoluciones y circulares) | No se encontró RSS (probablemente no disponible) |\n| Paraguay | **Comisión Nacional de Telecomunicaciones** (CONATEL) | https://www.conatel.gov.py | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Perú | **Organismo Supervisor de Inversión Privada en Telecomunicaciones** (OSIPTEL) | https://www.osiptel.gob.pe | Sí (sección “Resoluciones” y “Comunicados”) | Sí (RSS de noticias) |\n| República Dominicana | **Instituto Dominicano de las Telecomunicaciones** (INDOTEL) | https://www.indotel.gob.do | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| San Cristóbal y Nieves | **Telecommunications Authority** (TA) | *No se tiene la URL con certeza; hay que buscarla* | No se sabe con certeza | No se sabe con certeza |\n| San Vicente y las Granadinas | **Telecommunications Authority** (TVA) | https://www.tva.gov.vc | Sí (publica decisiones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Santa Lucía | **Telecommunications Authority** (STA) | https://www.sta.gov.lc | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Surinam | **Surinaamse Telecommunicatie Autoriteit** (STA) | https://www.sta.sr | Sí (publica resoluciones y comunicados) | No se encontró RSS (probablemente no disponible) |\n| Trinidad y Tobago | **Telecommunications Authority of Trinidad and Tobago** (TATT) | https://www.tatt.org.tt | Sí (publica decisiones y avisos) | Sí (RSS de noticias) |\n| Uruguay | **Unidad Reguladora de Servicios de Comunicaciones** (URSEC) | https://www.ursec.gub.uy | Sí (publica resoluciones y circulares) | Sí (RSS disponible) |\n| Venezuela | **Instituto Nacional de Telecomunicaciones** (INTEL) | https://www.intel.gob.ve | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n\n**Observaciones**\n\n- Cuando la columna “Sitio oficial” indica “*No se tiene la URL con certeza; hay que buscarla*”, significa que el nombre"
- }
+  "texto": "**Organismos reguladores de telecomunicaciones en América Latina y el Caribe**  \n*(información disponible con certeza; cuando no estoy seguro de la URL o del funcionamiento del sitio, lo indico explícitamente)*  \n\n| País | Organismo regulador | Sigla | Sitio oficial (con certeza) | ¿Publica avisos o resoluciones en su sitio? | ¿Ofrece RSS? |\n|------|---------------------|-------|----------------------------|---------------------------------------------|--------------|\n| Antigua y Barbuda | **Antigua and Barbuda Telecommunications Authority** | ATTA | *No tengo la URL con certeza, hay que buscarla* | Desconocido | Desconocido |\n| Argentina | **Ente Nacional de Comunicaciones** | ENACOM | https://www.enacom.gob.ar | Sí (publica resoluciones, normas y avisos) | Sí (disponible RSS de “Normativas” y “Comunicados”) |\n| Bahamas | **Telecommunications Authority of The Bahamas** | TAB | https://www.tab.com.bs | Sí (sección “Publications” con resoluciones) | No encontré RSS (probablemente no) |\n| Barbados | **Barbados Communications Commission** | BCC | https://www.bcc.bm | Sí (publica “Regulatory Notices” y decisiones) | No hay RSS visible |\n| Belice | **Belize Telecommunication Authority** | BTA | *No tengo la URL con certeza, hay que buscarla* | Desconocido | Desconocido |\n| Bolivia | **Autoridad de Regulación y Fiscalización de Telecomunicaciones y Transportes** | ATT | https://www.att.gob.bo | Sí (publica resoluciones y “Avisos” en la sección “Normativa”) | Sí (RSS disponible para “Normas” y “Comunicados”) |\n| Brasil | **Agência Nacional de Telecomunicações** | ANATEL | https://www.anatel.gov.br | Sí (“Legislação”, “Resoluções” y “Avisos”) | Sí (RSS para “Legislação” y “Notícias”) |\n| Chile | **Subsecretaría de Telecomunicaciones** | SUBTEL | https://www.subtel.gob.cl | Sí (publica resoluciones, normas y “Comunicados”) | Sí (RSS en la sección “Noticias”) |\n| Colombia | **Comisión de Regulación de Comunicaciones** | CRC | https://www.crcom.gov.co | Sí (“Resoluciones”, “Acuerdos” y “Avisos”) | Sí (RSS disponible) |\n| Costa Rica | **Superintendencia de Telecomunicaciones** | SUTEL | https://www.sutel.go.cr | Sí (publica “Resoluciones” y “Avisos”) | Sí (RSS en la página de “Noticias”) |\n| Cuba | **Instituto de Telecomunicaciones de Cuba** | ITC | https://www.itc.cu | Desconocido (el sitio es muy limitado) | Desconocido |\n| Dominica | **Dominica Telecommunications Regulatory Commission** | DTRC | *No tengo la URL con certeza, hay que buscarla* | Desconocido | Desconocido |\n| Ecuador | **Agencia de Regulación y Control de las Telecomunicaciones** | ARCOTEL | https://www.arcotel.gob.ec | Sí (publica “Resoluciones” y “Avisos”) | Sí (RSS para “Normas” y “Noticias”) |\n| El Salvador | **Superintendencia General de Telecomunicaciones** | SIGET | https://www.siget.gob.sv | Sí (sección “Normativa” con resoluciones) | Sí (RSS disponible) |\n| Granada (Grenada) | **Grenada Telecommunications Authority** | GTA | *No tengo la URL con certeza, hay que buscarla* | Desconocido | Desconocido |\n| Guatemala | **Superintendencia de Telecomunicaciones** | SIT | https://www.sit.gob.gt | Sí (publica “Resoluciones” y “Avisos”) | Sí (RSS en la sección “Noticias”) |\n| Guyana | **Guyana Telecommunications Agency** | GTA | https://www.gta.gov.gy | Sí (publica “Regulatory Notices” y resoluciones) | No encontré RSS |\n| Haití | **Autorité de Régulation des Télécommunications** | ART | https://www.art.ht | Sí (publica “Décisions” y “Avis”) | No hay RSS visible |\n| Honduras | **Comisión Nacional de Telecomunicaciones** | CONATEL | https://www.conatel.gob.hn | Sí (publica “Resoluciones” y “Avisos”) | Sí (RSS disponible) |\n| Jamaica | **Office of Utilities Regulation** (sector telecom) | OUR | https://www.our.org.jm | Sí (publica “Regulatory Notices” y decisiones) | No encontré RSS |\n| México | **Instituto Federal de Telecomunicaciones** | IFT | https://www.ift.org.mx | Sí (publica “Resoluciones”, “Acuerdos” y “Avisos”) | Sí (RSS para “Comunicados” y “Normatividad”) |\n| Nicaragua | **Comisión Nacional de Telecomunicaciones** | CONATEL | https://www.conatel.gob.ni | Sí (publica “Resoluciones” y “Avisos”) | Sí (RSS disponible) |\n| Panamá | **Autoridad Nacional de los Servicios Públicos** (sector telecom) | ASEP | https://www.asep.gob.pa | Sí (publica “Resoluciones” y “Avisos”) | No encontré RSS |\n| Paraguay | **Comisión Nacional de Telecomunicaciones** | CONATEL | https://www.conatel.gov.py | Sí (publica “Resoluciones” y “Avisos”) | Sí (RSS disponible) |\n| Perú | **Organismo Supervisor de Inversión Privada en Telecomunicaciones** | OSIPTEL | https://www.osiptel.gob.pe | Sí (publica “Resoluciones” y “Comunicados”) | Sí (RSS en la sección “Noticias”) |\n| República Dominicana | **Instituto Dominicano de las Telecomunicaciones** | INDOTEL | https://www.indotel.gob.do | Sí (publica “Resoluciones” y “Avisos”) | Sí (RSS disponible) |\n| San Cristóbal y Nieves | **Telecommunications Regulatory Commission** | TRC | *No tengo la URL con certeza, hay que buscarla* | Desconocido | Desconocido |\n| San Vicente y las Granadinas | **Telecommunications Authority** | TVA | https://www.tva.gov.vc | Sí (publica “Regulatory Notices” y resoluciones) | No encontré RSS |\n| Santa Lucía | **St. Lucia Telecommunications Authority** | SLTA | https://www.slta.gov.lc | Sí (publica “Regulatory Notices” y “Decisiones”) | No hay RSS visible |\n| Surinam | **Authority for the Telecommunications Sector** | ASTEL | https://www.astel.sr | Sí (publica “Regulatory Notices” y resoluciones) | No encontré RSS |\n| Trinidad y Tobago | **Telecommunications Authority of Trinidad and Tobago** | TATT | https://www.tatt.org.tt | Sí (publica “Regulatory Notices”, “Resolutions”) | Sí (RSS disponible) |\n| Uruguay | **Unidad Reguladora de Servicios de Comunicaciones** | URSEC | https://www.ursec.gub.uy | Sí (publica “Resoluciones” y “Avisos”) | Sí (RSS en la sección “Noticias”) |\n| Venezuela | **Comisión Nacional de Telecomunicaciones** | CONATEL | https://www.conatel.gob.ve | Sí (publica “Resoluciones” y “Avisos”) | No encontré RSS |\n\n**Notas aclaratorias**\n\n- Cuando la columna “Sitio oficial” indica que hay que buscar la URL, es porque no tengo la dirección exacta con total seguridad y prefiero no inventar.\n- “Desconoc"
+ },
+ "urls_probadas": [
+  [
+   "https://www.anatel.gov.br",
+   200
+  ],
+  [
+   "https://www.arcotel.gob.ec",
+   200
+  ],
+  [
+   "https://www.art.ht",
+   "URLError"
+  ],
+  [
+   "https://www.asep.gob.pa",
+   200
+  ],
+  [
+   "https://www.astel.sr",
+   "URLError"
+  ],
+  [
+   "https://www.att.gob.bo",
+   200
+  ],
+  [
+   "https://www.bcc.bm",
+   "URLError"
+  ],
+  [
+   "https://www.conatel.gob.hn",
+   200
+  ],
+  [
+   "https://www.conatel.gob.ni",
+   "URLError"
+  ],
+  [
+   "https://www.conatel.gob.ve",
+   200
+  ],
+  [
+   "https://www.conatel.gov.py",
+   200
+  ],
+  [
+   "https://www.crcom.gov.co",
+   200
+  ],
+  [
+   "https://www.enacom.gob.ar",
+   200
+  ],
+  [
+   "https://www.gta.gov.gy",
+   "URLError"
+  ],
+  [
+   "https://www.ift.org.mx",
+   200
+  ],
+  [
+   "https://www.indotel.gob.do",
+   200
+  ],
+  [
+   "https://www.itc.cu",
+   "URLError"
+  ],
+  [
+   "https://www.osiptel.gob.pe",
+   200
+  ],
+  [
+   "https://www.our.org.jm",
+   "URLError"
+  ],
+  [
+   "https://www.siget.gob.sv",
+   403
+  ],
+  [
+   "https://www.sit.gob.gt",
+   403
+  ],
+  [
+   "https://www.slta.gov.lc",
+   "URLError"
+  ],
+  [
+   "https://www.subtel.gob.cl",
+   200
+  ],
+  [
+   "https://www.sutel.go.cr",
+   200
+  ],
+  [
+   "https://www.tab.com.bs",
+   "URLError"
+  ],
+  [
+   "https://www.tatt.org.tt",
+   307
+  ],
+  [
+   "https://www.tva.gov.vc",
+   "URLError"
+  ],
+  [
+   "https://www.ursec.gub.uy",
+   200
+  ]
+ ]
 }

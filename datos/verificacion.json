@@ -1,8 +1,8 @@
 {
  "fecha": "2026-11-17",
  "revisadas": 246,
- "vivas": 210,
- "con_problema": 36,
+ "vivas": 212,
+ "con_problema": 34,
  "detalle": [
   {
    "iso3": "BRA",
@@ -56,11 +56,6 @@
   },
   {
    "iso3": "COL",
-   "nombre": "Ejército CO",
-   "estado": "HTTP 403"
-  },
-  {
-   "iso3": "COL",
    "nombre": "Cancillería CO",
    "estado": "HTTP 403"
   },
@@ -68,6 +63,11 @@
    "iso3": "ECU",
    "nombre": "Expreso",
    "estado": "no es un feed"
+  },
+  {
+   "iso3": "VEN",
+   "nombre": "TalCual",
+   "estado": "HTTP 403"
   },
   {
    "iso3": "VEN",
@@ -113,11 +113,6 @@
    "iso3": "PAN",
    "nombre": "Crítica",
    "estado": "quieta hace 570 días"
-  },
-  {
-   "iso3": "CUB",
-   "nombre": "ACN",
-   "estado": "no responde (URLError)"
   },
   {
    "iso3": "CUB",
@@ -177,12 +172,7 @@
   {
    "iso3": "PAN",
    "nombre": "Universidad de Panamá",
-   "estado": "quieta hace 39 días"
-  },
-  {
-   "iso3": "DOM",
-   "nombre": "Universidad Autónoma de Santo Domingo",
-   "estado": "HTTP 403"
+   "estado": "quieta hace 40 días"
   }
  ]
 }
