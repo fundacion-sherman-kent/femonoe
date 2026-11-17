@@ -381,7 +381,32 @@ def main():
         g = grupos.setdefault((huella, dia), {"cuentas": set(), "paises": set()})
         g["cuentas"].add(m.get("cuenta"))
         g["paises"] |= set(m.get("paises", []))
-    dias = sorted({k[1] for k in cuenta} | {k[1] for k in grupos})
+    # SOLO SE ESCRIBEN LOS DIAS QUE ESTA CORRIDA CUBRE DE VERDAD.
+    #
+    # **El defecto, hallado el 17/11/2026 y medido.** `dias` salia de las fechas
+    # de PUBLICACION de los mensajes de la ventana, y un feed arrastra material
+    # viejo: en una ventana de ocho dias hay **500 fechas de publicacion
+    # distintas, 491 anteriores a la ventana, algunas de 2009**. Para cada una
+    # de esas fechas se escribia una fila por Estado —33— con lo poco que esa
+    # fecha tuviera en la ventana, y `guardar_serie` REEMPLAZA. Es decir: **cada
+    # corrida reescribia casi quinientos dias de historia con casi cero.**
+    #
+    # **Lo que costo.** Medido contra los propios mensajes guardados: en octubre
+    # la serie decia 0 a 4 por dia mientras los mensajes decian **500 a 750**.
+    # El 13/10 la direccion descarto la alerta mexicana `2026-10-10-MEX-S`
+    # creyendo que un valor de 493 a 704 diarios era un artefacto del
+    # instrumento; ese valor era **el correcto**, y despues se perdio. Y el
+    # supuesto «escalon» de noviembre no fue un salto: fue la serie contando
+    # bien los dias que todavia estaban dentro de la ventana.
+    #
+    # **La regla.** Una ausencia no es un cero, y una ventana parcial no
+    # autoriza a reescribir un dia entero. Se escriben **solo los dias de la
+    # ventana**; lo publicado antes no se toca, y lo que queda afuera se declara
+    # en la salida en vez de desaparecer en silencio.
+    ventana = {(ahora - timedelta(days=k)).date().isoformat() for k in range(0, 8)}
+    todas = {k[1] for k in cuenta} | {k[1] for k in grupos}
+    dias = sorted(todas & ventana)
+    fuera_de_ventana = len(todas) - len(dias)
     for eje in EJES:
         filas = [(d, p["iso3"], cuenta.get((eje, d, p["iso3"]), 0)) for d in dias for p in padron()]
         guardar_serie(f"redes_{eje}", filas)
@@ -403,6 +428,11 @@ def main():
                 coord[(dia, iso)] = coord.get((dia, iso), 0) + 1
     guardar_serie("redes_coordinado", [(d, p["iso3"], coord.get((d, p["iso3"]), 0)) for d in dias for p in padron()])
 
+    if fuera_de_ventana:
+        print(f"   {fuera_de_ventana} fechas de publicación anteriores a la ventana "
+              f"de 8 días NO se escriben: un feed arrastra material viejo y una "
+              f"ventana parcial no alcanza para recontar un día entero. Lo ya "
+              f"publicado para esos días queda como estaba.")
     con_pais = sum(1 for m in nuevos if m["paises"])
     print(f"Redes: {len(nuevos)} mensajes nuevos, {con_pais} con país reconocido; "
           f"{sum(coord.values())} grupos de difusión coordinada; fuentes caídas: {len(caidas)}")
