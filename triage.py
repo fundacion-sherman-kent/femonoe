@@ -52,7 +52,17 @@ TOPE_POR_PASADA = 3
 UA = "FEMONOE-robot/0.1 (Fundacion Sherman Kent; +https://fundacionkent.org)"
 MODELOS = "https://api.groq.com/openai/v1/models"
 CHARLA = "https://api.groq.com/openai/v1/chat/completions"
-NO_ESCRIBEN = ("whisper", "tts", "guard", "vision")
+# QUÉ MODELO SE ELIGE, Y POR QUÉ ESTA LISTA Y NO OTRA.
+#
+# La primera corrida en el robot, el 17/11/2026, eligió
+# `canopylabs/orpheus-arabic-saudi`, que es un modelo de VOZ: el filtro de la
+# primera versión no lo atrapaba y la elección era «el primero que quede».
+# Se copian las dos listas que el motor de automejora ya tenía probadas, en vez
+# de inventar unas nuevas: una descarta lo que no escribe texto y la otra
+# ordena por capacidad, para que el oficial de guardia sea el mejor modelo
+# gratuito que la cuenta ofrezca ese día y no el primero del listado.
+NO_ESCRIBEN = ("whisper", "guard", "orpheus", "tts", "embed", "rerank", "safeguard")
+PREFERIDOS = ("gpt-oss-120b", "llama-3.3-70b", "qwen", "gpt-oss-20b", "allam")
 
 SISTEMA = (
     "Sos un oficial de guardia de una oficina de inteligencia. Tu unico trabajo "
@@ -79,7 +89,9 @@ def _modelo(clave):
         return None
     nombres = [m.get("id", "") for m in datos]
     buenos = [m for m in nombres if not any(x in m.lower() for x in NO_ESCRIBEN)]
-    return buenos[0] if buenos else None
+    if not buenos:
+        return None
+    return next((m for p in PREFERIDOS for m in buenos if p in m.lower()), buenos[0])
 
 
 def _preguntar(clave, modelo, pregunta):
