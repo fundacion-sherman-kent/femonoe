@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El registro · FEMÓNOE · prototipo</title>
+<!--
+  PROTOTIPO. No toca el sitio publicado.
+
+  QUÉ PROPONE. La dirección pidió el 17/11/2026 más movimiento, dinamismo y
+  experiencias interactivas. La casa tiene una regla del 2/10/2026 que parece
+  chocar con eso y no choca: «en FEMÓNOE no se mueve nada que no sea un dato».
+  No limita lo que se pidió: lo ordena. Acá **todo lo que se mueve es un dato**.
+
+    · el ancho de cada barra ES el plazo que se le fijó a esa alerta
+    · su posición ES el tiempo que ocupó
+    · su color ES cómo terminó, con el naranja reservado por el manual para
+      «vencida sin evidencia suficiente», que es exactamente lo que significa
+    · la línea de hoy ES hoy
+    · nada late, nada rebota, nada aparece por aparecer
+
+  Y la interacción revela DATO, no adorno: al tocar una alerta se abre lo que
+  anunció, con qué banda, cómo terminó y por qué. Eso es lo que la plataforma
+  tiene para mostrar un día sin alertas vigentes — y es su activo, no su excusa.
+-->
+<style>
+:root{
+  --azul:#00121E; --fondo:#F9F9F7; --superficie:#FFFFFF; --linea:#DDE2E5;
+  --violeta:#8C00E0; --violeta-claro:#BA66EC; --violeta-profundo:#460070;
+  --acero:#667B89; --texto2:#5A6E7B; --naranja:#FB6500;
+  --verde:#3FA796; --rojo:#C23B22;
+  --sombra:0 1px 2px rgba(0,18,30,.06), 0 8px 24px -12px rgba(0,18,30,.14);
+  --sombra-alta:0 2px 4px rgba(0,18,30,.08), 0 16px 32px -14px rgba(0,18,30,.22);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--fondo); color:var(--azul);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.envoltura{max-width:1120px; margin:0 auto; padding:2.2rem 16px 4rem}
+h1{
+  font-size:clamp(1.9rem,1.2rem + 2.6vw,3rem); line-height:1.08;
+  letter-spacing:-.02em; margin:0 0 .4rem; font-weight:800;
+}
+.bajada{color:var(--texto2); max-width:62ch; margin:0 0 1.8rem}
+.bajada b{color:var(--azul)}
+
+/* ── filtros ─────────────────────────────────────────────────────────── */
+.filtros{display:flex; flex-wrap:wrap; gap:.45rem; margin:0 0 1.1rem}
+.filtros button{
+  font:inherit; font-size:.85rem; cursor:pointer;
+  border:1px solid var(--linea); background:var(--superficie);
+  color:var(--texto2); border-radius:999px; padding:.34rem .8rem;
+  transition:border-color .15s, color .15s, background .15s;
+}
+.filtros button:hover{border-color:var(--violeta-claro); color:var(--azul)}
+.filtros button[aria-pressed="true"]{
+  background:var(--violeta); border-color:var(--violeta); color:#fff; font-weight:600;
+}
+.filtros button:focus-visible{outline:2px solid var(--violeta-profundo); outline-offset:2px}
+
+/* ── la línea de tiempo ──────────────────────────────────────────────── */
+.marco{
+  background:var(--superficie); border:1px solid var(--linea);
+  border-radius:14px; box-shadow:var(--sombra); padding:1.1rem 1.1rem .7rem;
+  overflow:hidden;
+}
+.escala{
+  position:relative; height:22px; margin-left:var(--rotulo);
+  border-bottom:1px solid var(--linea); margin-bottom:.5rem;
+}
+.escala span{
+  position:absolute; top:0; transform:translateX(-50%);
+  font-size:.7rem; color:var(--texto2); white-space:nowrap;
+}
+.carril{
+  position:relative; display:grid; grid-template-columns:var(--rotulo) 1fr;
+  align-items:center; gap:.5rem; padding:.18rem 0;
+}
+.carril .quien{
+  font-size:.78rem; color:var(--texto2); text-align:right;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.carril .quien b{color:var(--azul); font-weight:600}
+.pista{position:relative; height:22px}
+.barra{
+  position:absolute; top:3px; height:16px; border-radius:5px;
+  border:none; padding:0; cursor:pointer; display:block;
+  /* el crecimiento es la única animación, y dura lo que tarda en leerse */
+  transform-origin:left center;
+  animation:crecer .5s cubic-bezier(.2,.7,.3,1) both;
+}
+@keyframes crecer{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+.barra:focus-visible{outline:2px solid var(--violeta-profundo); outline-offset:2px}
+.barra::after{
+  content:""; position:absolute; inset:0; border-radius:5px;
+  box-shadow:inset 0 0 0 1px rgba(0,18,30,.12);
+}
+.barra:hover{filter:brightness(1.06)}
+.b-ocurrio{background:var(--violeta)}
+.b-no_ocurrio{background:var(--acero)}
+.b-sin_evidencia{background:var(--naranja)}
+.b-descartada{
+  background:repeating-linear-gradient(135deg,var(--linea) 0 5px,transparent 5px 10px);
+  box-shadow:inset 0 0 0 1px var(--linea);
+}
+.hoy{
+  position:absolute; top:-26px; bottom:0; width:1px; background:var(--violeta-profundo);
+  opacity:.5; pointer-events:none;
+}
+.hoy b{
+  position:absolute; top:-18px; left:4px; font-size:.66rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--violeta-profundo); font-weight:700;
+}
+
+/* ── la ficha ────────────────────────────────────────────────────────── */
+.ficha{
+  margin-top:1.3rem; background:var(--superficie); border:1px solid var(--linea);
+  border-left:4px solid var(--violeta); border-radius:12px; padding:1.1rem 1.2rem;
+  box-shadow:var(--sombra-alta);
+}
+.ficha[hidden]{display:none}
+.ficha .encabezado{display:flex; flex-wrap:wrap; gap:.5rem; align-items:baseline}
+.ficha h2{margin:0; font-size:1.15rem; letter-spacing:-.01em}
+.ficha .eje{
+  font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--texto2); font-weight:700;
+}
+.ficha .hecho{margin:.7rem 0 .9rem; font-size:1.02rem}
+.datos{display:flex; flex-wrap:wrap; gap:.4rem .5rem; margin-bottom:.8rem}
+.dato{
+  font-size:.76rem; border:1px solid var(--linea); border-radius:999px;
+  padding:.2rem .6rem; color:var(--texto2); background:var(--fondo);
+}
+.dato b{color:var(--azul)}
+.cierre{font-size:.92rem; color:var(--texto2); margin:0}
+.cierre b{color:var(--azul)}
+
+/* ── leyenda ─────────────────────────────────────────────────────────── */
+.leyenda{display:flex; flex-wrap:wrap; gap:.9rem; margin:1rem 0 0; padding:0; list-style:none}
+.leyenda li{display:flex; align-items:center; gap:.4rem; font-size:.76rem; color:var(--texto2)}
+.muestra{width:22px; height:10px; border-radius:3px; box-shadow:inset 0 0 0 1px rgba(0,18,30,.12)}
+.pie{margin-top:2rem; font-size:.8rem; color:var(--texto2); max-width:70ch}
+
+@media (max-width:720px){
+  .carril .quien{font-size:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .barra{animation:none}
+  *{transition:none !important}
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --fondo:#0B1419; --superficie:#121D24; --linea:#24333C;
+    --azul:#EAF2F6; --texto2:#9BAEB9; --violeta:#C58BF0; --acero:#8CA3B0;
+  }
+}
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <h1>El registro</h1>
+  <p class="bajada">Cada alerta que la Oficina abrió, desde que la plataforma empezó a medir.
+    <b>El ancho de cada barra es el plazo que se le fijó al nacer</b>; su lugar, el tiempo que
+    ocupó; su color, cómo terminó. Tocá una para ver qué anunció y por qué terminó así.</p>
+
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar el registro"></div>
+
+  <div class="marco">
+    <div class="escala" id="escala"></div>
+    <div id="carriles"></div>
+    <ul class="leyenda">
+      <li><span class="muestra b-ocurrio"></span> ocurrió</li>
+      <li><span class="muestra b-no_ocurrio"></span> no ocurrió</li>
+      <li><span class="muestra b-sin_evidencia"></span> sin evidencia suficiente</li>
+      <li><span class="muestra b-descartada"></span> descartada · no se publicó</li>
+    </ul>
+  </div>
+
+  <div class="ficha" id="ficha" hidden aria-live="polite"></div>
+
+  <p class="pie"><b>Prototipo.</b> No toca el sitio publicado. Todo lo que se mueve acá es un
+    dato: el ancho es el plazo, el lugar es el tiempo, el color es el resultado y la línea
+    vertical es hoy. Nada late ni rebota — un tablero de alerta temprana que se mueve por
+    decoración le dice al lector que pasa algo cuando no pasa nada.</p>
+</div>
+
+<script id="datos">window.__REGISTRO__ = [{"id": "2026-09-20-CUB-I", "iso3": "CUB", "pais": "Cuba", "eje": "entorno informativo", "estado": "descartada", "nace": "2026-09-20", "vence": "2026-10-11", "plazo": 14, "banda": "muy improbable", "confianza": "media", "hecho": "El operador estatal de telecomunicaciones de Cuba bloquearía al menos una de las tres plataformas de mensajería masiva —WhatsApp, Telegram o Signal— antes del 2026-10-11.", "resultado": null, "leyenda": "Dictamen del décimo hombre: no_publicar, y la Oficina lo concede. Las dos lecturas del panel anunciaban continuidad, y el escalón que sí importaría —el bloqueo de la mensajería— tiene tasa base cero: doce meses, 6.435 mediciones en Cuba, 295 anomalías y ningún bloqueo confirmado. La Oficina además había escrito un criterio defectuoso, que nombraba un ensayo inexistente. El hallazgo cubano es real y queda en el regist", "fuente_unica": true}, {"id": "2026-09-22-PER-S", "iso3": "PER", "pais": "Perú", "eje": "seguridad", "estado": "vencida", "nace": "2026-09-22", "vence": "2026-10-09", "plazo": 15, "banda": "improbable", "confianza": "baja", "hecho": "El Ministerio del Interior del Perú tendría un titular distinto del que ocupaba el cargo el 24 de septiembre de 2026.", "resultado": "no_ocurrio", "leyenda": "El hecho anunciado no ocurrió: el mismo titular sigue en el cargo. El juicio dijo «improbable», así que acertó.", "fuente_unica": true}, {"id": "2026-09-25-CUB-I", "iso3": "CUB", "pais": "Cuba", "eje": "entorno informativo", "estado": "vencida", "nace": "2026-09-25", "vence": "2026-10-18", "plazo": 21, "banda": "posibilidades parejas", "confianza": "baja", "hecho": "La tasa agregada de bloqueos confirmados que mide OONI en Cuba no volvería a su línea de base previa antes del 18 de octubre de 2026.", "resultado": "ocurrio", "leyenda": "El hecho anunciado ocurrió: el episodio de bloqueos en Cuba se sostuvo. Ninguna ventana de siete días bajó del 2 %.", "fuente_unica": true}, {"id": "2026-10-02-HTI-S", "iso3": "HTI", "pais": "Haití", "eje": "seguridad", "estado": "descartada", "nace": "2026-10-02", "vence": "2026-10-20", "plazo": 18, "banda": "probable", "confianza": "baja", "hecho": "El Conseil Électoral Provisoire de Haití, o el Poder Ejecutivo, publicaría entre el 3 y el 20 de octubre de 2026 al menos un acto que corra, reprograme o enmiende un plazo del calendario electoral 2026-2027 o del decreto electoral.", "resultado": null, "leyenda": "Dictamen del décimo hombre: criterio defectuoso, y la Oficina lo concede entero. El fundamento daba por ocurrida una enmienda del 28 de septiembre que no ocurrió —la pieza es un observatorio pidiéndole al órgano que decida, no el acto—, y eso es fabricar el sustento de una afirmación, que la dirección prohíbe expresamente. Además, dentro de la ventana vencían tres plazos del propio calendario, de modo que el hecho an", "fuente_unica": true}, {"id": "2026-10-03-HTI-I", "iso3": "HTI", "pais": "Haití", "eje": "entorno informativo", "estado": "descartada", "nace": "2026-10-03", "vence": "COMPLETAR", "plazo": "COMPLETAR", "banda": "", "confianza": "COMPLETAR", "hecho": "COMPLETAR", "resultado": null, "leyenda": "El panel ciego no emitio. El analista de contexto no encontro hecho publicable y hallo la causa: la caida de enrutamiento se localiza en UN SOLO sistema autonomo -AS27653, Alpha Communications Network, de 88 prefijos a 2- y en el departamento del Ouest. Un acto de autoridad no se detiene en los prefijos de un prestador privado mientras los demas siguen anunciando. El analista de indicadores si propuso un hecho -la no", "fuente_unica": true}, {"id": "2026-10-10-MEX-S", "iso3": "MEX", "pais": "México", "eje": "seguridad", "estado": "descartada", "nace": "2026-10-10", "vence": "COMPLETAR", "plazo": 14, "banda": "improbable", "confianza": "baja", "hecho": "COMPLETAR", "resultado": null, "leyenda": "La señal que abrió esta alerta es en buena parte un artefacto del instrumento, y la Oficina lo verificó por su cuenta antes de aceptar la objeción del analista. PRIMERO: la pata de redes no es un hecho mexicano. El total regional de redes_seguridad pasó de 13 o 14 registros diarios entre el 28/9 y el 1/10 a 493, 533, 545, 677 y 704 entre el 5 y el 9/10, y los Estados con valor distinto de cero pasaron de 9 a 32 en la", "fuente_unica": true}, {"id": "2026-10-13-MEX-I", "iso3": "MEX", "pais": "México", "eje": "entorno informativo", "estado": "vencida", "nace": "2026-10-13", "vence": "2026-11-03", "plazo": 21, "banda": "improbable", "confianza": "baja", "hecho": "El Ejecutivo federal mexicano enviaría a la Cámara de Diputados o al Senado de la República, antes del 3 de noviembre de 2026, una iniciativa con proyecto de decreto —o un paquete de reformas— que imponga a las plataformas digitales obligaciones sobre contenidos dirigidos a niñas, niños y adolescentes acompañadas de un régimen de sanciones.", "resultado": "sin_evidencia", "leyenda": "Cerrada sin evidencia suficiente: las fuentes que el criterio nombra no se pudieron leer. Queda fuera del puntaje, que es lo que la casa hace con lo que no se resolvió — puntuarla sería inventar un resultado.", "fuente_unica": true}, {"id": "2026-10-15-COL-G", "iso3": "COL", "pais": "Colombia", "eje": "gobernabilidad", "estado": "vencida", "nace": "2026-10-15", "vence": "2026-11-12", "plazo": 21, "banda": "posibilidades parejas", "confianza": "media", "hecho": "Colombia registraría una jornada de paro nacional convocada con ese nombre y con fecha propia por las centrales obreras —Central Unitaria de Trabajadores y Federación Colombiana de Trabajadores de la Educación, por conducto del Comando Nacional Unitario— entre el 23 de octubre y el 12 de noviembre de 2026 inclusive.", "resultado": "no_ocurrio", "leyenda": "El hecho anunciado no ocurrió: el paro nacional quedó convocado para el 19 de noviembre, siete días después del cierre del plazo. El juicio dijo «posibilidades parejas», así que no acertó ni erró: aportó el puntaje de una moneda.", "fuente_unica": true}, {"id": "2026-10-20-BRA-G", "iso3": "BRA", "pais": "Brasil", "eje": "gobernabilidad", "estado": "descartada", "nace": "2026-10-20", "vence": "2026-11-02", "plazo": 12, "banda": "probable", "confianza": "media", "hecho": "El Tribunal Superior Eleitoral de Brasil resolveria expresamente —concediendola o denegandola— al menos una medida cautelar pedida en una accion que reclama la inhabilitacion, la casacion del registro o del diploma, o la declaracion de inelegibilidad de una de las dos formulas presidenciales que compiten en el segundo turno, en decision publicada entre el 22 de octubre y el 2 de noviembre de 2026.", "resultado": null, "leyenda": "El criterio de resolucion se contradice consigo mismo: su clausula de inclusion abarcaba toda cautelar pedida dentro de una accion de inhabilitacion, y su exclusion descontaba la materia de propaganda, que es casi todo lo que ese tribunal resuelve. El mismo acto resolvia la alerta en los dos sentidos segun cual clausula se aplicara primero, y el criterio no decia quien lo decide. El decimo hombre cerro ademas el vaci", "fuente_unica": true}, {"id": "2026-10-22-BRA-G", "iso3": "BRA", "pais": "Brasil", "eje": "gobernabilidad", "estado": "vencida", "nace": "2026-10-22", "vence": "2026-11-03", "plazo": 12, "banda": "muy improbable", "confianza": "baja", "hecho": "El Tribunal Superior Eleitoral de Brasil publicaría, entre el 23 de octubre y el 3 de noviembre de 2026 inclusive, al menos una decisión —monocrática o de pleno— que conceda o deniegue expresamente una medida cautelar o liminar cuyo objeto pedido sea la casación del registro de candidatura, la casación del diploma, la declaración de inelegibilidad o la inhabilitación de una de las dos fórmulas presidenciales del segundo turno, o de quienes las integran.", "resultado": "sin_evidencia", "leyenda": "Cerrada sin evidencia suficiente: las fuentes que el criterio nombra no se pudieron leer. Queda fuera del puntaje, que es lo que la casa hace con lo que no se resolvió — puntuarla sería inventar un resultado.", "fuente_unica": true}, {"id": "2026-11-10-HTI-G", "iso3": "HTI", "pais": "Haití", "eje": "gobernabilidad", "estado": "descartada", "nace": "2026-11-10", "vence": "2026-12-08", "plazo": 21, "banda": "probable", "confianza": "media", "hecho": "Ni el Poder Ejecutivo haitiano ni el Gobierno de El Salvador harían público, entre el 18 de noviembre y el 8 de diciembre de 2026 inclusive, el instrumento bilateral que rige el despliegue militar salvadoreño en Haití, ni un acto oficial que enuncie sus términos esenciales.", "resultado": null, "leyenda": "Dictamen del décimo hombre: el criterio puede resolverse con un documento anterior a la ventana, y la Oficina lo concede entero. El criterio pregunta si al 8/12 alguna fuente muestra un acto oficial DE CUALQUIERA DE LOS DOS ESTADOS que enuncie dos de cuatro términos, y no exige que el acto sea bilateral ni nuevo. El Decreto Legislativo 679 de El Salvador, publicado en el Diario Oficial el 30/9/2026 y vigente desde el", "fuente_unica": true}, {"id": "2026-11-11-BLZ-S", "iso3": "BLZ", "pais": "Belice", "eje": "seguridad", "estado": "descartada", "nace": "2026-11-11", "vence": "2026-12-02", "plazo": 15, "banda": "muy probable", "confianza": "media", "hecho": "La controversia del Sarstoon entre Belice y Guatemala no pasaría del umbral de la protesta diplomática: entre el 18 de noviembre y el 2 de diciembre de 2026 inclusive no se registraría ninguno de los cuatro actos de escalada tasados en el criterio de resolución.", "resultado": null, "leyenda": "Dictamen del décimo hombre: veredicto «no debería nacer», y la Oficina lo concede. Tres defectos del criterio, los tres fijados al nacer y por lo tanto no corregibles ahora. PRIMERO, la fuente designada para el acto 3 está ciega: el listado del expediente del caso ante la Corte Internacional no registra acto alguno posterior a junio de 2022 y no refleja ni la carta del Secretario del 17/9/2026 que fijó las audiencias", "fuente_unica": true}];</script>
+<script>
+const DATOS = window.__REGISTRO__ || [];
+const dia = 86400000;
+const hoy = new Date().toISOString().slice(0, 10);
+const aFecha = s => new Date(s + "T00:00:00Z").getTime();
+
+// DOS ALERTAS TRAEN «COMPLETAR» DONDE VA LA FECHA, y el prototipo lo muestra
+// en vez de taparlo: `2026-10-03-HTI-I` y `2026-10-10-MEX-S`, las dos
+// descartadas. Es un marcador de plantilla que nadie llenó. No se inventa una
+// fecha: se dibuja la barra con el plazo que la alerta declara y se rotula.
+const util = s => s && !isNaN(new Date(s + "T00:00:00Z").getTime());
+DATOS.forEach(a => {
+  a.sinVence = !util(a.vence);
+  if (a.sinVence && util(a.nace) && Number.isFinite(a.plazo) && a.plazo > 0) {
+    a.vence = new Date(aFecha(a.nace) + a.plazo * dia).toISOString().slice(0, 10);
+  }
+});
+// NINGUNA ALERTA SE CAE EN SILENCIO. `2026-10-03-HTI-I` trae «COMPLETAR» en la
+// fecha **y en el plazo**, así que no se le puede dibujar un ancho. Se dibuja
+// igual, como una marca mínima en su fecha de nacimiento y con el rótulo a la
+// vista: una alerta que desaparece del registro porque su dato está roto es el
+// mismo defecto, con mejor aspecto.
+const conFechas = DATOS.filter(a => util(a.nace));
+conFechas.forEach(a => { if (!util(a.vence)) a.soloNace = true; });
+const desde = Math.min(...conFechas.map(a => aFecha(a.nace)));
+const hasta = Math.max(...conFechas.filter(a => util(a.vence))
+                        .map(a => aFecha(a.vence)), aFecha(hoy)) + 3 * dia;
+const span = hasta - desde;
+const pct = t => ((t - desde) / span) * 100;
+
+const EJES = ["todos", "gobernabilidad", "seguridad", "entorno informativo"];
+let ejeActivo = "todos";
+
+function clase(a) {
+  if (a.estado === "descartada") return "b-descartada";
+  return "b-" + (a.resultado || "no_ocurrio");
+}
+
+function dibujar() {
+  const carriles = document.getElementById("carriles");
+  carriles.innerHTML = "";
+  const visibles = conFechas
+    .filter(a => ejeActivo === "todos" || a.eje === ejeActivo)
+    .sort((a, b) => a.nace.localeCompare(b.nace));
+
+  const rotulo = Math.min(190, Math.max(120, window.innerWidth * 0.22)) + "px";
+  document.documentElement.style.setProperty("--rotulo", rotulo);
+
+  visibles.forEach(a => {
+    const fila = document.createElement("div");
+    fila.className = "carril";
+    const quien = document.createElement("div");
+    quien.className = "quien";
+    quien.innerHTML = "<b>" + a.pais + "</b> · " + a.eje.slice(0, 3);
+    const pista = document.createElement("div");
+    pista.className = "pista";
+    const barra = document.createElement("button");
+    barra.className = "barra " + clase(a);
+    barra.style.left = pct(aFecha(a.nace)) + "%";
+    barra.style.width = (a.soloNace
+      ? 0.9
+      : Math.max(1.2, pct(aFecha(a.vence)) - pct(aFecha(a.nace)))) + "%";
+    if (a.soloNace) barra.style.boxShadow = "inset 0 0 0 2px var(--naranja)";
+    barra.setAttribute("aria-label",
+      a.pais + ", " + a.eje + ", del " + a.nace + " al " + a.vence);
+    barra.addEventListener("click", () => mostrar(a));
+    pista.appendChild(barra);
+    fila.append(quien, pista);
+    carriles.appendChild(fila);
+  });
+
+  const esc = document.getElementById("escala");
+  esc.innerHTML = "";
+  const meses = {};
+  for (let t = desde; t <= hasta; t += dia) {
+    const f = new Date(t), k = f.toISOString().slice(0, 7);
+    if (!(k in meses)) meses[k] = t;
+  }
+  Object.entries(meses).forEach(([k, t]) => {
+    const s = document.createElement("span");
+    s.style.left = pct(t) + "%";
+    s.textContent = new Date(t).toLocaleDateString("es", { month: "short", timeZone: "UTC" });
+    esc.appendChild(s);
+  });
+  const linea = document.createElement("div");
+  linea.className = "hoy";
+  linea.style.left = pct(aFecha(hoy)) + "%";
+  linea.innerHTML = "<b>hoy</b>";
+  esc.appendChild(linea);
+}
+
+function mostrar(a) {
+  const f = document.getElementById("ficha");
+  const comoTermino = a.estado === "descartada"
+    ? "No se publicó: se descartó antes de salir."
+    : ({ ocurrio: "Ocurrió.", no_ocurrio: "No ocurrió.",
+         sin_evidencia: "Cerró sin evidencia suficiente, y queda fuera del puntaje." }[a.resultado] || "");
+  f.innerHTML =
+    '<div class="encabezado"><h2>' + a.pais + '</h2>' +
+    '<span class="eje">' + a.eje + '</span></div>' +
+    '<p class="hecho">' + (a.hecho || "(sin hecho anunciado: no llegó a juicio)") + '</p>' +
+    '<div class="datos">' +
+      (a.banda ? '<span class="dato">probabilidad <b>' + a.banda + '</b></span>' : '') +
+      (a.confianza ? '<span class="dato">confianza <b>' + a.confianza + '</b></span>' : '') +
+      (a.plazo ? '<span class="dato">plazo <b>' + a.plazo + ' días</b></span>' : '') +
+      (a.fuente_unica ? '<span class="dato"><b>fuente única</b></span>' : '') +
+      '<span class="dato">nació <b>' + a.nace + '</b></span>' +
+      (a.soloNace
+        ? '<span class="dato" style="border-color:var(--naranja);color:var(--naranja)">'
+          + '<b>el registro trae «COMPLETAR» en la fecha y en el plazo</b> · no se le puede '
+          + 'dibujar un ancho, y se muestra igual</span>'
+        : a.sinVence
+          ? '<span class="dato" style="border-color:var(--naranja);color:var(--naranja)">'
+            + '<b>sin vencimiento cargado</b> · la barra usa el plazo declarado</span>'
+          : '') +
+    '</div>' +
+    '<p class="cierre"><b>' + comoTermino + '</b> ' + (a.leyenda || "") + '</p>';
+  f.hidden = false;
+  f.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+const cont = document.getElementById("filtros");
+EJES.forEach(e => {
+  const b = document.createElement("button");
+  b.textContent = e === "todos" ? "todos los ejes" : e;
+  b.setAttribute("aria-pressed", String(e === ejeActivo));
+  b.addEventListener("click", () => {
+    ejeActivo = e;
+    [...cont.children].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    dibujar();
+  });
+  cont.appendChild(b);
+});
+
+dibujar();
+addEventListener("resize", dibujar);
+</script>
+</body>
+</html>
