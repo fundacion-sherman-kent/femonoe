@@ -1,17 +1,19 @@
 {
  "dia": "20261117",
- "ultimo_sello": "20261117121500",
+ "ultimo_sello": "20261117133000",
  "protesta": {
   "COL": 2,
   "BRA": 8,
   "CUB": 3,
   "URY": 1,
-  "PER": 2
+  "PER": 2,
+  "DOM": 2,
+  "MEX": 1
  },
  "violencia": {
   "BRA": 13,
   "CHL": 11,
-  "MEX": 54,
+  "MEX": 56,
   "GTM": 9,
   "SLV": 19,
   "HTI": 21,
@@ -19,18 +21,19 @@
   "ARG": 4,
   "GRD": 2,
   "DOM": 9,
-  "CRI": 20,
+  "CRI": 28,
   "LCA": 1,
   "BRB": 2,
   "CUB": 4,
   "PRY": 1,
-  "COL": 3,
+  "COL": 4,
   "BLZ": 6,
   "GUY": 2,
   "PER": 3,
   "JAM": 1,
-  "TTO": 2
+  "TTO": 2,
+  "PAN": 1
  },
- "porciones_contadas": 50,
- "medido": "2026-11-17T12:07:52+00:00"
+ "porciones_contadas": 55,
+ "medido": "2026-11-17T13:31:20+00:00"
 }

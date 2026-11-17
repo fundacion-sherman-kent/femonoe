@@ -1,5 +1,40 @@
 {
  "generado": "2026-11-17",
+ "atraso_de_aparicion": {
+  "_nota": "Días entre el inicio del corte y la primera corrida que vio la anotación. Se mide POR PRESENCIA porque la fuente no publica cuándo anotó: sólo las anotaciones vistas por primera vez cuentan, las heredadas quedan en nulo para no contarse dos veces. Arranca vacío y se llena solo.",
+  "medidos_en_esta_corrida": 29,
+  "muestra": [
+   11,
+   16,
+   18,
+   35,
+   39,
+   45,
+   55,
+   60,
+   68,
+   99,
+   106,
+   124,
+   126,
+   134,
+   146,
+   149,
+   241,
+   246,
+   258,
+   267,
+   272,
+   281,
+   306,
+   343,
+   357,
+   364,
+   371,
+   385,
+   397
+  ]
+ },
  "nota": "Cortes de internet anotados por Cloudflare, con la causa que la fuente declara. «deliberado» es lo que Cloudflare atribuye a una decisión de gobierno: es su juicio, no el de la casa, y así se cita.",
  "anotaciones_sin_leer": 0,
  "cortes": [
@@ -15,7 +50,9 @@
     6400
    ],
    "enlace": "https://x.com/CloudflareRadar/status/2119021204161826981",
-   "descripcion": "A network fault caused a near-total loss of Internet traffic from Claro Dominicana (AS6400), affecting fixed and mobile services."
+   "descripcion": "A network fault caused a near-total loss of Internet traffic from Claro Dominicana (AS6400), affecting fixed and mobile services.",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 11
   },
   {
    "fecha": "2026-11-01",
@@ -27,7 +64,9 @@
    "escala": null,
    "redes": [],
    "enlace": "https://x.com/CloudflareRadar/status/2117189060469117378",
-   "descripcion": " A failure on Peru's national power grid cut electricity across northern Peru on November 1, impacting Internet traffic in Piura starting around 19:45 UTC (14:45 local)."
+   "descripcion": " A failure on Peru's national power grid cut electricity across northern Peru on November 1, impacting Internet traffic in Piura starting around 19:45 UTC (14:45 local).",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 16
   },
   {
    "fecha": "2026-10-30",
@@ -39,7 +78,9 @@
    "escala": null,
    "redes": [],
    "enlace": "https://x.com/CloudflareRadar/status/2116288520268480627",
-   "descripcion": "A transmission line trip on the national grid caused a significant drop in Internet traffic across coastal Demerara and Berbice."
+   "descripcion": "A transmission line trip on the national grid caused a significant drop in Internet traffic across coastal Demerara and Berbice.",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 18
   },
   {
    "fecha": "2026-10-13",
@@ -53,7 +94,9 @@
     6057
    ],
    "enlace": "https://x.com/CloudflareRadar/status/2110310890503372955",
-   "descripcion": "Fiber optic cuts on ANTEL's (AS6057) national backbone caused a near-total loss of its HTTP request traffic in eastern Uruguay."
+   "descripcion": "Fiber optic cuts on ANTEL's (AS6057) national backbone caused a near-total loss of its HTTP request traffic in eastern Uruguay.",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 35
   },
   {
    "fecha": "2026-10-09",
@@ -65,7 +108,9 @@
    "escala": null,
    "redes": [],
    "enlace": "https://x.com/CloudflareRadar/status/2108654882206990551",
-   "descripcion": "A magnitude 7.7 earthquake caused a significant drop in Internet traffic across Panama"
+   "descripcion": "A magnitude 7.7 earthquake caused a significant drop in Internet traffic across Panama",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 39
   },
   {
    "fecha": "2026-10-03",
@@ -79,7 +124,9 @@
     27653
    ],
    "enlace": "https://x.com/CloudflareRadar/status/2107094371652813271",
-   "descripcion": "Fiber optic cable damage on Route Nationale #1 caused a complete loss of Internet traffic from Digicel (AS27653), Haiti's largest mobile operator."
+   "descripcion": "Fiber optic cable damage on Route Nationale #1 caused a complete loss of Internet traffic from Digicel (AS27653), Haiti's largest mobile operator.",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 45
   },
   {
    "fecha": "2026-09-23",
@@ -93,7 +140,9 @@
     19863
    ],
    "enlace": "https://x.com/CloudflareRadar/status/2103049216960393689",
-   "descripcion": "A cut fibre-optic cable caused a significant drop in Internet traffic from One Communications (AS19863) in Guyana."
+   "descripcion": "A cut fibre-optic cable caused a significant drop in Internet traffic from One Communications (AS19863) in Guyana.",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 55
   },
   {
    "fecha": "2026-09-18",
@@ -107,7 +156,9 @@
     27725
    ],
    "enlace": "https://x.com/CloudflareRadar/status/2101037781480869890",
-   "descripcion": "Disruptions due to nationwide power outage"
+   "descripcion": "Disruptions due to nationwide power outage",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 60
   },
   {
    "fecha": "2026-09-10",
@@ -119,7 +170,9 @@
    "escala": null,
    "redes": [],
    "enlace": "https://x.com/CloudflareRadar/status/2098418866971980245",
-   "descripcion": "A failure in Central America's regional power interconnection system caused a significant drop in Internet traffic across multiple providers in Honduras."
+   "descripcion": "A failure in Central America's regional power interconnection system caused a significant drop in Internet traffic across multiple providers in Honduras.",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 68
   },
   {
    "fecha": "2026-08-10",
@@ -131,7 +184,9 @@
    "escala": null,
    "redes": [],
    "enlace": "https://x.com/CloudflareRadar/status/2086860135805186094",
-   "descripcion": "A 7.4-magnitude earthquake in western Colombia has caused widespread destruction across the region, with building collapses, injuries, and mass evacuations reported."
+   "descripcion": "A 7.4-magnitude earthquake in western Colombia has caused widespread destruction across the region, with building collapses, injuries, and mass evacuations reported.",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 99
   },
   {
    "fecha": "2026-08-03",
@@ -145,7 +200,9 @@
     27725
    ],
    "enlace": "https://x.com/CloudflareRadar/status/2084204544569770118",
-   "descripcion": "Grid failure plunges Cuba into nationwide blackout"
+   "descripcion": "Grid failure plunges Cuba into nationwide blackout",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 106
   },
   {
    "fecha": "2026-07-16",
@@ -157,7 +214,9 @@
    "escala": null,
    "redes": [],
    "enlace": "https://x.com/CloudflareRadar/status/2077831365467230649",
-   "descripcion": "An island-wide power outage caused a near-total loss of Internet traffic across Saint Lucia."
+   "descripcion": "An island-wide power outage caused a near-total loss of Internet traffic across Saint Lucia.",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 124
   },
   {
    "fecha": "2026-07-14",
@@ -171,7 +230,9 @@
     27725
    ],
    "enlace": "https://x.com/CloudflareRadar/status/2077173331137003602",
-   "descripcion": "Nationwide power grid collapse due to fuel shortages and aging infrastructure"
+   "descripcion": "Nationwide power grid collapse due to fuel shortages and aging infrastructure",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 126
   },
   {
    "fecha": "2026-07-06",
@@ -185,7 +246,9 @@
     27725
    ],
    "enlace": "https://x.com/CloudflareRadar/status/2074191710314221956",
-   "descripcion": "Nationwide power grid collapse due to fuel shortages and aging infrastructure"
+   "descripcion": "Nationwide power grid collapse due to fuel shortages and aging infrastructure",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 134
   },
   {
    "fecha": "2026-06-24",
@@ -201,7 +264,9 @@
     8048
    ],
    "enlace": "https://x.com/CloudflareRadar/status/2070138173452075056",
-   "descripcion": "Magnitude 7.5 earthquake"
+   "descripcion": "Magnitude 7.5 earthquake",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 146
   },
   {
    "fecha": "2026-06-21",
@@ -215,7 +280,9 @@
     15344
    ],
    "enlace": null,
-   "descripcion": "Damaged subsea fibre disrupts Flow services in Saint Lucia"
+   "descripcion": "Damaged subsea fibre disrupts Flow services in Saint Lucia",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 149
   },
   {
    "fecha": "2026-03-21",
@@ -229,7 +296,9 @@
     27725
    ],
    "enlace": "https://bsky.app/profile/radar.cloudflare.com/post/3mhofpn2yhf25",
-   "descripcion": "A total disconnection of Cuba's National Electric System"
+   "descripcion": "A total disconnection of Cuba's National Electric System",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 241
   },
   {
    "fecha": "2026-03-16",
@@ -241,7 +310,9 @@
    "escala": null,
    "redes": [],
    "enlace": "https://x.com/CloudflareRadar/status/2033606366393200845?s=20",
-   "descripcion": "Total disconnection of the National Electric Power System"
+   "descripcion": "Total disconnection of the National Electric Power System",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 246
   },
   {
    "fecha": "2026-03-04",
@@ -253,7 +324,9 @@
    "escala": null,
    "redes": [],
    "enlace": "https://bsky.app/profile/radar.cloudflare.com/post/3mgazlklonk2p",
-   "descripcion": "A disconnection occurred in the National Electroenergy System from Camagüey to Pinar del Río."
+   "descripcion": "A disconnection occurred in the National Electroenergy System from Camagüey to Pinar del Río.",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 258
   },
   {
    "fecha": "2026-02-23",
@@ -265,7 +338,9 @@
    "escala": null,
    "redes": [],
    "enlace": "https://x.com/ETED_RD/status/2025971028141433113?s=20",
-   "descripcion": "Major failure occurred in the Interconnected National Electric System (SENI)"
+   "descripcion": "Major failure occurred in the Interconnected National Electric System (SENI)",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 267
   },
   {
    "fecha": "2026-02-18",
@@ -277,7 +352,9 @@
    "escala": null,
    "redes": [],
    "enlace": "https://www.reuters.com/world/paraguay-outage-knocks-out-power-capital-large-parts-country-2026-02-18/",
-   "descripcion": "Widespread power outage after key transmission lines went out of service"
+   "descripcion": "Widespread power outage after key transmission lines went out of service",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 272
   },
   {
    "fecha": "2026-02-09",
@@ -291,7 +368,9 @@
     46650
    ],
    "enlace": "https://www.facebook.com/HelloFlowGrenada/posts/pfbid02Qt4Wtc5sEWwiCSyLnCk2Hv54vy31BRwFavApbboF3eYg3iRsuU4xRuFJdGNRwcsol",
-   "descripcion": "Island-wide service disruption"
+   "descripcion": "Island-wide service disruption",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 281
   },
   {
    "fecha": "2026-01-15",
@@ -307,7 +386,9 @@
     7303
    ],
    "enlace": "https://x.com/midoluz/status/2011868003076276644?s=20",
-   "descripcion": "Power outage in Buenos Aires during summer heat wave"
+   "descripcion": "Power outage in Buenos Aires during summer heat wave",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 306
   },
   {
    "fecha": "2025-12-09",
@@ -321,7 +402,9 @@
     6400
    ],
    "enlace": "https://x.com/ClaroRD/status/1998468046311002183",
-   "descripcion": "Multiple fiber optic outages impacting fixed and mobile Internet services"
+   "descripcion": "Multiple fiber optic outages impacting fixed and mobile Internet services",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 343
   },
   {
    "fecha": "2025-11-25",
@@ -335,7 +418,9 @@
     27653
    ],
    "enlace": "https://bsky.app/profile/radar.cloudflare.com/post/3m6hehqck6d2q",
-   "descripcion": "Damage to international fiber optic infrastructure"
+   "descripcion": "Damage to international fiber optic infrastructure",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 357
   },
   {
    "fecha": "2025-11-18",
@@ -349,7 +434,9 @@
     25620
    ],
    "enlace": "https://www.facebook.com/photo?fbid=1299803605516873&set=a.655399009957339",
-   "descripcion": "Outage caused by heavy rains"
+   "descripcion": "Outage caused by heavy rains",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 364
   },
   {
    "fecha": "2025-11-11",
@@ -361,7 +448,9 @@
    "escala": null,
    "redes": [],
    "enlace": "https://bsky.app/profile/radar.cloudflare.com/post/3m5ezuvl6fl2u",
-   "descripcion": "Transmission line outage causing disruption in electrical service"
+   "descripcion": "Transmission line outage causing disruption in electrical service",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 371
   },
   {
    "fecha": "2025-10-28",
@@ -373,7 +462,9 @@
    "escala": null,
    "redes": [],
    "enlace": "https://x.com/CloudflareRadar/status/1983188999461319102",
-   "descripcion": "Hurricane Melissa causing power and Internet outages in Jamaica"
+   "descripcion": "Hurricane Melissa causing power and Internet outages in Jamaica",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 385
   },
   {
    "fecha": "2025-10-16",
@@ -387,7 +478,9 @@
     27653
    ],
    "enlace": "https://noc.social/@cloudflareradar/115386212945178170",
-   "descripcion": "Damage to international fiber infrastructure"
+   "descripcion": "Damage to international fiber infrastructure",
+   "visto_primero": "2026-11-17T13:31:20+00:00",
+   "atraso_de_aparicion_dias": 397
   }
  ]
 }
