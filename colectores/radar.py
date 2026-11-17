@@ -265,6 +265,19 @@ def main():
                 previos[_llave_corte(e)] = e["visto_primero"]
     except (OSError, ValueError):
         pass
+    # LA PRIMERA CORRIDA NO MIDE NADA, Y HAY QUE DECIRLO EN VEZ DE DAR UN NÚMERO.
+    #
+    # En la primera corrida **todas** las anotaciones se ven «por primera vez»,
+    # así que su atraso calculado es simplemente su edad dentro de la ventana de
+    # 400 días. La corrida del 17/11/2026 informó «mediana 146 d, de 11 a 397»:
+    # eso no es el atraso de aparición, es la antigüedad del archivo histórico.
+    # **La primera carga engaña**, que es una lección que la casa ya tenía
+    # escrita, y el aviso de frescura ya resuelve igual: la primera pasada fija
+    # la línea de base y no juzga.
+    #
+    # Así que la primera corrida **sólo deja la marca** y no mide. El atraso real
+    # lo dan las anotaciones que aparezcan DESPUÉS, y recién ésas se cuentan.
+    linea_de_base = not previos
     nuevas_vistas = 0
     for e in expediente:
         k = _llave_corte(e)
@@ -273,11 +286,14 @@ def main():
         else:
             e["visto_primero"] = ahora
             nuevas_vistas += 1
+        e["atraso_de_aparicion_dias"] = None
+        if k in previos or linea_de_base:
+            continue            # heredada, o línea de base: no mide
         try:
-            d = (date.fromisoformat(ahora[:10]) - date.fromisoformat(e["fecha"])).days
-            e["atraso_de_aparicion_dias"] = d if k not in previos else None
+            e["atraso_de_aparicion_dias"] = (date.fromisoformat(ahora[:10])
+                                             - date.fromisoformat(e["fecha"])).days
         except ValueError:
-            e["atraso_de_aparicion_dias"] = None
+            pass
     medidos = [e["atraso_de_aparicion_dias"] for e in expediente
                if e.get("atraso_de_aparicion_dias") is not None]
 
@@ -289,6 +305,7 @@ def main():
                       "publica cuándo anotó: sólo las anotaciones vistas por "
                       "primera vez cuentan, las heredadas quedan en nulo para no "
                       "contarse dos veces. Arranca vacío y se llena solo."),
+            "linea_de_base": linea_de_base,
             "medidos_en_esta_corrida": len(medidos),
             "muestra": sorted(medidos),
         },
@@ -317,6 +334,11 @@ def main():
         print(f"   atraso de aparición: {len(medidos)} anotación(es) vista(s) por "
               f"primera vez · mediana {medidos[len(medidos) // 2]} d · "
               f"de {medidos[0]} a {medidos[-1]} d")
+    elif linea_de_base:
+        print(f"   atraso de aparición: línea de base, {nuevas_vistas} anotaciones "
+              "marcadas y NINGUNA medida. En la primera corrida todas se ven por "
+              "primera vez, así que su atraso sería la antigüedad del histórico y "
+              "no el atraso real. Mide desde la corrida siguiente.")
     elif nuevas_vistas == 0:
         print("   atraso de aparición: ninguna anotación nueva en esta corrida; "
               "la medición se llena sola a medida que aparezcan.")
