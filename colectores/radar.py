@@ -48,7 +48,23 @@ UA = ("FEMONOE-robot/0.1 (Fundacion Sherman Kent; +https://fundacionkent.org)")
 # Causas que Cloudflare declara. Sólo las dos primeras hablan de una decisión;
 # las demás son el mundo físico, y confundirlas sería el error que esta fuente
 # vino a evitar.
-DELIBERADO = ("GOVERNMENT_DIRECTED", "SHUTDOWN", "GOVERNMENT")
+# QUÉ CUENTA COMO APAGÓN DISPUESTO, Y QUÉ SE HACE CON LO QUE NO SE CONOCE.
+#
+# Antes esto era una tupla y se emparejaba POR SUBCADENA: `any(x in causa)`.
+# El décimo hombre dictaminó el 16/11/2026 —y se verificó— que sobre un campo
+# que la API documenta como texto libre, sin enumeración publicada, eso tiene
+# dos modos de falla y los dos son silenciosos: un valor nuevo que contenga
+# «GOVERNMENT» abre solo, y un cambio de nombre hace que no abra nunca.
+#
+# **Cerrar la lista sin más cambiaría una falla silenciosa por otra**, porque un
+# valor nuevo quedaría afuera y se leería como «no deliberado». Así que la lista
+# dice qué cuenta y el colector **declara en su salida todo valor que no
+# conozca**, en vez de descartarlo callado. Las dos listas viven en
+# `umbrales.json`, bajo `cloudflare_definicion`, con su motivo escrito.
+_DEF = json.loads((RAIZ / "umbrales.json").read_text(encoding="utf-8")).get(
+    "cloudflare_definicion", {})
+DELIBERADO = tuple(_DEF.get("deliberadas") or ["GOVERNMENT_DIRECTED"])
+CONOCIDAS = set(DELIBERADO) | set(_DEF.get("conocidas_no_deliberadas") or [])
 
 
 def _llave():
@@ -68,6 +84,14 @@ def _pedir(token, desde, hasta):
         "User-Agent": UA, "Authorization": f"Bearer {token}"})
     with urllib.request.urlopen(req, timeout=120) as r:
         return json.load(r)
+
+
+def _llave_corte(e):
+    """Identifica una anotación entre corridas. La fuente no da identificador,
+    así que se arma con lo que no cambia: fecha de inicio, Estado, causa y el
+    principio de la descripción."""
+    return "|".join([str(e.get("fecha")), str(e.get("iso3")), str(e.get("causa")),
+                     str(e.get("descripcion"))[:120]])
 
 
 def _campo(d, *nombres):
@@ -159,7 +183,7 @@ def main():
             # sobre este campo pueda ser trazable y declarar su escala.
             expediente.append({
                 "fecha": inicio, "iso3": iso3, "causa": causa or "sin declarar",
-                "deliberado": any(x in causa for x in DELIBERADO),
+                "deliberado": causa in DELIBERADO,   # exacto, no por subcadena
                 "alcance": alcance if isinstance(alcance, (str, int)) else None,
                 "tipo": _campo(corte, "outageType", "type"),
                 "escala": _campo(corte, "scope") or _campo(a, "scope"),
@@ -216,9 +240,58 @@ def main():
                   [(f, p["iso3"],
                     sum(1 for e in deliberados if e["fecha"] == f and e["iso3"] == p["iso3"]))
                    for f in dias for p in padron()])
+    # EL ATRASO DE APARICIÓN, QUE ES LA MEDICIÓN QUE FALTABA.
+    #
+    # El décimo hombre señaló el 16/11/2026 que sin saber **cuánto tarda una
+    # anotación en aparecer** no se puede elegir la ventana de ninguna regla que
+    # dispare con ella: si aparece con dos días de atraso, una regla que lee el
+    # día nunca dispara; con una ventana de siete, el mismo corte vuelve a
+    # señalar una semana. La medición **no existía en el depósito** y la Oficina
+    # tampoco la tenía.
+    #
+    # No se puede deducir de la respuesta: la fuente da la fecha de INICIO del
+    # corte, no la de su publicación. Así que se mide por presencia, que es la
+    # única manera honesta: la primera vez que el colector ve una anotación
+    # anota **cuándo la vio**, y eso se conserva en las corridas siguientes. La
+    # serie arranca vacía y se llena sola; a las pocas semanas da la
+    # distribución. Es la misma lógica con que la casa resolvió la corroboración
+    # por presencia el 26/10.
+    ahora = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    previos = {}
     salida = RAIZ / "datos" / "cortes_anotados.json"
+    try:
+        for e in json.loads(salida.read_text(encoding="utf-8")).get("cortes") or []:
+            if e.get("visto_primero"):
+                previos[_llave_corte(e)] = e["visto_primero"]
+    except (OSError, ValueError):
+        pass
+    nuevas_vistas = 0
+    for e in expediente:
+        k = _llave_corte(e)
+        if k in previos:
+            e["visto_primero"] = previos[k]
+        else:
+            e["visto_primero"] = ahora
+            nuevas_vistas += 1
+        try:
+            d = (date.fromisoformat(ahora[:10]) - date.fromisoformat(e["fecha"])).days
+            e["atraso_de_aparicion_dias"] = d if k not in previos else None
+        except ValueError:
+            e["atraso_de_aparicion_dias"] = None
+    medidos = [e["atraso_de_aparicion_dias"] for e in expediente
+               if e.get("atraso_de_aparicion_dias") is not None]
+
     salida.write_text(json.dumps({
         "generado": date.today().isoformat(),
+        "atraso_de_aparicion": {
+            "_nota": ("Días entre el inicio del corte y la primera corrida que vio "
+                      "la anotación. Se mide POR PRESENCIA porque la fuente no "
+                      "publica cuándo anotó: sólo las anotaciones vistas por "
+                      "primera vez cuentan, las heredadas quedan en nulo para no "
+                      "contarse dos veces. Arranca vacío y se llena solo."),
+            "medidos_en_esta_corrida": len(medidos),
+            "muestra": sorted(medidos),
+        },
         "nota": ("Cortes de internet anotados por Cloudflare, con la causa que "
                  "la fuente declara. «deliberado» es lo que Cloudflare atribuye "
                  "a una decisión de gobierno: es su juicio, no el de la casa, y "
@@ -228,10 +301,25 @@ def main():
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     from collections import Counter as _C
     causas = _C(e["causa"] for e in expediente)
+    desconocidas = sorted(c for c in causas if c not in CONOCIDAS and c != "sin declarar")
+    if desconocidas:
+        print("   ATENCIÓN · valores de causa que la casa NO conoce, declarados "
+              "en vez de descartados en silencio: " + ", ".join(desconocidas)
+              + ". Si alguno designa un apagón dispuesto por un gobierno, va a "
+                "`umbrales.json` → `cloudflare_definicion.deliberadas`; si no, a "
+                "`conocidas_no_deliberadas`. Mientras no se decida, **no abre**.")
     print(f"Cloudflare Radar: {len(expediente)} cortes en los 33 Estados sobre "
           f"{len(dias)} días {'de ventana entera, con sus ceros' if completa else 'con corte'}"
           f" · {len(deliberados)} atribuidos a decisión de gobierno")
     print(f"   causas: {dict(causas.most_common(8))}")
+    if medidos:
+        medidos.sort()
+        print(f"   atraso de aparición: {len(medidos)} anotación(es) vista(s) por "
+              f"primera vez · mediana {medidos[len(medidos) // 2]} d · "
+              f"de {medidos[0]} a {medidos[-1]} d")
+    elif nuevas_vistas == 0:
+        print("   atraso de aparición: ninguna anotación nueva en esta corrida; "
+              "la medición se llena sola a medida que aparezcan.")
     print(f"   {fuera} cortes de otros Estados del mundo, descartados por padrón"
           + (f" · {sin_entender} anotaciones sin fecha legible, declaradas"
              if sin_entender else ""))

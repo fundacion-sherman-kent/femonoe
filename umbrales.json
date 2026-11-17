@@ -275,5 +275,24 @@
   "activas": true,
   "concentracion_maxima": 0.75,
   "por_que": "Ningun Estado puede aportar mas de tres cuartos del total para que la señal cuente como de zona. Sumar antes de medir deja que un pais solo se disfrace de zona: sin esta prueba, cinco de siete señales eran un pais con nombre prestado. Un hecho de frontera se ve de los dos lados."
+ },
+ "cloudflare_definicion": {
+  "_nota": "Qué valores del campo de causa cuenta la casa como apagón dispuesto por un gobierno. Antes se emparejaba POR SUBCADENA —`any(x in causa)`— sobre un campo que la API documenta como texto libre, sin enumeración publicada: un valor nuevo que contuviera «GOVERNMENT» abría solo, y un cambio de nombre hacía que no abriera nunca. Los dos modos de falla eran SILENCIOSOS. Lo dictaminó el décimo hombre el 16/11/2026 y se verificó en `radar.py` líneas 51 y 148.",
+  "_por_que_una_lista_no_alcanza": "Cerrar la lista sin más cambia una falla silenciosa por otra: un valor nuevo quedaría fuera y se leería como «no deliberado». Por eso el colector DECLARA en su salida todo valor de causa que no conozca, en vez de descartarlo callado. La lista dice qué cuenta; la declaración dice qué apareció y nadie había visto.",
+  "deliberadas": [
+   "GOVERNMENT_DIRECTED"
+  ],
+  "conocidas_no_deliberadas": [
+   "POWER_OUTAGE",
+   "CABLE_CUT",
+   "NATURAL_DISASTER",
+   "WEATHER",
+   "TECHNICAL_PROBLEM",
+   "MILITARY_ACTION",
+   "MAINTENANCE",
+   "CYBERATTACK",
+   "UNKNOWN"
+  ],
+  "medido": "16/11/2026, sobre 29 anotaciones de la región en 432 días: POWER_OUTAGE 15, CABLE_CUT 7, NATURAL_DISASTER 3, WEATHER 2, TECHNICAL_PROBLEM 2, deliberadas 0."
  }
 }

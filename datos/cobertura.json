@@ -1,5 +1,5 @@
 {
- "medido": "2026-11-16",
+ "medido": "2026-11-17",
  "senales_por_ano_por_estado": {
   "CUB": 72.9,
   "COL": 43.4,
@@ -522,7 +522,7 @@
  "familias": {
   "hechos_gdelt": {
    "ultima_fila": "2026-11-16",
-   "atraso_dias": 0,
+   "atraso_dias": 1,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
    "estados_con_algun_valor": 32,
@@ -540,7 +540,7 @@
   },
   "ooni": {
    "ultima_fila": "2026-11-16",
-   "atraso_dias": 0,
+   "atraso_dias": 1,
    "estados_con_lectura": 15,
    "estados_sin_lectura": [
     "ATG",
@@ -591,7 +591,7 @@
   },
   "ioda": {
    "ultima_fila": "2026-11-16",
-   "atraso_dias": 0,
+   "atraso_dias": 1,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
    "estados_con_algun_valor": 33,
@@ -605,7 +605,7 @@
   },
   "cloudflare": {
    "ultima_fila": "2026-11-06",
-   "atraso_dias": 10,
+   "atraso_dias": 11,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
    "estados_con_algun_valor": 16,
@@ -638,7 +638,7 @@
   },
   "redes": {
    "ultima_fila": "2026-11-16",
-   "atraso_dias": 0,
+   "atraso_dias": 1,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
    "estados_con_algun_valor": 33,

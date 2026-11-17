@@ -330,6 +330,47 @@ def candidatas(peor_cubiertos):
     return salida
 
 
+def reguladores():
+    """LOS REGULADORES DE TELECOMUNICACIONES DE LOS 33, QUE NO ESTÁN EN EL PADRÓN.
+
+    **De dónde sale este pedido.** El 16/11/2026 la Oficina propuso que un corte
+    atribuido por Cloudflare a una decisión de gobierno abriera alerta por sí
+    solo. El décimo hombre lo rechazó: esa atribución no es medición de
+    Cloudflare —la causa la lee de información ya publicada— y pondría el primer
+    hecho duro del eje informativo en la lectura editorial de un tercero que la
+    casa no puede auditar ni retractar. La Oficina retiró la propuesta y adoptó
+    **la alternativa del propio dictamen**, que es mejor:
+
+    La puerta ya está abierta y es **primaria**. La familia `oficial` abre con
+    **una sola** publicación y madura el 6/12/2026. En el único precedente
+    regional —Panamá, Bocas del Toro, junio de 2025— **el apagón lo anunció el
+    propio regulador, antes de empezar**. Verificado el 16/11: **no hay un solo
+    regulador de telecomunicaciones en el padrón del vigía**.
+
+    Así que el mismo hecho duro se puede tener con fuente primaria, enlace
+    citable y sin depender del juicio de nadie — si los reguladores están en el
+    padrón. Esto los propone; **incorporar sigue siendo acto humano**, como toda
+    fuente nueva de la casa.
+    """
+    sistema = ("Sos un documentalista de una fundación de análisis. Das nombres de "
+               "organismos públicos y sus sitios oficiales. **Nunca inventás una "
+               "dirección:** si no estás seguro de la URL, das el nombre del organismo "
+               "y decís que hay que buscarla. Respondés en español rioplatense, en una "
+               "lista por país.")
+    pregunta = ("Nombrá el organismo regulador de telecomunicaciones de cada uno de "
+                "estos Estados de América Latina y el Caribe, con su sigla y su sitio "
+                "oficial si lo sabés con certeza: Antigua y Barbuda, Argentina, "
+                "Bahamas, Barbados, Belice, Bolivia, Brasil, Chile, Colombia, Costa "
+                "Rica, Cuba, Dominica, Ecuador, El Salvador, Granada, Guatemala, "
+                "Guyana, Haití, Honduras, Jamaica, México, Nicaragua, Panamá, "
+                "Paraguay, Perú, República Dominicana, San Cristóbal y Nieves, San "
+                "Vicente y las Granadinas, Santa Lucía, Surinam, Trinidad y Tobago, "
+                "Uruguay y Venezuela. Para cada uno decí si publica avisos o "
+                "resoluciones en su sitio y si ofrece RSS. Si de algún Estado no "
+                "conocés el organismo, decilo en vez de completar la lista.")
+    return _llama(pregunta, sistema)
+
+
 # --------------------------------------------------------------------------
 def escribir(datos):
     INFORMES.mkdir(exist_ok=True)
@@ -407,6 +448,19 @@ def escribir(datos):
               "**Ninguna entra al padrón sin verificarla en vivo**: el modelo puede "
               "equivocarse con una dirección, y acá no se incorpora nada sin comprobar.", "",
               c["texto"]]
+    L += ["", "## 6 · Reguladores de telecomunicaciones de los 33", ""]
+    r = datos.get("reguladores") or {"modelo": "sin clave", "texto": ""}
+    L += ["La familia `oficial` abre con **una sola** publicación y madura el "
+          "6/12/2026, y en el único precedente regional de apagón dispuesto "
+          "—Panamá, junio de 2025— **lo anunció el propio regulador antes de "
+          "empezar**. Verificado el 16/11/2026: no hay un solo regulador de "
+          "telecomunicaciones en el padrón del vigía. Esto los propone; "
+          "**incorporar sigue siendo acto humano**.", ""]
+    if r["modelo"] in ("sin clave", "sin modelo", "error"):
+        L.append(f"**El tramo no pudo correr.** {r.get('texto', '')}")
+    else:
+        L += [f"Propuestos por **{r['modelo']}**, gratis.", "", r["texto"]]
+
     L += ["", "---", "",
           "Motor de automejora de FEMÓNOE · corre gratis, sin gastar tokens. "
           "Mide, detecta y propone; **no aplica**."]
@@ -424,7 +478,8 @@ def main():
         return
     c = cobertura()
     datos = {"pulso": pulso(), "fuentes": fuentes(), "cobertura": c,
-             "calibracion": calibracion(), "candidatas": candidatas(c[:6])}
+             "calibracion": calibracion(), "candidatas": candidatas(c[:6]),
+             "reguladores": reguladores()}
     ruta = escribir(datos)
     p = datos["pulso"]
     print(f"Motor de automejora: {ruta.name}")
