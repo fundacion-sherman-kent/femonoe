@@ -1,9 +1,9 @@
 {
- "fecha": "2026-11-16",
+ "fecha": "2026-11-17",
  "pulso": {
-  "dias": 55,
+  "dias": 56,
   "senales": 37,
-  "por_semana": 4.7,
+  "por_semana": 4.6,
   "por_eje": {
    "entorno informativo": 13,
    "seguridad": 11,
@@ -16,29 +16,29 @@
   {
    "serie": "acled_muertes",
    "estado": "muerta",
-   "detalle": "último dato hace 392 días",
-   "atraso_dias": 392,
+   "detalle": "último dato hace 393 días",
+   "atraso_dias": 393,
    "estados_30d": 0
   },
   {
    "serie": "acled_protesta",
    "estado": "muerta",
-   "detalle": "último dato hace 392 días",
-   "atraso_dias": 392,
+   "detalle": "último dato hace 393 días",
+   "atraso_dias": 393,
    "estados_30d": 0
   },
   {
    "serie": "acled_violencia",
    "estado": "muerta",
-   "detalle": "último dato hace 392 días",
-   "atraso_dias": 392,
+   "detalle": "último dato hace 393 días",
+   "atraso_dias": 393,
    "estados_30d": 0
   },
   {
    "serie": "cloudflare_cortes",
    "estado": "nueva",
    "detalle": "sólo 5 días con dato en el mes previo: está arrancando, no se puede comparar",
-   "atraso_dias": 10,
+   "atraso_dias": 11,
    "estados_30d": 3
   },
   {
@@ -51,106 +51,106 @@
   {
    "serie": "eventos_protesta",
    "estado": "viva",
-   "detalle": "846 en 30 días, 29 Estados",
+   "detalle": "838 en 30 días, 29 Estados",
    "atraso_dias": 0,
    "estados_30d": 29
   },
   {
    "serie": "eventos_violencia",
    "estado": "viva",
-   "detalle": "7055 en 30 días, 32 Estados",
+   "detalle": "7200 en 30 días, 32 Estados",
    "atraso_dias": 0,
    "estados_30d": 32
   },
   {
    "serie": "ioda_alertas",
    "estado": "viva",
-   "detalle": "231 en 30 días, 33 Estados",
+   "detalle": "224 en 30 días, 33 Estados",
    "atraso_dias": 0,
    "estados_30d": 33
   },
   {
    "serie": "ioda_criticas",
    "estado": "viva",
-   "detalle": "116 en 30 días, 33 Estados",
-   "atraso_dias": 0,
+   "detalle": "112 en 30 días, 33 Estados",
+   "atraso_dias": 1,
    "estados_30d": 33
   },
   {
    "serie": "ioda_sostenidas",
    "estado": "nueva",
    "detalle": "sólo 9 días con dato en el mes previo: está arrancando, no se puede comparar",
-   "atraso_dias": 3,
+   "atraso_dias": 4,
    "estados_30d": 5
   },
   {
    "serie": "ooni_anomalias",
    "estado": "viva",
-   "detalle": "600300 en 30 días, 26 Estados",
+   "detalle": "591800 en 30 días, 27 Estados",
    "atraso_dias": 1,
-   "estados_30d": 26
+   "estados_30d": 27
   },
   {
    "serie": "ooni_confirmados",
    "estado": "viva",
-   "detalle": "2644 en 30 días, 10 Estados",
+   "detalle": "2536 en 30 días, 10 Estados",
    "atraso_dias": 1,
    "estados_30d": 10
   },
   {
    "serie": "ooni_mediciones",
    "estado": "viva",
-   "detalle": "6526137 en 30 días, 27 Estados",
+   "detalle": "6511125 en 30 días, 27 Estados",
    "atraso_dias": 1,
    "estados_30d": 27
   },
   {
    "serie": "ooni_panel",
    "estado": "viva",
-   "detalle": "3180 en 30 días, 6 Estados",
-   "atraso_dias": 1,
+   "detalle": "2997 en 30 días, 6 Estados",
+   "atraso_dias": 2,
    "estados_30d": 6
   },
   {
    "serie": "ooni_tasa",
    "estado": "viva",
-   "detalle": "2952 en 30 días, 7 Estados",
-   "atraso_dias": 1,
+   "detalle": "2770 en 30 días, 7 Estados",
+   "atraso_dias": 2,
    "estados_30d": 7
   },
   {
    "serie": "redes_coordinado",
-   "estado": "muerta",
-   "detalle": "nunca trajo dato",
-   "atraso_dias": null,
-   "estados_30d": 0
+   "estado": "nueva",
+   "detalle": "sólo 0 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "atraso_dias": 1,
+   "estados_30d": 1
   },
   {
    "serie": "redes_gobernabilidad",
    "estado": "desbordada",
-   "detalle": "2478 contra 26 el mes previo",
+   "detalle": "2444 contra 22 el mes previo",
    "atraso_dias": 0,
    "estados_30d": 32
   },
   {
    "serie": "redes_informativo",
    "estado": "nueva",
-   "detalle": "sólo 8 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "detalle": "sólo 9 días con dato en el mes previo: está arrancando, no se puede comparar",
    "atraso_dias": 0,
-   "estados_30d": 33
+   "estados_30d": 32
   },
   {
    "serie": "redes_seguridad",
    "estado": "desbordada",
-   "detalle": "4680 contra 33 el mes previo",
+   "detalle": "4855 contra 29 el mes previo",
    "atraso_dias": 0,
    "estados_30d": 33
   },
   {
    "serie": "vigia_titulares_nuevos",
    "estado": "nueva",
-   "detalle": "sólo 8 días con dato en el mes previo: está arrancando, no se puede comparar",
-   "atraso_dias": 4,
+   "detalle": "sólo 9 días con dato en el mes previo: está arrancando, no se puede comparar",
+   "atraso_dias": 0,
    "estados_30d": 5
   }
  ],
@@ -170,15 +170,15 @@
    "puntaje": 17
   },
   {
-   "iso3": "ATG",
-   "pais": "Antigua y Barbuda",
-   "series": 7,
-   "fuentes": 6,
-   "puntaje": 20
-  },
-  {
    "iso3": "DMA",
    "pais": "Dominica",
+   "series": 6,
+   "fuentes": 6,
+   "puntaje": 18
+  },
+  {
+   "iso3": "ATG",
+   "pais": "Antigua y Barbuda",
    "series": 7,
    "fuentes": 6,
    "puntaje": 20
@@ -198,13 +198,6 @@
    "puntaje": 23
   },
   {
-   "iso3": "LCA",
-   "pais": "Santa Lucía",
-   "series": 8,
-   "fuentes": 7,
-   "puntaje": 23
-  },
-  {
    "iso3": "VCT",
    "pais": "San Vicente y las Granadinas",
    "series": 7,
@@ -217,6 +210,13 @@
    "series": 9,
    "fuentes": 6,
    "puntaje": 24
+  },
+  {
+   "iso3": "LCA",
+   "pais": "Santa Lucía",
+   "series": 9,
+   "fuentes": 7,
+   "puntaje": 25
   },
   {
    "iso3": "SUR",
@@ -282,13 +282,6 @@
    "puntaje": 28
   },
   {
-   "iso3": "PAN",
-   "pais": "Panamá",
-   "series": 9,
-   "fuentes": 13,
-   "puntaje": 28
-  },
-  {
    "iso3": "GUY",
    "pais": "Guyana",
    "series": 10,
@@ -321,6 +314,13 @@
    "pais": "Bolivia",
    "series": 10,
    "fuentes": 10,
+   "puntaje": 30
+  },
+  {
+   "iso3": "PAN",
+   "pais": "Panamá",
+   "series": 10,
+   "fuentes": 13,
    "puntaje": 30
   },
   {
@@ -407,8 +407,12 @@
  },
  "candidatas": {
   "modelo": "openai/gpt-oss-120b",
-  "texto": "**Fuentes públicas que suelen publicar varias notas al día (hasta 8 en total)**  \n\n| Estado | Fuente | Tipo | ¿RSS? |\n|--------|--------|------|-------|\n| **Antigua y Barbuda** | *The Antigua Observer* | Diario nacional (online) | Sí, ofrece RSS (buscar “Antigua Observer RSS” en su sitio) |\n| | *Antigua News* | Portal de noticias y notas de prensa | No se detecta RSS – hay que leer directamente del sitio |\n| **Bahamas** | *The Tribune* (Bahamas) | Diario nacional | Sí, dispone de RSS (consultar “Tribune Bahamas RSS”) |\n| | *The Nassau Guardian* | Diario nacional | No hay RSS público – se revisa el sitio web |\n| **Guyana** | *Stabroek News* | Diario nacional | Sí, tiene RSS (buscar “Stabroek News RSS”) |\n| | *Kaieteur News* | Diario nacional | No se encontró RSS – lectura directa del portal |\n| **San Cristóbal y Nieves** | *The St Kitts‑Nevis Observer* | Diario nacional | No se detecta RSS – se debe consultar el sitio |\n| | *Official Gazette of St Kitts and Nevis* | Boletín oficial del gobierno | No ofrece RSS – lectura en la página oficial |\n| **Santa Lucía** | *St Lucia News Online* | Diario nacional | Sí, cuenta con RSS (buscar “St Lucia News Online RSS”) |\n| | *The Voice* (St Lucia) | Diario nacional | No hay RSS público – se revisa el sitio web |\n\n**Nota:** Si alguna de estas fuentes no publica al menos dos piezas diarias en la práctica, o si no encontrás RSS, la alternativa es hacer scraping o suscribirte a sus newsletters. En caso de que no conozcamos una fuente que cumpla con el volumen diario para algún Estado, lo indicamos explícitamente (por ejemplo, para algunos micro‑estados la oferta de contenido diario es muy limitada).",
+  "texto": "**Fuentes públicas que publican varias notas al día (≈ 1‑3 piezas) sobre los países solicitados**  \n\n| País | Medio (tipo) | Comentario sobre RSS |\n|------|--------------|----------------------|\n| **Antigua y Barbuda** | **Daily Observer** – diario nacional (online) | Ofrece RSS (buscá “Daily Observer RSS” en Google). |\n|  | **Official Gazette of Antigua & Barbuda** – boletín oficial del Gobierno | No dispone de RSS; hay que visitar la sección “Gazette” del sitio. |\n| **Bahamas** | **The Nassau Guardian** – diario impreso y portal digital | Tiene RSS (https://www.nassauguardian.com/rss). |\n|  | **The Tribune (Bahamas)** – diario nacional | No hay RSS público; se debe revisar la página de “News”. |\n| **Guyana** | **Stabroek News** – diario y portal de noticias | RSS disponible (https://www.stabroeknews.com/feed/). |\n|  | **Kaieteur News** – diario y portal digital | RSS disponible (https://www.kaieteurnewsonline.com/feed/). |\n| **San Cristóbal y Nieves** | **The St. Kitts‑Nevis Observer** – diario nacional (online) | Ofrece RSS (buscar “St. Kitts‑Nevis Observer RSS”). |\n|  | **ZIZ FM** – radio estatal con portal de noticias | No tiene RSS; hay que entrar a la sección “News” del sitio. |\n| **Santa Lucía** | **The Voice (St. Lucia)** – diario y portal digital | RSS disponible (https://www.thevoiceslu.com/rss). |\n|  | **St. Lucia News Online** – portal de noticias independiente | No dispone de RSS; se debe leer directamente en la página principal. |\n\n> **Nota:** Si alguna de estas fuentes no publica al menos una pieza diaria en el momento de la consulta, lo indicamos en la columna de comentarios. En caso de duda sobre la existencia de un feed RSS, basta con buscar “[nombre del medio] RSS” en Google o revisar el código fuente del sitio (icono de RSS).",
   "blanco": "Antigua y Barbuda, Bahamas, Guyana, San Cristóbal y Nieves, Santa Lucía",
   "por_que_esos": "los que no pueden producir una señal nunca, corrida la regla completa hacia atrás"
+ },
+ "reguladores": {
+  "modelo": "openai/gpt-oss-120b",
+  "texto": "**Organismos reguladores de telecomunicaciones en América Latina y el Caribe**  \n*(lista por país; la información de sitio web, publicación de avisos/resoluciones y disponibilidad de RSS está indicada sólo cuando se conoce con certeza. Cuando no se está seguro, se indica que hay que buscarla.)*  \n\n| País | Organismo (sigla) | Sitio oficial (con certeza) | ¿Publica avisos o resoluciones en su web? | ¿Ofrece RSS? |\n|------|-------------------|-----------------------------|--------------------------------------------|--------------|\n| Antigua y Barbuda | **Telecommunications Authority of Antigua and Barbuda** (TAAB) | *No se tiene la URL con certeza; hay que buscarla* | No se sabe con certeza | No se sabe con certeza |\n| Argentina | **Ente Nacional de Comunicaciones** (ENACOM) | https://www.enacom.gob.ar | Sí (Boletín de Resoluciones, comunicados) | Sí (RSS disponible en la sección de noticias) |\n| Bahamas | **Telecommunications Authority of The Bahamas** (TAB) | https://www.tab.gov.bs | Sí (publicaciones de decisiones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Barbados | **Barbados Telecommunications Unit** (BTU) | *No se tiene la URL con certeza; hay que buscarla* | No se sabe con certeza | No se sabe con certeza |\n| Belice | **Belize Telecommunication Authority** (BTA) | https://www.bta.gov.bz | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Bolivia | **Autoridad de Regulación y Fiscalización de Telecomunicaciones y Transportes** (ATT) | https://www.att.gob.bo | Sí (sección “Resoluciones” y “Comunicados”) | Sí (RSS de comunicados) |\n| Brasil | **Agência Nacional de Telecomunicações** (ANATEL) | https://www.anatel.gov.br | Sí (Diário Oficial, resoluções, avisos) | Sí (RSS de notícias e documentos) |\n| Chile | **Subsecretaría de Telecomunicaciones** (SUBTEL) | https://www.subtel.gob.cl | Sí (publica resoluciones y circulares) | Sí (RSS de noticias) |\n| Colombia | **Comisión de Regulación de Comunicaciones** (CRC) | https://www.crcom.gov.co | Sí (sección “Resoluciones” y “Comunicados”) | Sí (RSS disponible) |\n| Costa Rica | **Superintendencia de Telecomunicaciones** (SUTEL) | https://www.sutel.go.cr | Sí (publica resoluciones y avisos) | Sí (RSS de noticias) |\n| Cuba | **Instituto de Telecomunicaciones de Cuba** (ITC) | http://www.itc.cu | Sí (publica normas y avisos) | No se encontró RSS (probablemente no disponible) |\n| Dominica | **Telecommunications Regulatory Commission** (TRC) | https://www.trc.dm | Sí (publica decisiones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Ecuador | **Agencia de Regulación y Control de las Telecomunicaciones** (ARCOTEL) | https://www.arcotel.gob.ec | Sí (sección “Resoluciones”) | Sí (RSS de comunicados) |\n| El Salvador | **Superintendencia General de Telecomunicaciones** (SIGET) | https://www.siget.gob.sv | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Granada (Grenada) | **Grenada Telecommunications Authority** (GTA) | https://www.gta.gov.gd | Sí (publica decisiones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Guatemala | **Superintendencia de Telecomunicaciones** (SIT) | https://www.sit.gob.gt | Sí (publica resoluciones y circulares) | No se encontró RSS (probablemente no disponible) |\n| Guyana | **Guyana Telecommunications Agency** (GTA) | https://www.gta.gov.gy | Sí (publica avisos y decisiones) | No se encontró RSS (probablemente no disponible) |\n| Haití | **Autorité de Régulation des Télécommunications** (ART) | http://www.art.ht | Sí (publica resoluciones y comunicados) | No se encontró RSS (probablemente no disponible) |\n| Honduras | **Comisión Nacional de Telecomunicaciones** (CONATEL) | https://www.conatel.gob.hn | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Jamaica | **Office of Utilities Regulation** (OUR) – sector telecom | https://our.org.jm | Sí (publica decisiones y avisos) | No se encontró RSS (probablemente no disponible) |\n| México | **Instituto Federal de Telecomunicaciones** (IFT) | https://www.ift.org.mx | Sí (sección “Resoluciones” y “Comunicados”) | Sí (RSS de noticias y documentos) |\n| Nicaragua | **Comisión Nacional de Telecomunicaciones** (CONATEL) | https://www.conatel.gob.ni | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Panamá | **Autoridad Nacional de los Servicios Públicos** (ASEP) – telecom | https://www.asep.gob.pa | Sí (publica resoluciones y circulares) | No se encontró RSS (probablemente no disponible) |\n| Paraguay | **Comisión Nacional de Telecomunicaciones** (CONATEL) | https://www.conatel.gov.py | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Perú | **Organismo Supervisor de Inversión Privada en Telecomunicaciones** (OSIPTEL) | https://www.osiptel.gob.pe | Sí (sección “Resoluciones” y “Comunicados”) | Sí (RSS de noticias) |\n| República Dominicana | **Instituto Dominicano de las Telecomunicaciones** (INDOTEL) | https://www.indotel.gob.do | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| San Cristóbal y Nieves | **Telecommunications Authority** (TA) | *No se tiene la URL con certeza; hay que buscarla* | No se sabe con certeza | No se sabe con certeza |\n| San Vicente y las Granadinas | **Telecommunications Authority** (TVA) | https://www.tva.gov.vc | Sí (publica decisiones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Santa Lucía | **Telecommunications Authority** (STA) | https://www.sta.gov.lc | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n| Surinam | **Surinaamse Telecommunicatie Autoriteit** (STA) | https://www.sta.sr | Sí (publica resoluciones y comunicados) | No se encontró RSS (probablemente no disponible) |\n| Trinidad y Tobago | **Telecommunications Authority of Trinidad and Tobago** (TATT) | https://www.tatt.org.tt | Sí (publica decisiones y avisos) | Sí (RSS de noticias) |\n| Uruguay | **Unidad Reguladora de Servicios de Comunicaciones** (URSEC) | https://www.ursec.gub.uy | Sí (publica resoluciones y circulares) | Sí (RSS disponible) |\n| Venezuela | **Instituto Nacional de Telecomunicaciones** (INTEL) | https://www.intel.gob.ve | Sí (publica resoluciones y avisos) | No se encontró RSS (probablemente no disponible) |\n\n**Observaciones**\n\n- Cuando la columna “Sitio oficial” indica “*No se tiene la URL con certeza; hay que buscarla*”, significa que el nombre"
  }
 }

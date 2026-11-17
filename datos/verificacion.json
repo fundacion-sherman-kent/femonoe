@@ -1,8 +1,8 @@
 {
- "fecha": "2026-11-16",
+ "fecha": "2026-11-17",
  "revisadas": 246,
- "vivas": 209,
- "con_problema": 37,
+ "vivas": 210,
+ "con_problema": 36,
  "detalle": [
   {
    "iso3": "BRA",
@@ -52,7 +52,7 @@
   {
    "iso3": "BOL",
    "nombre": "Presidencia BO",
-   "estado": "quieta hace 31 días"
+   "estado": "quieta hace 32 días"
   },
   {
    "iso3": "COL",
@@ -71,18 +71,8 @@
   },
   {
    "iso3": "VEN",
-   "nombre": "El Pitazo",
-   "estado": "HTTP 403"
-  },
-  {
-   "iso3": "VEN",
    "nombre": "Radio Mundial",
    "estado": "no responde (URLError)"
-  },
-  {
-   "iso3": "GUY",
-   "nombre": "Kaieteur News",
-   "estado": "HTTP 403"
   },
   {
    "iso3": "BLZ",
@@ -97,7 +87,7 @@
   {
    "iso3": "CRI",
    "nombre": "Presidencia CR",
-   "estado": "quieta hace 41 días"
+   "estado": "quieta hace 42 días"
   },
   {
    "iso3": "SLV",
@@ -107,12 +97,12 @@
   {
    "iso3": "HND",
    "nombre": "Secretaría de Seguridad HN",
-   "estado": "quieta hace 66 días"
+   "estado": "quieta hace 67 días"
   },
   {
    "iso3": "NIC",
    "nombre": "TN8",
-   "estado": "quieta hace 76 días"
+   "estado": "quieta hace 77 días"
   },
   {
    "iso3": "PAN",
@@ -122,11 +112,11 @@
   {
    "iso3": "PAN",
    "nombre": "Crítica",
-   "estado": "quieta hace 569 días"
+   "estado": "quieta hace 570 días"
   },
   {
    "iso3": "CUB",
-   "nombre": "Granma",
+   "nombre": "ACN",
    "estado": "no responde (URLError)"
   },
   {
@@ -157,7 +147,7 @@
   {
    "iso3": "GRD",
    "nombre": "Parliament GD",
-   "estado": "quieta hace 62 días"
+   "estado": "quieta hace 63 días"
   },
   {
    "iso3": "KNA",
@@ -172,7 +162,7 @@
   {
    "iso3": "VCT",
    "nombre": "Searchlight",
-   "estado": "quieta hace 42 días"
+   "estado": "quieta hace 43 días"
   },
   {
    "iso3": "VCT",
@@ -188,6 +178,11 @@
    "iso3": "PAN",
    "nombre": "Universidad de Panamá",
    "estado": "quieta hace 39 días"
+  },
+  {
+   "iso3": "DOM",
+   "nombre": "Universidad Autónoma de Santo Domingo",
+   "estado": "HTTP 403"
   }
  ]
 }
