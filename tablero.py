@@ -146,6 +146,26 @@ def _calendario(tope=12):
             if hoy.isoformat() <= e["fecha"] <= limite][:tope]
 
 
+def _texto_de_focos(con_alerta, con_senal):
+    """La frase de la leyenda del mapa, contada y no escrita a mano.
+
+    Decía «Hoy son cuatro Estados en total» en el código, a mano. Era cierto el
+    día que se escribió y falso el 17/11/2026, cuando no había ninguna alerta
+    vigente. La dirección fijó que nada quede esperando que alguien se acuerde:
+    un número escrito a mano en una leyenda envejece y miente sin avisar.
+    """
+    if not con_alerta and not con_senal:
+        return ("Hoy no hay ninguno de los dos: ni un Estado con alerta vigente "
+                "ni uno con señal sin juzgar.")
+    partes = []
+    if con_alerta:
+        partes.append(f"{con_alerta} con alerta vigente")
+    if con_senal:
+        partes.append(f"{con_senal} con señal sin juzgar")
+    return ("Hoy son " + " y ".join(partes)
+            + ", y es el dato: el detector es estricto y la plataforma es joven.")
+
+
 def _senales_recientes(dias=14):
     """Lo que el robot marcó en los últimos días, por país. Una señal no es una
     alerta: en la ficha se muestra como lo que es, materia prima."""
@@ -1747,8 +1767,47 @@ def construir():
 
     celdas = "".join(_celda(p, por_pais.get(p["iso3"], []), n)
                       for n, p in enumerate(PADRON))
-    tarjetas = "".join(_tarjeta(a) for a in alertas[:6]) or (
-        '<p class="vacio">Sin alertas vigentes al cierre de esta edición.</p>')
+    # CUANDO NO HAY NINGUNA VIGENTE, LA PORTADA MUESTRA EL REGISTRO Y NO UN VACÍO.
+    #
+    # **Por qué.** El 17/11/2026 la dirección entró al sitio y lo dijo con tres
+    # palabras: «no hay ninguna alerta». Era cierto —las cinco que existían
+    # vencieron y se resolvieron el mismo día, y las dos que se abrieron no
+    # sobrevivieron al disenso— pero la página **no lo explicaba**: el encabezado
+    # decía «0 alertas vigentes» y debajo aparecían seis tarjetas, varias de
+    # alertas descartadas. Un lector no puede distinguir eso de una plataforma
+    # abandonada.
+    #
+    # **Lo que se muestra no es un consuelo: es el activo.** Una alerta resuelta
+    # con su criterio fijado al nacer vale más que una vigente sin resolver, y
+    # las descartadas con su dictamen al lado son la prueba de que el disenso
+    # funciona. Eso es lo que la plataforma tiene para mostrar un día sin
+    # alertas, y no decirlo sería esconder el registro detrás de un cero.
+    resueltas = [a for a in alertas if a["estado"] == "vencida"]
+    descartadas = [a for a in alertas if a["estado"] == "descartada"]
+    ocurrieron = sum(1 for a in resueltas
+                     if (a.get("resultado") or {}).get("valor") == "ocurrio")
+    aviso_vacio = ""
+    if not vigentes:
+        aviso_vacio = (
+            '<p class="vacio"><b>Hoy no hay ninguna alerta vigente.</b> '
+            f'No es que la plataforma no mire: los 33 Estados se evaluaron el '
+            f'{_ultima_corrida() or "día de cierre"}. Es que ninguna señal de '
+            'estos días llegó a sostener un juicio publicable.</p>'
+            '<p class="vacio">Lo que sí hay es el registro, que es lo que esta '
+            'casa ofrece: <b>'
+            + (f'{len(resueltas)} alertas resueltas' if len(resueltas) != 1
+               else '1 alerta resuelta')
+            + '</b> contra el criterio que se les fijó al nacer —'
+            + ('ninguna ocurrió' if ocurrieron == 0
+               else 'una ocurrió' if ocurrieron == 1
+               else f'{ocurrieron} ocurrieron')
+            + '— y <b>'
+            + (f'{len(descartadas)} descartadas' if len(descartadas) != 1
+               else '1 descartada')
+            + '</b> que no salieron, cada una con el dictamen que la frenó. '
+            'Las tarjetas de abajo son ésas.</p>')
+    tarjetas = aviso_vacio + ("".join(_tarjeta(a) for a in alertas[:6]) or
+        '<p class="vacio">Todavía no se abrió ninguna alerta.</p>')
     fechas = "".join(
         f'<li><b>{e["fecha"]}</b><span class="pais">{e["iso3"]}</span>'
         f'<span class="que">{_escapar(e["titulo"])[:78]}</span>'
@@ -1781,6 +1840,8 @@ def construir():
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
         "zonas": _zonas_seccion(por_pais),
         "marca": marca, "vigentes": str(len(vigentes)), "corrida": _ultima_corrida(),
+        "focos": _texto_de_focos(len(con_alerta | zonas_vivas),
+                                 len(set(senales) - (con_alerta | zonas_vivas))),
         "version": CONF["version"], "hoy": date.today().isoformat(),
         "tarjeta": direccion_de_la_tarjeta(),
         "fuentes_cifra": estado_fuentes["cifra"],
@@ -2252,7 +2313,7 @@ PLANTILLA = """<!doctype html>
       <div class="pulso-caja">@@pulso@@</div>
     </div>
     <figure class="apertura-mapa">@@mapa@@
-      <figcaption>En violeta, los Estados con alerta vigente, con un foco que late sobre cada uno. El foco gris y más lento marca al Estado donde <b>una señal pasó el umbral y todavía no hay alerta</b>: la máquina vio algo y nadie lo juzgó aún. Hoy son cuatro Estados en total, y es el dato: el detector es estricto y la plataforma es joven. Los nodos unidos
+      <figcaption>En violeta, los Estados con alerta vigente, con un foco que late sobre cada uno. El foco gris y más lento marca al Estado donde <b>una señal pasó el umbral y todavía no hay alerta</b>: la máquina vio algo y nadie lo juzgó aún. @@focos@@ Los nodos unidos
         por líneas son las <a href="#zonas">zonas transfronterizas</a>: el nodo
         está en el centro de los Estados que la zona cruza, calculado de este
         mismo mapa, y <b>no pretende ser el lugar exacto de la zona</b>.
