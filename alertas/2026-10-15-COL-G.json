@@ -1,6 +1,6 @@
 {
  "id": "2026-10-15-COL-G",
- "estado": "publicada",
+ "estado": "vencida",
  "nace": "2026-10-22",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "COL",
@@ -444,7 +444,12 @@
   "motivo": "La direccion cura la alerta el 22/10/2026. Toma la banda tal como quedo tras el disenso: posibilidades parejas, cargada al piso, con la confianza en media y el rotulo de fuente unica. Acepta que el disenso haya SUBIDO la banda y que la Oficina haya concedido seis de las ocho objeciones, entre ellas la que corregia a la Oficina misma sobre el motivo escrito de la eleccion de hecho. Queda expresamente curado el vacio declarado: la fecha mas probable del paro, el 20 de noviembre, cae fuera del plazo maximo de la casa, de modo que un resultado de no ocurrio el 12/11 no significa que el paro no vaya a haber, y ese dia se abre alerta nueva con ventana al 20 y al 25 de noviembre.",
   "cambios": []
  },
- "resultado": null,
+ "resultado": {
+  "valor": "no_ocurrio",
+  "leyenda": "El hecho anunciado no ocurrió: el paro nacional quedó convocado para el 19 de noviembre, siete días después del cierre del plazo. El juicio dijo «posibilidades parejas», así que no acertó ni erró: aportó el puntaje de una moneda.",
+  "cerrada": "2026-11-17",
+  "criterio": "Se resuelve el 13 de noviembre de 2026 o después, de forma mecánica. Se tiene por OCURRIDO si, entre el 23 de octubre y el 12 de noviembre de 2026 inclusive, hora de Bogotá, se verifican las dos condiciones siguientes: (a) existe un acto propio de convocatoria publicado por la Central Unitaria de Trabajadores en cut.org.co o una circular de la Federación Colombiana de Trabajadores de la Educación en fecode.edu.co/circulares-2026 que denomine la jornada «paro nacional» y le fije una fecha comprendida en ese período; y (b) al menos dos medios nacionales colombianos de emisores distintos —entre El Tiempo, El Espectador, Semana, RCN, Caracol, La República y El País de Cali— informan que la jornada se realizó en la fecha fijada, con concentraciones o ceses de actividad en tres o más capitales de departamento. Se tiene por NO OCURRIDO si al 12 de noviembre de 2026 inclusive no se realizó una jornada que reúna (a) y (b), sea porque la fecha quedó fijada después del 12 de noviembre, porque no se fijó ninguna fecha, porque la convocatoria fue retirada, aplazada o reemplazada por otra forma de acción, o porque el paro se levantó antes de realizarse. No cuentan para este criterio: la jornada del 14 de octubre de 2026, ya ocurrida y fuera de la ventana; paros sectoriales, regionales o de un solo gremio; ceses de actividad convocados sólo por sindicatos filiales; actos conmemorativos —incluidos los de los cuarenta años de la Central Unitaria de Trabajadores y la conmemoración del 25 de noviembre de la Circular 67 de Fecode—; bloqueos o movilizaciones no convocados por los dos actores nombrados; ni la cobertura periodística de un paro anunciado que no se realice. Si un medio denomina «paro nacional» a una jornada que los propios convocantes llaman «movilización» o «jornada preparatoria», manda la denominación del convocante: ese defecto ya apareció con el 14 de octubre, al que varios medios extrarregionales llamaron «primer paro nacional contra De La Espriella» mientras la Circular 65 de Fecode lo trataba como jornada de movilización."
+ },
  "rotulo": "Fuente única: una sola familia de fuentes sostiene esta señal. La credibilidad desciende y no sostiene confianza alta.",
  "juicio_propuesto": {
   "probabilidad": "posibilidades parejas",
@@ -460,5 +465,6 @@
   "Senal de la familia `redes` descartada: salto simultaneo en 27 de 33 Estados."
  ],
  "entregada": "2026-10-22",
- "publicada": "2026-10-22"
+ "publicada": "2026-10-22",
+ "resolucion_motivo": "NO OCURRIÓ. El criterio pedía **dos condiciones conjuntas** entre el 23/10 y el 12/11/2026: que la CUT o Fecode fijaran en su propio canal una fecha de paro nacional dentro de la ventana, y que dos medios nacionales informaran que la jornada se realizó. **Ninguna de las dos se cumple, y el propio criterio previó este caso**: trae la cláusula de que si la fecha queda fijada después del 12 de noviembre, el hecho no ocurrió.\n\nVerificado en vivo el 17/11/2026 en el canal propio de la central, como el criterio manda: cut.org.co convoca «19 DE NOVIEMBRE GRAN PARO NACIONAL Y MOVILIZACIONES CONTRA LA REFORMA TRIBUTARIA DEL GOBIERNO» — **siete días después del cierre del plazo**. En fecode.edu.co hay circulares hasta la n.º 70 y ninguna convoca paro con fecha en la ventana.\n\n**La banda era «posibilidades parejas», así que el aporte al Brier es (0,50 − 0)² = 0,250: el puntaje de tirar una moneda.** Es lo que esa banda se gana, y el propio tablero advierte que suele indicar análisis flojo. No es un acierto ni un error rotundo: es una alerta que no dijo gran cosa.\n\n**Y la lección vale más que el resultado, porque el fundamento había acertado en lo difícil.** Ya advertía que la fecha más probable caía fuera del plazo. El error no fue leer mal a los actores —se los leyó bien— sino **fijar un plazo más corto que el proceso que se estaba midiendo**. Un paro nacional se convoca con semanas de anticipación; la ventana de 21 días cerraba antes de que el calendario sindical pudiera expresarse. Cuando el hecho anunciado depende de un proceso con su propio tiempo de maduración, el plazo tiene que abrazarlo o el juicio se resuelve por el calendario y no por el análisis.\n\nResolución completa en `revision/resolucion-2026-10-15-COL-G.md`."
 }
