@@ -238,6 +238,25 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python triage.py
 
+      # EL CONTROL DEL CRITERIO, ANTES DE GASTAR UN PANEL.
+      #
+      # **Por qué existe.** El 17/11/2026 la casa corrió el ciclo completo sobre
+      # dos alertas —cuatro analistas del panel ciego y dos dictámenes del décimo
+      # hombre— y **las dos murieron, ninguna por el juicio: las dos por el
+      # criterio**. Una admitía actos de dos Estados y no nombraba la gaceta ni
+      # la legislatura de uno, así que un decreto anterior la resolvía; la otra
+      # designaba una fuente que no puede ver el acto dentro del plazo. Las dos
+      # fallas son mecánicamente detectables **antes** de convocar a nadie.
+      #
+      # **No juzga.** No toca la banda ni decide si la alerta sale: dice si el
+      # criterio tiene uno de los defectos que la casa ya pagó. Un criterio que
+      # pasa estos controles puede ser igual un mal criterio; uno que no los pasa
+      # ya se sabe que se va a romper, y sale más barato saberlo antes.
+      - name: Control · el criterio antes del panel
+        timeout-minutes: 2   # lectura de archivos locales, sin red
+        continue-on-error: true
+        run: python control_criterio.py
+
       # **El aviso: que una señal repetida llegue a una persona el mismo día.**
       #
       # Va después del detector porque mira lo que el detector acaba de
