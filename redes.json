@@ -3677,6 +3677,30 @@
    "activo": true,
    "calidad": "B",
    "nota": "Sección regional del grupo Infobae."
+  },
+  {
+   "nombre": "ABS TV/Radio",
+   "iso3": "ATG",
+   "tipo": "prensa",
+   "url_rss": "https://abstvradio.com/?feed=rss2",
+   "activo": true,
+   "nota": "La ruta /feed/ agota el tiempo; se usa ?feed=rss2, que es la que responde."
+  },
+  {
+   "nombre": "Nevis Pages",
+   "iso3": "KNA",
+   "tipo": "prensa",
+   "url_rss": "https://nevispages.com/feed/",
+   "activo": true,
+   "nota": "El de mayor volumen del Estado, con mucho comunicado oficial."
+  },
+  {
+   "nombre": "SKN Pulse",
+   "iso3": "KNA",
+   "tipo": "prensa",
+   "url_rss": "https://sknpulse.com/feed/",
+   "activo": true,
+   "nota": "Más carga de seguridad que los otros dos."
   }
  ],
  "nota_duplicados": [
@@ -3727,6 +3751,7 @@
   }
  ],
  "nota_incorporaciones": [
-  "7/10/2026 · Entran NODAL y siete feeds del grupo Infobae, a pedido de la dirección. Todos verificados en vivo ese día. Quedan FUERA, y se dice por qué: kiosko.net publica imágenes de tapas y no texto, de modo que no hay nada que leer; prensaescrita.com tiene página por país de todo el Caribe pero sus páginas vuelven SIN UN SOLO DIARIO para Trinidad, Bahamas, San Cristóbal y Jamaica —Argentina devuelve cuatro—, así que no sirve para el hueco que teníamos. Y todas estas fuentes son de la MISMA FAMILIA: suman cobertura dentro de `redes`, no una segunda familia."
+  "7/10/2026 · Entran NODAL y siete feeds del grupo Infobae, a pedido de la dirección. Todos verificados en vivo ese día. Quedan FUERA, y se dice por qué: kiosko.net publica imágenes de tapas y no texto, de modo que no hay nada que leer; prensaescrita.com tiene página por país de todo el Caribe pero sus páginas vuelven SIN UN SOLO DIARIO para Trinidad, Bahamas, San Cristóbal y Jamaica —Argentina devuelve cuatro—, así que no sirve para el hueco que teníamos. Y todas estas fuentes son de la MISMA FAMILIA: suman cobertura dentro de `redes`, no una segunda familia.",
+  "17/11/2026 · Entran diez fuentes de Guyana, Antigua y San Cristóbal, autorizadas por la dirección. POR QUÉ ESTAS TRES: medido ese día, los cinco Estados que no pueden producir una señal reciben menos de una pieza por día, y para éstos tres existe prensa diaria real que la plataforma no estaba leyendo — Antigua tiene un diario que publica diez notas por día y la casa recibía menos de una. Con estas fuentes pasan a 15-30 piezas diarias, el nivel de Argentina. MÁS VOLUMEN NO PRODUCE SEÑALES: produce BASE, que es lo que no tenían. Santa Lucía y Bahamas quedan fuera porque sus fuentes de crimen diario bloquean el acceso automatizado (404, 429 y 403) y su caso no se resuelve con fuentes. Guyana Times queda afuera a propósito: con Chronicle ya entra un oficialista, y los dos juntos serían corroboración por parentesco. Y STABROEK NEWS NO ENTRA, aunque su dominio responda: cerró en marzo de 2026 y sirve la portada congelada — es el modo de falla más peligroso, porque no devuelve error, devuelve lo mismo todos los días. CORRECCIÓN DEL MISMO DÍA, y es la que importa: de las diez propuestas **seis ya estaban en el padrón**, vivas y publicando. La Oficina había recomendado incorporarlas creyendo que faltaban, sobre el informe de dos recolectores que no cotejaron contra el padrón existente **y sobre una medición de volumen de Guyana —3,7 piezas por día— que era ANTERIOR a la reparación del colector de redes**. Medido de nuevo el 17/11 con la serie ya reparada: Guyana está en **11,4 por día, por encima de Trinidad**. Entran sólo las CUATRO que de verdad faltaban, y se saca el SKNIS duplicado que la propia Oficina había agregado con otra dirección. LO QUE SÍ QUEDÓ CLARO AL MEDIR: los feeds se leen y se atribuyen bien —Guyana recibe 71 mensajes por día y el 96 % se atribuye a su propio país—, y el cuello de botella está en la CLASIFICACIÓN POR EJE: sólo el 19 % de los mensajes de Guyana recibe eje, el 9 % en Antigua y el 4 % en San Cristóbal, contra el 31 % de Trinidad."
  ]
 }
