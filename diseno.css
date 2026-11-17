@@ -1362,3 +1362,16 @@ svg.mapa .zona.viva circle { fill: var(--violeta); stroke: var(--superficie);
   /* Un enlace en papel no se puede tocar: se imprime su dirección. */
   main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; color: #555; }
 }
+
+/* La línea que aparece cuando no hay ninguna alerta vigente. Va ARRIBA de la
+   grilla y no dentro: la primera versión eran dos párrafos metidos entre las
+   tarjetas, ocupaban dos lugares de alerta y la dirección los llamó «dos
+   explicaciones inútiles». Una nota no es una alerta. */
+.sin-vigentes {
+  margin: 0 0 1.4rem;
+  max-width: 62ch;
+  color: var(--tenue, #5b6472);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+.sin-vigentes b { color: var(--texto, inherit); }

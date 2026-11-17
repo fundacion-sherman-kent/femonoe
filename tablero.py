@@ -1786,27 +1786,26 @@ def construir():
     descartadas = [a for a in alertas if a["estado"] == "descartada"]
     ocurrieron = sum(1 for a in resueltas
                      if (a.get("resultado") or {}).get("valor") == "ocurrio")
+    # UNA LÍNEA, NO DOS PÁRRAFOS, Y FUERA DE LA GRILLA.
+    #
+    # La primera versión de este aviso, del 17/11/2026, eran **dos párrafos
+    # metidos dentro de la grilla de tarjetas**: ocupaban dos lugares de alerta y
+    # empujaban las tarjetas reales a un costado. La dirección lo vio publicado y
+    # lo llamó por su nombre: «dos explicaciones inútiles».
+    #
+    # Tenía razón por partida doble. **De forma**, porque una nota no es una
+    # alerta y no va en la grilla de alertas. **Y de fondo**, porque el lector no
+    # necesita que le expliquen por qué no hay: necesita saber qué está viendo.
+    # Las tarjetas de abajo ya dicen lo suyo —cada una lleva su estado, resuelta
+    # o descartada—, así que el aviso sólo tiene que decir dos cosas y callarse.
     aviso_vacio = ""
     if not vigentes:
         aviso_vacio = (
-            '<p class="vacio"><b>Hoy no hay ninguna alerta vigente.</b> '
-            f'No es que la plataforma no mire: los 33 Estados se evaluaron el '
-            f'{_ultima_corrida() or "día de cierre"}. Es que ninguna señal de '
-            'estos días llegó a sostener un juicio publicable.</p>'
-            '<p class="vacio">Lo que sí hay es el registro, que es lo que esta '
-            'casa ofrece: <b>'
-            + (f'{len(resueltas)} alertas resueltas' if len(resueltas) != 1
-               else '1 alerta resuelta')
-            + '</b> contra el criterio que se les fijó al nacer —'
-            + ('ninguna ocurrió' if ocurrieron == 0
-               else 'una ocurrió' if ocurrieron == 1
-               else f'{ocurrieron} ocurrieron')
-            + '— y <b>'
-            + (f'{len(descartadas)} descartadas' if len(descartadas) != 1
-               else '1 descartada')
-            + '</b> que no salieron, cada una con el dictamen que la frenó. '
-            'Las tarjetas de abajo son ésas.</p>')
-    tarjetas = aviso_vacio + ("".join(_tarjeta(a) for a in alertas[:6]) or
+            '<p class="sin-vigentes"><b>Hoy no hay ninguna alerta vigente.</b> '
+            f'Abajo, las {len(resueltas) + len(descartadas)} que ya pasaron por '
+            'el método: resueltas contra el criterio que se les fijó al nacer, o '
+            'descartadas con el dictamen que las frenó.</p>')
+    tarjetas = ("".join(_tarjeta(a) for a in alertas[:6]) or
         '<p class="vacio">Todavía no se abrió ninguna alerta.</p>')
     fechas = "".join(
         f'<li><b>{e["fecha"]}</b><span class="pais">{e["iso3"]}</span>'
@@ -1840,6 +1839,7 @@ def construir():
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
         "zonas": _zonas_seccion(por_pais),
         "marca": marca, "vigentes": str(len(vigentes)), "corrida": _ultima_corrida(),
+        "aviso_alertas": aviso_vacio,
         "focos": _texto_de_focos(len(con_alerta | zonas_vivas),
                                  len(set(senales) - (con_alerta | zonas_vivas))),
         "version": CONF["version"], "hoy": date.today().isoformat(),
@@ -2338,6 +2338,7 @@ PLANTILLA = """<!doctype html>
   @@zonas@@
 
   <h2 id="alertas" class="revela">Alertas</h2>
+  @@aviso_alertas@@
   <div class="alertas">@@tarjetas@@</div>
 
   <h2 id="marcador" class="revela">Marcador de aciertos</h2>

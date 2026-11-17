@@ -386,6 +386,29 @@ def main():
                   f"La próxima corrida lo verá de nuevo; los hechos no se duplican "
                   f"porque el identificador lleva la hora de la mirada.")
 
+    # LOS TITULARES QUE EL FILTRO DESCARTA SE GUARDAN, PORQUE SI NO NADIE LOS VE.
+    #
+    # **Lo que costó no guardarlos.** Hasta el 17/11/2026 los descartados se
+    # imprimían —los primeros diez— y se perdían. Medido ese día: el vigía había
+    # leído **173 titulares nuevos de 19 organismos en 46 días y producido CERO
+    # hechos de calendario**. Nadie lo notó porque no había dónde mirarlo: el
+    # colector decía «bien» en cada corrida y la serie de titulares subía.
+    #
+    # Comprobado que el emparejador NO está roto —normaliza tildes y busca en los
+    # tres idiomas—, la conclusión es que esos 173 titulares de verdad no traen
+    # vocabulario de calendario. **Pero eso había que poder verificarlo, y no se
+    # podía.** Ahora el descarte queda en disco con su organismo y su fecha, para
+    # que la próxima vez la pregunta «¿el filtro está muy angosto?» se contesta
+    # mirando y no suponiendo.
+    descartados = RAIZ / "datos" / "vigia_descartados.jsonl"
+    if acum["sin_senal"]:
+        descartados.parent.mkdir(parents=True, exist_ok=True)
+        with descartados.open("a", encoding="utf-8") as f:
+            for iso3, titular in acum["sin_senal"]:
+                f.write(json.dumps({"cuando": cuando, "iso3": iso3,
+                                    "titular": titular[:300]},
+                                   ensure_ascii=False) + "\n")
+
     print(f"Total: {len(acum['eventos'])} hechos de calendario · "
           f"{len(acum['sin_senal'])} titulares nuevos sin vocabulario de calendario"
           + (f" · {sin_tiempo} organismos quedaron sin mirar por tiempo y "

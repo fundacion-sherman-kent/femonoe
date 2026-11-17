@@ -1,0 +1,48 @@
+{
+ "_que_es_esto": "Fechas institucionales de los 33 Estados que NO salen de Wikidata: audiencias judiciales, nodos de un proceso electoral, vencimientos de mandato, votaciones de presupuesto. El colector `colectores/calendario.py` lo lee y lo fusiona con lo que trae Wikidata, que sólo da elecciones y referendos.",
+ "_por_que_no_existia": "El colector lo soporta desde que se escribió, pero el archivo NUNCA se creó. Medido el 17/11/2026: `calendario.json` tenía NUEVE entradas para los 33 Estados, cuatro en el futuro, y las nueve eran elecciones de Wikidata. Dos analistas de contexto chocaron contra eso el mismo día desde ángulos distintos: al de Haití le faltaban los cuatro nodos de su proceso electoral en curso y al de Belice le faltaban las audiencias de la Corte Internacional. Los dos escribieron su juicio contra un calendario vacío.",
+ "_por_que_este_archivo_es_a_mano_y_no_viola_la_regla": "La dirección fijó el 17/11/2026 que nada quede esperando que alguien se acuerde. Esto no es una excepción a esa regla: es la otra mitad. Wikidata se consulta sola y entra sola; una audiencia judicial o un plazo de un decreto electoral **no están en ninguna base consultable**, hay que leerlos de su fuente y decidir si la fuente alcanza. Eso es juicio, y el juicio no se automatiza. Lo que sí se automatiza es todo lo demás: el colector fusiona, el detector lee y la página publica, sin que nadie toque nada.",
+ "_la_regla_de_cada_entrada": "`confirmado: true` sólo si la fecha se leyó en el organismo que la dicta. Dos fuentes secundarias concordantes NO alcanzan para confirmar: entran con `confirmado: false` y con sus fuentes a la vista. Una fecha sin confirmar sirve para bajar el umbral del detector —mirar mejor nunca es el riesgo— pero no se publica como cotejada.",
+ "fechas": [
+  {
+   "iso3": "BLZ",
+   "fecha": "2027-02-22",
+   "tipo": "audiencia judicial",
+   "titulo": "Audiencias orales ante la Corte Internacional de Justicia · Guatemala c. Belice · Guatemala expone el 22, Belice el 24, hasta el 26",
+   "fuente": "San Pedro Sun 24/9/2026 y Love FM 18/9/2026",
+   "url": "https://www.icj-cij.org/case/177",
+   "confirmado": false,
+   "nota": "NO CONFIRMADA EN PRIMARIO, y el motivo importa. La página del propio caso 177 en icj-cij.org se abrió en vivo el 17/11/2026 y **no menciona 2027 ni ninguna audiencia**: su listado no registra acto alguno posterior a la providencia de junio de 2022 y no refleja la carta del Secretario de septiembre de 2026 que fijó estas fechas, que la prensa beliceña sí publicó. Es decir: la fuente que debería confirmarla está rezagada. Lo halló el décimo hombre al dictaminar la alerta 2026-11-11-BLZ-S y la Oficina lo verificó por su cuenta. Entra porque es el nodo institucional que ordena todo el expediente Belice-Guatemala del trimestre, y entra rotulada."
+  },
+  {
+   "iso3": "GTM",
+   "fecha": "2027-02-22",
+   "tipo": "audiencia judicial",
+   "titulo": "Audiencias orales ante la Corte Internacional de Justicia · Guatemala c. Belice · Guatemala expone el 22",
+   "fuente": "San Pedro Sun 24/9/2026 y Love FM 18/9/2026",
+   "url": "https://www.icj-cij.org/case/177",
+   "confirmado": false,
+   "nota": "La misma audiencia, cargada también para Guatemala: el detector trabaja por Estado y un hecho bilateral tiene que bajar el umbral de los dos. Mismo rótulo y mismo motivo que la entrada de Belice."
+  },
+  {
+   "iso3": "HTI",
+   "fecha": "2026-12-15",
+   "tipo": "proceso electoral",
+   "titulo": "Publicación de la lista provisional de candidaturas por el Consejo Electoral Provisional, con 48 horas de impugnación",
+   "fuente": "Calendario electoral revisado del 28/10/2026, sobre el decreto electoral del 6/10/2026",
+   "url": "https://www.cep.ht/",
+   "confirmado": false,
+   "nota": "NO CONFIRMADA EN PRIMARIO. La trajo el analista de contexto al juzgar la alerta 2026-11-10-HTI-G, que además declaró no haber abierto Le Moniteur ni la Primature. El mismo analista la señaló como **el disparador institucional más cargado del trimestre** —unas 8.600 candidaturas registradas y 48 horas para impugnar— y recomendó una alerta sucesora que la abrace. Entra rotulada y pide confirmación contra el CEP o Le Moniteur antes de sostener un juicio."
+  },
+  {
+   "iso3": "HTI",
+   "fecha": "2027-01-11",
+   "tipo": "proceso electoral",
+   "titulo": "Publicación de la lista definitiva de candidaturas por el Consejo Electoral Provisional",
+   "fuente": "Calendario electoral revisado del 28/10/2026",
+   "url": "https://www.cep.ht/",
+   "confirmado": false,
+   "nota": "Mismo origen y mismo rótulo que la entrada del 15/12. Queda una discrepancia de fuentes sin resolver, declarada por el analista: si la inscripción de candidaturas cerró el 15/11/2026 o corre hasta el 9/2/2027."
+  }
+ ]
+}

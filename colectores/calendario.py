@@ -106,11 +106,36 @@ def _fechas_del_pais(qid: str, desde: date, hasta: date) -> list:
 
 
 def _base() -> list:
+    """Lo que no sale de Wikidata: audiencias, nodos de un proceso electoral,
+    vencimientos. Vive en `calendario_base.json`.
+
+    **DOS COSAS QUE CAMBIARON EL 17/11/2026, y las dos eran defectos.**
+
+    *Primero, la forma.* Esto esperaba una lista pelada. El archivo real lleva
+    además su propia explicación —qué es, por qué no existía, y la regla de cada
+    entrada—, porque un archivo que se escribe a mano **tiene que explicarse a sí
+    mismo** o el próximo que lo abra no sabe qué puede poner. Ahora se acepta la
+    lista pelada y también el objeto con la clave `fechas`.
+
+    *Segundo, y es el que importa: esto FORZABA `confirmado: True` en todo.* Se
+    escribió suponiendo que el archivo sólo iba a tener fechas cotejadas contra
+    el organismo que las dicta. No es así: hay fechas que **la fuente que debería
+    confirmarlas no publica**. El caso que lo destapó: las audiencias de la Corte
+    Internacional por el diferendo Belice-Guatemala las publicó la prensa
+    beliceña en septiembre de 2026 y **la página del propio caso 177 no las
+    menciona**, verificado en vivo. Marcarla «cotejada» porque está en este
+    archivo era convertir dos fuentes secundarias en una confirmación oficial,
+    que es exactamente lo que la regla 10 de la casa prohíbe.
+
+    **Ahora se respeta lo que cada entrada declara.** Si no declara nada, entra
+    como NO confirmada: el silencio no acredita.
+    """
     if not BASE.exists():
         return []
-    entradas = json.loads(BASE.read_text(encoding="utf-8"))
+    crudo = json.loads(BASE.read_text(encoding="utf-8"))
+    entradas = crudo if isinstance(crudo, list) else (crudo.get("fechas") or [])
     for e in entradas:
-        e["confirmado"] = True
+        e["confirmado"] = bool(e.get("confirmado", False))
         e.setdefault("fuente", "autoridad nacional")
     return entradas
 
