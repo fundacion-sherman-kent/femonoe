@@ -1,18 +1,23 @@
 {
- "fecha": "2026-11-09",
+ "fecha": "2026-11-16",
  "revisadas": 246,
- "vivas": 215,
- "con_problema": 31,
+ "vivas": 209,
+ "con_problema": 37,
  "detalle": [
   {
    "iso3": "BRA",
    "nombre": "Planalto notícias",
-   "estado": "quieta hace 1407 días"
+   "estado": "quieta hace 1414 días"
   },
   {
    "iso3": "BRA",
    "nombre": "Ministério da Defesa",
-   "estado": "quieta hace 1622 días"
+   "estado": "quieta hace 1629 días"
+  },
+  {
+   "iso3": "CHL",
+   "nombre": "Subdere",
+   "estado": "HTTP 418"
   },
   {
    "iso3": "PRY",
@@ -37,7 +42,22 @@
   {
    "iso3": "BOL",
    "nombre": "Brújula Digital",
-   "estado": "quieta hace 1741 días"
+   "estado": "quieta hace 1748 días"
+  },
+  {
+   "iso3": "BOL",
+   "nombre": "ABI",
+   "estado": "no responde (URLError)"
+  },
+  {
+   "iso3": "BOL",
+   "nombre": "Presidencia BO",
+   "estado": "quieta hace 31 días"
+  },
+  {
+   "iso3": "COL",
+   "nombre": "Ejército CO",
+   "estado": "HTTP 403"
   },
   {
    "iso3": "COL",
@@ -51,7 +71,7 @@
   },
   {
    "iso3": "VEN",
-   "nombre": "TalCual",
+   "nombre": "El Pitazo",
    "estado": "HTTP 403"
   },
   {
@@ -71,27 +91,42 @@
   },
   {
    "iso3": "CRI",
+   "nombre": "Semanario Universidad",
+   "estado": "HTTP 530"
+  },
+  {
+   "iso3": "CRI",
    "nombre": "Presidencia CR",
-   "estado": "quieta hace 34 días"
+   "estado": "quieta hace 41 días"
+  },
+  {
+   "iso3": "SLV",
+   "nombre": "Presidencia SV",
+   "estado": "HTTP 403"
   },
   {
    "iso3": "HND",
    "nombre": "Secretaría de Seguridad HN",
-   "estado": "quieta hace 59 días"
+   "estado": "quieta hace 66 días"
   },
   {
    "iso3": "NIC",
    "nombre": "TN8",
-   "estado": "quieta hace 69 días"
+   "estado": "quieta hace 76 días"
+  },
+  {
+   "iso3": "PAN",
+   "nombre": "La Prensa PA",
+   "estado": "HTTP 403"
   },
   {
    "iso3": "PAN",
    "nombre": "Crítica",
-   "estado": "quieta hace 562 días"
+   "estado": "quieta hace 569 días"
   },
   {
    "iso3": "CUB",
-   "nombre": "Presidencia CU",
+   "nombre": "Granma",
    "estado": "no responde (URLError)"
   },
   {
@@ -103,11 +138,6 @@
    "iso3": "JAM",
    "nombre": "The Star JM",
    "estado": "no responde (URLError)"
-  },
-  {
-   "iso3": "TTO",
-   "nombre": "Government News TT",
-   "estado": "quieta hace 47 días"
   },
   {
    "iso3": "BHS",
@@ -127,17 +157,27 @@
   {
    "iso3": "GRD",
    "nombre": "Parliament GD",
-   "estado": "quieta hace 55 días"
+   "estado": "quieta hace 62 días"
+  },
+  {
+   "iso3": "KNA",
+   "nombre": "ZIZ Online",
+   "estado": "quieta hace 33 días"
+  },
+  {
+   "iso3": "LCA",
+   "nombre": "Govt Saint Lucia news",
+   "estado": "HTTP 500"
   },
   {
    "iso3": "VCT",
    "nombre": "Searchlight",
-   "estado": "quieta hace 35 días"
+   "estado": "quieta hace 42 días"
   },
   {
    "iso3": "VCT",
    "nombre": "NEMO SVG",
-   "estado": "no responde (URLError)"
+   "estado": "quieta hace 35 días"
   },
   {
    "iso3": "BRA",
@@ -147,17 +187,7 @@
   {
    "iso3": "PAN",
    "nombre": "Universidad de Panamá",
-   "estado": "quieta hace 32 días"
-  },
-  {
-   "iso3": "VCT",
-   "nombre": "Oficina Electoral de San Vicente y las Granadinas",
-   "estado": "no responde (URLError)"
-  },
-  {
-   "iso3": "VCT",
-   "nombre": "Oficina del Primer Ministro de Saint Vincent y las Granadinas",
-   "estado": "no responde (URLError)"
+   "estado": "quieta hace 39 días"
   }
  ]
 }

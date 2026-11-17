@@ -6795,14 +6795,102 @@
    "flujo": "FEMÓNOE · corrida diaria",
    "deposito": "femonoe",
    "minutos": 7
+  },
+  "44044020290": {
+   "mes": "2026-11",
+   "dia": "2026-11-17",
+   "hora": "08:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "44014923972": {
+   "mes": "2026-11",
+   "dia": "2026-11-17",
+   "hora": "04:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 2
+  },
+  "44006103671": {
+   "mes": "2026-11",
+   "dia": "2026-11-17",
+   "hora": "02:52",
+   "flujo": "FEMÓNOE · buzón",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "43985004109": {
+   "mes": "2026-11",
+   "dia": "2026-11-17",
+   "hora": "00:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "43946424056": {
+   "mes": "2026-11",
+   "dia": "2026-11-16",
+   "hora": "20:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "43940505009": {
+   "mes": "2026-11",
+   "dia": "2026-11-16",
+   "hora": "19:33",
+   "flujo": "FEMÓNOE · publicar el sitio",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "43940333214": {
+   "mes": "2026-11",
+   "dia": "2026-11-16",
+   "hora": "19:32",
+   "flujo": "FEMÓNOE · corrida diaria",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "43933397525": {
+   "mes": "2026-11",
+   "dia": "2026-11-16",
+   "hora": "18:52",
+   "flujo": "FEMÓNOE · motor de automejora",
+   "deposito": "femonoe",
+   "minutos": 2
+  },
+  "43930623045": {
+   "mes": "2026-11",
+   "dia": "2026-11-16",
+   "hora": "18:36",
+   "flujo": "FEMÓNOE · calendario institucional",
+   "deposito": "femonoe",
+   "minutos": 3
+  },
+  "43927767051": {
+   "mes": "2026-11",
+   "dia": "2026-11-16",
+   "hora": "18:20",
+   "flujo": "FEMÓNOE · buzón",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "43903931801": {
+   "mes": "2026-11",
+   "dia": "2026-11-16",
+   "hora": "16:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 1
   }
  },
- "medido": "2026-11-16T15:56:17+00:00",
+ "medido": "2026-11-17T09:16:51+00:00",
  "resumen": {
   "mes": "2026-11",
-  "minutos": 1123,
+  "minutos": 1138,
   "cuota": 2000,
   "sin_contar": 0,
-  "proyeccion": 1556
+  "proyeccion": 1533
  }
 }

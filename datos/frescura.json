@@ -37,8 +37,8 @@
    "todo_en_cero": false
   },
   "cloudflare_cortes": {
-   "filas": 1023,
-   "ultima_fila": "2026-11-06",
+   "filas": 13332,
+   "ultima_fila": "2026-11-17",
    "ultimo_dato": "2026-11-06",
    "rezago": 11,
    "no_nulas": 31,
@@ -46,8 +46,8 @@
    "todo_en_cero": false
   },
   "cloudflare_deliberados": {
-   "filas": 1023,
-   "ultima_fila": "2026-11-06",
+   "filas": 13332,
+   "ultima_fila": "2026-11-17",
    "ultimo_dato": null,
    "rezago": null,
    "no_nulas": 0,
@@ -55,35 +55,35 @@
    "todo_en_cero": true
   },
   "eventos_protesta": {
-   "filas": 15081,
-   "ultima_fila": "2026-11-16",
-   "ultimo_dato": "2026-11-16",
-   "rezago": 1,
-   "no_nulas": 4009,
+   "filas": 15114,
+   "ultima_fila": "2026-11-17",
+   "ultimo_dato": "2026-11-17",
+   "rezago": 0,
+   "no_nulas": 4017,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "eventos_violencia": {
-   "filas": 15081,
-   "ultima_fila": "2026-11-16",
-   "ultimo_dato": "2026-11-16",
-   "rezago": 1,
-   "no_nulas": 9773,
+   "filas": 15114,
+   "ultima_fila": "2026-11-17",
+   "ultimo_dato": "2026-11-17",
+   "rezago": 0,
+   "no_nulas": 9796,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "ioda_alertas": {
-   "filas": 15048,
-   "ultima_fila": "2026-11-16",
-   "ultimo_dato": "2026-11-16",
-   "rezago": 1,
-   "no_nulas": 1018,
+   "filas": 15081,
+   "ultima_fila": "2026-11-17",
+   "ultimo_dato": "2026-11-17",
+   "rezago": 0,
+   "no_nulas": 1019,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "ioda_criticas": {
-   "filas": 15048,
-   "ultima_fila": "2026-11-16",
+   "filas": 15081,
+   "ultima_fila": "2026-11-17",
    "ultimo_dato": "2026-11-16",
    "rezago": 1,
    "no_nulas": 889,
@@ -91,8 +91,8 @@
    "todo_en_cero": false
   },
   "ioda_sostenidas": {
-   "filas": 14586,
-   "ultima_fila": "2026-11-16",
+   "filas": 14619,
+   "ultima_fila": "2026-11-17",
    "ultimo_dato": "2026-11-13",
    "rezago": 4,
    "no_nulas": 269,
@@ -100,35 +100,35 @@
    "todo_en_cero": false
   },
   "ooni_anomalias": {
-   "filas": 9261,
-   "ultima_fila": "2026-11-15",
-   "ultimo_dato": "2026-11-15",
-   "rezago": 2,
-   "no_nulas": 8906,
+   "filas": 9278,
+   "ultima_fila": "2026-11-16",
+   "ultimo_dato": "2026-11-16",
+   "rezago": 1,
+   "no_nulas": 8923,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "ooni_confirmados": {
-   "filas": 9261,
-   "ultima_fila": "2026-11-15",
-   "ultimo_dato": "2026-11-15",
-   "rezago": 2,
-   "no_nulas": 1417,
+   "filas": 9278,
+   "ultima_fila": "2026-11-16",
+   "ultimo_dato": "2026-11-16",
+   "rezago": 1,
+   "no_nulas": 1418,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "ooni_mediciones": {
-   "filas": 9261,
-   "ultima_fila": "2026-11-15",
-   "ultimo_dato": "2026-11-15",
-   "rezago": 2,
-   "no_nulas": 9261,
+   "filas": 9278,
+   "ultima_fila": "2026-11-16",
+   "ultimo_dato": "2026-11-16",
+   "rezago": 1,
+   "no_nulas": 9278,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "ooni_panel": {
-   "filas": 3456,
-   "ultima_fila": "2026-11-16",
+   "filas": 3475,
+   "ultima_fila": "2026-11-17",
    "ultimo_dato": "2026-11-15",
    "rezago": 2,
    "no_nulas": 237,
@@ -136,8 +136,8 @@
    "todo_en_cero": false
   },
   "ooni_tasa": {
-   "filas": 9261,
-   "ultima_fila": "2026-11-15",
+   "filas": 9278,
+   "ultima_fila": "2026-11-16",
    "ultimo_dato": "2026-11-15",
    "rezago": 2,
    "no_nulas": 554,
@@ -145,47 +145,47 @@
    "todo_en_cero": false
   },
   "redes_coordinado": {
-   "filas": 23397,
-   "ultima_fila": "2026-11-16",
-   "ultimo_dato": null,
-   "rezago": null,
-   "no_nulas": 0,
-   "escribe_y_no_ve": false,
-   "todo_en_cero": true
-  },
-  "redes_gobernabilidad": {
-   "filas": 23397,
-   "ultima_fila": "2026-11-16",
+   "filas": 23496,
+   "ultima_fila": "2026-11-17",
    "ultimo_dato": "2026-11-16",
    "rezago": 1,
-   "no_nulas": 389,
+   "no_nulas": 1,
+   "escribe_y_no_ve": false,
+   "todo_en_cero": false
+  },
+  "redes_gobernabilidad": {
+   "filas": 23496,
+   "ultima_fila": "2026-11-17",
+   "ultimo_dato": "2026-11-17",
+   "rezago": 0,
+   "no_nulas": 378,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "redes_informativo": {
-   "filas": 23397,
-   "ultima_fila": "2026-11-16",
-   "ultimo_dato": "2026-11-16",
-   "rezago": 1,
-   "no_nulas": 233,
+   "filas": 23496,
+   "ultima_fila": "2026-11-17",
+   "ultimo_dato": "2026-11-17",
+   "rezago": 0,
+   "no_nulas": 236,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "redes_seguridad": {
-   "filas": 23397,
-   "ultima_fila": "2026-11-16",
-   "ultimo_dato": "2026-11-16",
-   "rezago": 1,
-   "no_nulas": 450,
+   "filas": 23496,
+   "ultima_fila": "2026-11-17",
+   "ultimo_dato": "2026-11-17",
+   "rezago": 0,
+   "no_nulas": 423,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "vigia_titulares_nuevos": {
-   "filas": 233,
-   "ultima_fila": "2026-11-16",
-   "ultimo_dato": "2026-11-12",
-   "rezago": 5,
-   "no_nulas": 19,
+   "filas": 244,
+   "ultima_fila": "2026-11-17",
+   "ultimo_dato": "2026-11-17",
+   "rezago": 0,
+   "no_nulas": 22,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   }
