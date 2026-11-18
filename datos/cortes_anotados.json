@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-17",
+ "generado": "2026-11-18",
  "atraso_de_aparicion": {
   "_nota": "Días entre el inicio del corte y la primera corrida que vio la anotación. Se mide POR PRESENCIA porque la fuente no publica cuándo anotó: sólo las anotaciones vistas por primera vez cuentan, las heredadas quedan en nulo para no contarse dos veces. Arranca vacío y se llena solo.",
   "linea_de_base": false,
