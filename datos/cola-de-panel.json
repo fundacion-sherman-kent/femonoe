@@ -10,7 +10,7 @@
    "eje": "entorno informativo",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "No hay detalle del desvío y solo una fuente única, lo que indica insuficiente evidencia.",
+   "motivo": "Solo una fuente única sin detalle ni evidencia clara, lo que indica falta de sustento suficiente.",
    "modelo": "openai/gpt-oss-120b"
   }
  ]
