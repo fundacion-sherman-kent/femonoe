@@ -17530,5 +17530,50 @@
   "detalle": "alerta crítica de gtr",
   "fuente": "IODA, Georgia Tech",
   "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-COL-1795051800-gtr",
+  "fecha": "2026-11-19",
+  "iso3": "COL",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de gtr",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-ECU-1795051800-gtr",
+  "fecha": "2026-11-19",
+  "iso3": "ECU",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de gtr",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-BLZ-1795051800-gtr",
+  "fecha": "2026-11-19",
+  "iso3": "BLZ",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de gtr",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-CRI-1795051800-gtr",
+  "fecha": "2026-11-19",
+  "iso3": "CRI",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de gtr",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-GTM-1795051800-gtr",
+  "fecha": "2026-11-19",
+  "iso3": "GTM",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de gtr",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
  }
 ]

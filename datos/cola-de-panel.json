@@ -10,7 +10,7 @@
    "eje": "entorno informativo",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "Solo una fuente única sin detalle ni evidencia clara, lo que indica falta de sustento suficiente.",
+   "motivo": "Solo una fuente única sin detalle ni evidencia concreta, lo que indica falta de sustento suficiente.",
    "modelo": "openai/gpt-oss-120b"
   }
  ]
