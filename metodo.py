@@ -424,11 +424,17 @@ def _cobertura_declarada():
     return [("No alcanza en todos los Estados por igual",
              f"**{len(mudos)} de los {d.get('estados_del_padron', 33)} Estados se "
              f"leen todos los días y aun así no pueden producir una alerta: "
-             f"{nombres}.** No es falta de cobertura —los 33 se miran, cada uno "
-             f"por tres o cuatro familias de fuentes— sino de volumen: llegan tan "
-             f"pocas piezas por día que la regla no puede distinguir un día raro "
-             f"de uno normal. Medido corriendo la regla completa hacia atrás sobre "
-             f"toda la serie, y recalculado en cada corrida.")]
+             f"{nombres}.** No es falta de cobertura: los 33 se miran todos los "
+             f"días, cada uno por tres o cuatro familias de fuentes. Son **dos "
+             f"motivos distintos**, y conviene no confundirlos. A unos pocos "
+             f"—Bahamas, San Cristóbal— no les llegan piezas suficientes: el "
+             f"instrumento no registra un solo día por encima del piso en quince "
+             f"meses. A los demás les sobra volumen y les falta **forma**: Guyana "
+             f"supera el piso 93 días y cumple la regla entera 18 veces; Nicaragua, "
+             f"16. Lo que no logran nunca es que dos de esos días caigan seguidos, "
+             f"que es lo que la regla exige para descartar el pico de un solo día. "
+             f"Sus hechos son picos aislados. Medido corriendo la regla completa "
+             f"hacia atrás sobre toda la serie, y recalculado en cada corrida.")]
 
 
 def _creditos():
