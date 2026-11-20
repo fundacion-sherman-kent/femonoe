@@ -175,7 +175,27 @@
    "materia": "gobernabilidad",
    "nombre": "Gobierno y Asamblea Nacional de San Cristóbal y Nieves",
    "sitio": "https://www.gov.kn/",
-   "nota": "Probado el 7/10/2026: 71 titulares y feed propio. La policía (police.kn) no respondió y el boletín SKNIS vuelve sin titulares."
+   "nota": "Probado el 7/10/2026: 71 titulares y feed propio. La policía (police.kn) no respondió y el boletín SKNIS vuelve sin titulares. · MEDIDO EL 20/11/2026: el sitio dejo de resolver por certificado — «hostname mismatch», el certificado no es valido para www.gov.kn. No responde ni con www ni sin www. Queda en el padron y queda rotulado: una fuente que cayo se declara, no se borra, porque borrarla esconde que el Estado perdio una fuente. SKNIS la reemplaza como fuente viva."
+  },
+  {
+   "iso3": "GUY",
+   "clave": "GUY-DPI",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "gobernabilidad",
+   "nombre": "Department of Public Information (Guyana)",
+   "sitio": "https://dpi.gov.gy/",
+   "nota": "Entra el 20/11/2026 para darle a Guyana una fuente que avise. Guyana NO es un Estado sin hechos: cruza el piso de eventos_violencia 103 dias de 461 y pasa la regla entera 18 veces. Lo que no logra nunca es dos dias seguidos en la MISMA serie, que es lo que el detector exige, asi que con GDELT sola no puede senalar jamas. Probado hoy desde la red de la Oficina: feed propio en /feed/, 4 entradas, la ultima del 20/11/2026. El padron solo tenia la comision electoral, que publica por temporada."
+  },
+  {
+   "iso3": "KNA",
+   "clave": "KNA-SKNIS",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "gobernabilidad",
+   "nombre": "St. Kitts and Nevis Information Service (SKNIS)",
+   "sitio": "https://www.sknis.gov.kn/",
+   "nota": "Entra el 20/11/2026 y CORRIGE una medicion propia: la ficha de gov.kn del 7/10/2026 anoto que «el boletin SKNIS vuelve sin titulares». Hoy devuelve 10 entradas por /feed/, la ultima del 19/11/2026. O el sitio cambio o la prueba de octubre miro la pagina equivocada; no se puede saber cual, y queda dicho. San Cristobal no registra un solo dia sobre el piso en 461: sin una fuente asi no puede senalar nunca."
   }
  ],
  "no_respondieron": [
@@ -229,5 +249,28 @@
  ],
  "nota_bloqueo": "«No respondió» quiere decir que no respondió **al robot**, no que el organismo esté caído. Varios devuelven 403 a un agente automático y abren normalmente en un navegador. Confundir las dos cosas sería anotar como ausente a quien sólo cerró la puerta a la máquina.",
  "nota_ambito": "**Un Estado puede tener más de una entrada.** `clave` es el identificador único de cada organismo y `iso3` el Estado al que se le atribuye el hecho: dos organismos del mismo Estado llevan el mismo `iso3` y claves distintas. Hizo falta el 2/10/2026, cuando se corrigió México: el padrón tenía al Instituto Estatal Electoral de Chihuahua **en lugar** del INE, de modo que para cualquier elección federal mexicana vigilaba el sitio equivocado. Chihuahua no se borró —confirma la única fecha mexicana del calendario— sino que pasó a ser una entrada subnacional junto a la nacional.",
- "nota_materia": "`materia` dice qué vocabulario se le aplica al organismo —electoral, gobernabilidad o seguridad— e `idioma` en qué lengua publica. Los dos campos entraron el 7/10/2026: hasta entonces el vocabulario era sólo electoral y sólo en español, de modo que Guyana, Belice y Barbados estaban vigilados y mudos."
+ "nota_materia": "`materia` dice qué vocabulario se le aplica al organismo —electoral, gobernabilidad o seguridad— e `idioma` en qué lengua publica. Los dos campos entraron el 7/10/2026: hasta entonces el vocabulario era sólo electoral y sólo en español, de modo que Guyana, Belice y Barbados estaban vigilados y mudos.",
+ "probadas_y_descartadas": [
+  {
+   "iso3": "ATG",
+   "nombre": "Royal Police Force of Antigua and Barbuda",
+   "sitio": "https://police.gov.ag/",
+   "fecha": "2026-11-20",
+   "motivo": "Responde 200 y tiene feed propio, pero DEJO DE PUBLICAR: la entrada mas nueva del feed es del 25/3/2025 y la fecha mas reciente de la portada es la misma. Una fuente congelada hace veinte meses no puede avisar de nada; incorporarla seria sumar una fuente que nunca va a moverse y creer que Antigua quedo cubierta."
+  },
+  {
+   "iso3": "ATG",
+   "nombre": "Gobierno de Antigua y Barbuda",
+   "sitio": "https://ab.gov.ag/",
+   "fecha": "2026-11-20",
+   "motivo": "Responde 200 con 13 titulos, pero ninguna pieza lleva fecha legible: no se puede distinguir lo de hoy de lo del ano pasado, que es justamente lo que el vigia necesita medir."
+  },
+  {
+   "iso3": "LCA",
+   "nombre": "Gobierno de Santa Lucia",
+   "sitio": "https://www.govt.lc/",
+   "fecha": "2026-11-20",
+   "motivo": "EL CASO MAS CLARO DE LOS CUATRO, y no es culpa del sitio. En un navegador abre perfecto y publica noticias de gobierno al dia, con feed en /news/rss. A cualquier pedido automatico —portada o feed— devuelve 307 SIN encabezado Location, que no es un redireccionamiento sino un bloqueo de robots. Los demas sitios oficiales del Estado tienen el certificado mal emitido (stlucia.gov.lc, electoral.gov.lc) o la portada en construccion (rslpf.org). Santa Lucia queda sin fuente legible por robot y se declara asi."
+  }
+ ]
 }
