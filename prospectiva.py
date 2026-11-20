@@ -26,7 +26,7 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
-from tablero import PIE_FUNDACION, direccion_de_la_tarjeta, nav_franja
+from tablero import PIE_FUNDACION, direccion_de_la_tarjeta, hoja_de_estilo, nav_franja
 
 RAIZ = Path(__file__).resolve().parent
 SERIES = RAIZ / "datos" / "series"
@@ -224,7 +224,7 @@ PLANTILLA = """<!doctype html>
   Latina y el Caribe, y cómo viene cada eje. No es un pronóstico: es qué mirar.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="@@estilos@@">
 </head>
 <body>
 
@@ -606,6 +606,7 @@ def construir(salida, fundacion, nombres, vivas=None):
                          "movimientos": por_eje,
                          "ventana": str(h["ventana_dias"]), "hoy": h["generado"],
                          "pie_fundacion": PIE_FUNDACION,
+                         "estilos": hoja_de_estilo(),
                          "nav": nav_franja(aqui="horizonte.html"),
                          "tarjeta": direccion_de_la_tarjeta(),
                          "total": str(total), "dicen": str(len(movs))}.items():

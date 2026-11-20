@@ -1495,7 +1495,7 @@ def _pagina_alerta(a):
         "salvedades": _salvedades(a),
         "disenso": disenso, "tira": _tira(a["iso3"], a.get("estados")),
         "vacios": _bloque_de_vacios(a),
-        "estilos": "../estilos.css", "base": "../", "fundacion": FUNDACION,
+        "estilos": hoja_de_estilo("../"), "base": "../", "fundacion": FUNDACION,
         "pie_fundacion": PIE_FUNDACION, "nav": nav_franja(base="../"),
         "hoy": date.today().isoformat(),
         "tarjeta": direccion_de_la_tarjeta(),
@@ -1519,6 +1519,25 @@ def direccion_de_la_tarjeta():
     if not f.exists():
         return base
     return base + "?v=" + hashlib.sha256(f.read_bytes()).hexdigest()[:8]
+
+
+def hoja_de_estilo(base=""):
+    """La direccion de la hoja, con la huella de SU CONTENIDO pegada.
+
+    POR QUE EXISTE. Hasta el 20/11/2026 las paginas pedian `estilos.css` a
+    secas. GitHub Pages la sirve con cache, asi que **todo cambio de diseno era
+    invisible para quien ya habia visitado el sitio**: se le quedaba la hoja
+    vieja hasta que se le venciera sola. Se descubrio al publicar la navegacion
+    de la franja: el HTML nuevo llegaba y el CSS no, y los enlaces salian con
+    el azul por defecto del navegador sobre fondo oscuro.
+
+    No alcanza con poner un numero a mano: hay que olvidarse de subirlo una
+    vez para volver al mismo problema sin darse cuenta. La huella sale del CSS
+    mismo, asi que cambia **si y solo si** el CSS cambio.
+    """
+    import hashlib
+    huella = hashlib.sha256(_estilos().encode("utf-8")).hexdigest()[:8]
+    return f"{base}estilos.css?v={huella}"
 
 
 def _estilos():
@@ -1888,7 +1907,7 @@ def construir():
               + (f' · <i>{marcador["leyenda"]}</i>' if marcador["leyenda"] else ""))
              if marcador["de"] else "Todavía no venció ninguna alerta")
 
-    html = PLANTILLA.replace("@@estilos@@", "estilos.css")
+    html = PLANTILLA.replace("@@estilos@@", hoja_de_estilo())
     for clave, valor in {
         "fundacion": FUNDACION, "celdas": celdas,
         "pie_fundacion": PIE_FUNDACION, "nav": nav_franja(aqui="index.html"),
