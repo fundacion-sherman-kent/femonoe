@@ -1,41 +1,45 @@
 {
  "medido": "2026-11-20",
  "senales_por_ano_por_estado": {
-  "CUB": 73.1,
-  "COL": 45.8,
-  "VEN": 32.5,
-  "MEX": 23.2,
-  "ECU": 16.9,
-  "HTI": 16.7,
-  "BRA": 15.4,
-  "ARG": 15.0,
-  "PAN": 10.8,
-  "CHL": 9.3,
-  "JAM": 8.1,
-  "BOL": 8.0,
-  "SLV": 7.6,
-  "TTO": 7.3,
-  "PER": 7.1,
-  "HND": 7.1,
-  "GTM": 6.3,
-  "CRI": 6.0,
-  "URY": 5.7,
-  "PRY": 5.6,
-  "GRD": 4.1,
-  "DOM": 4.0,
-  "NIC": 3.3,
-  "BLZ": 2.9,
+  "CUB": 47.1,
+  "COL": 27.0,
+  "VEN": 25.4,
+  "ECU": 15.1,
+  "HTI": 15.1,
+  "BRA": 10.3,
+  "ARG": 8.8,
+  "MEX": 8.0,
+  "CHL": 7.9,
+  "BOL": 7.2,
+  "TTO": 7.2,
+  "SLV": 7.1,
+  "PAN": 6.3,
+  "PER": 4.8,
+  "PRY": 3.2,
+  "DOM": 3.2,
+  "CRI": 3.2,
+  "HND": 3.2,
+  "GRD": 3.2,
+  "BLZ": 2.4,
+  "GTM": 2.4,
+  "JAM": 1.6,
   "SUR": 1.6,
-  "DMA": 1.6,
-  "VCT": 1.0,
   "BRB": 0.8,
-  "ATG": 0.4,
-  "GUY": 0.2
+  "DMA": 0.8,
+  "VCT": 0.8
  },
  "no_pueden_senalar": [
   [
+   "ATG",
+   "Antigua y Barbuda"
+  ],
+  [
    "BHS",
    "Bahamas"
+  ],
+  [
+   "GUY",
+   "Guyana"
   ],
   [
    "KNA",
@@ -44,6 +48,14 @@
   [
    "LCA",
    "Santa Lucía"
+  ],
+  [
+   "NIC",
+   "Nicaragua"
+  ],
+  [
+   "URY",
+   "Uruguay"
   ]
  ],
  "sin_llegar_al_piso": [],

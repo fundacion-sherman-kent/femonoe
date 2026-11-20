@@ -182,8 +182,26 @@ def medir(hoy=None):
     # Se corre hacia atrás sobre toda la serie, Estado por Estado, y queda
     # escrito. Es lo que antes había que pedirle a una herramienta aparte y
     # medir a mano cada vez que alguien preguntaba.
+    # Y SE CUENTAN SÓLO LAS SERIES QUE PUEDEN **ABRIR** UNA ALERTA.
+    #
+    # Hasta el 20/11/2026 este bloque recorría TODAS las diarias, incluidas las
+    # que llevan `abre: false` —`ooni_confirmados`, `ooni_tasa`, `ioda_alertas`,
+    # las de `redes`, las de ACLED—. Esas series corroboran una alerta ajena;
+    # ninguna puede abrir una propia. Contarlas acá le acreditaba a un Estado
+    # una capacidad de señalar que no tiene.
+    #
+    # LO QUE OCULTABA, medido el mismo día: **Nicaragua figuraba con 2,5 señales
+    # al año y no puede producir ninguna.** Pasa la regla 16 veces en las dos
+    # series que abren y **nunca dos días seguidos** —el caso de Guyana exacto—.
+    # El registro publicado decía cinco Estados mudos. Son seis.
+    #
+    # Lo halló el red-cell al impugnar otra cosa, y es la misma familia de
+    # defecto que `no_pueden_senalar` vino a evitar: medir una parte de la regla
+    # y llamarla la regla.
     senales = {}
     for n, u in (CONF.get("diarias") or {}).items():
+        if not u.get("abre", True):
+            continue
         s = _serie(n)
         maduro = _madura(u.get("familia", ""))
         dias = sorted({f for v in s.values() for f in v})
