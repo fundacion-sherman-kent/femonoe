@@ -26,7 +26,7 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
-from tablero import PIE_FUNDACION, direccion_de_la_tarjeta
+from tablero import PIE_FUNDACION, direccion_de_la_tarjeta, nav_franja
 
 RAIZ = Path(__file__).resolve().parent
 SERIES = RAIZ / "datos" / "series"
@@ -240,6 +240,7 @@ PLANTILLA = """<!doctype html>
       <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
     </a>
   </div>
+  @@nav@@
   <div class="franja-derecha">
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
   </div>
@@ -605,6 +606,7 @@ def construir(salida, fundacion, nombres, vivas=None):
                          "movimientos": por_eje,
                          "ventana": str(h["ventana_dias"]), "hoy": h["generado"],
                          "pie_fundacion": PIE_FUNDACION,
+                         "nav": nav_franja(aqui="horizonte.html"),
                          "tarjeta": direccion_de_la_tarjeta(),
                          "total": str(total), "dicen": str(len(movs))}.items():
         html = html.replace("@@" + clave + "@@", valor)

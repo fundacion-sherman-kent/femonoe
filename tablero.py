@@ -73,6 +73,35 @@ MEMBRESIAS = f"https://fundacionkent.org/membresias/?{_UTM}"
 # portada, la pagina de metodo y cada pagina de alerta- por `@@pie_fundacion@@`.
 # Tres copias pegadas a mano se separan sin que nadie lo note: la primera vez
 # que alguien corrija el rotulo de un enlace lo va a corregir en una.
+# LA NAVEGACION DE LA FRANJA, EN UN SOLO LUGAR.
+#
+# Hasta el 20/11/2026 la franja de FEMONOE no llevaba NINGUN enlace: ni a sus
+# propias paginas ni al sitio de la Fundacion. Quien entraba por una alerta no
+# tenia como llegar al metodo, al horizonte ni al resto del trabajo de la casa
+# -salvo bajando hasta el pie-. Ysyry, que es de la misma familia, lleva cuatro
+# enlaces ahi arriba desde siempre. Lo noto la direccion comparando las dos.
+#
+# Las CUATRO plantillas -portada, alerta, metodo y horizonte- la piden a esta
+# funcion. `base` es el prefijo relativo: las paginas de alerta viven un nivel
+# adentro y necesitan "../". `aqui` marca la pagina en la que uno esta, para no
+# ofrecerle al lector un enlace a donde ya esta parado.
+def nav_franja(base="", aqui=""):
+    paginas = [("index.html", "Los 33 Estados"), ("horizonte.html", "El horizonte"),
+               ("metodo.html", "Método")]
+    partes = []
+    for archivo, texto in paginas:
+        if archivo == aqui:
+            partes.append(f'<span class="nav-aqui" aria-current="page">{texto}</span>')
+        else:
+            partes.append(f'<a href="{base}{archivo}">{texto}</a>')
+    # La campana propia: `pie` y `franja` tienen que poder separarse en la
+    # medicion, porque responden a momentos distintos del lector.
+    enlace = ARTICULOS.replace("utm_campaign=pie", "utm_campaign=franja")
+    partes.append(f'<a href="{enlace}" target="_blank" rel="noopener">'
+                  f'Análisis de la región ↗</a>')
+    return '<nav class="franja-nav">' + "\n    ".join(partes) + '</nav>'
+
+
 PIE_FUNDACION = f'''<p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia
   hechos con probabilidad y plazo; el análisis que los explica se publica aparte:
   <a href="{ARTICULOS}" target="_blank" rel="noopener">los informes sobre América
@@ -1467,7 +1496,7 @@ def _pagina_alerta(a):
         "disenso": disenso, "tira": _tira(a["iso3"], a.get("estados")),
         "vacios": _bloque_de_vacios(a),
         "estilos": "../estilos.css", "base": "../", "fundacion": FUNDACION,
-        "pie_fundacion": PIE_FUNDACION,
+        "pie_fundacion": PIE_FUNDACION, "nav": nav_franja(base="../"),
         "hoy": date.today().isoformat(),
         "tarjeta": direccion_de_la_tarjeta(),
     }.items():
@@ -1862,7 +1891,7 @@ def construir():
     html = PLANTILLA.replace("@@estilos@@", "estilos.css")
     for clave, valor in {
         "fundacion": FUNDACION, "celdas": celdas,
-        "pie_fundacion": PIE_FUNDACION,
+        "pie_fundacion": PIE_FUNDACION, "nav": nav_franja(aqui="index.html"),
         "mapa": _mapa(con_alerta, zonas_vivas, set(senales)),
         "pulso": _pulso(), "mapa3": _REUSO,
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
@@ -2317,6 +2346,7 @@ PLANTILLA = """<!doctype html>
       </div>
     </a>
   </div>
+  @@nav@@
   <div class="franja-derecha">
     <span><b>@@vigentes@@</b> alertas vigentes</span>
     <span title="El detector evalúa el día de AYER, porque el de hoy todavía está incompleto y daría desvíos falsos. El robot corre cada dos horas.">Último día evaluado <b>@@corrida@@</b></span>
@@ -2747,6 +2777,7 @@ PLANTILLA_ALERTA = """<!doctype html>
       <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
     </a>
   </div>
+  @@nav@@
   <div class="franja-derecha">
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
   </div>

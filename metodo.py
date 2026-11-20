@@ -17,7 +17,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from tablero import PIE_FUNDACION, direccion_de_la_tarjeta
+from tablero import PIE_FUNDACION, direccion_de_la_tarjeta, nav_franja
 
 RAIZ = Path(__file__).resolve().parent
 
@@ -164,6 +164,7 @@ PLANTILLA = """<!doctype html>
       <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
     </a>
   </div>
+  @@nav@@
   <div class="franja-derecha">
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
   </div>
@@ -504,6 +505,7 @@ def construir(salida, fundacion, punto_medio, bandas_orden):
                          # subdominio con cabecera propia — quien llegaba no
                          # tenía por dónde volver.
                          "pie_fundacion": PIE_FUNDACION,
+                         "nav": nav_franja(aqui="metodo.html"),
                          "tarjeta": direccion_de_la_tarjeta()}.items():
         html = html.replace("@@" + clave + "@@", valor)
     (salida / "metodo.html").write_text(html, encoding="utf-8")

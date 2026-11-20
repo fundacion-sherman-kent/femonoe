@@ -122,6 +122,21 @@ main { max-width: var(--ancho); margin: 0 auto; padding: var(--aire-5) 24px var(
   display: flex; align-items: center; gap: 14px;
   font-size: var(--t-chico); color: var(--texto2);
 }
+
+/* LA NAVEGACION DE LA FRANJA. Hasta el 20/11/2026 FEMONOE no tenia ninguna:
+   quien entraba por una alerta no podia llegar al metodo ni al horizonte sin
+   bajar hasta el pie. Ysyry, de la misma familia, la lleva desde siempre.
+   Sin estas reglas los enlaces salen con el azul por defecto del navegador. */
+.franja-nav {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  font-size: .8rem; margin-left: 4px;
+}
+.franja-nav a, .franja-nav .nav-aqui {
+  color: var(--texto2); text-decoration: none; padding: 3px 0;
+  border-bottom: 2px solid transparent; white-space: nowrap;
+}
+.franja-nav a:hover { color: var(--azul); border-bottom-color: var(--violeta); }
+.franja-nav .nav-aqui { color: var(--violeta); border-bottom-color: var(--violeta); }
 .franja-derecha b { color: var(--texto); }
 .tema {
   border: 1px solid var(--linea); background: transparent; color: var(--texto2);
