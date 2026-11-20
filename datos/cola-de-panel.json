@@ -10,7 +10,7 @@
    "eje": "entorno informativo",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "La información carece de detalle, tiene solo una fuente y no presenta evidencia suficiente para considerarla relevante.",
+   "motivo": "No hay detalle ni corroboración, solo una fuente única, lo que indica falta de evidencia suficiente.",
    "modelo": "openai/gpt-oss-120b"
   },
   {
@@ -19,7 +19,7 @@
    "eje": "gobernabilidad",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "No hay detalle del desvío y solo una fuente única, lo que indica insuficiente evidencia.",
+   "motivo": "La información es escasa, sin detalle y proviene de una única fuente, lo que sugiere que es ruido estadístico.",
    "modelo": "openai/gpt-oss-120b"
   }
  ]
