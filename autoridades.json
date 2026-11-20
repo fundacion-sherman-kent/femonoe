@@ -196,6 +196,398 @@
    "nombre": "St. Kitts and Nevis Information Service (SKNIS)",
    "sitio": "https://www.sknis.gov.kn/",
    "nota": "Entra el 20/11/2026 y CORRIGE una medicion propia: la ficha de gov.kn del 7/10/2026 anoto que «el boletin SKNIS vuelve sin titulares». Hoy devuelve 10 entradas por /feed/, la ultima del 19/11/2026. O el sitio cambio o la prueba de octubre miro la pagina equivocada; no se puede saber cual, y queda dicho. San Cristobal no registra un solo dia sobre el piso en 461: sin una fuente asi no puede senalar nunca."
+  },
+  {
+   "iso3": "ARG",
+   "clave": "ARG-GOB",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Boletin Oficial de la Republica Argentina",
+   "sitio": "https://www.boletinoficial.gob.ar/seccion/primera",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "ARG",
+   "clave": "ARG-SEG",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "seguridad",
+   "nombre": "Ministerio de Seguridad",
+   "sitio": "https://www.argentina.gob.ar/seguridad/noticias",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-19 (hace 1 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "BOL",
+   "clave": "BOL-GOB",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Gaceta Oficial de Bolivia",
+   "sitio": "https://www.gacetaoficialdebolivia.gob.bo/normas/listadonor/11",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-19 (hace 1 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "BOL",
+   "clave": "BOL-SEG",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "seguridad",
+   "nombre": "Ministerio de Gobierno",
+   "sitio": "https://www.mingobierno.gob.bo/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-19 (hace 1 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "BRA",
+   "clave": "BRA-GOB",
+   "ambito": "nacional",
+   "idioma": "pt",
+   "materia": "gobernabilidad",
+   "nombre": "Camara dos Deputados",
+   "sitio": "https://www.camara.leg.br/noticias/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-19 (hace 1 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "BRA",
+   "clave": "BRA-SEG",
+   "ambito": "nacional",
+   "idioma": "pt",
+   "materia": "seguridad",
+   "nombre": "Ministerio da Justica e Seguranca Publica",
+   "sitio": "https://www.gov.br/mj/pt-br/assuntos/noticias",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-19 (hace 1 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "CHL",
+   "clave": "CHL-SEG",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "seguridad",
+   "nombre": "Ministerio del Interior y Seguridad Publica",
+   "sitio": "https://www.interior.gob.cl/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-19 (hace 1 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "COL",
+   "clave": "COL-GOB",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Camara de Representantes",
+   "sitio": "https://www.camara.gov.co/noticias",
+   "feed": "https://www.camara.gov.co/feed/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-09-11 (hace 70 dias), feed propio. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "COL",
+   "clave": "COL-GOB2",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Senado de la Republica",
+   "sitio": "https://www.senado.gov.co/index.php/el-senado/noticias",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-19 (hace 1 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "ECU",
+   "clave": "ECU-GOB",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Asamblea Nacional",
+   "sitio": "https://www.asambleanacional.gob.ec/",
+   "feed": "https://www.asambleanacional.gob.ec/es/rss.xml",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-10 (hace 10 dias), feed propio. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "PRY",
+   "clave": "PRY-SEG",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "seguridad",
+   "nombre": "Ministerio del Interior",
+   "sitio": "https://www.mdi.gov.py/",
+   "feed": "https://www.mdi.gov.py/feed/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-17 (hace 3 dias), feed propio. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "PER",
+   "clave": "PER-GOB",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Congreso de la Republica",
+   "sitio": "https://comunicaciones.congreso.gob.pe/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "URY",
+   "clave": "URY-SEG",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "seguridad",
+   "nombre": "Ministerio del Interior",
+   "sitio": "https://www.gub.uy/ministerio-interior/comunicacion/noticias",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "VEN",
+   "clave": "VEN-GOB",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Asamblea Nacional",
+   "sitio": "https://www.asambleanacional.gob.ve/noticias",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "MEX",
+   "clave": "MEX-SEG",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "seguridad",
+   "nombre": "Secretaria de Seguridad y Proteccion Ciudadana",
+   "sitio": "https://www.gob.mx/sspc",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "GTM",
+   "clave": "GTM-GOB",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Diario de Centro America",
+   "sitio": "https://dca.gob.gt/",
+   "feed": "https://dca.gob.gt/feed/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), feed propio. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "GTM",
+   "clave": "GTM-SEG",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "seguridad",
+   "nombre": "Ministerio de Gobernacion",
+   "sitio": "https://www.mingob.gob.gt/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-19 (hace 1 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "BLZ",
+   "clave": "BLZ-GOB",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "gobernabilidad",
+   "nombre": "Government Press Office",
+   "sitio": "https://www.pressoffice.gov.bz/",
+   "feed": "https://www.pressoffice.gov.bz/feed/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), feed propio. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "NIC",
+   "clave": "NIC-GOB",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "La Gaceta, Diario Oficial",
+   "sitio": "https://www.lagaceta.gob.ni/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "CRI",
+   "clave": "CRI-GOB",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Imprenta Nacional",
+   "sitio": "https://www.imprentanacional.go.cr/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "PAN",
+   "clave": "PAN-GOB",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Asamblea Nacional",
+   "sitio": "https://www.asamblea.gob.pa/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-10-09 (hace 42 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "PAN",
+   "clave": "PAN-SEG",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "seguridad",
+   "nombre": "Ministerio de Seguridad Publica",
+   "sitio": "https://minseg.gob.pa/",
+   "feed": "https://www.minseg.gob.pa/feed/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-12 (hace 8 dias), feed propio. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "CUB",
+   "clave": "CUB-GOB",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Gaceta Oficial de Cuba",
+   "sitio": "https://www.gacetaoficial.gob.cu/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "CUB",
+   "clave": "CUB-GOB2",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Presidencia de Cuba",
+   "sitio": "https://www.presidencia.gob.cu/es/",
+   "feed": "https://www.presidencia.gob.cu/es/feed/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), feed propio. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "CUB",
+   "clave": "CUB-GOB3",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Asamblea Nacional del Poder Popular",
+   "sitio": "https://www.parlamentocubano.gob.cu/",
+   "feed": "https://www.tsp.gob.cu/rss.xml",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-08-12 (hace 100 dias), feed propio. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "DOM",
+   "clave": "DOM-GOB",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "gobernabilidad",
+   "nombre": "Presidencia de la Republica",
+   "sitio": "https://presidencia.gob.do/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "DOM",
+   "clave": "DOM-SEG",
+   "ambito": "nacional",
+   "idioma": "es",
+   "materia": "seguridad",
+   "nombre": "Ministerio de Interior y Policia",
+   "sitio": "https://mip.gob.do/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-17 (hace 3 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "JAM",
+   "clave": "JAM-GOB",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "gobernabilidad",
+   "nombre": "Jamaica Information Service",
+   "sitio": "https://www.jis.gov.jm/",
+   "feed": "https://jis.gov.jm/feed/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), feed propio. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "TTO",
+   "clave": "TTO-GOB",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "gobernabilidad",
+   "nombre": "Parliament of Trinidad and Tobago",
+   "sitio": "https://www.ttparliament.org/",
+   "feed": "https://www.ttparliament.org/feed/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), feed propio. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "BRB",
+   "clave": "BRB-GOB",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "gobernabilidad",
+   "nombre": "Parliament of Barbados - Gazette",
+   "sitio": "https://www.barbadosparliament.com/gazette",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-16 (hace 4 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "GUY",
+   "clave": "GUY-SEG",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "seguridad",
+   "nombre": "Ministry of Home Affairs",
+   "sitio": "https://moha.gov.gy/",
+   "feed": "https://moha.gov.gy/feed/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), feed propio. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "GUY",
+   "clave": "GUY-GOB",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "gobernabilidad",
+   "nombre": "Parliament of Guyana",
+   "sitio": "https://parliament.gov.gy/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-10-09 (hace 42 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "SUR",
+   "clave": "SUR-GOB",
+   "ambito": "nacional",
+   "idioma": "nl",
+   "materia": "gobernabilidad",
+   "nombre": "Government of Suriname",
+   "sitio": "https://www.gov.sr/",
+   "feed": "https://gov.sr/feed/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-20 (hace 0 dias), feed propio. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "SUR",
+   "clave": "SUR-GOB2",
+   "ambito": "nacional",
+   "idioma": "nl",
+   "materia": "gobernabilidad",
+   "nombre": "De Nationale Assemblee",
+   "sitio": "https://www.dna.sr/nieuws/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-10-01 (hace 50 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "VCT",
+   "clave": "VCT-GOB",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "gobernabilidad",
+   "nombre": "Government of Saint Vincent - Media Centre",
+   "sitio": "https://www.gov.vc/index.php/media-center",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-16 (hace 4 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "DMA",
+   "clave": "DMA-GOB",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "gobernabilidad",
+   "nombre": "Dominica Government Printery - Gazettes",
+   "sitio": "https://printery.dominica.gov.dm/Gazettes",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-11-12 (hace 8 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "GRD",
+   "clave": "GRD-GOB",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "gobernabilidad",
+   "nombre": "Gazettes of Grenada",
+   "sitio": "https://gazettes.gov.gd/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-08-20 (hace 92 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "ATG",
+   "clave": "ATG-SEG",
+   "ambito": "nacional",
+   "idioma": "en",
+   "materia": "seguridad",
+   "nombre": "Office of National Drug and Money Laundering Control Policy",
+   "sitio": "https://ondcp.gov.ag/",
+   "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-09-30 (hace 51 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
   }
  ],
  "no_respondieron": [
