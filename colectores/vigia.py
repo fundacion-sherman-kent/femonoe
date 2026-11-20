@@ -176,13 +176,39 @@ def _juzgar(clave_org, iso3, organismo, sitio, html, cuando, acum,
     previos = {t.lower() for t in instantanea(clave_org).get("titulares", [])}
     nuevos = [t for t in ahora if t.lower() not in previos]
     guardar_instantanea(clave_org, ahora, cuando)
-    # La serie va por Estado: dos organismos del mismo Estado suman.
-    acum["por_pais"][iso3] = acum["por_pais"].get(iso3, 0) + len(nuevos)
 
     if not previos:
         print(f"  {clave_org}: primera instantánea, {len(ahora)} titulares. "
               f"No se declara cambio contra la nada.")
         return True
+
+    # LA SUMA VA **DESPUÉS** DEL GUARDIÁN, Y ESE ORDEN ES TODO EL ASUNTO.
+    #
+    # Hasta el 20/11/2026 esta línea estaba ARRIBA del `if not previos`. En la
+    # primera mirada a un organismo no hay instantánea contra la cual comparar,
+    # así que `nuevos` es la portada entera y entraba completa a la serie como
+    # si fuera novedad. El resto de la función ya respetaba el guardián: los
+    # hechos con vocabulario se cuentan recién abajo. Era el único lugar del
+    # vigía donde no se aplicaba su propia regla.
+    #
+    # LO QUE COSTÓ, medido el 20/11/2026 sobre la serie entera: de los 173 que
+    # `vigia_titulares_nuevos` acumuló en toda su vida, **144 son dos días** —
+    # México el 9/10 y Belice el 17/10— y los dos son la PRIMERA fila de ese
+    # Estado. El 83,2 % de lo que el instrumento midió no era un hecho de la
+    # región: era el tamaño de la portada la primera vez que la miró.
+    #
+    # ES LA TERCERA VEZ. La familia `redes` nació con este mismo defecto el
+    # 22/9 y se repitió el 17/11, cuando se descubrió que el colector reescribía
+    # quinientos días con casi cero. La regla de la casa ya estaba escrita
+    # —el arranque de un colector no es un hecho de la región— y este contador
+    # la violaba igual. Lo encontraron los dos disensos del 20/11, por separado.
+    #
+    # Y URGÍA: GUY-DPI y KNA-SKNIS entraron al padrón ese mismo día sin
+    # instantánea. Con el orden viejo, su primera lectura habría volcado la
+    # portada entera en dos de los cinco Estados que motivaban el cambio.
+    #
+    # La serie va por Estado: dos organismos del mismo Estado suman.
+    acum["por_pais"][iso3] = acum["por_pais"].get(iso3, 0) + len(nuevos)
 
     con_senal = 0
     eje = _voc.eje_de(materia)
