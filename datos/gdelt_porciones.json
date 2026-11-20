@@ -1,6 +1,6 @@
 {
  "dia": "20261120",
- "ultimo_sello": "20261120081500",
+ "ultimo_sello": "20261120091500",
  "protesta": {
   "CHL": 1,
   "BRA": 1,
@@ -13,12 +13,12 @@
  "violencia": {
   "HTI": 40,
   "SLV": 9,
-  "VEN": 13,
+  "VEN": 14,
   "MEX": 20,
   "CUB": 3,
   "PRY": 2,
   "ECU": 5,
-  "COL": 11,
+  "COL": 13,
   "CRI": 1,
   "TTO": 2,
   "CHL": 1,
@@ -26,8 +26,9 @@
   "PER": 1,
   "BRA": 1,
   "DMA": 1,
-  "JAM": 1
+  "JAM": 2,
+  "DOM": 1
  },
- "porciones_contadas": 34,
- "medido": "2026-11-20T08:07:38+00:00"
+ "porciones_contadas": 38,
+ "medido": "2026-11-20T09:12:45+00:00"
 }
