@@ -53,6 +53,21 @@ CONF = json.loads((RAIZ / "umbrales.json").read_text(encoding="utf-8"))
 # celda y se adivinan; el nombre entero sigue en el `title`.
 EJES = [("gobernabilidad", "Gob"), ("seguridad", "Seg"), ("entorno informativo", "Info")]
 SITIO_PUBLICO = "https://femonoe.fundacionkent.org"
+# EL CAMINO DE VUELTA AL SITIO DE LA FUNDACIÓN.
+#
+# Medido el 19/11/2026 sobre el HTML publicado: FEMÓNOE tenía **un** enlace a
+# `fundacionkent.org` —el logotipo de la cabecera— y **ninguno** a los análisis
+# ni a las membresías. SIWA tiene siete y dos, pero SIWA vive dentro de
+# `fundacionkent.org` y hereda su menú; FEMÓNOE está en un subdominio con
+# cabecera propia, así que **quien llega no tiene por dónde volver**.
+#
+# Van en el pie, en prosa y sin precios ni botones de compra: quien entra a
+# consultar alertas no vino a comprar, y una plataforma de datos abiertos que
+# pide plata se lee distinto. Llevan UTM para que la medición pueda separar lo
+# que llega desde acá de lo que llega de otro lado.
+_UTM = "utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie"
+ARTICULOS = f"https://fundacionkent.org/articulos/?{_UTM}"
+MEMBRESIAS = f"https://fundacionkent.org/membresias/?{_UTM}"
 FUNDACION = ("https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral"
              "&amp;utm_campaign=tablero")
 SIWA = "https://siwa.fundacionkent.org/sitio/pais/{slug}.html"
@@ -1834,6 +1849,7 @@ def construir():
     html = PLANTILLA.replace("@@estilos@@", "estilos.css")
     for clave, valor in {
         "fundacion": FUNDACION, "celdas": celdas,
+        "articulos": ARTICULOS, "membresias": MEMBRESIAS,
         "mapa": _mapa(con_alerta, zonas_vivas, set(senales)),
         "pulso": _pulso(), "mapa3": _REUSO,
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
@@ -2559,6 +2575,13 @@ PLANTILLA = """<!doctype html>
   entre ambos Estados. Ningún mapa es neutral en un territorio en disputa: dibujarlo de
   un lado, del otro u omitirlo son tres posiciones. Esta es la que toma este registro, y
   queda dicha.</p>
+  <p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia hechos con
+  probabilidad y plazo; el análisis que los explica se publica aparte:
+  <a href="@@articulos@@" target="_blank" rel="noopener">los informes sobre
+  América Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
+  <a href="@@membresias@@" target="_blank" rel="noopener">socio de la Fundación</a>
+  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
+  siempre</b>, y eso no depende de ninguna membresía.</p>
   <a href="@@fundacion@@" target="_blank" rel="noopener">fundacionkent.org</a>
   <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html"
   target="_blank" rel="noopener">AGPL-3.0</a> · código en
