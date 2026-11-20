@@ -1,0 +1,57 @@
+{
+ "fecha": "2026-11-19",
+ "umbrales_version": "1.4",
+ "umbrales_huella": "022843e6d5d1",
+ "cantidad": 1,
+ "senales": [
+  {
+   "iso3": "ZHD",
+   "eje": "gobernabilidad",
+   "pais": "Frontera Haití–República Dominicana",
+   "zona": true,
+   "estados": [
+    "DOM",
+    "HTI"
+   ],
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "hechos_gdelt"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 7.0,
+   "senales": [
+    {
+     "iso3": "ZHD",
+     "zona": true,
+     "concentracion": 0.71,
+     "nombre_zona": "Frontera Haití–República Dominicana",
+     "estados": [
+      "DOM",
+      "HTI"
+     ],
+     "senal": "eventos_protesta",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "valor": 7.0,
+     "mediana": 1.0,
+     "veces": 7.0,
+     "reparto": {
+      "DOM": 2.0,
+      "HTI": 5.0
+     },
+     "sensible": false
+    }
+   ]
+  }
+ ]
+}
