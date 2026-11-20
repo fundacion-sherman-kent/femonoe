@@ -26,7 +26,7 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
-from tablero import direccion_de_la_tarjeta
+from tablero import PIE_FUNDACION, direccion_de_la_tarjeta
 
 RAIZ = Path(__file__).resolve().parent
 SERIES = RAIZ / "datos" / "series"
@@ -244,7 +244,6 @@ PLANTILLA = """<!doctype html>
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
   </div>
 </div>
-<div class="banda-uso" role="note"><b>Versión beta</b> · en desarrollo</div>
 
 <main class="dictamen ancho">
   <a class="volver" href="index.html">&larr; Los 33 Estados</a>
@@ -301,7 +300,8 @@ PLANTILLA = """<!doctype html>
 
 <footer>
   <b>Equipo de Análisis · Fundación Sherman Kent.</b> Horizonte generado el @@hoy@@.
-  Versión beta en desarrollo.
+
+  @@pie_fundacion@@
   <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html"
   target="_blank" rel="noopener">AGPL-3.0</a>.</p>
 </footer>
@@ -604,6 +604,7 @@ def construir(salida, fundacion, nombres, vivas=None):
     for clave, valor in {"fundacion": fundacion, "fechas": fechas,
                          "movimientos": por_eje,
                          "ventana": str(h["ventana_dias"]), "hoy": h["generado"],
+                         "pie_fundacion": PIE_FUNDACION,
                          "tarjeta": direccion_de_la_tarjeta(),
                          "total": str(total), "dicen": str(len(movs))}.items():
         html = html.replace("@@" + clave + "@@", valor)

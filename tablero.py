@@ -68,6 +68,18 @@ SITIO_PUBLICO = "https://femonoe.fundacionkent.org"
 _UTM = "utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie"
 ARTICULOS = f"https://fundacionkent.org/articulos/?{_UTM}"
 MEMBRESIAS = f"https://fundacionkent.org/membresias/?{_UTM}"
+#
+# EL PARRAFO VA UNA SOLA VEZ EN EL CODIGO. Lo usan las tres plantillas -la
+# portada, la pagina de metodo y cada pagina de alerta- por `@@pie_fundacion@@`.
+# Tres copias pegadas a mano se separan sin que nadie lo note: la primera vez
+# que alguien corrija el rotulo de un enlace lo va a corregir en una.
+PIE_FUNDACION = f'''<p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia
+  hechos con probabilidad y plazo; el análisis que los explica se publica aparte:
+  <a href="{ARTICULOS}" target="_blank" rel="noopener">los informes sobre América
+  Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
+  <a href="{MEMBRESIAS}" target="_blank" rel="noopener">socio de la Fundación</a>
+  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
+  siempre</b>, y eso no depende de ninguna membresía.</p>'''
 FUNDACION = ("https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral"
              "&amp;utm_campaign=tablero")
 SIWA = "https://siwa.fundacionkent.org/sitio/pais/{slug}.html"
@@ -1455,6 +1467,7 @@ def _pagina_alerta(a):
         "disenso": disenso, "tira": _tira(a["iso3"], a.get("estados")),
         "vacios": _bloque_de_vacios(a),
         "estilos": "../estilos.css", "base": "../", "fundacion": FUNDACION,
+        "pie_fundacion": PIE_FUNDACION,
         "hoy": date.today().isoformat(),
         "tarjeta": direccion_de_la_tarjeta(),
     }.items():
@@ -1849,7 +1862,7 @@ def construir():
     html = PLANTILLA.replace("@@estilos@@", "estilos.css")
     for clave, valor in {
         "fundacion": FUNDACION, "celdas": celdas,
-        "articulos": ARTICULOS, "membresias": MEMBRESIAS,
+        "pie_fundacion": PIE_FUNDACION,
         "mapa": _mapa(con_alerta, zonas_vivas, set(senales)),
         "pulso": _pulso(), "mapa3": _REUSO,
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
@@ -2575,13 +2588,7 @@ PLANTILLA = """<!doctype html>
   entre ambos Estados. Ningún mapa es neutral en un territorio en disputa: dibujarlo de
   un lado, del otro u omitirlo son tres posiciones. Esta es la que toma este registro, y
   queda dicha.</p>
-  <p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia hechos con
-  probabilidad y plazo; el análisis que los explica se publica aparte:
-  <a href="@@articulos@@" target="_blank" rel="noopener">los informes sobre
-  América Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
-  <a href="@@membresias@@" target="_blank" rel="noopener">socio de la Fundación</a>
-  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
-  siempre</b>, y eso no depende de ninguna membresía.</p>
+  @@pie_fundacion@@
   <a href="@@fundacion@@" target="_blank" rel="noopener">fundacionkent.org</a>
   <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html"
   target="_blank" rel="noopener">AGPL-3.0</a> · código en
@@ -2795,6 +2802,8 @@ PLANTILLA_ALERTA = """<!doctype html>
 
 <footer>
   <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta @@id@@, página generada el @@hoy@@.
+
+  @@pie_fundacion@@
 
   <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
   rel="noopener">AGPL-3.0</a> · código en

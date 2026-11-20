@@ -17,12 +17,9 @@ import json
 from datetime import date
 from pathlib import Path
 
-from tablero import direccion_de_la_tarjeta
+from tablero import PIE_FUNDACION, direccion_de_la_tarjeta
 
 RAIZ = Path(__file__).resolve().parent
-_UTM = "utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie"
-ARTICULOS = f"https://fundacionkent.org/articulos/?{_UTM}"
-MEMBRESIAS = f"https://fundacionkent.org/membresias/?{_UTM}"
 
 # Los pasos del ciclo. Cada uno dice qué hace, quién lo hace y qué no.
 CICLO = [
@@ -231,13 +228,7 @@ PLANTILLA = """<!doctype html>
 <footer>
   <b>Equipo de Análisis · Fundación Sherman Kent.</b> Página generada el @@hoy@@.
 
-  <p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia hechos con
-  probabilidad y plazo; el análisis que los explica se publica aparte:
-  <a href="@@articulos@@" target="_blank" rel="noopener">los informes sobre
-  América Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
-  <a href="@@membresias@@" target="_blank" rel="noopener">socio de la Fundación</a>
-  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
-  siempre</b>, y eso no depende de ninguna membresía.</p>
+  @@pie_fundacion@@
 
   <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html"
   target="_blank" rel="noopener">AGPL-3.0</a> · código en
@@ -506,7 +497,7 @@ def construir(salida, fundacion, punto_medio, bandas_orden):
                          # a los análisis ni a las membresías, y vive en un
                          # subdominio con cabecera propia — quien llegaba no
                          # tenía por dónde volver.
-                         "articulos": ARTICULOS, "membresias": MEMBRESIAS,
+                         "pie_fundacion": PIE_FUNDACION,
                          "tarjeta": direccion_de_la_tarjeta()}.items():
         html = html.replace("@@" + clave + "@@", valor)
     (salida / "metodo.html").write_text(html, encoding="utf-8")
