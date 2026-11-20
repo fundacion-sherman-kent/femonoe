@@ -10,7 +10,7 @@
    "eje": "entorno informativo",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "No hay detalle ni corroboración, solo una fuente única, lo que indica insuficiente evidencia.",
+   "motivo": "No hay detalle ni corroboración, solo una fuente única, lo que indica falta de evidencia suficiente.",
    "modelo": "openai/gpt-oss-120b"
   },
   {
