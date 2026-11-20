@@ -1,47 +1,41 @@
 {
- "medido": "2026-11-19",
+ "medido": "2026-11-20",
  "senales_por_ano_por_estado": {
-  "CUB": 71.9,
-  "COL": 43.0,
-  "VEN": 31.0,
-  "MEX": 20.7,
-  "HTI": 15.5,
-  "ECU": 15.1,
-  "BRA": 13.0,
-  "ARG": 12.8,
-  "PAN": 9.8,
-  "CHL": 8.0,
-  "JAM": 8.0,
-  "SLV": 7.3,
-  "BOL": 7.2,
-  "TTO": 7.2,
-  "HND": 5.6,
-  "PER": 4.9,
-  "GTM": 4.8,
-  "URY": 4.8,
-  "CRI": 4.3,
-  "PRY": 4.2,
+  "CUB": 73.1,
+  "COL": 45.8,
+  "VEN": 32.5,
+  "MEX": 23.2,
+  "ECU": 16.9,
+  "HTI": 16.7,
+  "BRA": 15.4,
+  "ARG": 15.0,
+  "PAN": 10.8,
+  "CHL": 9.3,
+  "JAM": 8.1,
+  "BOL": 8.0,
+  "SLV": 7.6,
+  "TTO": 7.3,
+  "PER": 7.1,
+  "HND": 7.1,
+  "GTM": 6.3,
+  "CRI": 6.0,
+  "URY": 5.7,
+  "PRY": 5.6,
   "GRD": 4.1,
-  "DOM": 3.3,
-  "BLZ": 2.5,
-  "NIC": 2.5,
+  "DOM": 4.0,
+  "NIC": 3.3,
+  "BLZ": 2.9,
   "SUR": 1.6,
   "DMA": 1.6,
+  "VCT": 1.0,
   "BRB": 0.8,
-  "VCT": 0.8
+  "ATG": 0.4,
+  "GUY": 0.2
  },
  "no_pueden_senalar": [
   [
-   "ATG",
-   "Antigua y Barbuda"
-  ],
-  [
    "BHS",
    "Bahamas"
-  ],
-  [
-   "GUY",
-   "Guyana"
   ],
   [
    "KNA",
@@ -321,114 +315,169 @@
    "eventos_violencia",
    "ioda_alertas",
    "ooni_confirmados",
-   "ooni_tasa"
+   "ooni_tasa",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "BRA": [
    "eventos_protesta",
    "eventos_violencia",
-   "ooni_confirmados"
+   "ooni_confirmados",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "CHL": [
    "eventos_protesta",
    "eventos_violencia",
-   "ooni_confirmados"
+   "ooni_confirmados",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "PRY": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "URY": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "BOL": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
   ],
   "COL": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
    "ioda_alertas",
-   "ooni_confirmados"
+   "ooni_confirmados",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "ECU": [
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "PER": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "VEN": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
    "ioda_alertas",
-   "ooni_confirmados"
+   "ooni_confirmados",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "GUY": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "SUR": [
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_seguridad"
   ],
   "MEX": [
    "eventos_protesta",
    "eventos_violencia",
    "ioda_alertas",
-   "ooni_confirmados"
+   "ooni_confirmados",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "BLZ": [
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
   ],
   "CRI": [
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "SLV": [
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
   ],
   "GTM": [
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "HND": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
    "ioda_alertas",
-   "ooni_confirmados"
+   "ooni_confirmados",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "NIC": [
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "PAN": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "CUB": [
    "cloudflare_cortes",
@@ -437,19 +486,27 @@
    "ioda_alertas",
    "ooni_confirmados",
    "ooni_panel",
-   "ooni_tasa"
+   "ooni_tasa",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "DOM": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_informativo",
+   "redes_seguridad"
   ],
   "HTI": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
   ],
   "JAM": [
    "cloudflare_cortes",
@@ -457,44 +514,58 @@
    "eventos_violencia",
    "ioda_alertas",
    "ooni_confirmados",
-   "ooni_tasa"
+   "ooni_tasa",
+   "redes_seguridad"
   ],
   "TTO": [
    "eventos_protesta",
-   "eventos_violencia"
+   "eventos_violencia",
+   "redes_gobernabilidad",
+   "redes_seguridad"
   ],
   "BHS": [
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_seguridad"
   ],
   "BRB": [
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
   ],
   "ATG": [
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_seguridad"
   ],
   "DMA": [
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
   ],
   "GRD": [
    "cloudflare_cortes",
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad"
   ],
   "KNA": [
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_seguridad"
   ],
   "LCA": [
    "cloudflare_cortes",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_seguridad"
   ],
   "VCT": [
    "eventos_protesta",
    "eventos_violencia",
-   "ioda_alertas"
+   "ioda_alertas",
+   "redes_gobernabilidad",
+   "redes_seguridad"
   ]
  },
  "estados_del_padron": 33,
@@ -526,7 +597,7 @@
   "CUB": 5,
   "DOM": 5,
   "HTI": 4,
-  "JAM": 4,
+  "JAM": 5,
   "TTO": 4,
   "BHS": 4,
   "BRB": 4,
@@ -534,12 +605,12 @@
   "DMA": 4,
   "GRD": 4,
   "KNA": 4,
-  "LCA": 5,
+  "LCA": 4,
   "VCT": 4
  },
  "familias": {
   "hechos_gdelt": {
-   "ultima_fila": "2026-11-19",
+   "ultima_fila": "2026-11-20",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -557,7 +628,7 @@
    ]
   },
   "ooni": {
-   "ultima_fila": "2026-11-19",
+   "ultima_fila": "2026-11-20",
    "atraso_dias": 0,
    "estados_con_lectura": 16,
    "estados_sin_lectura": [
@@ -572,8 +643,8 @@
     "GUY",
     "HND",
     "HTI",
-    "JAM",
     "KNA",
+    "LCA",
     "NIC",
     "SUR",
     "TTO",
@@ -607,7 +678,7 @@
    ]
   },
   "ioda": {
-   "ultima_fila": "2026-11-19",
+   "ultima_fila": "2026-11-20",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -621,7 +692,7 @@
    ]
   },
   "cloudflare": {
-   "ultima_fila": "2026-11-19",
+   "ultima_fila": "2026-11-20",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -654,7 +725,7 @@
    ]
   },
   "redes": {
-   "ultima_fila": "2026-11-19",
+   "ultima_fila": "2026-11-20",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
