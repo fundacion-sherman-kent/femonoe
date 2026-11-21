@@ -134,5 +134,13 @@
   "fecha": "2026-07-03",
   "titulo": "Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
+ },
+ {
+  "iso3": "PER",
+  "fuente": "USGS",
+  "nivel": "M6.7",
+  "titulo": "9 km NE of Carhuamayo, Peru",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucfm",
+  "fecha": "2026-11-21"
  }
 ]
