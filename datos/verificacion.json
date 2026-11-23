@@ -1,18 +1,18 @@
 {
- "fecha": "2026-11-17",
- "revisadas": 246,
- "vivas": 212,
- "con_problema": 34,
+ "fecha": "2026-11-23",
+ "revisadas": 249,
+ "vivas": 211,
+ "con_problema": 38,
  "detalle": [
   {
    "iso3": "BRA",
    "nombre": "Planalto notícias",
-   "estado": "quieta hace 1414 días"
+   "estado": "no responde (RemoteDisconnected)"
   },
   {
    "iso3": "BRA",
    "nombre": "Ministério da Defesa",
-   "estado": "quieta hace 1629 días"
+   "estado": "quieta hace 1636 días"
   },
   {
    "iso3": "CHL",
@@ -42,7 +42,7 @@
   {
    "iso3": "BOL",
    "nombre": "Brújula Digital",
-   "estado": "quieta hace 1748 días"
+   "estado": "quieta hace 1755 días"
   },
   {
    "iso3": "BOL",
@@ -52,7 +52,7 @@
   {
    "iso3": "BOL",
    "nombre": "Presidencia BO",
-   "estado": "quieta hace 32 días"
+   "estado": "quieta hace 39 días"
   },
   {
    "iso3": "COL",
@@ -80,14 +80,19 @@
    "estado": "no responde (URLError)"
   },
   {
+   "iso3": "BLZ",
+   "nombre": "Belize Press Office",
+   "estado": "no responde (URLError)"
+  },
+  {
    "iso3": "CRI",
    "nombre": "Semanario Universidad",
    "estado": "HTTP 530"
   },
   {
-   "iso3": "CRI",
-   "nombre": "Presidencia CR",
-   "estado": "quieta hace 42 días"
+   "iso3": "SLV",
+   "nombre": "Diario Co Latino",
+   "estado": "no responde (TimeoutError)"
   },
   {
    "iso3": "SLV",
@@ -96,13 +101,18 @@
   },
   {
    "iso3": "HND",
+   "nombre": "Proceso Digital",
+   "estado": "HTTP 429"
+  },
+  {
+   "iso3": "HND",
    "nombre": "Secretaría de Seguridad HN",
-   "estado": "quieta hace 67 días"
+   "estado": "quieta hace 74 días"
   },
   {
    "iso3": "NIC",
    "nombre": "TN8",
-   "estado": "quieta hace 77 días"
+   "estado": "quieta hace 83 días"
   },
   {
    "iso3": "PAN",
@@ -112,7 +122,12 @@
   {
    "iso3": "PAN",
    "nombre": "Crítica",
-   "estado": "quieta hace 570 días"
+   "estado": "quieta hace 576 días"
+  },
+  {
+   "iso3": "CUB",
+   "nombre": "Periodismo de Barrio",
+   "estado": "quieta hace 35 días"
   },
   {
    "iso3": "CUB",
@@ -142,27 +157,27 @@
   {
    "iso3": "GRD",
    "nombre": "Parliament GD",
-   "estado": "quieta hace 63 días"
+   "estado": "quieta hace 69 días"
   },
   {
    "iso3": "KNA",
    "nombre": "ZIZ Online",
-   "estado": "quieta hace 33 días"
+   "estado": "quieta hace 40 días"
   },
   {
    "iso3": "LCA",
    "nombre": "Govt Saint Lucia news",
-   "estado": "HTTP 500"
+   "estado": "HTTP 307"
   },
   {
    "iso3": "VCT",
    "nombre": "Searchlight",
-   "estado": "quieta hace 43 días"
+   "estado": "quieta hace 49 días"
   },
   {
    "iso3": "VCT",
    "nombre": "NEMO SVG",
-   "estado": "quieta hace 35 días"
+   "estado": "quieta hace 42 días"
   },
   {
    "iso3": "BRA",
@@ -170,9 +185,14 @@
    "estado": "no es un feed"
   },
   {
+   "iso3": "SLV",
+   "nombre": "Ministerio de Gobernación",
+   "estado": "HTTP 403"
+  },
+  {
    "iso3": "PAN",
    "nombre": "Universidad de Panamá",
-   "estado": "quieta hace 40 días"
+   "estado": "quieta hace 46 días"
   }
  ]
 }
