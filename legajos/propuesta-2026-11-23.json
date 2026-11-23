@@ -1,0 +1,20 @@
+[
+ {
+  "letra": "?",
+  "fundamento": "El legajo muestra solo 8 mensajes publicados en 2009 y carece de dominio web verificable o evidencia de continuidad y reconocimiento oficial, por lo que no hay suficiente información para calificar la fiabilidad.",
+  "seguro": false,
+  "fuente": "Paraguay TV",
+  "iso3": "PRY",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Falta información sobre la trayectoria, estándares editoriales y reputación de The Grenada Informer para evaluar su fiabilidad.",
+  "seguro": false,
+  "fuente": "The Grenada Informer",
+  "iso3": "GRD",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ }
+]
