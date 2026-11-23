@@ -143,9 +143,6 @@
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q134540736",
   "confirmado": false,
-  "cuerpos": [
-   "Salvadoran Legislative Assembly"
-  ],
   "confirmacion": {
    "estado": "buscada y no hallada",
    "revisado": "2026-11-23",
@@ -172,20 +169,6 @@
     "Instituto Nacional Electoral"
    ]
   }
- },
- {
-  "fecha": "2027-07-18",
-  "iso3": "HTI",
-  "titulo": "Haitian Chamber of Deputies",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional",
-  "cuerpos": [
-   "Haitian Senate",
-   "Haitian Presidency"
-  ]
  },
  {
   "iso3": "ARG",
