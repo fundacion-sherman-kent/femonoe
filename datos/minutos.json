@@ -7611,14 +7611,134 @@
    "flujo": "FEMÓNOE · corrida diaria",
    "deposito": "femonoe",
    "minutos": 8
+  },
+  "45353354359": {
+   "mes": "2026-11",
+   "dia": "2026-11-24",
+   "hora": "08:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 2
+  },
+  "45324145924": {
+   "mes": "2026-11",
+   "dia": "2026-11-24",
+   "hora": "04:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "45315357400": {
+   "mes": "2026-11",
+   "dia": "2026-11-24",
+   "hora": "02:51",
+   "flujo": "FEMÓNOE · buzón",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "45294511713": {
+   "mes": "2026-11",
+   "dia": "2026-11-24",
+   "hora": "00:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 2
+  },
+  "45268018626": {
+   "mes": "2026-11",
+   "dia": "2026-11-23",
+   "hora": "21:16",
+   "flujo": "FEMÓNOE · publicar el sitio",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "45267859737": {
+   "mes": "2026-11",
+   "dia": "2026-11-23",
+   "hora": "21:15",
+   "flujo": "FEMÓNOE · corrida diaria",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "45260158376": {
+   "mes": "2026-11",
+   "dia": "2026-11-23",
+   "hora": "20:30",
+   "flujo": "FEMÓNOE · motor de automejora",
+   "deposito": "femonoe",
+   "minutos": 3
+  },
+  "45257610685": {
+   "mes": "2026-11",
+   "dia": "2026-11-23",
+   "hora": "20:16",
+   "flujo": "FEMÓNOE · calendario institucional",
+   "deposito": "femonoe",
+   "minutos": 2
+  },
+  "45256006826": {
+   "mes": "2026-11",
+   "dia": "2026-11-23",
+   "hora": "20:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 2
+  },
+  "45216171757": {
+   "mes": "2026-11",
+   "dia": "2026-11-23",
+   "hora": "16:24",
+   "flujo": "FEMÓNOE · calificar fuentes",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "45212865119": {
+   "mes": "2026-11",
+   "dia": "2026-11-23",
+   "hora": "16:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "45193804767": {
+   "mes": "2026-11",
+   "dia": "2026-11-23",
+   "hora": "14:24",
+   "flujo": "FEMÓNOE · buzón",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "45171275562": {
+   "mes": "2026-11",
+   "dia": "2026-11-23",
+   "hora": "12:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "45145900134": {
+   "mes": "2026-11",
+   "dia": "2026-11-23",
+   "hora": "09:18",
+   "flujo": "FEMÓNOE · publicar el sitio",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "45144885908": {
+   "mes": "2026-11",
+   "dia": "2026-11-23",
+   "hora": "09:12",
+   "flujo": "FEMÓNOE · corrida diaria",
+   "deposito": "femonoe",
+   "minutos": 8
   }
  },
- "medido": "2026-11-23T09:18:35+00:00",
+ "medido": "2026-11-24T09:20:50+00:00",
  "resumen": {
   "mes": "2026-11",
-  "minutos": 1395,
+  "minutos": 1429,
   "cuota": 2000,
   "sin_contar": 0,
-  "proyeccion": 1621
+  "proyeccion": 1626
  }
 }

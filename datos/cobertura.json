@@ -1,25 +1,25 @@
 {
- "medido": "2026-11-23",
+ "medido": "2026-11-24",
  "senales_por_ano_por_estado": {
-  "CUB": 46.5,
+  "CUB": 46.4,
   "COL": 26.8,
   "VEN": 25.2,
   "ECU": 15.0,
   "HTI": 15.0,
-  "BRA": 10.3,
-  "ARG": 8.7,
+  "BRA": 10.2,
+  "ARG": 8.6,
   "CHL": 7.9,
-  "MEX": 7.9,
+  "MEX": 7.8,
   "BOL": 7.1,
   "TTO": 7.1,
   "SLV": 7.1,
   "PAN": 6.3,
-  "PER": 4.8,
+  "PER": 4.7,
   "CRI": 3.9,
   "PRY": 3.2,
   "DOM": 3.2,
-  "HND": 3.2,
-  "GRD": 3.2,
+  "HND": 3.1,
+  "GRD": 3.1,
   "BLZ": 2.4,
   "GTM": 2.4,
   "JAM": 1.6,
@@ -267,6 +267,7 @@
    "ioda_alertas",
    "ooni_confirmados",
    "ooni_tasa",
+   "redes_gobernabilidad",
    "redes_seguridad"
   ],
   "TTO": [
@@ -527,6 +528,7 @@
    "ioda_alertas",
    "ooni_confirmados",
    "ooni_tasa",
+   "redes_gobernabilidad",
    "redes_seguridad"
   ],
   "TTO": [
@@ -597,7 +599,7 @@
   "PER": 5,
   "VEN": 5,
   "GUY": 4,
-  "SUR": 4,
+  "SUR": 5,
   "MEX": 5,
   "BLZ": 4,
   "CRI": 4,
@@ -609,8 +611,8 @@
   "CUB": 5,
   "DOM": 5,
   "HTI": 5,
-  "JAM": 5,
-  "TTO": 5,
+  "JAM": 4,
+  "TTO": 4,
   "BHS": 4,
   "BRB": 4,
   "ATG": 4,
@@ -622,7 +624,7 @@
  },
  "familias": {
   "hechos_gdelt": {
-   "ultima_fila": "2026-11-23",
+   "ultima_fila": "2026-11-24",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -640,9 +642,9 @@
    ]
   },
   "ooni": {
-   "ultima_fila": "2026-11-23",
+   "ultima_fila": "2026-11-24",
    "atraso_dias": 0,
-   "estados_con_lectura": 18,
+   "estados_con_lectura": 17,
    "estados_sin_lectura": [
     "ATG",
     "BHS",
@@ -654,10 +656,11 @@
     "GTM",
     "GUY",
     "HND",
+    "JAM",
     "KNA",
     "LCA",
     "NIC",
-    "SUR",
+    "TTO",
     "VCT"
    ],
    "estados_con_algun_valor": 18,
@@ -688,7 +691,7 @@
    ]
   },
   "ioda": {
-   "ultima_fila": "2026-11-23",
+   "ultima_fila": "2026-11-24",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -702,7 +705,7 @@
    ]
   },
   "cloudflare": {
-   "ultima_fila": "2026-11-23",
+   "ultima_fila": "2026-11-24",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -735,7 +738,7 @@
    ]
   },
   "redes": {
-   "ultima_fila": "2026-11-23",
+   "ultima_fila": "2026-11-24",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
