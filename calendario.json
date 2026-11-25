@@ -86,6 +86,16 @@
   }
  },
  {
+  "fecha": "2026-12-16",
+  "iso3": "DMA",
+  "titulo": "Dominican House of Assembly",
+  "confirmado": true,
+  "tipo": "eleccion",
+  "fuente": "ElectionGuide (IFES)",
+  "url": "https://www.electionguide.org/elections/type/upcoming/",
+  "origen": "nacional"
+ },
+ {
   "iso3": "HTI",
   "fecha": "2027-01-11",
   "tipo": "proceso electoral",
