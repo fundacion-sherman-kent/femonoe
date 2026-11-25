@@ -82,7 +82,7 @@
   "nota": "NO CONFIRMADA EN PRIMARIO. La trajo el analista de contexto al juzgar la alerta 2026-11-10-HTI-G, que además declaró no haber abierto Le Moniteur ni la Primature. El mismo analista la señaló como **el disparador institucional más cargado del trimestre** —unas 8.600 candidaturas registradas y 48 horas para impugnar— y recomendó una alerta sucesora que la abrace. Entra rotulada y pide confirmación contra el CEP o Le Moniteur antes de sostener un juicio.",
   "confirmacion": {
    "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-11-24"
+   "revisado": "2026-11-25"
   }
  },
  {
@@ -96,7 +96,7 @@
   "nota": "Mismo origen y mismo rótulo que la entrada del 15/12. Queda una discrepancia de fuentes sin resolver, declarada por el analista: si la inscripción de candidaturas cerró el 15/11/2026 o corre hasta el 9/2/2027.",
   "confirmacion": {
    "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-11-24"
+   "revisado": "2026-11-25"
   }
  },
  {
@@ -110,7 +110,7 @@
   "nota": "NO CONFIRMADA EN PRIMARIO, y el motivo importa. La página del propio caso 177 en icj-cij.org se abrió en vivo el 17/11/2026 y **no menciona 2027 ni ninguna audiencia**: su listado no registra acto alguno posterior a la providencia de junio de 2022 y no refleja la carta del Secretario de septiembre de 2026 que fijó estas fechas, que la prensa beliceña sí publicó. Es decir: la fuente que debería confirmarla está rezagada. Lo halló el décimo hombre al dictaminar la alerta 2026-11-11-BLZ-S y la Oficina lo verificó por su cuenta. Entra porque es el nodo institucional que ordena todo el expediente Belice-Guatemala del trimestre, y entra rotulada.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-11-24",
+   "revisado": "2026-11-25",
    "organismos": [
     "Elections and Boundaries Department",
     "Government Press Office"
@@ -128,7 +128,7 @@
   "nota": "La misma audiencia, cargada también para Guatemala: el detector trabaja por Estado y un hecho bilateral tiene que bajar el umbral de los dos. Mismo rótulo y mismo motivo que la entrada de Belice.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-11-24",
+   "revisado": "2026-11-25",
    "organismos": [
     "Diario de Centro America",
     "Ministerio de Gobernacion"
@@ -145,7 +145,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-11-24",
+   "revisado": "2026-11-25",
    "organismos": [
     "Tribunal Supremo Electoral"
    ]
@@ -194,7 +194,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-11-24",
+   "revisado": "2026-11-25",
    "organismos": [
     "Cámara Nacional Electoral",
     "Boletin Oficial de la Republica Argentina",
