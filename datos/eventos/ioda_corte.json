@@ -17620,5 +17620,14 @@
   "detalle": "alerta crítica de bgp",
   "fuente": "IODA, Georgia Tech",
   "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-HND-1795656600-gtr",
+  "fecha": "2026-11-26",
+  "iso3": "HND",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de gtr",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
  }
 ]
