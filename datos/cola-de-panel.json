@@ -1,25 +1,16 @@
 {
- "medido": "2026-11-25",
+ "medido": "2026-11-26",
  "modelo": "openai/gpt-oss-120b",
  "_nota": "Pasada gratuita de guardia. Decide si una señal merece panel; NO juzga. Si el modelo no contesta, la señal pasa igual: un filtro que descarta en silencio cuando su modelo está caído es peor que no tener filtro.",
  "abiertos_en_esta_pasada": 0,
  "cola": [
-  {
-   "dia": "2026-11-18",
-   "iso3": "HTI",
-   "eje": "entorno informativo",
-   "n": 1,
-   "veredicto": "RUIDO",
-   "motivo": "No hay detalle ni corroboración múltiple, solo una fuente única.",
-   "modelo": "openai/gpt-oss-120b"
-  },
   {
    "dia": "2026-11-19",
    "iso3": "ZHD",
    "eje": "gobernabilidad",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "No hay detalle del desvío y solo una fuente única, insuficiente para justificar un panel.",
+   "motivo": "La información carece de detalle y proviene de una única fuente, lo que impide validar la anomalía.",
    "modelo": "openai/gpt-oss-120b"
   },
   {
@@ -28,7 +19,7 @@
    "eje": "seguridad",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "No hay detalle ni evidencia concreta que justifique su estudio.",
+   "motivo": "Falta de detalle y datos concretos para evaluar la anomalía.",
    "modelo": "openai/gpt-oss-120b"
   },
   {
@@ -37,7 +28,16 @@
    "eje": "gobernabilidad",
    "n": 2,
    "veredicto": "RUIDO",
-   "motivo": "No se proporcionan datos ni detalles que permitan identificar una anomalía concreta.",
+   "motivo": "No se proporcionan datos ni detalle del desvío, impidiendo evaluar su relevancia.",
+   "modelo": "openai/gpt-oss-120b"
+  },
+  {
+   "dia": "2026-11-25",
+   "iso3": "COL",
+   "eje": "seguridad",
+   "n": 1,
+   "veredicto": "RUIDO",
+   "motivo": "No hay detalle ni evidencia clara que justifique una investigación, por lo que parece ruido estadístico.",
    "modelo": "openai/gpt-oss-120b"
   }
  ]
