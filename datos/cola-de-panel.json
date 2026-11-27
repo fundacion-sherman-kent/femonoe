@@ -10,7 +10,7 @@
    "eje": "seguridad",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "La información carece de detalle y contexto suficiente para determinar una anomalía relevante.",
+   "motivo": "La información es insuficiente y carece de detalle para determinar una anomalía significativa.",
    "modelo": "openai/gpt-oss-120b"
   },
   {
@@ -19,7 +19,7 @@
    "eje": "gobernabilidad",
    "n": 2,
    "veredicto": "RUIDO",
-   "motivo": "No se proporcionan datos ni detalles específicos que justifiquen una investigación profunda.",
+   "motivo": "No se provee detalle ni evidencia clara de la anomalía, por lo que no se justifica un estudio inmediato.",
    "modelo": "openai/gpt-oss-120b"
   },
   {
@@ -28,7 +28,7 @@
    "eje": "seguridad",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "No se proporcionó detalle ni evidencia clara de la anomalía, por lo que parece ruido estadístico.",
+   "motivo": "La información provista es insuficiente y carece de detalle concreto para justificar un estudio de panel.",
    "modelo": "openai/gpt-oss-120b"
   }
  ]
