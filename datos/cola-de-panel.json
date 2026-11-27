@@ -10,7 +10,7 @@
    "eje": "seguridad",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "No hay detalle ni contexto suficiente para justificar un estudio de panel.",
+   "motivo": "Falta de detalle y datos concretos que justifiquen un análisis.",
    "modelo": "openai/gpt-oss-120b"
   },
   {
@@ -19,7 +19,7 @@
    "eje": "gobernabilidad",
    "n": 2,
    "veredicto": "RUIDO",
-   "motivo": "No se provee detalle ni evidencia clara de la anomalía, por lo que parece ruido estadístico.",
+   "motivo": "No hay detalle ni evidencia clara que justifique una investigación.",
    "modelo": "openai/gpt-oss-120b"
   },
   {
@@ -28,7 +28,7 @@
    "eje": "seguridad",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "No se dispone de detalle ni evidencia suficiente para justificar un estudio de panel.",
+   "motivo": "No se dispone de detalle ni datos concretos que justifiquen su estudio.",
    "modelo": "openai/gpt-oss-120b"
   }
  ]
