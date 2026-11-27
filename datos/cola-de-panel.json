@@ -10,7 +10,7 @@
    "eje": "seguridad",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "No hay información suficiente ni detalle del desvío para justificar un estudio.",
+   "motivo": "Falta de detalle y datos concretos impide determinar la relevancia de la anomalía.",
    "modelo": "openai/gpt-oss-120b"
   },
   {
@@ -19,7 +19,7 @@
    "eje": "gobernabilidad",
    "n": 2,
    "veredicto": "RUIDO",
-   "motivo": "No se provee detalle del desvío ni evidencia suficiente para justificar un estudio.",
+   "motivo": "No se brinda detalle ni evidencia concreta que justifique una investigación.",
    "modelo": "openai/gpt-oss-120b"
   },
   {
@@ -28,7 +28,7 @@
    "eje": "seguridad",
    "n": 1,
    "veredicto": "RUIDO",
-   "motivo": "No hay detalle ni datos concretos que permitan evaluar la supuesta anomalía.",
+   "motivo": "La información es insuficiente y carece de detalles concretos para determinar una anomalía significativa.",
    "modelo": "openai/gpt-oss-120b"
   }
  ]
