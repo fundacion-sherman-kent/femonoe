@@ -148,7 +148,33 @@ def _ya_tiene_alerta(fecha, iso3, eje):
 
 
 def _veredicto(clave, modelo, s, iso3):
-    """(veredicto, motivo). Ante cualquier duda, PANEL: ver la cabecera."""
+    """EL FILTRO ESTÁ APAGADO POR DECISIÓN DE LA DIRECCIÓN DEL 27/11/2026.
+
+    **Qué hacía y por qué se apagó.** Este paso le preguntaba a un modelo
+    gratuito si una señal merecía panel. Se escribió el 17/11 para que, ante
+    la duda, **abriera**. Medido el 27/11 sobre toda su vida: juzgó **6 señales,
+    descartó 5 y abrió cero**, y las cinco con el mismo motivo —«no hay
+    detalle», «información insuficiente»—. Tres señales de países distintos
+    recibieron la misma frase.
+
+    No estaba dudando: estaba diciendo que no, y siempre por lo mismo. La causa
+    es de esta casa, no del modelo: se le pasaba que un número había subido,
+    no qué había pasado. Un filtro que no entiende lo que mira no filtra
+    ruido: **filtra todo**.
+
+    **Lo que queda.** La máquina de abrir borradores y armar el expediente se
+    conserva entera; lo único que sale es el juicio sobre qué merece panel.
+    Toda señal abre borrador y el panel ciego decide, que es como la casa
+    trabajaba antes del 17/11. El tope por pasada sigue en pie.
+
+    **Si vuelve a encenderse**, tiene que ser con el expediente armado adelante
+    —no con el número suelto— y con una medición que muestre que descarta
+    algo y deja pasar algo. Un filtro que nunca deja pasar no se puede evaluar.
+    """
+    return "PANEL", "el filtro está apagado desde el 27/11/2026: toda señal pasa al panel"
+
+
+def _veredicto_apagado(clave, modelo, s, iso3):
     if not (clave and modelo):
         return "PANEL", "sin modelo gratuito disponible: pasa igual, por diseño"
     try:

@@ -297,6 +297,18 @@ def _madura(familia: str, dia: date) -> bool:
     ficha = conf.get(familia)
     if not isinstance(ficha, dict) or not ficha.get("desde"):
         return True          # familia sin declaración: se asume con historia
+    # UNA FECHA DE HABILITACION EXPLICITA MANDA SOBRE LOS 60 DIAS.
+    #
+    # `desde` es un HECHO: cuando la familia empezo a recolectar, y no se toca.
+    # `corrobora_desde` es una DECISION de la direccion, con su motivo escrito
+    # en la ficha. Separarlas importa: adelantar la madurez falsificando la
+    # fecha de arranque dejaria el registro mintiendo sobre cuanta historia
+    # tiene la familia, que es justo el dato que la regla de los 60 dias usa.
+    if ficha.get("corrobora_desde"):
+        try:
+            return dia >= date.fromisoformat(ficha["corrobora_desde"])
+        except ValueError:
+            pass
     try:
         desde = date.fromisoformat(ficha["desde"])
     except ValueError:

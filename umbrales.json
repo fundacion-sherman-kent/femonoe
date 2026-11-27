@@ -253,7 +253,8 @@
   },
   "oficial": {
    "desde": "2026-10-07",
-   "nota": "Lo que publica el propio organismo del Estado: autoridades electorales, policías, gobiernos y asambleas. Es independiente de la prensa y de los conjuntos globales de eventos, que son las otras dos maneras de saber lo mismo. Nace el 7/10/2026 y, como cualquier familia nueva, no corrobora hasta tener 60 días de recolección propia: madura el 6/12/2026."
+   "nota": "Lo que publica el propio organismo del Estado: autoridades electorales, policías, gobiernos y asambleas. Es independiente de la prensa y de los conjuntos globales de eventos, que son las otras dos maneras de saber lo mismo. Nace el 7/10/2026 y, como cualquier familia nueva, no corrobora hasta tener 60 días de recolección propia: madura el 6/12/2026.\n\nHABILITADA POR LA DIRECCION EL 27/11/2026, antes de los 60 dias. Cumplia el 6/12. La Oficina llevo el caso a decision porque en esos 60 dias la familia NO reporto un solo hecho, y una familia muda que empieza a contar como segunda fuente hace que las alertas parezcan mejor respaldadas de lo que estan. La direccion resolvio habilitarla igual.\n\nLO QUE LA OFICINA VERIFICO ANTES DE EJECUTAR, y acota el riesgo: la corroboracion por presencia -el unico camino por el que una familia confirma SIN medir nada- alcanza solo a `redes`; `oficial` no participa. Asi que mientras estas fuentes esten calladas no inflan ninguna alerta: la habilitacion solo significa que, cuando reporten, cuentan enseguida en vez de esperar.\n\nEL MOTIVO DEL SILENCIO ESTA MEDIDO Y NO ES DE LAS FUENTES: el vigia leia 13 de los 31 Estados del padron porque su presupuesto de tiempo quedo dimensionado para 19 sitios y hoy hay 59. Se arregla el mismo dia.",
+   "corrobora_desde": "2026-11-27"
   }
  },
  "redes_coordinado_definicion": {
