@@ -1,11 +1,11 @@
 {
  "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
- "traido_el": "2026-11-27T09:24:24+00:00",
+ "traido_el": "2026-11-28T09:19:42+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent",
   "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
   "licencia": "CC BY 4.0",
-  "corrida_de_siwa": "2026-11-27T05:09:02+00:00"
+  "corrida_de_siwa": "2026-11-28T07:49:04+00:00"
  },
  "cortes_del_termometro": {
   "al_dia": "≤1 año",
@@ -13,10 +13,10 @@
   "atrasado": "4 años o más"
  },
  "resumen_siwa": {
-  "indicadores_medidos": 197,
-  "mediana_antiguedad_anios": 1,
+  "indicadores_medidos": 198,
+  "mediana_antiguedad_anios": 1.0,
   "al_dia_1_anio_o_menos": 132,
-  "tibio_2_a_3_anios": 51,
+  "tibio_2_a_3_anios": 52,
   "atrasado_4_anios_o_mas": 14,
   "series_detenidas_declaradas": 3,
   "archivos_leidos": 99,
@@ -179,19 +179,51 @@
  ],
  "vigia": {
   "desplegado": true,
-  "organismos": 19,
+  "organismos": 59,
   "vigilados": [
    "DOM",
    "MEX-CHH",
+   "URY",
    "GUY",
    "BRB",
    "BHS-POL",
-   "BHS-OPM"
+   "BHS-OPM",
+   "GUY-DPI",
+   "KNA-SKNIS",
+   "ARG-GOB",
+   "ARG-SEG",
+   "BOL-SEG",
+   "BRA-GOB",
+   "BRA-SEG",
+   "CHL-SEG",
+   "COL-GOB",
+   "COL-GOB2",
+   "ECU-GOB",
+   "PRY-SEG",
+   "URY-SEG",
+   "MEX-SEG",
+   "GTM-GOB",
+   "GTM-SEG",
+   "BLZ-GOB",
+   "NIC-GOB",
+   "PAN-GOB",
+   "PAN-SEG",
+   "DOM-GOB",
+   "JAM-GOB",
+   "BRB-GOB",
+   "GUY-SEG",
+   "GUY-GOB",
+   "SUR-GOB",
+   "SUR-GOB2",
+   "VCT-GOB",
+   "DMA-GOB",
+   "GRD-GOB",
+   "ATG-SEG"
   ],
   "no_vigilados": [
    {
     "clave": "ARG",
-    "por_que": "HTTP 522"
+    "por_que": "HTTP 530"
    },
    {
     "clave": "BOL",
@@ -230,16 +262,48 @@
     "por_que": "HTTP 503"
    },
    {
-    "clave": "URY",
-    "por_que": "HTTP 530"
-   },
-   {
     "clave": "BLZ",
     "por_que": "HTTP 500"
    },
    {
     "clave": "KNA-GOB",
     "por_que": "HTTP 504"
+   },
+   {
+    "clave": "BOL-GOB",
+    "por_que": "HTTP 530"
+   },
+   {
+    "clave": "PER-GOB",
+    "por_que": "HTTP 522"
+   },
+   {
+    "clave": "VEN-GOB",
+    "por_que": "HTTP 530"
+   },
+   {
+    "clave": "CRI-GOB",
+    "por_que": "HTTP 522"
+   },
+   {
+    "clave": "CUB-GOB",
+    "por_que": "HTTP 403"
+   },
+   {
+    "clave": "CUB-GOB2",
+    "por_que": "HTTP 522"
+   },
+   {
+    "clave": "CUB-GOB3",
+    "por_que": "HTTP 500"
+   },
+   {
+    "clave": "DOM-SEG",
+    "por_que": "HTTP 403"
+   },
+   {
+    "clave": "TTO-GOB",
+    "por_que": "HTTP 522"
    }
   ]
  }

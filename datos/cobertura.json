@@ -1,10 +1,10 @@
 {
- "medido": "2026-11-27",
+ "medido": "2026-11-28",
  "senales_por_ano_por_estado": {
-  "CUB": 45.8,
-  "COL": 27.4,
-  "VEN": 25.0,
-  "ECU": 14.9,
+  "CUB": 45.7,
+  "COL": 27.3,
+  "VEN": 25.7,
+  "ECU": 14.8,
   "HTI": 14.8,
   "BRA": 10.1,
   "ARG": 8.6,
@@ -13,7 +13,7 @@
   "BOL": 7.0,
   "TTO": 7.0,
   "SLV": 7.0,
-  "PAN": 6.3,
+  "PAN": 6.2,
   "PER": 4.7,
   "CRI": 3.9,
   "PRY": 3.2,
@@ -593,7 +593,7 @@
   "CHL": 5,
   "PRY": 5,
   "URY": 5,
-  "BOL": 4,
+  "BOL": 5,
   "COL": 5,
   "ECU": 5,
   "PER": 5,
@@ -602,11 +602,11 @@
   "SUR": 4,
   "MEX": 5,
   "BLZ": 4,
-  "CRI": 4,
+  "CRI": 5,
   "SLV": 5,
-  "GTM": 5,
+  "GTM": 4,
   "HND": 4,
-  "NIC": 5,
+  "NIC": 4,
   "PAN": 5,
   "CUB": 5,
   "DOM": 5,
@@ -619,12 +619,12 @@
   "DMA": 4,
   "GRD": 4,
   "KNA": 4,
-  "LCA": 5,
+  "LCA": 4,
   "VCT": 4
  },
  "familias": {
   "hechos_gdelt": {
-   "ultima_fila": "2026-11-27",
+   "ultima_fila": "2026-11-28",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -642,22 +642,23 @@
    ]
   },
   "ooni": {
-   "ultima_fila": "2026-11-27",
+   "ultima_fila": "2026-11-28",
    "atraso_dias": 0,
-   "estados_con_lectura": 19,
+   "estados_con_lectura": 18,
    "estados_sin_lectura": [
     "ATG",
     "BHS",
     "BLZ",
-    "BOL",
     "BRB",
-    "CRI",
     "DMA",
     "GRD",
+    "GTM",
     "GUY",
     "HND",
     "HTI",
     "KNA",
+    "LCA",
+    "NIC",
     "SUR",
     "VCT"
    ],
@@ -690,7 +691,7 @@
   },
   "ioda": {
    "ultima_fila": "2026-11-26",
-   "atraso_dias": 1,
+   "atraso_dias": 2,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
    "estados_con_algun_valor": 33,
@@ -703,7 +704,7 @@
    ]
   },
   "cloudflare": {
-   "ultima_fila": "2026-11-27",
+   "ultima_fila": "2026-11-28",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -736,7 +737,7 @@
    ]
   },
   "redes": {
-   "ultima_fila": "2026-11-27",
+   "ultima_fila": "2026-11-28",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
