@@ -1,30 +1,24 @@
 {
- "medido": "2026-11-17",
+ "medido": "2026-11-28",
  "con_red": false,
  "_nota": "Controles mecánicos del criterio de resolución, corridos ANTES del panel. No juzgan el hecho: dicen si el criterio tiene uno de los defectos que la casa ya pagó el 17/11/2026, cuando dos alertas murieron en el disenso y ninguna por el juicio.",
  "revisadas": {
-  "2026-10-15-COL-G": [
+  "2026-11-25-COL-S": [
    {
     "control": "sin dirección exacta",
     "que_dice": "El criterio nombra fuentes pero **ninguna dirección exacta**. Quien resuelve tiene que buscar y elegir, que es lo que el criterio vino a evitar; y sin dirección no se puede comprobar si la fuente responde ni si está al día."
    },
    {
-    "control": "plazo más corto que el proceso",
-    "que_dice": "**El plazo puede ser más corto que el proceso que se mide.** **el propio expediente lo dice con todas las letras** («fuera del plazo»): un analista ya advirtió que el hecho cae fuera del plazo, y el plazo se fijó igual Y el expediente nombra 13 fecha(s) POSTERIORES al vencimiento (2026-11-12): 2026-11-14, 2026-11-15, 2026-11-16, 2026-11-20. Si el hecho depende de un proceso con su propio tiempo de maduración, el plazo tiene que abrazarlo: si no, el juicio se resuelve por el calendario y no por el análisis. Es lo que pasó con la alerta de Colombia del 15/10/2026, cuyo fundamento ya advertía que la fecha caería fuera del plazo."
-   }
-  ],
-  "2026-11-10-HTI-G": [
-   {
-    "control": "actor sin gaceta",
-    "que_dice": "El hecho admite actos de 2 Estados y **no se pudo atribuir una gaceta oficial ni un órgano legislativo** a: Haití, El Salvador. Nombrar al Ejecutivo no cubre a un Estado — las leyes y los decretos no salen por la oficina de prensa, y eso rompió la alerta de Haití del 10/11/2026 (lección L-08). **Ojo con el falso positivo:** la atribución es por cláusula, así que una gaceta nombrada sin su país —«Le Moniteur, journal officiel de la République»— no se empareja. Verificar a mano y, si está, escribir el país al lado."
+    "control": "sin ventana",
+    "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
    },
    {
-    "control": "sin dirección exacta",
-    "que_dice": "El criterio nombra fuentes pero **ninguna dirección exacta**. Quien resuelve tiene que buscar y elegir, que es lo que el criterio vino a evitar; y sin dirección no se puede comprobar si la fuente responde ni si está al día."
+    "control": "no puede fallar",
+    "que_dice": "Ningún analista escribió la prueba del criterio corrida hacia atrás. Sin eso no se sabe si el criterio discrimina o se cumple siempre."
    },
    {
-    "control": "plazo más corto que el proceso",
-    "que_dice": "**El plazo puede ser más corto que el proceso que se mide.** **el propio expediente lo dice con todas las letras** («fuera del plazo»): un analista ya advirtió que el hecho cae fuera del plazo, y el plazo se fijó igual Y el expediente nombra 2 fecha(s) POSTERIORES al vencimiento (2026-12-08): 2026-12-15, 2026-12-18. Si el hecho depende de un proceso con su propio tiempo de maduración, el plazo tiene que abrazarlo: si no, el juicio se resuelve por el calendario y no por el análisis. Es lo que pasó con la alerta de Colombia del 15/10/2026, cuyo fundamento ya advertía que la fecha caería fuera del plazo."
+    "control": "fuente ciega",
+    "que_dice": "El criterio no nombra ninguna fuente consultable. Sin fuente nombrada, resolver la alerta es una opinión."
    }
   ]
  }

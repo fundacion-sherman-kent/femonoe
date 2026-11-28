@@ -1,5 +1,5 @@
-# FEMÓNOE · señales del 2026-11-26
+# FEMÓNOE · señales del 2026-11-27
 
-Umbrales versión 1.4 (huella 022843e6d5d1). **0 señales** pasaron el umbral. Ninguna es una alerta todavía: la alerta la escribe una persona.
+Umbrales versión 1.4 (huella 756646726932). **0 señales** pasaron el umbral. Ninguna es una alerta todavía: la alerta la escribe una persona.
 
 Sin señales. Ningún país de los 33 se salió de lo habitual.
