@@ -257,6 +257,60 @@ def _atraso_del_robot(hoy):
                     "El sitio sigue mostrando esa fecha sin decir que es vieja.")
 
 
+
+HECHOS_OFICIALES = RAIZ / "datos" / "eventos" / "vigia_organismo.json"
+
+
+def _hechos_oficiales_nuevos(estado):
+    """Los hechos que publican los propios organismos del Estado, avisados uno a uno.
+
+    POR QUE EXISTE. La puerta G-8/S-9 declara una alerta cuando un organismo del
+    propio Estado publica una medida de excepcion, y alcanza con UNA publicacion:
+    no espera persistencia ni segunda jornada. Es la unica puerta que le sirve a
+    un Estado chico, cuyos hechos son picos de un solo dia.
+
+    Esa puerta dio CERO desde que existe, y el 27/11/2026 se midio por que: el
+    padron eran 16 autoridades electorales de 21, con vocabulario electoral, en
+    un ano sin elecciones; y el vigia corria en un servidor desplegado el 3/11,
+    tres semanas antes de que se sumaran 38 fuentes nuevas, asi que ni siquiera
+    las abria. Arreglado lo uno y lo otro, el primer hecho que entre por aca es
+    la prueba de que la cadena funciona de punta a punta.
+
+    LA DIRECCION PIDIO QUE SE LE AVISE. Se avisa por el mismo canal que ya usa
+    la casa, dentro de una corrida que ya se paga: no cuesta un token ni depende
+    de que nadie se acuerde de mirar.
+
+    NO SE REPITE. Cada hecho se avisa una sola vez, por su identificador. El
+    primero se anuncia como lo que es; los siguientes van en seco.
+    """
+    try:
+        hechos = json.loads(HECHOS_OFICIALES.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    ya = set(estado.get("hechos_oficiales_avisados", []))
+    nuevos = [h for h in hechos if h.get("id") and h["id"] not in ya]
+    return nuevos
+
+
+def _texto_de_hechos_oficiales(nuevos, primera_vez):
+    L = []
+    if primera_vez:
+        L += ["FEMONOE - PRIMER HECHO POR FUENTE OFICIAL", "",
+              "Un organismo del Estado publico una medida de su propia materia. "
+              "Es la primera vez que esta puerta produce algo: hasta hoy llevaba "
+              "cero. Alcanza con una publicacion y no espera segunda jornada.", ""]
+    else:
+        L += ["FEMONOE - hecho por fuente oficial", ""]
+    for h in nuevos[:5]:
+        L += [f"{h.get('fecha','')} - {h.get('iso3','')} - {h.get('eje','')}",
+              f"  {str(h.get('detalle',''))[:320]}",
+              f"  Fuente: {h.get('fuente','')}", ""]
+    if len(nuevos) > 5:
+        L.append(f"(y {len(nuevos) - 5} mas)")
+    L.append("Abre borrador y pasa al panel ciego. Nadie publica nada todavia.")
+    return "\n".join(L)
+
+
 def main():
     hoy = datetime.now(timezone.utc).date()
 
@@ -278,16 +332,33 @@ def main():
             print(f"  {a['id']} · venció hace {dias} día(s)")
         _mandar(_texto_de_vencidas(vencidas))
 
-    por_dia = _senales_recientes(hoy)
-    if not por_dia:
-        print("Aviso: todavía no hay señales guardadas.")
-        return
     estado = {}
     if ESTADO.exists():
         try:
             estado = json.loads(ESTADO.read_text(encoding="utf-8"))
         except ValueError:
             estado = {}
+
+    # LA PUERTA OFICIAL. Va antes que las señales porque es un hecho publicado
+    # por el propio Estado, no un desvío estadístico, y porque la dirección
+    # pidió expresamente que el primero le llegue.
+    nuevos_of = _hechos_oficiales_nuevos(estado)
+    if nuevos_of:
+        primera = not estado.get("hechos_oficiales_avisados")
+        print(f"HECHOS OFICIALES NUEVOS: {len(nuevos_of)}"
+              + (" - ES EL PRIMERO DE LA PLATAFORMA" if primera else ""))
+        _mandar(_texto_de_hechos_oficiales(nuevos_of, primera))
+        estado["hechos_oficiales_avisados"] = sorted(
+            set(estado.get("hechos_oficiales_avisados", []))
+            | {h["id"] for h in nuevos_of})
+        ESTADO.parent.mkdir(parents=True, exist_ok=True)
+        ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1) + "\n",
+                          encoding="utf-8")
+
+    por_dia = _senales_recientes(hoy)
+    if not por_dia:
+        print("Aviso: todavía no hay señales guardadas.")
+        return
     con_alerta = _con_alerta_abierta()
     pares = {p for dia in por_dia.values() for p in dia}
     avisados = 0
