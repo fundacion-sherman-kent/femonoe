@@ -1,11 +1,16 @@
 {
  "dia": "20261129",
- "ultimo_sello": "20261129001500",
- "protesta": {},
+ "ultimo_sello": "20261129041500",
+ "protesta": {
+  "CUB": 1
+ },
  "violencia": {
   "ARG": 4,
-  "MEX": 1
+  "MEX": 1,
+  "GTM": 2,
+  "TTO": 1,
+  "CUB": 1
  },
- "porciones_contadas": 2,
- "medido": "2026-11-29T00:07:30+00:00"
+ "porciones_contadas": 18,
+ "medido": "2026-11-29T04:07:25+00:00"
 }
