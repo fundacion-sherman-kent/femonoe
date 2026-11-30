@@ -1,12 +1,12 @@
 {
  "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
  "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
- "traido_el": "2026-11-29T09:23:38+00:00",
+ "traido_el": "2026-11-30T09:19:25+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
   "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
   "licencia": "CC BY 4.0",
-  "medido_en": "2026-11-28T22:56:52+00:00",
+  "medido_en": "2026-11-29T23:20:31+00:00",
   "calificacion": {
    "fiabilidad": "A",
    "credibilidad": 2,
@@ -211,6 +211,19 @@
    ],
    "corredores": [
     {
+     "origen": "PER",
+     "pais_origen": "Perú",
+     "destino": "BOL",
+     "pais_destino": "Bolivia",
+     "exportador_declara": 532850439,
+     "importador_declara": 738122956,
+     "brecha": 205272517,
+     "brecha_pct": 38.5,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": true,
+     "medido_en": "2026-11-29T14:32:00+00:00"
+    },
+    {
      "origen": "BOL",
      "pais_origen": "Bolivia",
      "destino": "CHL",
@@ -234,10 +247,10 @@
      "brecha_pct": -6.8,
      "sentido": "el importador declara menos",
      "llama_la_atencion": true,
-     "medido_en": "2026-11-15T12:57:22+00:00"
+     "medido_en": "2026-11-29T23:20:31+00:00"
     }
    ],
-   "marcados": 1
+   "marcados": 2
   },
   "ZVB": {
    "nombre": "Frontera Venezuela–Brasil",
