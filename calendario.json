@@ -1,14 +1,5 @@
 [
  {
-  "iso3": "BHS",
-  "fecha": "2026-09-30",
-  "tipo": "elección",
-  "titulo": "2026 Bahamian parliamentary election",
-  "fuente": "Wikidata",
-  "url": "http://www.wikidata.org/entity/Q110160162",
-  "confirmado": false
- },
- {
   "iso3": "BRA",
   "fecha": "2026-10-04",
   "tipo": "elección",
@@ -86,17 +77,6 @@
   }
  },
  {
-  "fecha": "2026-12-16",
-  "iso3": "DMA",
-  "titulo": "Dominican House of Assembly",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional",
-  "cuerpos": []
- },
- {
   "iso3": "HTI",
   "fecha": "2027-01-11",
   "tipo": "proceso electoral",
@@ -160,10 +140,7 @@
    "organismos": [
     "Tribunal Supremo Electoral"
    ]
-  },
-  "cuerpos": [
-   "Salvadoran Legislative Assembly"
-  ]
+  }
  },
  {
   "iso3": "MEX",
@@ -180,20 +157,6 @@
    "texto": "6 de junio de 2027",
    "organismo": "Instituto Nacional Electoral"
   }
- },
- {
-  "fecha": "2027-07-18",
-  "iso3": "HTI",
-  "titulo": "Haitian Chamber of Deputies",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional",
-  "cuerpos": [
-   "Haitian Senate",
-   "Haitian Presidency"
-  ]
  },
  {
   "iso3": "ARG",
