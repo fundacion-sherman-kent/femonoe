@@ -56,6 +56,14 @@
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
  },
  {
+  "iso3": "MEX",
+  "fuente": "USGS",
+  "nivel": "M6.8",
+  "titulo": "4 km ESE of Nueva Palestina, Mexico",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4",
+  "fecha": "2026-11-30"
+ },
+ {
   "iso3": "PER",
   "fuente": "USGS",
   "nivel": "M6.7",
