@@ -582,8 +582,18 @@ def _aplicar_reglas(a):
 
 def _registrar(a, accion, motivo):
     """Todo lo que la dirección corrige o rechaza queda anotado. De acá aprende
-    el aprendiz: sin registro no hay nada que aprender."""
-    carpeta = RAIZ / "curaduria"
+    el aprendiz: sin registro no hay nada que aprender.
+
+    LA CARPETA CUELGA DE `ALERTAS`, NO DE LA RAIZ, Y ESO NO ES UN DETALLE. El
+    1/12/2026, probando la eleccion del panel contra expedientes de mentira en
+    una carpeta temporal, las anotaciones igual cayeron en el libro de curaduria
+    de PRODUCCION: una linea con el pais «TST» quedo entre los juicios reales, y
+    de ese libro aprende el aprendiz. Se detecto al ir a empujar y se revirtio.
+
+    Ahora basta con mover `ALERTAS` para que el libro se mueva con ella: probar
+    deja de poder ensuciar lo que la casa usa para aprender.
+    """
+    carpeta = ALERTAS.parent / "curaduria"
     carpeta.mkdir(exist_ok=True)
     prop = a.get("juicio_propuesto") or {}
     j = a["juicio"]
