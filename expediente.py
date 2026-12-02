@@ -86,11 +86,54 @@ def _tasa_base(senal, iso3, hasta, umbral):
 def _prensa(iso3, eje, hasta):
     """Titulares del propio país, de las fuentes del padrón. Sin esto el analista
     tendría que navegar, y ahí es donde el gasto se vuelve imprevisible."""
+    # EL FILTRO POR EJE, Y POR QUE ESTE IMPORT SE ESCRIBE ASI.
+    #
+    # Hasta el 1/12/2026 decia `from colectores.redes import EJES` dentro de un
+    # try con `except Exception: patron = None`. **Ese import FALLABA SIEMPRE**
+    # -ModuleNotFoundError: No module named 'comun', porque redes.py importa a
+    # sus vecinos por nombre corto y eso solo funciona con `colectores` en la
+    # ruta, no importandolo como paquete- y el except se lo tragaba sin ruido.
+    #
+    # Resultado: `patron` quedaba en None, **no se aplicaba ningun filtro**, y
+    # el apartado publicaba el flujo ENTERO de mensajes del pais bajo el titulo
+    # "Prensa del pais, filtrada por el eje". Las dos mitades del titulo eran
+    # falsas. Medido el 1/12/2026 sobre el expediente de Colombia, eje
+    # seguridad: 42 lineas con resultados de un juego de adivinar palabras,
+    # otro de adivinar animales, chistes sobre futbol y comentarios sobre una
+    # app de naturaleza. Cero fuentes con emisor identificable.
+    #
+    # Lo hallo un analista de contexto al declarar sus vacios, no un control.
+    # Ningun control lo veia porque el apartado SIEMPRE traia texto: lo que
+    # fallaba no era la cantidad, era que no era lo que decia ser.
+    #
+    # AHORA EL FALLO ES RUIDOSO. Si el patron no se consigue, el apartado lo
+    # dice y no muestra nada. Un apartado vacio y declarado es informacion; uno
+    # lleno de ruido rotulado como prensa es desinformacion al propio analista.
+    import sys
+    if str(RAIZ / "colectores") not in sys.path:
+        sys.path.insert(0, str(RAIZ / "colectores"))
+    # SEGUNDO DEFECTO, DEBAJO DEL PRIMERO: `EJES` guarda el patron como TEXTO,
+    # no compilado, y este apartado llamaba `patron.search(...)`. Es decir que
+    # aunque el import hubiera andado, habria reventado. Este camino NUNCA
+    # funciono desde que se escribio: primero fallaba callado por el import y
+    # debajo esperaba un AttributeError. Se compila aca.
+    #
+    # Y LA CLAVE DEL EJE NO ES LA MISMA EN LOS DOS LADOS: la alerta dice
+    # «entorno informativo» y `redes.EJES` lo llama «informativo».
     try:
-        from colectores.redes import EJES
-        patron = EJES.get(eje)
-    except Exception:                                  # noqa: BLE001
-        patron = None
+        from redes import EJES
+        clave = {"entorno informativo": "informativo"}.get(eje, eje)
+        crudo = EJES.get(clave)
+        patron = re.compile(crudo, re.I) if isinstance(crudo, str) else crudo
+    except Exception as e:                             # noqa: BLE001
+        return [{"fecha": "", "fuente": "control",
+                 "titular": f"SIN FILTRO POR EJE ({type(e).__name__}): este apartado "
+                            f"queda vacio a proposito. Antes de declararlo vacio se "
+                            f"publicaba el flujo entero sin filtrar, rotulado como prensa."}]
+    if patron is None:
+        return [{"fecha": "", "fuente": "control",
+                 "titular": f"El eje «{eje}» no tiene patron declarado en redes.EJES. "
+                            f"Apartado vacio a proposito."}]
     vistos, salida = set(), []
     for k in range(DIAS_PRENSA):
         archivo = MENSAJES / f"{hasta - timedelta(days=k)}.jsonl"
@@ -174,7 +217,11 @@ def armar(ident):
                   for e in hechos[:5]]
 
     prensa = _prensa(iso3, eje, dia)
-    L += ["", f"## 5 · Prensa del país, {DIAS_PRENSA} días, filtrada por el eje", ""]
+    L += ["", f"## 5 · Mensajes públicos de cuentas del país, {DIAS_PRENSA} días, filtrados por el eje", "",
+      "> No es prensa y no debe leerse como tal: son mensajes de redes de "
+      "cuentas radicadas en el país, sin emisor acreditado. Sirven para ver "
+      "de qué se habla, no para sostener un hecho. Un dato que sólo aparece "
+      "acá entra marcado y con la credibilidad descendida.", ""]
     L += ([f"- {t['fecha']} · {t['titular']}" for t in prensa]
           or ["- Sin titulares del país que crucen el eje en la ventana. "
               "**La ausencia de cobertura también es un dato.**"])
