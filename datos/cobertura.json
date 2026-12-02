@@ -593,7 +593,7 @@
   "ARG": 5,
   "BRA": 5,
   "CHL": 5,
-  "PRY": 4,
+  "PRY": 5,
   "URY": 5,
   "BOL": 5,
   "COL": 5,
@@ -646,7 +646,7 @@
   "ooni": {
    "ultima_fila": "2026-12-02",
    "atraso_dias": 0,
-   "estados_con_lectura": 16,
+   "estados_con_lectura": 17,
    "estados_sin_lectura": [
     "ATG",
     "BHS",
@@ -661,7 +661,6 @@
     "KNA",
     "LCA",
     "NIC",
-    "PRY",
     "SUR",
     "TTO",
     "VCT"

@@ -8435,14 +8435,38 @@
    "flujo": "FEMÓNOE · corrida diaria",
    "deposito": "femonoe",
    "minutos": 6
+  },
+  "46838394441": {
+   "mes": "2026-12",
+   "dia": "2026-12-02",
+   "hora": "08:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "46829027861": {
+   "mes": "2026-12",
+   "dia": "2026-12-02",
+   "hora": "06:59",
+   "flujo": "FEMÓNOE · publicar el sitio",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "46827767112": {
+   "mes": "2026-12",
+   "dia": "2026-12-02",
+   "hora": "06:50",
+   "flujo": "FEMÓNOE · corrida diaria",
+   "deposito": "femonoe",
+   "minutos": 10
   }
  },
- "medido": "2026-12-02T06:59:35+00:00",
+ "medido": "2026-12-02T09:22:10+00:00",
  "resumen": {
   "mes": "2026-12",
-  "minutos": 588,
+  "minutos": 603,
   "cuota": 2000,
   "sin_contar": 0,
-  "proyeccion": 1458
+  "proyeccion": 1473
  }
 }

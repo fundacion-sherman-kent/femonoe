@@ -250,7 +250,8 @@
   "tipo": "eleccion",
   "fuente": "ElectionGuide (IFES)",
   "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional"
+  "origen": "nacional",
+  "cuerpos": []
  },
  {
   "iso3": "COL",

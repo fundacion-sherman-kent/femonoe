@@ -68,7 +68,7 @@
    "ultima_fila": "2026-12-02",
    "ultimo_dato": "2026-12-02",
    "rezago": 0,
-   "no_nulas": 10117,
+   "no_nulas": 10122,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -127,7 +127,7 @@
    "todo_en_cero": false
   },
   "ooni_panel": {
-   "filas": 3782,
+   "filas": 3783,
    "ultima_fila": "2026-12-02",
    "ultimo_dato": "2026-12-02",
    "rezago": 0,
@@ -167,7 +167,7 @@
    "ultima_fila": "2026-12-02",
    "ultimo_dato": "2026-12-02",
    "rezago": 0,
-   "no_nulas": 1386,
+   "no_nulas": 1390,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
