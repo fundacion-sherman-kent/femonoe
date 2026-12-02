@@ -316,15 +316,37 @@ def _madura(familia: str, dia: date) -> bool:
     return (dia - desde).days >= conf.get("dias_para_corroborar", 60)
 
 
-def evaluar(dia: date) -> list:
+def evaluar(dia: date, solo_duros: bool = False) -> list:
+    """Las señales del día. Con `solo_duros`, **sólo las que no necesitan que el
+    día haya terminado**.
+
+    POR QUE EXISTE ESE MODO. El detector juzga siempre el día de AYER, y está
+    bien: un día a medio llenar da desvíos falsos, porque la serie todavía no
+    terminó de cargarse y cualquier valor parece bajo. Esa razón vale para la
+    vía del desvío y **no vale para la de los hechos duros**.
+
+    Un hecho duro no se compara contra nada: un organismo publicó un toque de
+    queda, o tres mediciones independientes vieron caer internet y una no se
+    recuperó. Eso es el hecho completo en el momento en que ocurre. Hacerlo
+    esperar a que el día cierre le agregaba **hasta veintiocho horas** de demora
+    a la única puerta que abre con una sola publicación y sin persistencia, que
+    es justamente la que sirve para los Estados chicos.
+
+    Y no puede producir un falso positivo por mirar un día incompleto: con menos
+    datos el umbral se alcanza menos, nunca más. Si no llega hoy, la corrida de
+    mañana sobre el día cerrado lo vuelve a ver. Duplicar tampoco puede:
+    `triage.py` no abre un segundo expediente para el mismo Estado y eje dentro
+    de la ventana.
+    """
     sensibles = _sensibles(dia)
     crudas = _hechos_duros(dia)
-    for senal, reglas in CONF["diarias"].items():
-        crudas += _desvio_diario(senal, reglas, dia, sensibles)
-        if CONF.get("zonas_activas", True):
-            crudas += _desvio_zona(senal, reglas, dia)
-    for senal, reglas in CONF["semanales"].items():
-        crudas += _desvio_semanal(senal, reglas, dia)
+    if not solo_duros:
+        for senal, reglas in CONF["diarias"].items():
+            crudas += _desvio_diario(senal, reglas, dia, sensibles)
+            if CONF.get("zonas_activas", True):
+                crudas += _desvio_zona(senal, reglas, dia)
+        for senal, reglas in CONF["semanales"].items():
+            crudas += _desvio_semanal(senal, reglas, dia)
 
     # corroboración: familias distintas por país y eje
     por_pais = {}
@@ -455,6 +477,18 @@ def main():
     senales = evaluar(dia)
     escribir(dia, senales)
     print(f"{dia}: {len(senales)} señales")
+
+    # Y EL DIA EN CURSO, SOLO POR HECHOS DUROS. Ver `evaluar`: lo que no se
+    # compara contra una linea de base no necesita que el dia haya terminado, y
+    # hacerlo esperar le agregaba hasta 28 horas a la puerta mas rapida que
+    # tiene la casa. Se saltea si se pidio un dia explicito: ahi se esta
+    # reconstruyendo historia, no vigilando.
+    if len(sys.argv) <= 1:
+        hoy = date.today()
+        en_curso = evaluar(hoy, solo_duros=True)
+        if en_curso:
+            escribir(hoy, en_curso)
+        print(f"{hoy} (en curso, solo hechos duros): {len(en_curso)} señales")
 
 
 if __name__ == "__main__":
