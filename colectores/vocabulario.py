@@ -71,13 +71,10 @@ SEGURIDAD = {
            "amotinamiento", "fuga masiva", "masacre", "alerta de seguridad",
            "aviso a la poblacion", "cierre de frontera"),
     "en": ("curfew", "state of emergency", "state of public emergency",
-           "emergency powers", "defence force deployed", "troops deployed",
-           "security operation", "joint operation", "riot", "prison unrest",
-           "mass escape", "prison break", "massacre", "mass casualty",
-           "security alert", "public safety advisory", "border closure",
+           "emergency powers", "defence force deployed", "troops deployed", "joint operation", "riot", "prison unrest",
+           "mass escape", "prison break", "massacre", "mass casualty", "public safety advisory", "border closure",
            "border closed"),
-    "fr": ("couvre-feu", "etat d'urgence", "deploiement militaire",
-           "operation de securite", "mutinerie", "emeute", "evasion massive",
+    "fr": ("couvre-feu", "etat d'urgence", "deploiement militaire", "mutinerie", "emeute", "evasion massive",
            "massacre", "alerte de securite", "fermeture de la frontiere"),
 }
 
@@ -101,6 +98,44 @@ POR_MATERIA = {
 }
 
 
+# LO QUE NUNCA ES UNA MEDIDA DE EXCEPCION, DIGA LO QUE DIGA EL TITULAR.
+#
+# Medido el 1/12/2026 sobre el PRIMER hecho que esta puerta produjo en su vida:
+# «Policia despliega un fuerte operativo de seguridad en la previa de la final
+# de la CONMEBOL Libertadores». Coincidio con «operativo de seguridad» y abrio
+# un borrador de alerta sobre un partido de futbol.
+#
+# Se hicieron DOS cosas, y las dos hacen falta. Primero salieron del vocabulario
+# los terminos de policia de rutina -«operativo de seguridad», «alerta de
+# seguridad» y sus pares en ingles y frances-: no describen un acto de
+# excepcion, describen el oficio cotidiano de una policia. Una crisis de verdad
+# tambien se nombra con «estado de emergencia», «toque de queda» o «despliegue
+# militar», que quedaron.
+#
+# Pero eso no alcanzaba, porque hasta un despliegue militar puede ser un
+# desfile. Por eso esta guarda: si el titular ocurre en un contexto deportivo o
+# ceremonial, no dispara aunque coincida. Es deliberadamente angosta -nombra
+# ocasiones, no temas- para no tapar un hecho real que pase a proposito de un
+# acto publico: una represion EN una marcha es un hecho, y «marcha» no esta aca.
+EXCLUSIONES = (
+    "libertadores", "sudamericana", "mundial", "copa america", "eliminatorias",
+    "final de la copa", "superclasico", "clasico", "partido", "estadio",
+    "futbol", "seleccion nacional", "hinchada", "parcial visitante",
+    "maraton", "juegos olimpicos", "panamericanos",
+    "desfile", "acto protocolar", "visita de estado", "visita oficial",
+    "asuncion presidencial", "jura de", "cumbre", "carnaval", "procesion",
+    "fiestas patrias", "aniversario patrio", "recital", "festival",
+    # Las mismas ocasiones, en los otros dos idiomas en que publican los
+    # organismos del padron. Perderse la guarda por el idioma seria repetir
+    # el defecto que el cotejo multilingue vino a corregir.
+    "world cup", "qualifier", "football", "soccer", "stadium", "derby",
+    "cup final", "olympic", "marathon", "carnival", "parade", "state visit",
+    "official visit", "summit", "inauguration ceremony", "concert",
+    "coupe du monde", "stade", "finale de la coupe", "defile", "carnaval",
+    "visite officielle", "visite d'etat", "sommet", "ceremonie",
+)
+
+
 def eje_de(materia):
     """A qué eje de la casa va lo que publique un organismo de esta materia."""
     return POR_MATERIA.get(materia, POR_MATERIA["electoral"])[1]
@@ -115,6 +150,9 @@ def menciona(titular, materia="electoral", idioma="es"):
     vino escrito sería repetir el defecto que esto vino a corregir.
     """
     plano = _plano(titular)
+    for fuera in EXCLUSIONES:
+        if fuera in plano:
+            return None
     tabla = POR_MATERIA.get(materia, POR_MATERIA["electoral"])[0]
     orden = [idioma] + [k for k in tabla if k != idioma]
     for lengua in orden:
