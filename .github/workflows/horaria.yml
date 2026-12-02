@@ -259,6 +259,23 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python triage.py
 
+      # EL CONTROL DEL REGISTRO. Ninguna alerta termina sin quedar anotada.
+      #
+      # El 1/12/2026 la Oficina curo, publico y descarto alertas editando los
+      # expedientes A MANO en vez de usar `alerta.py`. El estado quedaba bien y
+      # las paginas salian bien, pero la ANOTACION no se hacia — y de ese
+      # registro, y de ningun otro lado, aprende el aprendiz de curaduria.
+      #
+      # Es decir que la casa venia dejando sin comer al unico mecanismo que
+      # diseño para automatizar el juicio, justo mientras la direccion pedia
+      # automatizarlo. Y no lo detecto ningun control: lo detecto alguien que
+      # fue a mirar. Al escribir ESTE control aparecieron dos casos mas que
+      # nadie sabia, uno de octubre.
+      - name: Control · ninguna curaduria se pierde
+        run: python control_registro.py
+        timeout-minutes: 2
+        continue-on-error: true
+
       # EL CONTROL DEL CRITERIO, ANTES DE GASTAR UN PANEL.
       #
       # **Por qué existe.** El 17/11/2026 la casa corrió el ciclo completo sobre

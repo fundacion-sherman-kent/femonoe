@@ -311,6 +311,30 @@ def _texto_de_hechos_oficiales(nuevos, primera_vez):
     return "\n".join(L)
 
 
+
+CONTROL_REGISTRO = RAIZ / "datos" / "control-registro.json"
+
+
+def _curadurias_perdidas(estado):
+    """Alertas que terminaron su vida sin quedar anotadas en el registro.
+
+    No es un aviso sobre la region: es un aviso sobre la casa. Cada una de esas
+    alertas es una leccion que el aprendiz de curaduria NUNCA va a ver, y el
+    aprendiz es el unico mecanismo que la casa diseño para automatizar el
+    juicio. Una curaduria perdida no se nota: el tablero sale bien, la pagina
+    sale bien, y lo unico que pasa es que la casa deja de aprender.
+
+    Se avisa una sola vez por alerta.
+    """
+    try:
+        d = json.loads(CONTROL_REGISTRO.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    ya = set(estado.get("curadurias_avisadas", []))
+    return [x for x in d.get("sin_anotar", []) if x.get("id") and x["id"] not in ya]
+
+
+
 def main():
     hoy = datetime.now(timezone.utc).date()
 
@@ -338,6 +362,27 @@ def main():
             estado = json.loads(ESTADO.read_text(encoding="utf-8"))
         except ValueError:
             estado = {}
+
+    # LAS CURADURIAS PERDIDAS. Va primero porque no habla de la region: habla
+    # de la casa, y de que la casa dejo de aprender sin enterarse.
+    perdidas = _curadurias_perdidas(estado)
+    if perdidas:
+        print(f"CURADURIAS SIN ANOTAR: {len(perdidas)}")
+        L = ["FEMONOE - una curaduria no quedo anotada", "",
+             "Estas alertas terminaron su vida y no quedaron en el registro de "
+             "curaduria. De ahi, y de ningun otro lado, aprende el aprendiz: cada "
+             "una es una leccion que no se va a aprender.", ""]
+        for x in perdidas[:8]:
+            L.append(f"  {x.get('id')} - {x.get('estado')}")
+        L += ["", "Se anota con el motivo REAL, escrito por quien curo. El control no "
+                  "lo inventa: un registro con motivos inventados enseña lo que nadie "
+                  "decidio."]
+        _mandar("\n".join(L))
+        estado["curadurias_avisadas"] = sorted(
+            set(estado.get("curadurias_avisadas", [])) | {x["id"] for x in perdidas})
+        ESTADO.parent.mkdir(parents=True, exist_ok=True)
+        ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1) + "\n",
+                          encoding="utf-8")
 
     # LA PUERTA OFICIAL. Va antes que las señales porque es un hecho publicado
     # por el propio Estado, no un desvío estadístico, y porque la dirección
@@ -385,7 +430,17 @@ def main():
             estado[clave] = {"cuando": hoy.isoformat(), "dias": seguidos}
             avisados += 1
     # Lo que dejó de aparecer se olvida, para que vuelva a avisar si reaparece.
+    #
+    # **SÓLO LAS CLAVES DE PAR `ISO|eje`.** Este archivo de estado guarda además
+    # listas de cosas ya avisadas —hechos oficiales, curadurías perdidas—, que
+    # no son pares y no se olvidan nunca: avisar dos veces de lo mismo es ruido.
+    # Hasta el 1/12/2026 este bucle partía TODA clave por «|» y reventaba con
+    # `not enough values to unpack` en cuanto apareció la primera que no era un
+    # par. El paso corre con tolerancia a fallos, así que **habría fallado en
+    # silencio cada hora** y nadie habría recibido un aviso más.
     for clave in list(estado):
+        if "|" not in clave:
+            continue
         iso3, eje = clave.split("|", 1)
         if (iso3, eje) not in pares:
             estado.pop(clave)
