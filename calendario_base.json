@@ -104,5 +104,100 @@
    "confirmado": false,
    "nota": "La misma audiencia, cargada también para Guatemala: el detector trabaja por Estado y un hecho bilateral tiene que bajar el umbral de los dos. Mismo rótulo y mismo motivo que la entrada de Belice."
   }
+ ],
+ "_sobre_los_periodos": "`periodos` guarda la REGLA anual de sesiones, no las fechas: el colector genera los nodos de cada año solo. Una lista de fechas se vence en un año y nadie avisa cuando se vence. Un Estado SIN fechas fijas lleva `sesiones: []` y su regla escrita en `nota`: un calendario honesto y vacio sirve, uno inventado no.",
+ "periodos": [
+  {
+   "iso3": "BRA",
+   "organo": "Congresso Nacional",
+   "sesiones": [
+    [
+     "02-02",
+     "07-17"
+    ],
+    [
+     "08-01",
+     "12-22"
+    ]
+   ],
+   "norma": "Constituição Federal, art. 57, con la redacción de la EC 50/2006 (14/2/2006)",
+   "url": "https://www.planalto.gov.br/",
+   "confirmado": true,
+   "nota": "LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
+  },
+  {
+   "iso3": "ARG",
+   "organo": "Congreso de la Nacion",
+   "sesiones": [
+    [
+     "03-01",
+     "11-30"
+    ]
+   ],
+   "norma": "Constitucion Nacional, art. 63",
+   "url": "https://www.congreso.gob.ar/",
+   "confirmado": false,
+   "nota": "SECUNDARIO. El periodo es prorrogable, y una prorroga no cambia la regla: el nodo de cierre marca el fin del periodo ORDINARIO."
+  },
+  {
+   "iso3": "PRY",
+   "organo": "Congreso Nacional",
+   "sesiones": [
+    [
+     "07-01",
+     "06-30"
+    ]
+   ],
+   "norma": "Constitucion Nacional, art. 184",
+   "url": "https://www.congreso.gov.py/",
+   "confirmado": false,
+   "nota": "SECUNDARIO. El periodo cruza el ano. Receso del 21/12 al 1/3, que no se carga como nodo porque no es apertura ni cierre del periodo."
+  },
+  {
+   "iso3": "PER",
+   "organo": "Congreso de la Republica",
+   "sesiones": [
+    [
+     "07-27",
+     "12-15"
+    ],
+    [
+     "03-01",
+     "06-15"
+    ]
+   ],
+   "norma": "Reglamento del Congreso, art. 49 (no la Constitucion)",
+   "url": "https://www.congreso.gob.pe/",
+   "confirmado": false,
+   "nota": "SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura."
+  },
+  {
+   "iso3": "URY",
+   "organo": "Asamblea General",
+   "sesiones": [
+    [
+     "03-01",
+     "12-15"
+    ]
+   ],
+   "norma": "Constitucion, art. 104",
+   "url": "https://parlamento.gub.uy/",
+   "confirmado": false,
+   "nota": "SECUNDARIO. En ano electoral el cierre se adelanta al 15/9, y eso NO esta modelado: el nodo de diciembre va a sobrar en esos anos."
+  },
+  {
+   "iso3": "CHL",
+   "organo": "Congreso Nacional",
+   "sesiones": [
+    [
+     "03-11",
+     "03-10"
+    ]
+   ],
+   "norma": "Ley Organica Constitucional 18.918, art. 6; la Constitucion, art. 55, remite a ella",
+   "url": "https://www.congreso.cl/",
+   "confirmado": false,
+   "nota": "SECUNDARIO Y CON ADVERTENCIA: una compilacion muy usada publica la redaccion VIEJA del art. 6 (21/5 al 18/9). La vigente dice 11/3 al 10/3 del ano siguiente, y no se establecio cuando cambio. Periodo unico que cruza el ano."
+  }
  ]
 }

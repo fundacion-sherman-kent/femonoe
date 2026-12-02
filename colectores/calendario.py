@@ -141,6 +141,67 @@ def _base() -> list:
 
 
 
+def _periodos(desde: date, hasta: date) -> list:
+    """Los períodos de sesiones del órgano legislativo, generados desde su REGLA.
+
+    **POR QUE LA REGLA Y NO LAS FECHAS.** Una lista de fechas fijas se vence en
+    un año y nadie avisa cuando se vence: queda un calendario que parece lleno y
+    está muerto. La regla —«el Congreso sesiona del 20 de julio al 16 de
+    diciembre»— genera los nodos de este año, del que viene y de los que sigan,
+    sola y para siempre.
+
+    **POR QUE ESTOS NODOS Y NO OTROS.** La apertura y el cierre del período
+    ordinario son lo que ORDENA una alerta sobre un acto legislativo: saber que
+    la cámara cierra el 16 de diciembre cambia por completo la lectura de un
+    anuncio de noviembre. Las dos alertas publicadas el 1/12/2026 se juzgaron
+    con el calendario VACIO para sus dos países, y las dos lo declararon.
+
+    **LO QUE NO HACE, a propósito.** No inventa fechas para los Estados que no
+    las tienen. Buena parte del Caribe es de tradición parlamentaria británica:
+    el año abre cuando se lo convoca, con un intervalo máximo entre sesiones y
+    una disolución a los cinco años. Esos Estados llevan `sesiones: []` y su
+    regla escrita en `nota`: un calendario honesto y vacío sirve; uno inventado,
+    no.
+
+    Un período que cruza el fin de año —Paraguay, del 1 de julio al 30 de junio—
+    se cierra en el año siguiente al que abre.
+    """
+    if not BASE.exists():
+        return []
+    crudo = json.loads(BASE.read_text(encoding="utf-8"))
+    if isinstance(crudo, list):
+        return []
+    salida = []
+    for p in crudo.get("periodos") or []:
+        for anio in range(desde.year, hasta.year + 2):
+            for s in p.get("sesiones") or []:
+                abre_m, abre_d = (int(x) for x in s[0].split("-"))
+                cierra_m, cierra_d = (int(x) for x in s[1].split("-"))
+                try:
+                    abre = date(anio, abre_m, abre_d)
+                    # Si el cierre cae antes que la apertura, el período cruza el año.
+                    cierra = date(anio + (1 if (cierra_m, cierra_d) < (abre_m, abre_d) else 0),
+                                  cierra_m, cierra_d)
+                except ValueError:
+                    continue
+                for cuando, que in ((abre, "apertura"), (cierra, "cierre")):
+                    if not (desde <= cuando <= hasta):
+                        continue
+                    salida.append({
+                        "iso3": p["iso3"], "fecha": cuando.isoformat(),
+                        "tipo": "periodo legislativo",
+                        "titulo": f"{que.capitalize()} del período ordinario de sesiones · "
+                                  f"{p.get('organo', 'órgano legislativo')}",
+                        "fuente": p.get("norma", "norma no declarada"),
+                        "url": p.get("url", ""),
+                        "confirmado": bool(p.get("confirmado", False)),
+                        "nota": ("Generado desde la regla declarada en `calendario_base.json`, "
+                                 "no cargado a mano: si la regla cambia, cambian todos los años "
+                                 "de una vez. " + str(p.get("nota", ""))),
+                    })
+    return salida
+
+
 def _verificado() -> list:
     """Lo que ya se coteja contra el organismo del país **no se vuelve a pedir**.
 
@@ -212,7 +273,7 @@ def main():
             break
         for e in _fechas_del_pais(qids[iso], desde, hasta):
             hallado.append({"iso3": iso, **e})
-    entradas = _fusionar(_verificado() + _base(), hallado)
+    entradas = _fusionar(_verificado() + _base() + _periodos(desde, hasta), hallado)
     SALIDA.write_text(json.dumps(entradas, ensure_ascii=False, indent=1), encoding="utf-8")
     paises = len({e["iso3"] for e in entradas})
     print(f"Calendario: {len(entradas)} fechas en {paises} Estados "

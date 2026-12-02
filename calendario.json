@@ -63,6 +63,16 @@
   "confirmado": false
  },
  {
+  "iso3": "ARG",
+  "fecha": "2026-11-30",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Nacion",
+  "fuente": "Constitucion Nacional, art. 63",
+  "url": "https://www.congreso.gob.ar/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo es prorrogable, y una prorroga no cambia la regla: el nodo de cierre marca el fin del periodo ORDINARIO."
+ },
+ {
   "iso3": "VEN",
   "fecha": "2026-12-05",
   "tipo": "proceso institucional",
@@ -81,6 +91,26 @@
   "url": "https://www.cep.ht/",
   "confirmado": false,
   "nota": "NO CONFIRMADA EN PRIMARIO. La trajo el analista de contexto al juzgar la alerta 2026-11-10-HTI-G, que además declaró no haber abierto Le Moniteur ni la Primature. El mismo analista la señaló como **el disparador institucional más cargado del trimestre** —unas 8.600 candidaturas registradas y 48 horas para impugnar— y recomendó una alerta sucesora que la abrace. Entra rotulada y pide confirmación contra el CEP o Le Moniteur antes de sostener un juicio."
+ },
+ {
+  "iso3": "PER",
+  "fecha": "2026-12-15",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Reglamento del Congreso, art. 49 (no la Constitucion)",
+  "url": "https://www.congreso.gob.pe/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura."
+ },
+ {
+  "iso3": "URY",
+  "fecha": "2026-12-15",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Asamblea General",
+  "fuente": "Constitucion, art. 104",
+  "url": "https://parlamento.gub.uy/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. En ano electoral el cierre se adelanta al 15/9, y eso NO esta modelado: el nodo de diciembre va a sobrar en esos anos."
  },
  {
   "iso3": "VEN",
@@ -123,6 +153,16 @@
   "nota": "LA MAS DEBIL DE LAS SEIS Y SE DICE: es una prevision de prensa sobre cuando se entregaria, no una fecha dictada por el organismo. Se carga rotulada; si se confirma o se cae, se corrige aca."
  },
  {
+  "iso3": "BRA",
+  "fecha": "2026-12-22",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congresso Nacional",
+  "fuente": "Constituição Federal, art. 57, con la redacción de la EC 50/2006 (14/2/2006)",
+  "url": "https://www.planalto.gov.br/",
+  "confirmado": true,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
+ },
+ {
   "iso3": "HTI",
   "fecha": "2027-01-11",
   "tipo": "proceso electoral",
@@ -131,6 +171,16 @@
   "url": "https://www.cep.ht/",
   "confirmado": false,
   "nota": "Mismo origen y mismo rótulo que la entrada del 15/12. Queda una discrepancia de fuentes sin resolver, declarada por el analista: si la inscripción de candidaturas cerró el 15/11/2026 o corre hasta el 9/2/2027."
+ },
+ {
+  "iso3": "BRA",
+  "fecha": "2027-02-02",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congresso Nacional",
+  "fuente": "Constituição Federal, art. 57, con la redacción de la EC 50/2006 (14/2/2006)",
+  "url": "https://www.planalto.gov.br/",
+  "confirmado": true,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
  },
  {
   "iso3": "COL",
@@ -172,6 +222,56 @@
   "confirmado": false
  },
  {
+  "iso3": "ARG",
+  "fecha": "2027-03-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso de la Nacion",
+  "fuente": "Constitucion Nacional, art. 63",
+  "url": "https://www.congreso.gob.ar/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo es prorrogable, y una prorroga no cambia la regla: el nodo de cierre marca el fin del periodo ORDINARIO."
+ },
+ {
+  "iso3": "PER",
+  "fecha": "2027-03-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Reglamento del Congreso, art. 49 (no la Constitucion)",
+  "url": "https://www.congreso.gob.pe/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura."
+ },
+ {
+  "iso3": "URY",
+  "fecha": "2027-03-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Asamblea General",
+  "fuente": "Constitucion, art. 104",
+  "url": "https://parlamento.gub.uy/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. En ano electoral el cierre se adelanta al 15/9, y eso NO esta modelado: el nodo de diciembre va a sobrar en esos anos."
+ },
+ {
+  "iso3": "CHL",
+  "fecha": "2027-03-10",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Ley Organica Constitucional 18.918, art. 6; la Constitucion, art. 55, remite a ella",
+  "url": "https://www.congreso.cl/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON ADVERTENCIA: una compilacion muy usada publica la redaccion VIEJA del art. 6 (21/5 al 18/9). La vigente dice 11/3 al 10/3 del ano siguiente, y no se establecio cuando cambio. Periodo unico que cruza el ano."
+ },
+ {
+  "iso3": "CHL",
+  "fecha": "2027-03-11",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Ley Organica Constitucional 18.918, art. 6; la Constitucion, art. 55, remite a ella",
+  "url": "https://www.congreso.cl/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON ADVERTENCIA: una compilacion muy usada publica la redaccion VIEJA del art. 6 (21/5 al 18/9). La vigente dice 11/3 al 10/3 del ano siguiente, y no se establecio cuando cambio. Periodo unico que cruza el ano."
+ },
+ {
   "iso3": "MEX",
   "fecha": "2027-06-06",
   "tipo": "elección",
@@ -188,6 +288,66 @@
   }
  },
  {
+  "iso3": "PER",
+  "fecha": "2027-06-15",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Reglamento del Congreso, art. 49 (no la Constitucion)",
+  "url": "https://www.congreso.gob.pe/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura."
+ },
+ {
+  "iso3": "PRY",
+  "fecha": "2027-06-30",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Constitucion Nacional, art. 184",
+  "url": "https://www.congreso.gov.py/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo cruza el ano. Receso del 21/12 al 1/3, que no se carga como nodo porque no es apertura ni cierre del periodo."
+ },
+ {
+  "iso3": "PRY",
+  "fecha": "2027-07-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Constitucion Nacional, art. 184",
+  "url": "https://www.congreso.gov.py/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo cruza el ano. Receso del 21/12 al 1/3, que no se carga como nodo porque no es apertura ni cierre del periodo."
+ },
+ {
+  "iso3": "BRA",
+  "fecha": "2027-07-17",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congresso Nacional",
+  "fuente": "Constituição Federal, art. 57, con la redacción de la EC 50/2006 (14/2/2006)",
+  "url": "https://www.planalto.gov.br/",
+  "confirmado": true,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
+ },
+ {
+  "iso3": "PER",
+  "fecha": "2027-07-27",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Reglamento del Congreso, art. 49 (no la Constitucion)",
+  "url": "https://www.congreso.gob.pe/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura."
+ },
+ {
+  "iso3": "BRA",
+  "fecha": "2027-08-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congresso Nacional",
+  "fuente": "Constituição Federal, art. 57, con la redacción de la EC 50/2006 (14/2/2006)",
+  "url": "https://www.planalto.gov.br/",
+  "confirmado": true,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
+ },
+ {
   "iso3": "ARG",
   "fecha": "2027-10-24",
   "tipo": "elección",
@@ -195,5 +355,105 @@
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q135654575",
   "confirmado": false
+ },
+ {
+  "iso3": "ARG",
+  "fecha": "2027-11-30",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Nacion",
+  "fuente": "Constitucion Nacional, art. 63",
+  "url": "https://www.congreso.gob.ar/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo es prorrogable, y una prorroga no cambia la regla: el nodo de cierre marca el fin del periodo ORDINARIO."
+ },
+ {
+  "iso3": "PER",
+  "fecha": "2027-12-15",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Reglamento del Congreso, art. 49 (no la Constitucion)",
+  "url": "https://www.congreso.gob.pe/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura."
+ },
+ {
+  "iso3": "URY",
+  "fecha": "2027-12-15",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Asamblea General",
+  "fuente": "Constitucion, art. 104",
+  "url": "https://parlamento.gub.uy/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. En ano electoral el cierre se adelanta al 15/9, y eso NO esta modelado: el nodo de diciembre va a sobrar en esos anos."
+ },
+ {
+  "iso3": "BRA",
+  "fecha": "2027-12-22",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congresso Nacional",
+  "fuente": "Constituição Federal, art. 57, con la redacción de la EC 50/2006 (14/2/2006)",
+  "url": "https://www.planalto.gov.br/",
+  "confirmado": true,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
+ },
+ {
+  "iso3": "BRA",
+  "fecha": "2028-02-02",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congresso Nacional",
+  "fuente": "Constituição Federal, art. 57, con la redacción de la EC 50/2006 (14/2/2006)",
+  "url": "https://www.planalto.gov.br/",
+  "confirmado": true,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
+ },
+ {
+  "iso3": "ARG",
+  "fecha": "2028-03-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso de la Nacion",
+  "fuente": "Constitucion Nacional, art. 63",
+  "url": "https://www.congreso.gob.ar/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo es prorrogable, y una prorroga no cambia la regla: el nodo de cierre marca el fin del periodo ORDINARIO."
+ },
+ {
+  "iso3": "PER",
+  "fecha": "2028-03-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Reglamento del Congreso, art. 49 (no la Constitucion)",
+  "url": "https://www.congreso.gob.pe/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura."
+ },
+ {
+  "iso3": "URY",
+  "fecha": "2028-03-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Asamblea General",
+  "fuente": "Constitucion, art. 104",
+  "url": "https://parlamento.gub.uy/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. En ano electoral el cierre se adelanta al 15/9, y eso NO esta modelado: el nodo de diciembre va a sobrar en esos anos."
+ },
+ {
+  "iso3": "CHL",
+  "fecha": "2028-03-10",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Ley Organica Constitucional 18.918, art. 6; la Constitucion, art. 55, remite a ella",
+  "url": "https://www.congreso.cl/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON ADVERTENCIA: una compilacion muy usada publica la redaccion VIEJA del art. 6 (21/5 al 18/9). La vigente dice 11/3 al 10/3 del ano siguiente, y no se establecio cuando cambio. Periodo unico que cruza el ano."
+ },
+ {
+  "iso3": "CHL",
+  "fecha": "2028-03-11",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Ley Organica Constitucional 18.918, art. 6; la Constitucion, art. 55, remite a ella",
+  "url": "https://www.congreso.cl/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON ADVERTENCIA: una compilacion muy usada publica la redaccion VIEJA del art. 6 (21/5 al 18/9). La vigente dice 11/3 al 10/3 del ano siguiente, y no se establecio cuando cambio. Periodo unico que cruza el ano."
  }
 ]
