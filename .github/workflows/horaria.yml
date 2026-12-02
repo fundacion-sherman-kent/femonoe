@@ -209,6 +209,27 @@ jobs:
       - name: Detector
         run: python detector.py
 
+      # LOS HECHOS ACREDITADOS, EN TIEMPO REAL Y SIN JUICIO.
+      #
+      # Autorizado por la direccion el 1/12/2026 como «nivel uno» de la puesta
+      # en tiempo real. Un hecho acreditado no anuncia nada: dice que algo
+      # ocurrio, medido por instrumentos independientes. No lleva probabilidad
+      # ni plazo porque no hay nada que predecir, y por eso puede salir sin que
+      # nadie lo lea: NO HAY JUICIO QUE AUTOMATIZAR.
+      #
+      # Solo las clases de MEDICION -cortes de internet, bloqueos confirmados,
+      # hechos con victimas-. La familia `oficial`, que depende de interpretar
+      # un titular, NO sale sola: avisa y espera lectura. El 28/11 el primer
+      # hecho que esa puerta produjo fue un operativo policial para una final de
+      # futbol.
+      #
+      # Va despues del detector porque lee lo que el detector acaba de escribir,
+      # y antes de Guardar para que el archivo viaje en el mismo commit.
+      - name: Hechos acreditados · tiempo real, sin juicio
+        run: python hechos.py
+        timeout-minutes: 2
+        continue-on-error: true
+
       # LA PASADA GRATUITA QUE ABRE EL BORRADOR. No juzga.
       #
       # **Por qué existe.** Medido el 17/11/2026: en 56 días el detector produjo

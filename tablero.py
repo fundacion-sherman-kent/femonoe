@@ -680,6 +680,49 @@ def _marcador(alertas):
             "bandas": bandas}
 
 
+def _hechos_acreditados():
+    """Lo que ocurrio y consta, publicado sin juicio de esta casa.
+
+    VA DESPUES DE LAS ALERTAS Y SE VE DISTINTO, a proposito. Una alerta es lo
+    que la casa ANUNCIA y donde se juega su marcador; un hecho acreditado es lo
+    que OCURRIO. Mezclarlos seria vender como pronostico algo que no lo es, y al
+    reves, esconder un corte de internet real entre pronosticos.
+
+    Sale en tiempo real y sin que nadie lo lea porque NO HAY JUICIO QUE LEER:
+    son recuentos de instrumentos independientes. La familia `oficial` —que
+    depende de interpretar un titular— no entra aca y espera lectura.
+    """
+    import json as _json
+    from datetime import date as _date
+    carpeta = RAIZ / "hechos"
+    if not carpeta.exists():
+        return ""
+    hoy = _date.today()
+    vivos = []
+    for f in sorted(carpeta.glob("*.json"), reverse=True):
+        try:
+            h = _json.loads(f.read_text(encoding="utf-8"))
+            if (hoy - _date.fromisoformat(h["fecha"])).days <= 7:
+                vivos.append(h)
+        except (OSError, ValueError, KeyError):
+            continue
+    if not vivos:
+        return ""
+    filas = []
+    for h in vivos:
+        filas.append(
+            f'<li class="hecho"><span class="hecho-fecha">{h["fecha"]}</span> '
+            f'<b>{h.get("pais") or h["iso3"]}</b> · {h.get("clase","")}'
+            f'<span class="hecho-det">{_negritas(h.get("detalle",""))}</span></li>')
+    return ('<h2 id="hechos" class="revela">Hechos acreditados</h2>'
+            '<p class="hechos-nota"><b>Esto no son alertas y no anuncian nada.</b> '
+            'Son hechos ocurridos en los ultimos siete dias, medidos por instrumentos '
+            'independientes y publicados sin juicio de esta casa. No llevan probabilidad '
+            'ni plazo porque no hay nada que predecir, y por eso salen en el momento en '
+            'que se miden.</p>'
+            '<ul class="hechos">' + "".join(filas) + '</ul>')
+
+
 def _bandas(alertas):
     """El marcador dibujado. Vacío también se muestra: arranca en cero y se
     llena en público, y eso es parte de lo que se promete."""
@@ -1911,6 +1954,7 @@ def construir():
     for clave, valor in {
         "fundacion": FUNDACION, "celdas": celdas,
         "pie_fundacion": PIE_FUNDACION, "nav": nav_franja(aqui="index.html"),
+        "hechos": _hechos_acreditados(),
         "mapa": _mapa(con_alerta, zonas_vivas, set(senales)),
         "pulso": _pulso(), "mapa3": _REUSO,
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
@@ -2418,6 +2462,8 @@ PLANTILLA = """<!doctype html>
   <h2 id="alertas" class="revela">Alertas</h2>
   @@aviso_alertas@@
   <div class="alertas">@@tarjetas@@</div>
+
+  @@hechos@@
 
   <h2 id="marcador" class="revela">Marcador de aciertos</h2>
   @@bandas@@

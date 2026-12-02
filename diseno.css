@@ -135,6 +135,21 @@ main { max-width: var(--ancho); margin: 0 auto; padding: var(--aire-5) 24px var(
   color: var(--texto2); text-decoration: none; padding: 3px 0;
   border-bottom: 2px solid transparent; white-space: nowrap;
 }
+
+/* HECHOS ACREDITADOS. Se ven distinto de las alertas a proposito: una alerta
+   es lo que la casa anuncia y donde se juega su marcador; esto es lo que
+   ocurrio. Sin banda de probabilidad, sin plazo, sin color de eje: lista
+   sobria, porque no hay juicio que destacar. */
+.hechos-nota { color: var(--texto2); max-width: 62ch; font-size: .92rem; }
+.hechos { list-style: none; padding: 0; margin: 14px 0 0; }
+.hecho {
+  border-left: 3px solid var(--linea); padding: 10px 0 10px 14px; margin-bottom: 10px;
+}
+.hecho-fecha {
+  font-variant-numeric: tabular-nums; color: var(--texto2);
+  font-size: .8rem; margin-right: 10px;
+}
+.hecho-det { display: block; color: var(--texto2); font-size: .9rem; margin-top: 4px; }
 .franja-nav a:hover { color: var(--azul); border-bottom-color: var(--violeta); }
 .franja-nav .nav-aqui { color: var(--violeta); border-bottom-color: var(--violeta); }
 .franja-derecha b { color: var(--texto); }
