@@ -198,6 +198,277 @@
    "url": "https://www.congreso.cl/",
    "confirmado": false,
    "nota": "SECUNDARIO Y CON ADVERTENCIA: una compilacion muy usada publica la redaccion VIEJA del art. 6 (21/5 al 18/9). La vigente dice 11/3 al 10/3 del ano siguiente, y no se establecio cuando cambio. Periodo unico que cruza el ano."
+  },
+  {
+   "iso3": "MEX",
+   "organo": "Congreso de la Union",
+   "sesiones": [
+    [
+     "09-01",
+     "12-15"
+    ],
+    [
+     "02-01",
+     "04-30"
+    ]
+   ],
+   "norma": "CPEUM art. 65 (aperturas) y art. 66 (cierres)",
+   "url": "https://www.diputados.gob.mx/",
+   "confirmado": false,
+   "nota": "SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes."
+  },
+  {
+   "iso3": "GTM",
+   "organo": "Congreso de la Republica",
+   "sesiones": [
+    [
+     "01-14",
+     "05-15"
+    ],
+    [
+     "08-01",
+     "11-30"
+    ]
+   ],
+   "norma": "Constitucion, art. 158",
+   "url": "https://www.congreso.gob.gt/",
+   "confirmado": false,
+   "nota": "SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico."
+  },
+  {
+   "iso3": "CRI",
+   "organo": "Asamblea Legislativa",
+   "sesiones": [
+    [
+     "08-01",
+     "10-31"
+    ],
+    [
+     "02-01",
+     "04-30"
+    ]
+   ],
+   "norma": "Constitucion art. 116, reformado por Ley 9850 (La Gaceta 227, Alcance 240, 10/9/2020)",
+   "url": "https://www.asamblea.go.cr/",
+   "confirmado": false,
+   "nota": "SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido."
+  },
+  {
+   "iso3": "HND",
+   "organo": "Congreso Nacional",
+   "sesiones": [
+    [
+     "01-25",
+     "10-31"
+    ]
+   ],
+   "norma": "Constitucion art. 189; Ley Organica del Poder Legislativo art. 55",
+   "url": "https://www.congresonacional.hn/",
+   "confirmado": false,
+   "nota": "SECUNDARIO Y CONTRADICTORIO: dos lecturas de la misma fuente se contradicen sobre que fija el art. 189, y el Decreto 235-2012 lo reformo sin que se leyera el texto posterior. El periodo es prorrogable."
+  },
+  {
+   "iso3": "NIC",
+   "organo": "Asamblea Nacional",
+   "sesiones": [
+    [
+     "01-09",
+     "12-15"
+    ]
+   ],
+   "norma": "Ley 606, arts. 4 y 8; la Constitucion no fija fechas",
+   "url": "https://www.asamblea.gob.ni/",
+   "confirmado": false,
+   "nota": "SECUNDARIO, de una copia privada. RESERVA GRAVE: hubo reforma constitucional en 2025 y otra en debate en julio de 2026; si la Ley 606 cambio, no esta verificado. Recesos en julio-agosto y del 16/12 al 8/1, que no se cargan como nodos."
+  },
+  {
+   "iso3": "BLZ",
+   "organo": "National Assembly",
+   "sesiones": [],
+   "norma": "Constitution, section 83",
+   "url": "https://www.nationalassembly.gov.bz/",
+   "confirmado": false,
+   "nota": "SIN CALENDARIO FIJO, y eso es la respuesta correcta y no una falta: el ano parlamentario abre cuando se lo convoca. La regla que si existe es un intervalo maximo de SEIS MESES entre sesiones, y cuatro tras una disolucion. No se generan nodos."
+  },
+  {
+   "iso3": "ATG",
+   "organo": "Parliament",
+   "sesiones": [],
+   "norma": "Constitucion del Estado",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS DE SESIONES, y eso es la respuesta correcta y no una falta: es un Estado de tradicion parlamentaria britanica, donde el ano parlamentario abre cuando se lo convoca. Lo que SI rige: seis meses entre sesiones (s. 59); disolucion a los 5 anos (s. 60). Presupuesto: estimaciones antes de iniciar el ejercicio, o hasta 90 dias despues (s. 92). · Todo el texto constitucional de este grupo salio de compilaciones privadas, que reproducen la norma pero pueden no incluir enmiendas."
+  },
+  {
+   "iso3": "BHS",
+   "organo": "Parliament",
+   "sesiones": [],
+   "norma": "Constitucion del Estado",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS DE SESIONES, y eso es la respuesta correcta y no una falta: es un Estado de tradicion parlamentaria britanica, donde el ano parlamentario abre cuando se lo convoca. Lo que SI rige: DOCE meses entre sesiones (art. 65(2)), no seis: es la excepcion del grupo. Disolucion a los 5 anos (66(3)). Primera sesion de la legislatura en curso: 20/5/2026, de modo que el mandato vence alrededor del 20/5/2031. · Todo el texto constitucional de este grupo salio de compilaciones privadas, que reproducen la norma pero pueden no incluir enmiendas."
+  },
+  {
+   "iso3": "BRB",
+   "organo": "Parliament",
+   "sesiones": [],
+   "norma": "Constitucion del Estado",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS DE SESIONES, y eso es la respuesta correcta y no una falta: es un Estado de tradicion parlamentaria britanica, donde el ano parlamentario abre cuando se lo convoca. Lo que SI rige: Disolucion a los 5 anos, leido en el sitio del propio Parlamento. El intervalo maximo entre sesiones NO se establecio. Primera sesion: 20/2/2026, mandato hasta alrededor del 20/2/2031. · Todo el texto constitucional de este grupo salio de compilaciones privadas, que reproducen la norma pero pueden no incluir enmiendas."
+  },
+  {
+   "iso3": "DMA",
+   "organo": "House of Assembly",
+   "sesiones": [],
+   "norma": "Constitucion del Estado",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS DE SESIONES, y eso es la respuesta correcta y no una falta: es un Estado de tradicion parlamentaria britanica, donde el ano parlamentario abre cuando se lo convoca. Lo que SI rige: seis meses entre sesiones (s. 53(2)); disolucion a los 5 anos (s. 54(2)). · Todo el texto constitucional de este grupo salio de compilaciones privadas, que reproducen la norma pero pueden no incluir enmiendas."
+  },
+  {
+   "iso3": "GRD",
+   "organo": "Parliament",
+   "sesiones": [],
+   "norma": "Constitucion del Estado",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS DE SESIONES, y eso es la respuesta correcta y no una falta: es un Estado de tradicion parlamentaria britanica, donde el ano parlamentario abre cuando se lo convoca. Lo que SI rige: seis meses entre sesiones (s. 51(2)); disolucion a los 5 anos (s. 52(2)). Presupuesto: estimaciones cada ejercicio para el siguiente, sin plazo en dias (s. 77). · Todo el texto constitucional de este grupo salio de compilaciones privadas, que reproducen la norma pero pueden no incluir enmiendas."
+  },
+  {
+   "iso3": "GUY",
+   "organo": "National Assembly",
+   "sesiones": [],
+   "norma": "Constitucion del Estado",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS DE SESIONES, y eso es la respuesta correcta y no una falta: es un Estado de tradicion parlamentaria britanica, donde el ano parlamentario abre cuando se lo convoca. Lo que SI rige: seis meses tras prorroga, cuatro tras disolucion (art. 69). El Fiscal General lo tiene por directorio y no imperativo. Presupuesto sin plazo en dias (art. 171(2)); en la practica, enero. · Todo el texto constitucional de este grupo salio de compilaciones privadas, que reproducen la norma pero pueden no incluir enmiendas."
+  },
+  {
+   "iso3": "JAM",
+   "organo": "Parliament",
+   "sesiones": [],
+   "norma": "Constitucion del Estado",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS DE SESIONES, y eso es la respuesta correcta y no una falta: es un Estado de tradicion parlamentaria britanica, donde el ano parlamentario abre cuando se lo convoca. Lo que SI rige: seis meses entre sesiones (s. 63(2)); disolucion a los 5 anos (s. 64(2)). El ejercicio cierra el 31/3; los estimados 2026-27 se aprobaron el 24/3/2026. · Todo el texto constitucional de este grupo salio de compilaciones privadas, que reproducen la norma pero pueden no incluir enmiendas."
+  },
+  {
+   "iso3": "KNA",
+   "organo": "National Assembly",
+   "sesiones": [],
+   "norma": "Constitucion del Estado",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS DE SESIONES, y eso es la respuesta correcta y no una falta: es un Estado de tradicion parlamentaria britanica, donde el ano parlamentario abre cuando se lo convoca. Lo que SI rige: CIENTO OCHENTA dias entre sesiones (s. 46), no seis meses. Disolucion a los 5 anos (s. 47). Presupuesto: hasta 60 dias despues de iniciar el ejercicio (s. 71). · Todo el texto constitucional de este grupo salio de compilaciones privadas, que reproducen la norma pero pueden no incluir enmiendas."
+  },
+  {
+   "iso3": "LCA",
+   "organo": "Parliament",
+   "sesiones": [],
+   "norma": "Constitucion del Estado",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS DE SESIONES, y eso es la respuesta correcta y no una falta: es un Estado de tradicion parlamentaria britanica, donde el ano parlamentario abre cuando se lo convoca. Lo que SI rige: EN CONFLICTO: un aviso estatal truncado dice doce meses y el resto del grupo usa seis; no se resolvio. Disolucion a los 5 anos. El filon es la seccion 54 del texto constitucional. · Todo el texto constitucional de este grupo salio de compilaciones privadas, que reproducen la norma pero pueden no incluir enmiendas."
+  },
+  {
+   "iso3": "VCT",
+   "organo": "House of Assembly",
+   "sesiones": [],
+   "norma": "Constitucion del Estado",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS DE SESIONES, y eso es la respuesta correcta y no una falta: es un Estado de tradicion parlamentaria britanica, donde el ano parlamentario abre cuando se lo convoca. Lo que SI rige: seis meses entre sesiones (s. 47); disolucion a los 5 anos (s. 48). · Todo el texto constitucional de este grupo salio de compilaciones privadas, que reproducen la norma pero pueden no incluir enmiendas."
+  },
+  {
+   "iso3": "SUR",
+   "organo": "De Nationale Assemblee",
+   "sesiones": [],
+   "norma": "Constitucion del Estado",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS DE SESIONES, y eso es la respuesta correcta y no una falta: es un Estado de tradicion parlamentaria britanica, donde el ano parlamentario abre cuando se lo convoca. Lo que SI rige: No se localizo articulo de apertura habiendo leido los arts. 55 a 79. Disolucion a los 5 anos (art. 56), prorrogable solo por ley; primera reunion hasta 30 dias despues de la eleccion (art. 66). Presupuesto: primer dia habil de octubre, segun documento de la propia Asamblea. · Todo el texto constitucional de este grupo salio de compilaciones privadas, que reproducen la norma pero pueden no incluir enmiendas."
+  },
+  {
+   "iso3": "TTO",
+   "organo": "Parliament",
+   "sesiones": [],
+   "norma": "Constitucion del Estado",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS DE SESIONES, y eso es la respuesta correcta y no una falta: es un Estado de tradicion parlamentaria britanica, donde el ano parlamentario abre cuando se lo convoca. Lo que SI rige: seis meses entre sesiones, por prensa y NO leido en el texto. Presupuesto: hasta 30 dias despues de iniciar el ejercicio (s. 113); el 1 de octubre como inicio del ejercicio no se verifico. · Todo el texto constitucional de este grupo salio de compilaciones privadas, que reproducen la norma pero pueden no incluir enmiendas."
+  },
+  {
+   "iso3": "DOM",
+   "organo": "Congreso Nacional",
+   "sesiones": [
+    [
+     "02-27",
+     150
+    ],
+    [
+     "08-16",
+     150
+    ]
+   ],
+   "norma": "Constitucion, art. 89",
+   "url": "https://www.camaradediputados.gob.do/",
+   "confirmado": false,
+   "nota": "SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239)."
+  },
+  {
+   "iso3": "BOL",
+   "organo": "Asamblea Legislativa Plurinacional",
+   "sesiones": [],
+   "norma": "",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS: la asamblea es PERMANENTE, con dos recesos de quince dias. No hay apertura ni cierre que cargar. La numeracion del articulo discrepa entre fuentes (153, 154 o 156) y el PDF oficial pesa mas de 10 MB y no se pudo leer."
+  },
+  {
+   "iso3": "ECU",
+   "organo": "Asamblea Nacional",
+   "sesiones": [],
+   "norma": "",
+   "url": "",
+   "confirmado": false,
+   "nota": "SIN FECHAS FIJAS: sesiones permanentes, con dos recesos de quince dias que fija una RESOLUCION del Consejo de Administracion Legislativa, no una fecha de la norma. No hay regla anual que generar."
+  },
+  {
+   "iso3": "PAN",
+   "organo": "Asamblea Nacional",
+   "sesiones": [],
+   "norma": "",
+   "url": "",
+   "confirmado": false,
+   "nota": "NO SE CARGA A PROPOSITO, Y ESTE ES EL CASO MAS IMPORTANTE DEL ARCHIVO. El texto que circula -art. 143, del 1/9 al 31/12 y del 1/3 al 30/6- es el de 1972 con reformas hasta 1994 y esta SUPERADO; el vigente es el art. 149 y no se pudo leer. El propio recolector lo señalo como «el error de Colombia», que es el que costo un juicio el 1/12/2026: construir sobre una regla derogada. Mejor sin nodo que con uno falso."
+  },
+  {
+   "iso3": "SLV",
+   "organo": "Asamblea Legislativa",
+   "sesiones": [],
+   "norma": "",
+   "url": "",
+   "confirmado": false,
+   "nota": "NO ESTABLECIDO en ninguna fuente. El art. 124 se cita pero su numero no se verifico. Presupuesto: envio tres meses antes del ejercicio, por una copia de Wikisource, sin plazo de aprobacion."
+  },
+  {
+   "iso3": "CUB",
+   "organo": "Asamblea Nacional del Poder Popular",
+   "sesiones": [],
+   "norma": "",
+   "url": "",
+   "confirmado": false,
+   "nota": "NO ESTABLECIDO EN NORMA. La practica referida por prensa son dos sesiones, en julio y en diciembre, pero no hay fechas citables en la Constitucion de 2019 ni se identifico el articulo de la Ley 131/2019. Una practica no es una regla y no se carga como tal."
+  },
+  {
+   "iso3": "HTI",
+   "organo": "Parlement",
+   "sesiones": [],
+   "norma": "",
+   "url": "",
+   "confirmado": false,
+   "nota": "NO SE CARGA, aunque su Constitucion SI fija periodos -del segundo lunes de enero al segundo lunes de mayo, y del segundo lunes de junio al segundo lunes de septiembre, art. 92-. Dos motivos. Primero, no se verifico si la enmienda de 2011 los cambio. Segundo y decisivo: no esta establecido que el Parlamento este funcionando. El Consejo Presidencial de Transicion termino el 7/2/2026 y los comicios estan anunciados para el 13/12/2026. Cargar el calendario de sesiones de un cuerpo que podria no estar reunido seria peor que no cargar nada. Los nodos del proceso electoral haitiano SI estan cargados, en `fechas`."
   }
  ]
 }

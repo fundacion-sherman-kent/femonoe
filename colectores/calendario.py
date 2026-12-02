@@ -175,15 +175,26 @@ def _periodos(desde: date, hasta: date) -> list:
     for p in crudo.get("periodos") or []:
         for anio in range(desde.year, hasta.year + 2):
             for s in p.get("sesiones") or []:
-                abre_m, abre_d = (int(x) for x in s[0].split("-"))
-                cierra_m, cierra_d = (int(x) for x in s[1].split("-"))
+                # Dos formas, porque las constituciones usan las dos. La mayoría
+                # fija las dos puntas —["07-20", "12-16"]—; la dominicana fija la
+                # apertura y una DURACIÓN en días —["02-27", 150]—, y calcular
+                # ese cierre a mano una vez por año es justo lo que esta función
+                # existe para evitar.
+                abre_m, abre_d = (int(x) for x in str(s[0]).split("-"))
                 try:
                     abre = date(anio, abre_m, abre_d)
-                    # Si el cierre cae antes que la apertura, el período cruza el año.
-                    cierra = date(anio + (1 if (cierra_m, cierra_d) < (abre_m, abre_d) else 0),
-                                  cierra_m, cierra_d)
                 except ValueError:
                     continue
+                if isinstance(s[1], int):
+                    cierra = abre + timedelta(days=s[1])
+                else:
+                    cierra_m, cierra_d = (int(x) for x in str(s[1]).split("-"))
+                    try:
+                        # Si el cierre cae antes que la apertura, el período cruza el año.
+                        cierra = date(anio + (1 if (cierra_m, cierra_d) < (abre_m, abre_d) else 0),
+                                      cierra_m, cierra_d)
+                    except ValueError:
+                        continue
                 for cuando, que in ((abre, "apertura"), (cierra, "cierre")):
                     if not (desde <= cuando <= hasta):
                         continue

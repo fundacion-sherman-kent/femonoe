@@ -54,6 +54,26 @@
   ]
  },
  {
+  "iso3": "CRI",
+  "fecha": "2026-10-31",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Asamblea Legislativa",
+  "fuente": "Constitucion art. 116, reformado por Ley 9850 (La Gaceta 227, Alcance 240, 10/9/2020)",
+  "url": "https://www.asamblea.go.cr/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido."
+ },
+ {
+  "iso3": "HND",
+  "fecha": "2026-10-31",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Constitucion art. 189; Ley Organica del Poder Legislativo art. 55",
+  "url": "https://www.congresonacional.hn/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CONTRADICTORIO: dos lecturas de la misma fuente se contradicen sobre que fija el art. 189, y el Decreto 235-2012 lo reformo sin que se leyera el texto posterior. El periodo es prorrogable."
+ },
+ {
   "iso3": "GRD",
   "fecha": "2026-11-05",
   "tipo": "elección",
@@ -71,6 +91,16 @@
   "url": "https://www.congreso.gob.ar/",
   "confirmado": false,
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo es prorrogable, y una prorroga no cambia la regla: el nodo de cierre marca el fin del periodo ORDINARIO."
+ },
+ {
+  "iso3": "GTM",
+  "fecha": "2026-11-30",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Constitucion, art. 158",
+  "url": "https://www.congreso.gob.gt/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico."
  },
  {
   "iso3": "VEN",
@@ -91,6 +121,26 @@
   "url": "https://www.cep.ht/",
   "confirmado": false,
   "nota": "NO CONFIRMADA EN PRIMARIO. La trajo el analista de contexto al juzgar la alerta 2026-11-10-HTI-G, que además declaró no haber abierto Le Moniteur ni la Primature. El mismo analista la señaló como **el disparador institucional más cargado del trimestre** —unas 8.600 candidaturas registradas y 48 horas para impugnar— y recomendó una alerta sucesora que la abrace. Entra rotulada y pide confirmación contra el CEP o Le Moniteur antes de sostener un juicio."
+ },
+ {
+  "iso3": "MEX",
+  "fecha": "2026-12-15",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Union",
+  "fuente": "CPEUM art. 65 (aperturas) y art. 66 (cierres)",
+  "url": "https://www.diputados.gob.mx/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes."
+ },
+ {
+  "iso3": "NIC",
+  "fecha": "2026-12-15",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Asamblea Nacional",
+  "fuente": "Ley 606, arts. 4 y 8; la Constitucion no fija fechas",
+  "url": "https://www.asamblea.gob.ni/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de una copia privada. RESERVA GRAVE: hubo reforma constitucional en 2025 y otra en debate en julio de 2026; si la Ley 606 cambio, no esta verificado. Recesos en julio-agosto y del 16/12 al 8/1, que no se cargan como nodos."
  },
  {
   "iso3": "PER",
@@ -163,6 +213,16 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
  },
  {
+  "iso3": "NIC",
+  "fecha": "2027-01-09",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Asamblea Nacional",
+  "fuente": "Ley 606, arts. 4 y 8; la Constitucion no fija fechas",
+  "url": "https://www.asamblea.gob.ni/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de una copia privada. RESERVA GRAVE: hubo reforma constitucional en 2025 y otra en debate en julio de 2026; si la Ley 606 cambio, no esta verificado. Recesos en julio-agosto y del 16/12 al 8/1, que no se cargan como nodos."
+ },
+ {
   "iso3": "HTI",
   "fecha": "2027-01-11",
   "tipo": "proceso electoral",
@@ -171,6 +231,56 @@
   "url": "https://www.cep.ht/",
   "confirmado": false,
   "nota": "Mismo origen y mismo rótulo que la entrada del 15/12. Queda una discrepancia de fuentes sin resolver, declarada por el analista: si la inscripción de candidaturas cerró el 15/11/2026 o corre hasta el 9/2/2027."
+ },
+ {
+  "iso3": "DOM",
+  "fecha": "2027-01-13",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Constitucion, art. 89",
+  "url": "https://www.camaradediputados.gob.do/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239)."
+ },
+ {
+  "iso3": "GTM",
+  "fecha": "2027-01-14",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Constitucion, art. 158",
+  "url": "https://www.congreso.gob.gt/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico."
+ },
+ {
+  "iso3": "HND",
+  "fecha": "2027-01-25",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Constitucion art. 189; Ley Organica del Poder Legislativo art. 55",
+  "url": "https://www.congresonacional.hn/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CONTRADICTORIO: dos lecturas de la misma fuente se contradicen sobre que fija el art. 189, y el Decreto 235-2012 lo reformo sin que se leyera el texto posterior. El periodo es prorrogable."
+ },
+ {
+  "iso3": "CRI",
+  "fecha": "2027-02-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Asamblea Legislativa",
+  "fuente": "Constitucion art. 116, reformado por Ley 9850 (La Gaceta 227, Alcance 240, 10/9/2020)",
+  "url": "https://www.asamblea.go.cr/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido."
+ },
+ {
+  "iso3": "MEX",
+  "fecha": "2027-02-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso de la Union",
+  "fuente": "CPEUM art. 65 (aperturas) y art. 66 (cierres)",
+  "url": "https://www.diputados.gob.mx/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes."
  },
  {
   "iso3": "BRA",
@@ -211,6 +321,16 @@
   "url": "https://www.icj-cij.org/case/177",
   "confirmado": false,
   "nota": "La misma audiencia, cargada también para Guatemala: el detector trabaja por Estado y un hecho bilateral tiene que bajar el umbral de los dos. Mismo rótulo y mismo motivo que la entrada de Belice."
+ },
+ {
+  "iso3": "DOM",
+  "fecha": "2027-02-27",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Constitucion, art. 89",
+  "url": "https://www.camaradediputados.gob.do/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239)."
  },
  {
   "iso3": "SLV",
@@ -272,6 +392,36 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON ADVERTENCIA: una compilacion muy usada publica la redaccion VIEJA del art. 6 (21/5 al 18/9). La vigente dice 11/3 al 10/3 del ano siguiente, y no se establecio cuando cambio. Periodo unico que cruza el ano."
  },
  {
+  "iso3": "CRI",
+  "fecha": "2027-04-30",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Asamblea Legislativa",
+  "fuente": "Constitucion art. 116, reformado por Ley 9850 (La Gaceta 227, Alcance 240, 10/9/2020)",
+  "url": "https://www.asamblea.go.cr/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido."
+ },
+ {
+  "iso3": "MEX",
+  "fecha": "2027-04-30",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Union",
+  "fuente": "CPEUM art. 65 (aperturas) y art. 66 (cierres)",
+  "url": "https://www.diputados.gob.mx/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes."
+ },
+ {
+  "iso3": "GTM",
+  "fecha": "2027-05-15",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Constitucion, art. 158",
+  "url": "https://www.congreso.gob.gt/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico."
+ },
+ {
   "iso3": "MEX",
   "fecha": "2027-06-06",
   "tipo": "elección",
@@ -328,6 +478,16 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
  },
  {
+  "iso3": "DOM",
+  "fecha": "2027-07-27",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Constitucion, art. 89",
+  "url": "https://www.camaradediputados.gob.do/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239)."
+ },
+ {
   "iso3": "PER",
   "fecha": "2027-07-27",
   "tipo": "periodo legislativo",
@@ -348,6 +508,46 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
  },
  {
+  "iso3": "CRI",
+  "fecha": "2027-08-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Asamblea Legislativa",
+  "fuente": "Constitucion art. 116, reformado por Ley 9850 (La Gaceta 227, Alcance 240, 10/9/2020)",
+  "url": "https://www.asamblea.go.cr/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido."
+ },
+ {
+  "iso3": "GTM",
+  "fecha": "2027-08-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Constitucion, art. 158",
+  "url": "https://www.congreso.gob.gt/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico."
+ },
+ {
+  "iso3": "DOM",
+  "fecha": "2027-08-16",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Constitucion, art. 89",
+  "url": "https://www.camaradediputados.gob.do/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239)."
+ },
+ {
+  "iso3": "MEX",
+  "fecha": "2027-09-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso de la Union",
+  "fuente": "CPEUM art. 65 (aperturas) y art. 66 (cierres)",
+  "url": "https://www.diputados.gob.mx/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes."
+ },
+ {
   "iso3": "ARG",
   "fecha": "2027-10-24",
   "tipo": "elección",
@@ -355,6 +555,26 @@
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q135654575",
   "confirmado": false
+ },
+ {
+  "iso3": "CRI",
+  "fecha": "2027-10-31",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Asamblea Legislativa",
+  "fuente": "Constitucion art. 116, reformado por Ley 9850 (La Gaceta 227, Alcance 240, 10/9/2020)",
+  "url": "https://www.asamblea.go.cr/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido."
+ },
+ {
+  "iso3": "HND",
+  "fecha": "2027-10-31",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Constitucion art. 189; Ley Organica del Poder Legislativo art. 55",
+  "url": "https://www.congresonacional.hn/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CONTRADICTORIO: dos lecturas de la misma fuente se contradicen sobre que fija el art. 189, y el Decreto 235-2012 lo reformo sin que se leyera el texto posterior. El periodo es prorrogable."
  },
  {
   "iso3": "ARG",
@@ -365,6 +585,36 @@
   "url": "https://www.congreso.gob.ar/",
   "confirmado": false,
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo es prorrogable, y una prorroga no cambia la regla: el nodo de cierre marca el fin del periodo ORDINARIO."
+ },
+ {
+  "iso3": "GTM",
+  "fecha": "2027-11-30",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Constitucion, art. 158",
+  "url": "https://www.congreso.gob.gt/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico."
+ },
+ {
+  "iso3": "MEX",
+  "fecha": "2027-12-15",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Union",
+  "fuente": "CPEUM art. 65 (aperturas) y art. 66 (cierres)",
+  "url": "https://www.diputados.gob.mx/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes."
+ },
+ {
+  "iso3": "NIC",
+  "fecha": "2027-12-15",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Asamblea Nacional",
+  "fuente": "Ley 606, arts. 4 y 8; la Constitucion no fija fechas",
+  "url": "https://www.asamblea.gob.ni/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de una copia privada. RESERVA GRAVE: hubo reforma constitucional en 2025 y otra en debate en julio de 2026; si la Ley 606 cambio, no esta verificado. Recesos en julio-agosto y del 16/12 al 8/1, que no se cargan como nodos."
  },
  {
   "iso3": "PER",
@@ -397,6 +647,66 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
  },
  {
+  "iso3": "NIC",
+  "fecha": "2028-01-09",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Asamblea Nacional",
+  "fuente": "Ley 606, arts. 4 y 8; la Constitucion no fija fechas",
+  "url": "https://www.asamblea.gob.ni/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de una copia privada. RESERVA GRAVE: hubo reforma constitucional en 2025 y otra en debate en julio de 2026; si la Ley 606 cambio, no esta verificado. Recesos en julio-agosto y del 16/12 al 8/1, que no se cargan como nodos."
+ },
+ {
+  "iso3": "DOM",
+  "fecha": "2028-01-13",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Constitucion, art. 89",
+  "url": "https://www.camaradediputados.gob.do/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239)."
+ },
+ {
+  "iso3": "GTM",
+  "fecha": "2028-01-14",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Constitucion, art. 158",
+  "url": "https://www.congreso.gob.gt/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico."
+ },
+ {
+  "iso3": "HND",
+  "fecha": "2028-01-25",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Constitucion art. 189; Ley Organica del Poder Legislativo art. 55",
+  "url": "https://www.congresonacional.hn/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CONTRADICTORIO: dos lecturas de la misma fuente se contradicen sobre que fija el art. 189, y el Decreto 235-2012 lo reformo sin que se leyera el texto posterior. El periodo es prorrogable."
+ },
+ {
+  "iso3": "CRI",
+  "fecha": "2028-02-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Asamblea Legislativa",
+  "fuente": "Constitucion art. 116, reformado por Ley 9850 (La Gaceta 227, Alcance 240, 10/9/2020)",
+  "url": "https://www.asamblea.go.cr/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido."
+ },
+ {
+  "iso3": "MEX",
+  "fecha": "2028-02-01",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso de la Union",
+  "fuente": "CPEUM art. 65 (aperturas) y art. 66 (cierres)",
+  "url": "https://www.diputados.gob.mx/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes."
+ },
+ {
   "iso3": "BRA",
   "fecha": "2028-02-02",
   "tipo": "periodo legislativo",
@@ -405,6 +715,16 @@
   "url": "https://www.planalto.gov.br/",
   "confirmado": true,
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
+ },
+ {
+  "iso3": "DOM",
+  "fecha": "2028-02-27",
+  "tipo": "periodo legislativo",
+  "titulo": "Apertura del período ordinario de sesiones · Congreso Nacional",
+  "fuente": "Constitucion, art. 89",
+  "url": "https://www.camaradediputados.gob.do/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239)."
  },
  {
   "iso3": "ARG",
@@ -455,5 +775,35 @@
   "url": "https://www.congreso.cl/",
   "confirmado": false,
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON ADVERTENCIA: una compilacion muy usada publica la redaccion VIEJA del art. 6 (21/5 al 18/9). La vigente dice 11/3 al 10/3 del ano siguiente, y no se establecio cuando cambio. Periodo unico que cruza el ano."
+ },
+ {
+  "iso3": "CRI",
+  "fecha": "2028-04-30",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Asamblea Legislativa",
+  "fuente": "Constitucion art. 116, reformado por Ley 9850 (La Gaceta 227, Alcance 240, 10/9/2020)",
+  "url": "https://www.asamblea.go.cr/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido."
+ },
+ {
+  "iso3": "MEX",
+  "fecha": "2028-04-30",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Union",
+  "fuente": "CPEUM art. 65 (aperturas) y art. 66 (cierres)",
+  "url": "https://www.diputados.gob.mx/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes."
+ },
+ {
+  "iso3": "GTM",
+  "fecha": "2028-05-15",
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del período ordinario de sesiones · Congreso de la Republica",
+  "fuente": "Constitucion, art. 158",
+  "url": "https://www.congreso.gob.gt/",
+  "confirmado": false,
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico."
  }
 ]
