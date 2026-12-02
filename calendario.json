@@ -63,6 +63,16 @@
   "confirmado": false
  },
  {
+  "iso3": "VEN",
+  "fecha": "2026-12-05",
+  "tipo": "proceso institucional",
+  "titulo": "Cierre de impugnaciones ciudadanas a los 1.343 aspirantes a cargos del Tribunal Supremo de Justicia",
+  "fuente": "Prensa venezolana; proceso abierto el 21/11/2026",
+  "url": "https://www.asambleanacional.gob.ve/",
+  "confirmado": false,
+  "nota": "ENTRA POR EL PANEL DEL 1/12/2026. El calendario de la casa no tenia una sola entrada venezolana y el expediente afirmaba 'sin fechas institucionales en +-60 dias'."
+ },
+ {
   "iso3": "HTI",
   "fecha": "2026-12-15",
   "tipo": "proceso electoral",
@@ -70,21 +80,47 @@
   "fuente": "Calendario electoral revisado del 28/10/2026, sobre el decreto electoral del 6/10/2026",
   "url": "https://www.cep.ht/",
   "confirmado": false,
-  "nota": "NO CONFIRMADA EN PRIMARIO. La trajo el analista de contexto al juzgar la alerta 2026-11-10-HTI-G, que además declaró no haber abierto Le Moniteur ni la Primature. El mismo analista la señaló como **el disparador institucional más cargado del trimestre** —unas 8.600 candidaturas registradas y 48 horas para impugnar— y recomendó una alerta sucesora que la abrace. Entra rotulada y pide confirmación contra el CEP o Le Moniteur antes de sostener un juicio.",
-  "confirmacion": {
-   "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-12-01"
-  }
+  "nota": "NO CONFIRMADA EN PRIMARIO. La trajo el analista de contexto al juzgar la alerta 2026-11-10-HTI-G, que además declaró no haber abierto Le Moniteur ni la Primature. El mismo analista la señaló como **el disparador institucional más cargado del trimestre** —unas 8.600 candidaturas registradas y 48 horas para impugnar— y recomendó una alerta sucesora que la abrace. Entra rotulada y pide confirmación contra el CEP o Le Moniteur antes de sostener un juicio."
  },
  {
+  "iso3": "VEN",
+  "fecha": "2026-12-15",
+  "tipo": "plazo presupuestario",
+  "titulo": "Plazo de sancion de las leyes de Presupuesto y de Endeudamiento 2027, consignadas el 14/10/2026",
+  "fuente": "Prensa venezolana",
+  "url": "https://www.asambleanacional.gob.ve/",
+  "confirmado": false,
+  "nota": "ROTULADA Y CON RESERVA EXPRESA DEL ANALISTA: no se verifico el plazo en norma ni hay cronograma publicado, y los proyectos no estan en linea. Entra igual porque una fecha sin confirmar sirve para mirar mejor, que nunca es el riesgo."
+ },
+ {
+  "iso3": "COL",
   "fecha": "2026-12-16",
-  "iso3": "DMA",
-  "titulo": "Dominican House of Assembly",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional"
+  "tipo": "periodo legislativo",
+  "titulo": "Cierre del primer periodo de sesiones ordinarias del Congreso de la Republica",
+  "fuente": "Constitucion Politica de Colombia, articulo 138: el primer periodo corre del 20 de julio al 16 de diciembre",
+  "url": "https://www.senado.gov.co/",
+  "confirmado": false,
+  "nota": "ENTRA POR EL DICTAMEN DEL 1/12/2026. Es el nodo que ordenaba toda la alerta 2026-11-25-COL-S y el expediente afirmaba 'sin fechas institucionales en +-60 dias'. Rotulada: la Oficina no la leyo en el Congreso mismo, la toma del texto constitucional citado por el disenso."
+ },
+ {
+  "iso3": "COL",
+  "fecha": "2026-12-17",
+  "tipo": "periodo legislativo",
+  "titulo": "Sesiones extraordinarias anunciadas del Congreso, 17 y 18 de diciembre, para el segundo debate del rescate fiscal",
+  "fuente": "Prensa nacional al 1/12/2026 (Portafolio, Infobae, El Colombiano, El Universal, El Pais de Cali)",
+  "url": "https://www.camara.gov.co/",
+  "confirmado": false,
+  "nota": "IMPORTA MAS DE LO QUE PARECE: sin este nodo, la alerta COL-S cerraba su plazo el 16/12 suponiendo que la via legislativa se cerraba ahi. Una radicacion el 17 habria resuelto NO OCURRIDO con el hecho consumado. Lo hallo el decimo hombre y lo declaro aunque corria en contra de su propia posicion."
+ },
+ {
+  "iso3": "VEN",
+  "fecha": "2026-12-17",
+  "tipo": "proceso institucional",
+  "titulo": "Entrega al Tribunal Supremo de Justicia de la lista de preseleccionados",
+  "fuente": "Prevision periodistica, no cronograma dictado",
+  "url": "https://www.asambleanacional.gob.ve/",
+  "confirmado": false,
+  "nota": "LA MAS DEBIL DE LAS SEIS Y SE DICE: es una prevision de prensa sobre cuando se entregaria, no una fecha dictada por el organismo. Se carga rotulada; si se confirma o se cae, se corrige aca."
  },
  {
   "iso3": "HTI",
@@ -94,11 +130,17 @@
   "fuente": "Calendario electoral revisado del 28/10/2026",
   "url": "https://www.cep.ht/",
   "confirmado": false,
-  "nota": "Mismo origen y mismo rótulo que la entrada del 15/12. Queda una discrepancia de fuentes sin resolver, declarada por el analista: si la inscripción de candidaturas cerró el 15/11/2026 o corre hasta el 9/2/2027.",
-  "confirmacion": {
-   "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-12-01"
-  }
+  "nota": "Mismo origen y mismo rótulo que la entrada del 15/12. Queda una discrepancia de fuentes sin resolver, declarada por el analista: si la inscripción de candidaturas cerró el 15/11/2026 o corre hasta el 9/2/2027."
+ },
+ {
+  "iso3": "COL",
+  "fecha": "2027-02-16",
+  "tipo": "periodo legislativo",
+  "titulo": "Inicio del segundo periodo de sesiones ordinarias, con prohibicion de tramitar leyes estatutarias hasta el 15 de marzo",
+  "fuente": "Acto Legislativo 02 de 2023, que reformo el articulo 138",
+  "url": "https://www.senado.gov.co/",
+  "confirmado": false,
+  "nota": "ROTULADA Y CON UN VACIO DECLARADO POR EL PROPIO DISENSO: no se verifico si una reforma posterior levanto la prohibicion de tramitar estatutarias entre el 16/2 y el 15/3, y se hallo mencion de un proyecto de 2025 con esa finalidad sin establecer su suerte. Se carga porque es el nodo que da vuelta el calculo de la alerta COL-S -para una ley estatutaria, radicar en diciembre o en marzo deja la misma ventana util- y porque un nodo rotulado sirve para bajar el umbral del detector, que es para lo que el calendario existe."
  },
  {
   "iso3": "BLZ",
@@ -108,15 +150,7 @@
   "fuente": "San Pedro Sun 24/9/2026 y Love FM 18/9/2026",
   "url": "https://www.icj-cij.org/case/177",
   "confirmado": false,
-  "nota": "NO CONFIRMADA EN PRIMARIO, y el motivo importa. La página del propio caso 177 en icj-cij.org se abrió en vivo el 17/11/2026 y **no menciona 2027 ni ninguna audiencia**: su listado no registra acto alguno posterior a la providencia de junio de 2022 y no refleja la carta del Secretario de septiembre de 2026 que fijó estas fechas, que la prensa beliceña sí publicó. Es decir: la fuente que debería confirmarla está rezagada. Lo halló el décimo hombre al dictaminar la alerta 2026-11-11-BLZ-S y la Oficina lo verificó por su cuenta. Entra porque es el nodo institucional que ordena todo el expediente Belice-Guatemala del trimestre, y entra rotulada.",
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-01",
-   "organismos": [
-    "Elections and Boundaries Department",
-    "Government Press Office"
-   ]
-  }
+  "nota": "NO CONFIRMADA EN PRIMARIO, y el motivo importa. La página del propio caso 177 en icj-cij.org se abrió en vivo el 17/11/2026 y **no menciona 2027 ni ninguna audiencia**: su listado no registra acto alguno posterior a la providencia de junio de 2022 y no refleja la carta del Secretario de septiembre de 2026 que fijó estas fechas, que la prensa beliceña sí publicó. Es decir: la fuente que debería confirmarla está rezagada. Lo halló el décimo hombre al dictaminar la alerta 2026-11-11-BLZ-S y la Oficina lo verificó por su cuenta. Entra porque es el nodo institucional que ordena todo el expediente Belice-Guatemala del trimestre, y entra rotulada."
  },
  {
   "iso3": "GTM",
@@ -126,15 +160,7 @@
   "fuente": "San Pedro Sun 24/9/2026 y Love FM 18/9/2026",
   "url": "https://www.icj-cij.org/case/177",
   "confirmado": false,
-  "nota": "La misma audiencia, cargada también para Guatemala: el detector trabaja por Estado y un hecho bilateral tiene que bajar el umbral de los dos. Mismo rótulo y mismo motivo que la entrada de Belice.",
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-01",
-   "organismos": [
-    "Diario de Centro America",
-    "Ministerio de Gobernacion"
-   ]
-  }
+  "nota": "La misma audiencia, cargada también para Guatemala: el detector trabaja por Estado y un hecho bilateral tiene que bajar el umbral de los dos. Mismo rótulo y mismo motivo que la entrada de Belice."
  },
  {
   "iso3": "SLV",
@@ -143,17 +169,7 @@
   "titulo": "Elecciones legislativas de El Salvador de 2027",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q134540736",
-  "confirmado": false,
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-01",
-   "organismos": [
-    "Tribunal Supremo Electoral"
-   ]
-  },
-  "cuerpos": [
-   "Salvadoran Legislative Assembly"
-  ]
+  "confirmado": false
  },
  {
   "iso3": "MEX",
@@ -172,35 +188,12 @@
   }
  },
  {
-  "fecha": "2027-07-18",
-  "iso3": "HTI",
-  "titulo": "Haitian Senate",
-  "confirmado": true,
-  "tipo": "eleccion",
-  "fuente": "ElectionGuide (IFES)",
-  "url": "https://www.electionguide.org/elections/type/upcoming/",
-  "origen": "nacional",
-  "cuerpos": [
-   "Haitian Presidency",
-   "Haitian Chamber of Deputies"
-  ]
- },
- {
   "iso3": "ARG",
   "fecha": "2027-10-24",
   "tipo": "elección",
   "titulo": "2027 Argentine general election",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q135654575",
-  "confirmado": false,
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-01",
-   "organismos": [
-    "Cámara Nacional Electoral",
-    "Boletin Oficial de la Republica Argentina",
-    "Ministerio de Seguridad"
-   ]
-  }
+  "confirmado": false
  }
 ]

@@ -1,6 +1,6 @@
 {
  "id": "2026-11-25-COL-S",
- "estado": "en curaduria",
+ "estado": "publicada",
  "nace": "2026-11-28",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "COL",
@@ -181,13 +181,22 @@
   "firma": "Decimo hombre · posicion propia, no habla por la Fundacion. Se publica al lado de la alerta, no adentro."
  },
  "respuesta_de_la_oficina": "LA OFICINA CONCEDE EL DICTAMEN ENTERO Y APLICA SUS CINCO CAMBIOS. El hecho se publica; la banda que la Oficina habia adoptado, no.\n\nOBJECION 1 · El dueno del proyecto ya fijo otra fecha. CONCEDIDA. La cartera designada para llevarlo dijo el 15/11 que es probable que llegue 'el proximo semestre, porque la atencion esta en el rescate fiscal', y el texto lleva 41 dias en revision juridica. El juicio adoptado suponia texto terminado, y ese supuesto estaba desmentido CATORCE DIAS ANTES de que la alerta naciera.\n\nOBJECION 2 · El 16 de diciembre no empuja a radicar: empuja a esperar. CONCEDIDA, y es la que da vuelta el fundamento. El unico argumento al alza del juicio era que radicar despues del 16/12 costaba tres meses. El decimo hombre mostro que una reforma constitucional de 2023 corrio el segundo periodo al 16 de febrero y prohibio tramitar leyes estatutarias entre el 16/2 y el 15/3: para la pieza estatutaria, radicar en diciembre o en marzo deja LA MISMA ventana util. El nodo que ordenaba toda la alerta no cuesta nada si se espera.\n\nOBJECION 3 · La tasa base propia es mas severa. CONCEDIDA. No 0 de 3 sino 0 de 5 anuncios fechados de radicacion inminente en veinte dias, contra 1 de 1 cuando hubo una norma que vencia. ESTE ACTOR RADICA CUANDO UNA NORMA VENCE, NO CUANDO LA VIOLENCIA SUBE, y el Estatuto no tiene norma que venza.\n\nLO QUE LA OFICINA DESTACA A FAVOR DEL DICTAMEN, porque habla de su calidad: hallo un defecto del criterio que corre EN CONTRA de su propia posicion -las extraordinarias del 17 y 18 de diciembre, que impiden que el plazo cierre el 16- y lo declaro en vez de aprovecharlo. Un disenso que esconde lo que lo debilita no sirve; este hizo lo contrario.\n\nCAMBIOS APLICADOS: C-1 banda a improbable cargada al piso. C-3 plazo corrido al 18/12. C-2 y C-4 quedan para la redaccion del producto -correccion del pasaje del calendario y las tres lineas al criterio-, y la Oficina las asienta aca para que no se pierdan. C-5, cargar Colombia al calendario de la casa, EXCEDE ESTA ALERTA y queda como trabajo abierto: el calendario no tiene una sola entrada colombiana ni venezolana, y es la tercera vez que ese vacio cuesta un juicio.\n\nQUEDA A CURADURIA DE LA DIRECCION, que es quien decide si se publica.",
- "reserva": "CALENDARIO VACIO PARA COLOMBIA, verificado por la Oficina: calendario.json tiene 13 entradas de 10 Estados y NINGUNA colombiana; calendario_base.json tampoco. El expediente afirmaba 'sin fechas institucionales en +-60 dias' y es FALSO: el cierre del primer periodo de sesiones ordinarias del Congreso, el 16/12/2026, cae dentro de la ventana y es el nodo que ordena toda la alerta. Es la falla del 17/11 viva en otro Estado.",
- "curaduria": null,
+ "reserva": {
+  "aplicada": false
+ },
+ "curaduria": {
+  "por": "direccion",
+  "fecha": "2026-12-01",
+  "nota": "Publicada por la direccion el 1/12/2026, con el dictamen del decimo hombre concedido entero: banda bajada de probable a improbable cargada al piso, y plazo corrido del 16 al 18/12 porque hay extraordinarias el 17 y el 18 y la via no cierra el 16."
+ },
  "resultado": null,
  "eleccion_de_la_oficina": {
   "fecha": "2026-12-01",
   "se_adopta": "la formulacion del analista de CONTEXTO",
   "motivo_breve": "El analista de indicadores anuncio un hecho SOBRE EL PROPIO INDICADOR DE LA CASA -que `eventos_violencia` de Colombia registraria 63 o mas en una jornada-. Ese molde esta rechazado por la direccion desde el 17/11/2026: no es un hecho del mundo, es un hecho del instrumento, y una alerta que se resuelve mirando la propia serie no anuncia nada a nadie. Queda fuera por forma, no por calidad: su medicion -472 jornadas, siete episodios comparables, seis reversiones- entra entera al expediente y sostiene la banda.\n\nLA OFICINA RECONOCE UNA CULPA PROPIA: el encargo a ese analista NO llevaba esa advertencia, que si se le dio al de Venezuela en el mismo lote. El defecto es del pedido antes que del analista.",
   "banda_que_viaja": "La del hecho adoptado: probable, confianza media, vence 2026-12-16."
- }
+ },
+ "vacios": [
+  "CALENDARIO VACIO PARA COLOMBIA, verificado por la Oficina: calendario.json tiene 13 entradas de 10 Estados y NINGUNA colombiana; calendario_base.json tampoco. El expediente afirmaba 'sin fechas institucionales en +-60 dias' y es FALSO: el cierre del primer periodo de sesiones ordinarias del Congreso, el 16/12/2026, cae dentro de la ventana y es el nodo que ordena toda la alerta. Es la falla del 17/11 viva en otro Estado."
+ ]
 }

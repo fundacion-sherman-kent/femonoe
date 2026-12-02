@@ -5,6 +5,86 @@
  "_la_regla_de_cada_entrada": "`confirmado: true` sólo si la fecha se leyó en el organismo que la dicta. Dos fuentes secundarias concordantes NO alcanzan para confirmar: entran con `confirmado: false` y con sus fuentes a la vista. Una fecha sin confirmar sirve para bajar el umbral del detector —mirar mejor nunca es el riesgo— pero no se publica como cotejada.",
  "fechas": [
   {
+   "iso3": "VEN",
+   "fecha": "2026-12-05",
+   "tipo": "proceso institucional",
+   "titulo": "Cierre de impugnaciones ciudadanas a los 1.343 aspirantes a cargos del Tribunal Supremo de Justicia",
+   "fuente": "Prensa venezolana; proceso abierto el 21/11/2026",
+   "url": "https://www.asambleanacional.gob.ve/",
+   "confirmado": false,
+   "nota": "ENTRA POR EL PANEL DEL 1/12/2026. El calendario de la casa no tenia una sola entrada venezolana y el expediente afirmaba 'sin fechas institucionales en +-60 dias'."
+  },
+  {
+   "iso3": "HTI",
+   "fecha": "2026-12-15",
+   "tipo": "proceso electoral",
+   "titulo": "Publicación de la lista provisional de candidaturas por el Consejo Electoral Provisional, con 48 horas de impugnación",
+   "fuente": "Calendario electoral revisado del 28/10/2026, sobre el decreto electoral del 6/10/2026",
+   "url": "https://www.cep.ht/",
+   "confirmado": false,
+   "nota": "NO CONFIRMADA EN PRIMARIO. La trajo el analista de contexto al juzgar la alerta 2026-11-10-HTI-G, que además declaró no haber abierto Le Moniteur ni la Primature. El mismo analista la señaló como **el disparador institucional más cargado del trimestre** —unas 8.600 candidaturas registradas y 48 horas para impugnar— y recomendó una alerta sucesora que la abrace. Entra rotulada y pide confirmación contra el CEP o Le Moniteur antes de sostener un juicio."
+  },
+  {
+   "iso3": "VEN",
+   "fecha": "2026-12-15",
+   "tipo": "plazo presupuestario",
+   "titulo": "Plazo de sancion de las leyes de Presupuesto y de Endeudamiento 2027, consignadas el 14/10/2026",
+   "fuente": "Prensa venezolana",
+   "url": "https://www.asambleanacional.gob.ve/",
+   "confirmado": false,
+   "nota": "ROTULADA Y CON RESERVA EXPRESA DEL ANALISTA: no se verifico el plazo en norma ni hay cronograma publicado, y los proyectos no estan en linea. Entra igual porque una fecha sin confirmar sirve para mirar mejor, que nunca es el riesgo."
+  },
+  {
+   "iso3": "COL",
+   "fecha": "2026-12-16",
+   "tipo": "periodo legislativo",
+   "titulo": "Cierre del primer periodo de sesiones ordinarias del Congreso de la Republica",
+   "fuente": "Constitucion Politica de Colombia, articulo 138: el primer periodo corre del 20 de julio al 16 de diciembre",
+   "url": "https://www.senado.gov.co/",
+   "confirmado": false,
+   "nota": "ENTRA POR EL DICTAMEN DEL 1/12/2026. Es el nodo que ordenaba toda la alerta 2026-11-25-COL-S y el expediente afirmaba 'sin fechas institucionales en +-60 dias'. Rotulada: la Oficina no la leyo en el Congreso mismo, la toma del texto constitucional citado por el disenso."
+  },
+  {
+   "iso3": "COL",
+   "fecha": "2026-12-17",
+   "tipo": "periodo legislativo",
+   "titulo": "Sesiones extraordinarias anunciadas del Congreso, 17 y 18 de diciembre, para el segundo debate del rescate fiscal",
+   "fuente": "Prensa nacional al 1/12/2026 (Portafolio, Infobae, El Colombiano, El Universal, El Pais de Cali)",
+   "url": "https://www.camara.gov.co/",
+   "confirmado": false,
+   "nota": "IMPORTA MAS DE LO QUE PARECE: sin este nodo, la alerta COL-S cerraba su plazo el 16/12 suponiendo que la via legislativa se cerraba ahi. Una radicacion el 17 habria resuelto NO OCURRIDO con el hecho consumado. Lo hallo el decimo hombre y lo declaro aunque corria en contra de su propia posicion."
+  },
+  {
+   "iso3": "VEN",
+   "fecha": "2026-12-17",
+   "tipo": "proceso institucional",
+   "titulo": "Entrega al Tribunal Supremo de Justicia de la lista de preseleccionados",
+   "fuente": "Prevision periodistica, no cronograma dictado",
+   "url": "https://www.asambleanacional.gob.ve/",
+   "confirmado": false,
+   "nota": "LA MAS DEBIL DE LAS SEIS Y SE DICE: es una prevision de prensa sobre cuando se entregaria, no una fecha dictada por el organismo. Se carga rotulada; si se confirma o se cae, se corrige aca."
+  },
+  {
+   "iso3": "HTI",
+   "fecha": "2027-01-11",
+   "tipo": "proceso electoral",
+   "titulo": "Publicación de la lista definitiva de candidaturas por el Consejo Electoral Provisional",
+   "fuente": "Calendario electoral revisado del 28/10/2026",
+   "url": "https://www.cep.ht/",
+   "confirmado": false,
+   "nota": "Mismo origen y mismo rótulo que la entrada del 15/12. Queda una discrepancia de fuentes sin resolver, declarada por el analista: si la inscripción de candidaturas cerró el 15/11/2026 o corre hasta el 9/2/2027."
+  },
+  {
+   "iso3": "COL",
+   "fecha": "2027-02-16",
+   "tipo": "periodo legislativo",
+   "titulo": "Inicio del segundo periodo de sesiones ordinarias, con prohibicion de tramitar leyes estatutarias hasta el 15 de marzo",
+   "fuente": "Acto Legislativo 02 de 2023, que reformo el articulo 138",
+   "url": "https://www.senado.gov.co/",
+   "confirmado": false,
+   "nota": "ROTULADA Y CON UN VACIO DECLARADO POR EL PROPIO DISENSO: no se verifico si una reforma posterior levanto la prohibicion de tramitar estatutarias entre el 16/2 y el 15/3, y se hallo mencion de un proyecto de 2025 con esa finalidad sin establecer su suerte. Se carga porque es el nodo que da vuelta el calculo de la alerta COL-S -para una ley estatutaria, radicar en diciembre o en marzo deja la misma ventana util- y porque un nodo rotulado sirve para bajar el umbral del detector, que es para lo que el calendario existe."
+  },
+  {
    "iso3": "BLZ",
    "fecha": "2027-02-22",
    "tipo": "audiencia judicial",
@@ -23,26 +103,6 @@
    "url": "https://www.icj-cij.org/case/177",
    "confirmado": false,
    "nota": "La misma audiencia, cargada también para Guatemala: el detector trabaja por Estado y un hecho bilateral tiene que bajar el umbral de los dos. Mismo rótulo y mismo motivo que la entrada de Belice."
-  },
-  {
-   "iso3": "HTI",
-   "fecha": "2026-12-15",
-   "tipo": "proceso electoral",
-   "titulo": "Publicación de la lista provisional de candidaturas por el Consejo Electoral Provisional, con 48 horas de impugnación",
-   "fuente": "Calendario electoral revisado del 28/10/2026, sobre el decreto electoral del 6/10/2026",
-   "url": "https://www.cep.ht/",
-   "confirmado": false,
-   "nota": "NO CONFIRMADA EN PRIMARIO. La trajo el analista de contexto al juzgar la alerta 2026-11-10-HTI-G, que además declaró no haber abierto Le Moniteur ni la Primature. El mismo analista la señaló como **el disparador institucional más cargado del trimestre** —unas 8.600 candidaturas registradas y 48 horas para impugnar— y recomendó una alerta sucesora que la abrace. Entra rotulada y pide confirmación contra el CEP o Le Moniteur antes de sostener un juicio."
-  },
-  {
-   "iso3": "HTI",
-   "fecha": "2027-01-11",
-   "tipo": "proceso electoral",
-   "titulo": "Publicación de la lista definitiva de candidaturas por el Consejo Electoral Provisional",
-   "fuente": "Calendario electoral revisado del 28/10/2026",
-   "url": "https://www.cep.ht/",
-   "confirmado": false,
-   "nota": "Mismo origen y mismo rótulo que la entrada del 15/12. Queda una discrepancia de fuentes sin resolver, declarada por el analista: si la inscripción de candidaturas cerró el 15/11/2026 o corre hasta el 9/2/2027."
   }
  ]
 }
