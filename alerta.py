@@ -379,6 +379,55 @@ def consolidar(ident):
                   "o encargar otra pregunta sobre la misma señal.")
         return
 
+    # ══════════════════════════════════════════════════════════════════════
+    # SI ANUNCIAN HECHOS DISTINTOS, NO SE MEZCLA NADA.
+    #
+    # La regla de la banda más baja y el plazo más corto vale **sobre el mismo
+    # hecho**: es la casa siendo conservadora con su propio anuncio. Aplicada a
+    # dos hechos distintos no conserva nada, fabrica: toma la banda de un hecho,
+    # el plazo del otro y los cuelga de ninguno, porque `hecho_anunciado` sólo
+    # se copia cuando los dos coinciden.
+    #
+    # LO QUE COSTÓ, medido el 1/12/2026 sobre dos alertas del mismo día: las dos
+    # salieron de acá con banda, plazo y confianza puestos y con el hecho en
+    # «COMPLETAR». Una de las dos llegó así hasta el momento de publicarse y lo
+    # frenó un control de última hora. La Oficina la consolidó a mano sin
+    # advertir que la herramienta ya había hecho lo mismo mal.
+    #
+    # Ahora la máquina **se niega a mezclar** y deja la elección donde
+    # corresponde. No decide: detecta que no puede decidir, arma los dos
+    # paquetes completos y frena. El que elige es quien tiene que elegir, y
+    # cuando elige, la banda, el plazo y el criterio **viajan juntos con su
+    # hecho** —que es la parte que a mano se hace mal—.
+    if uno.get("hecho_anunciado") != dos.get("hecho_anunciado"):
+        a["panel"]["divergencia"] = (
+            "Los dos analistas **anunciaron hechos distintos**, así que no rige "
+            "«manda la banda más baja»: esa regla compara el mismo hecho. La Oficina "
+            "elige cuál se publica y por qué, y el décimo hombre impugna esa elección.")
+        a["panel"]["mismo_hecho"] = False
+        a["eleccion_pendiente"] = {
+            "fecha": date.today().isoformat(),
+            "regla": ("Se elige UNA de las dos formulaciones entera. La banda, el plazo, "
+                      "la confianza y el criterio viajan con el hecho elegido: no se "
+                      "toma la banda de uno con el plazo del otro."),
+            "opciones": {q: {"hecho_anunciado": lec.get("hecho_anunciado"),
+                             "probabilidad": lec.get("probabilidad"),
+                             "confianza": lec.get("confianza"),
+                             "plazo_dias": lec.get("plazo_dias")}
+                         for q, lec in (("indicadores", uno), ("contexto", dos))},
+            "como_se_resuelve": f"python alerta.py elegir {ident} <indicadores|contexto> \"<motivo>\"",
+        }
+        _guardar(a)
+        print(f"{ident} · EL PANEL ANUNCIÓ HECHOS DISTINTOS. No se consolida.")
+        for q, lec in (("indicadores", uno), ("contexto", dos)):
+            print(f"  {q:12s} {lec.get('probabilidad'):18s} "
+                  f"confianza {str(lec.get('confianza')):6s} "
+                  f"{int(lec.get('plazo_dias') or 0):3d} días")
+            print(f"               «{str(lec.get('hecho_anunciado'))[:120]}…»")
+        print("  Elige la Oficina, con motivo escrito:")
+        print(f"    python alerta.py elegir {ident} <indicadores|contexto> \"<motivo>\"")
+        return
+
     menor = min(uno, dos, key=lambda x: BANDAS.index(x["probabilidad"]))
     confianzas = ["baja", "media", "alta"]
     j = a["juicio"]
@@ -443,6 +492,62 @@ def consolidar(ident):
     print("  " + a["panel"]["divergencia"])
     falta = _pendientes(a)
     for f in falta:
+        print(f"  falta: {f}")
+
+
+def elegir(ident, quien, motivo):
+    """La Oficina elige una de las dos formulaciones, y el paquete viaja entero.
+
+    EL JUICIO LO HACE UNA PERSONA; ESTA FUNCION SOLO IMPIDE QUE SE PIERDA ALGO
+    AL COPIARLO. Cuando los dos analistas ciegos anuncian hechos distintos,
+    elegir es un acto de criterio y la casa no lo automatiza. Lo que si se
+    automatiza es lo de alrededor: que la banda, el plazo, la confianza, el
+    fundamento y el criterio de resolucion se copien **juntos y del mismo
+    analista**, que el motivo sea obligatorio, y que quede la foto de lo que el
+    panel propuso antes de que nadie toque nada.
+
+    Hecho a mano, eso es justamente donde se cuela el error: el 1/12/2026 la
+    Oficina eligio bien en dos alertas y en una de ellas dejo el hecho sin
+    copiar, que llego asi hasta el momento de publicarse.
+    """
+    a = _cargar(ident)
+    if quien not in ("indicadores", "contexto"):
+        sys.exit("Se elige «indicadores» o «contexto».")
+    if not str(motivo or "").strip():
+        sys.exit("El motivo es obligatorio: queda publicado al lado del juicio, y es "
+                 "lo que el décimo hombre impugna.")
+    lec = (a.get("panel") or {}).get(quien)
+    if not lec:
+        sys.exit(f"No está la lectura de {quien}. Corré antes: python alerta.py consolidar {ident}")
+    j = a.setdefault("juicio", {})
+    for campo in ("hecho_anunciado", "probabilidad", "confianza", "plazo_dias", "fundamento"):
+        if lec.get(campo) not in (None, ""):
+            j[campo] = lec[campo]
+    if lec.get("criterio_de_resolucion"):
+        a["criterio_de_resolucion"] = lec["criterio_de_resolucion"]
+    j["vence"] = (date.today() + timedelta(days=int(j["plazo_dias"]))).isoformat()
+    j["vence_fijado_el"] = date.today().isoformat()
+    a["eleccion_de_la_oficina"] = {
+        "fecha": date.today().isoformat(),
+        "se_adopta": f"la formulación del analista de {quien}",
+        "motivo_breve": motivo.strip(),
+        "banda_que_viaja": (f"La del hecho adoptado: {j.get('probabilidad')}, confianza "
+                            f"{j.get('confianza')}, vence {j.get('vence')}."),
+    }
+    a.pop("eleccion_pendiente", None)
+    a["juicio_propuesto"] = {"probabilidad": j.get("probabilidad"),
+                             "plazo_dias": j.get("plazo_dias"),
+                             "confianza": j.get("confianza"),
+                             "hecho_anunciado": j.get("hecho_anunciado"),
+                             "criterio_de_resolucion": a.get("criterio_de_resolucion")}
+    a["reglas_aplicadas"] = _aplicar_reglas(a)
+    _registrar(a, "elegir", f"{quien}: {motivo.strip()[:160]}")
+    _guardar(a)
+    print(f"{ident}: se adopta {quien} · {j.get('probabilidad')} · confianza "
+          f"{j.get('confianza')} · {j.get('plazo_dias')} días · vence {j.get('vence')}")
+    for r in a["reglas_aplicadas"]:
+        print(f"  regla de curaduría aplicada: {r}")
+    for f in _pendientes(a):
         print(f"  falta: {f}")
 
 
@@ -722,11 +827,19 @@ def _respuesta_en_markdown(r):
 
 
 def tarjeta(a):
-    j, d = a["juicio"], a.get("dictamen")
+    # Un expediente a medio camino tiene el juicio vacío a propósito: cuando el
+    # panel anunció hechos distintos, la consolidación **no inventa** una banda y
+    # deja la elección a la Oficina. Esa tarjeta tiene que poder escribirse igual
+    # —si no, guardar el expediente revienta justo en el estado que el método
+    # creó a propósito—, y tiene que decir qué falta en vez de fingir un juicio.
+    j, d = a.get("juicio") or {}, a.get("dictamen")
+    def _c(clave, falta="— sin definir —"):
+        v = j.get(clave)
+        return falta if v in (None, "", "COMPLETAR") else v
     L = [f"# {a['pais']} · {a['eje']}", "",
-         f"**{j['hecho_anunciado']}**", "",
-         f"- Probabilidad: **{j['probabilidad']}** · confianza {j['confianza']}",
-         f"- Plazo: {j['plazo_dias']} días · vence {j.get('vence')}",
+         f"**{_c('hecho_anunciado', '— el panel anunció hechos distintos: falta la elección de la Oficina —')}**", "",
+         f"- Probabilidad: **{_c('probabilidad')}** · confianza {_c('confianza')}",
+         f"- Plazo: {_c('plazo_dias')} días · vence {j.get('vence') or '—'}",
          f"- Nace: {a['nace']} · estado: **{a['estado']}**", ""]
     if a.get("rotulo"):
         L += [f"> {a['rotulo']}", ""]
@@ -737,9 +850,9 @@ def tarjeta(a):
     L += ["", f"Familias de fuentes: {', '.join(a['senal']['familias'])}. "
               f"Umbrales {a['senal']['umbrales_version']} "
               f"(huella {a['senal']['umbrales_huella']}).",
-          "", "## Fundamento", "", j["fundamento"], "",
+          "", "## Fundamento", "", _c("fundamento", "— falta —"), "",
           "## Criterio de resolución", "",
-          f"Fijado al nacer la alerta: {a['criterio_de_resolucion']}", ""]
+          f"Fijado al nacer la alerta: {a.get('criterio_de_resolucion') or '— falta —'}", ""]
     panel = a.get("panel") or {}
     if panel.get("indicadores") and panel.get("contexto"):
         L += ["## El panel", "",
@@ -782,6 +895,10 @@ def main():
         tablero()
     elif orden == "panel":
         consolidar(resto[0])
+    elif orden == "elegir":
+        if len(resto) < 3:
+            sys.exit("python alerta.py elegir <id> <indicadores|contexto> <motivo>")
+        elegir(resto[0], resto[1], " ".join(resto[2:]))
     elif orden == "revisar":
         revisar(resto[0])
     elif orden == "reservar":
