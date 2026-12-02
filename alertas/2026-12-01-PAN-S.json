@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-01-PAN-S",
+ "estado": "borrador",
+ "nace": "2026-12-02",
+ "firma": "Equipo de Análisis · Fundación Sherman Kent",
+ "iso3": "PAN",
+ "pais": "Panamá",
+ "eje": "seguridad",
+ "zona": false,
+ "estados": null,
+ "reparto": null,
+ "tambien_como_pais": null,
+ "tambien_como_zona": null,
+ "senal": {
+  "fecha": "2026-12-01",
+  "orden": 1,
+  "hecho_duro": false,
+  "familias": [
+   "hechos_gdelt",
+   "redes"
+  ],
+  "fuente_unica": false,
+  "umbrales_version": "1.4",
+  "umbrales_huella": "756646726932",
+  "detalle": [
+   {
+    "codigo": "S-1",
+    "senal": "eventos_violencia",
+    "familia": "hechos_gdelt",
+    "valor": 8.0,
+    "mediana": 1.0,
+    "detalle": null
+   }
+  ]
+ },
+ "juicio": {
+  "hecho_anunciado": "COMPLETAR",
+  "probabilidad": "COMPLETAR",
+  "confianza": "COMPLETAR",
+  "plazo_dias": "COMPLETAR",
+  "vence": "COMPLETAR",
+  "fundamento": "COMPLETAR"
+ },
+ "criterio_de_resolucion": "COMPLETAR",
+ "panel": {
+  "indicadores": null,
+  "contexto": null,
+  "divergencia": null
+ },
+ "dictamen": null,
+ "respuesta_de_la_oficina": "COMPLETAR",
+ "reserva": null,
+ "curaduria": null,
+ "resultado": null
+}
