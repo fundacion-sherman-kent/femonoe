@@ -2,7 +2,7 @@
  "fecha": "2026-12-02",
  "umbrales_version": "1.4",
  "umbrales_huella": "756646726932",
- "cantidad": 1,
+ "cantidad": 2,
  "senales": [
   {
    "iso3": "PAN",
@@ -22,7 +22,7 @@
    ],
    "familias_en_puesta_en_marcha": [],
    "fuente_unica": false,
-   "tamano": 28.0,
+   "tamano": 34.0,
    "senales": [
     {
      "iso3": "PAN",
@@ -34,13 +34,51 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 8,
-     "valor": 42.0,
+     "valor": 51.0,
      "mediana": 1.5,
-     "veces": 28.0,
+     "veces": 34.0,
      "sensible": false
     }
    ],
-   "redes_por_presencia": 28
+   "redes_por_presencia": 38
+  },
+  {
+   "iso3": "GTM",
+   "eje": "seguridad",
+   "pais": "Guatemala",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 5.0,
+   "senales": [
+    {
+     "iso3": "GTM",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 20.0,
+     "mediana": 4.0,
+     "veces": 5.0,
+     "sensible": true
+    }
+   ],
+   "redes_por_presencia": 78
   }
  ]
 }
