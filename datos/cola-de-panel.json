@@ -33,6 +33,16 @@
    "motivo": "existe 2026-12-01-PAN-S"
   },
   {
+   "dia": "2026-12-02",
+   "iso3": "GTM",
+   "eje": "seguridad",
+   "n": 2,
+   "veredicto": "PANEL",
+   "motivo": "el filtro está apagado desde el 27/11/2026: toda señal pasa al panel",
+   "modelo": "openai/gpt-oss-120b",
+   "abierta": "no se pudo abrir (CalledProcessError)"
+  },
+  {
    "dia": "2026-12-03",
    "iso3": "CUB",
    "eje": "gobernabilidad",
