@@ -39,7 +39,7 @@
      "detalle": "1 publicación(es) de un organismo del Estado con vocabulario de gobernabilidad"
     }
    ],
-   "redes_por_presencia": 22
+   "redes_por_presencia": 27
   },
   {
    "iso3": "PAN",
@@ -59,7 +59,7 @@
    ],
    "familias_en_puesta_en_marcha": [],
    "fuente_unica": false,
-   "tamano": 11.5,
+   "tamano": 12.0,
    "senales": [
     {
      "iso3": "PAN",
@@ -71,13 +71,13 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 8,
-     "valor": 23.0,
+     "valor": 24.0,
      "mediana": 2.0,
-     "veces": 11.5,
+     "veces": 12.0,
      "sensible": false
     }
    ],
-   "redes_por_presencia": 31
+   "redes_por_presencia": 34
   }
  ]
 }
