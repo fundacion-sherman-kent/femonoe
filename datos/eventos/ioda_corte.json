@@ -17719,5 +17719,14 @@
   "detalle": "alerta crítica de gtr",
   "fuente": "IODA, Georgia Tech",
   "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-DMA-1796399400-bgp",
+  "fecha": "2026-12-04",
+  "iso3": "DMA",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
  }
 ]
