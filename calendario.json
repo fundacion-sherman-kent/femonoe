@@ -113,7 +113,7 @@
   "nota": "ENTRA POR EL PANEL DEL 1/12/2026. El calendario de la casa no tenia una sola entrada venezolana y el expediente afirmaba 'sin fechas institucionales en +-60 dias'.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Asamblea Nacional"
    ]
@@ -130,7 +130,7 @@
   "nota": "NO CONFIRMADA EN PRIMARIO. La trajo el analista de contexto al juzgar la alerta 2026-11-10-HTI-G, que además declaró no haber abierto Le Moniteur ni la Primature. El mismo analista la señaló como **el disparador institucional más cargado del trimestre** —unas 8.600 candidaturas registradas y 48 horas para impugnar— y recomendó una alerta sucesora que la abrace. Entra rotulada y pide confirmación contra el CEP o Le Moniteur antes de sostener un juicio.",
   "confirmacion": {
    "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-12-02"
+   "revisado": "2026-12-05"
   }
  },
  {
@@ -144,7 +144,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Instituto Nacional Electoral",
     "Instituto Estatal Electoral de Chihuahua",
@@ -164,7 +164,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de una copia privada. RESERVA GRAVE: hubo reforma constitucional en 2025 y otra en debate en julio de 2026; si la Ley 606 cambio, no esta verificado. Recesos en julio-agosto y del 16/12 al 8/1, que no se cargan como nodos.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Consejo Supremo Electoral",
     "La Gaceta, Diario Oficial"
@@ -182,7 +182,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Jurado Nacional de Elecciones",
     "Congreso de la Republica"
@@ -200,7 +200,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. En ano electoral el cierre se adelanta al 15/9, y eso NO esta modelado: el nodo de diciembre va a sobrar en esos anos.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Corte Electoral",
     "Ministerio del Interior"
@@ -218,7 +218,7 @@
   "nota": "ROTULADA Y CON RESERVA EXPRESA DEL ANALISTA: no se verifico el plazo en norma ni hay cronograma publicado, y los proyectos no estan en linea. Entra igual porque una fecha sin confirmar sirve para mirar mejor, que nunca es el riesgo.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Asamblea Nacional"
    ]
@@ -235,7 +235,7 @@
   "nota": "ENTRA POR EL DICTAMEN DEL 1/12/2026. Es el nodo que ordenaba toda la alerta 2026-11-25-COL-S y el expediente afirmaba 'sin fechas institucionales en +-60 dias'. Rotulada: la Oficina no la leyo en el Congreso mismo, la toma del texto constitucional citado por el disenso.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Camara de Representantes",
     "Senado de la Republica"
@@ -264,7 +264,7 @@
   "nota": "IMPORTA MAS DE LO QUE PARECE: sin este nodo, la alerta COL-S cerraba su plazo el 16/12 suponiendo que la via legislativa se cerraba ahi. Una radicacion el 17 habria resuelto NO OCURRIDO con el hecho consumado. Lo hallo el decimo hombre y lo declaro aunque corria en contra de su propia posicion.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Camara de Representantes",
     "Senado de la Republica"
@@ -282,7 +282,7 @@
   "nota": "LA MAS DEBIL DE LAS SEIS Y SE DICE: es una prevision de prensa sobre cuando se entregaria, no una fecha dictada por el organismo. Se carga rotulada; si se confirma o se cae, se corrige aca.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Asamblea Nacional"
    ]
@@ -309,7 +309,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de una copia privada. RESERVA GRAVE: hubo reforma constitucional en 2025 y otra en debate en julio de 2026; si la Ley 606 cambio, no esta verificado. Recesos en julio-agosto y del 16/12 al 8/1, que no se cargan como nodos.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Consejo Supremo Electoral",
     "La Gaceta, Diario Oficial"
@@ -327,7 +327,7 @@
   "nota": "Mismo origen y mismo rótulo que la entrada del 15/12. Queda una discrepancia de fuentes sin resolver, declarada por el analista: si la inscripción de candidaturas cerró el 15/11/2026 o corre hasta el 9/2/2027.",
   "confirmacion": {
    "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-12-02"
+   "revisado": "2026-12-05"
   }
  },
  {
@@ -341,7 +341,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239).",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Junta Central Electoral",
     "Presidencia de la Republica",
@@ -360,7 +360,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Diario de Centro America",
     "Ministerio de Gobernacion"
@@ -378,7 +378,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CONTRADICTORIO: dos lecturas de la misma fuente se contradicen sobre que fija el art. 189, y el Decreto 235-2012 lo reformo sin que se leyera el texto posterior. El periodo es prorrogable.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Consejo Nacional Electoral"
    ]
@@ -395,7 +395,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Tribunal Supremo de Elecciones",
     "Imprenta Nacional"
@@ -413,7 +413,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Instituto Nacional Electoral",
     "Instituto Estatal Electoral de Chihuahua",
@@ -443,7 +443,7 @@
   "nota": "ROTULADA Y CON UN VACIO DECLARADO POR EL PROPIO DISENSO: no se verifico si una reforma posterior levanto la prohibicion de tramitar estatutarias entre el 16/2 y el 15/3, y se hallo mencion de un proyecto de 2025 con esa finalidad sin establecer su suerte. Se carga porque es el nodo que da vuelta el calculo de la alerta COL-S -para una ley estatutaria, radicar en diciembre o en marzo deja la misma ventana util- y porque un nodo rotulado sirve para bajar el umbral del detector, que es para lo que el calendario existe.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Camara de Representantes",
     "Senado de la Republica"
@@ -461,7 +461,7 @@
   "nota": "NO CONFIRMADA EN PRIMARIO, y el motivo importa. La página del propio caso 177 en icj-cij.org se abrió en vivo el 17/11/2026 y **no menciona 2027 ni ninguna audiencia**: su listado no registra acto alguno posterior a la providencia de junio de 2022 y no refleja la carta del Secretario de septiembre de 2026 que fijó estas fechas, que la prensa beliceña sí publicó. Es decir: la fuente que debería confirmarla está rezagada. Lo halló el décimo hombre al dictaminar la alerta 2026-11-11-BLZ-S y la Oficina lo verificó por su cuenta. Entra porque es el nodo institucional que ordena todo el expediente Belice-Guatemala del trimestre, y entra rotulada.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Elections and Boundaries Department",
     "Government Press Office"
@@ -479,7 +479,7 @@
   "nota": "La misma audiencia, cargada también para Guatemala: el detector trabaja por Estado y un hecho bilateral tiene que bajar el umbral de los dos. Mismo rótulo y mismo motivo que la entrada de Belice.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Diario de Centro America",
     "Ministerio de Gobernacion"
@@ -497,7 +497,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239).",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Junta Central Electoral",
     "Presidencia de la Republica",
@@ -535,7 +535,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo es prorrogable, y una prorroga no cambia la regla: el nodo de cierre marca el fin del periodo ORDINARIO.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Cámara Nacional Electoral",
     "Boletin Oficial de la Republica Argentina",
@@ -554,7 +554,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Jurado Nacional de Elecciones",
     "Congreso de la Republica"
@@ -572,7 +572,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. En ano electoral el cierre se adelanta al 15/9, y eso NO esta modelado: el nodo de diciembre va a sobrar en esos anos.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Corte Electoral",
     "Ministerio del Interior"
@@ -590,7 +590,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON ADVERTENCIA: una compilacion muy usada publica la redaccion VIEJA del art. 6 (21/5 al 18/9). La vigente dice 11/3 al 10/3 del ano siguiente, y no se establecio cuando cambio. Periodo unico que cruza el ano.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Ministerio del Interior y Seguridad Publica",
     "Servicio Electoral (SERVEL)"
@@ -608,7 +608,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON ADVERTENCIA: una compilacion muy usada publica la redaccion VIEJA del art. 6 (21/5 al 18/9). La vigente dice 11/3 al 10/3 del ano siguiente, y no se establecio cuando cambio. Periodo unico que cruza el ano.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Ministerio del Interior y Seguridad Publica",
     "Servicio Electoral (SERVEL)"
@@ -626,7 +626,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Tribunal Supremo de Elecciones",
     "Imprenta Nacional"
@@ -644,7 +644,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Instituto Nacional Electoral",
     "Instituto Estatal Electoral de Chihuahua",
@@ -664,7 +664,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Diario de Centro America",
     "Ministerio de Gobernacion"
@@ -698,7 +698,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Jurado Nacional de Elecciones",
     "Congreso de la Republica"
@@ -716,7 +716,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo cruza el ano. Receso del 21/12 al 1/3, que no se carga como nodo porque no es apertura ni cierre del periodo.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Tribunal Superior de Justicia Electoral",
     "Ministerio del Interior"
@@ -734,7 +734,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo cruza el ano. Receso del 21/12 al 1/3, que no se carga como nodo porque no es apertura ni cierre del periodo.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Tribunal Superior de Justicia Electoral",
     "Ministerio del Interior"
@@ -776,7 +776,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239).",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Junta Central Electoral",
     "Presidencia de la Republica",
@@ -795,7 +795,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Jurado Nacional de Elecciones",
     "Congreso de la Republica"
@@ -823,7 +823,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Tribunal Supremo de Elecciones",
     "Imprenta Nacional"
@@ -841,7 +841,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Diario de Centro America",
     "Ministerio de Gobernacion"
@@ -859,7 +859,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239).",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Junta Central Electoral",
     "Presidencia de la Republica",
@@ -878,7 +878,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Instituto Nacional Electoral",
     "Instituto Estatal Electoral de Chihuahua",
@@ -897,7 +897,7 @@
   "confirmado": false,
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Cámara Nacional Electoral",
     "Boletin Oficial de la Republica Argentina",
@@ -916,7 +916,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Tribunal Supremo de Elecciones",
     "Imprenta Nacional"
@@ -934,7 +934,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CONTRADICTORIO: dos lecturas de la misma fuente se contradicen sobre que fija el art. 189, y el Decreto 235-2012 lo reformo sin que se leyera el texto posterior. El periodo es prorrogable.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Consejo Nacional Electoral"
    ]
@@ -951,7 +951,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo es prorrogable, y una prorroga no cambia la regla: el nodo de cierre marca el fin del periodo ORDINARIO.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Cámara Nacional Electoral",
     "Boletin Oficial de la Republica Argentina",
@@ -970,7 +970,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Diario de Centro America",
     "Ministerio de Gobernacion"
@@ -988,7 +988,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Instituto Nacional Electoral",
     "Instituto Estatal Electoral de Chihuahua",
@@ -1008,7 +1008,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de una copia privada. RESERVA GRAVE: hubo reforma constitucional en 2025 y otra en debate en julio de 2026; si la Ley 606 cambio, no esta verificado. Recesos en julio-agosto y del 16/12 al 8/1, que no se cargan como nodos.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Consejo Supremo Electoral",
     "La Gaceta, Diario Oficial"
@@ -1026,7 +1026,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Jurado Nacional de Elecciones",
     "Congreso de la Republica"
@@ -1044,7 +1044,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. En ano electoral el cierre se adelanta al 15/9, y eso NO esta modelado: el nodo de diciembre va a sobrar en esos anos.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Corte Electoral",
     "Ministerio del Interior"
@@ -1072,7 +1072,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de una copia privada. RESERVA GRAVE: hubo reforma constitucional en 2025 y otra en debate en julio de 2026; si la Ley 606 cambio, no esta verificado. Recesos en julio-agosto y del 16/12 al 8/1, que no se cargan como nodos.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Consejo Supremo Electoral",
     "La Gaceta, Diario Oficial"
@@ -1090,7 +1090,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239).",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Junta Central Electoral",
     "Presidencia de la Republica",
@@ -1109,7 +1109,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Diario de Centro America",
     "Ministerio de Gobernacion"
@@ -1127,7 +1127,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CONTRADICTORIO: dos lecturas de la misma fuente se contradicen sobre que fija el art. 189, y el Decreto 235-2012 lo reformo sin que se leyera el texto posterior. El periodo es prorrogable.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Consejo Nacional Electoral"
    ]
@@ -1144,7 +1144,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Tribunal Supremo de Elecciones",
     "Imprenta Nacional"
@@ -1162,7 +1162,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Instituto Nacional Electoral",
     "Instituto Estatal Electoral de Chihuahua",
@@ -1192,7 +1192,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. Dos legislaturas que abren el 27/2 y el 16/8 y duran 150 dias cada una; el cierre lo calcula el colector. Hay una prolongacion de 60 dias por decreto que la prensa cita y cuya base normativa NO se establecio. Presupuesto: proyecto hasta el 1/10 (art. 128.2.g) y, si no se aprueba al 31/12, rige el del ano anterior (art. 239).",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Junta Central Electoral",
     "Presidencia de la Republica",
@@ -1211,7 +1211,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. El periodo es prorrogable, y una prorroga no cambia la regla: el nodo de cierre marca el fin del periodo ORDINARIO.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Cámara Nacional Electoral",
     "Boletin Oficial de la Republica Argentina",
@@ -1230,7 +1230,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Jurado Nacional de Elecciones",
     "Congreso de la Republica"
@@ -1248,7 +1248,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. En ano electoral el cierre se adelanta al 15/9, y eso NO esta modelado: el nodo de diciembre va a sobrar en esos anos.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Corte Electoral",
     "Ministerio del Interior"
@@ -1266,7 +1266,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON ADVERTENCIA: una compilacion muy usada publica la redaccion VIEJA del art. 6 (21/5 al 18/9). La vigente dice 11/3 al 10/3 del ano siguiente, y no se establecio cuando cambio. Periodo unico que cruza el ano.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Ministerio del Interior y Seguridad Publica",
     "Servicio Electoral (SERVEL)"
@@ -1284,7 +1284,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON ADVERTENCIA: una compilacion muy usada publica la redaccion VIEJA del art. 6 (21/5 al 18/9). La vigente dice 11/3 al 10/3 del ano siguiente, y no se establecio cuando cambio. Periodo unico que cruza el ano.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Ministerio del Interior y Seguridad Publica",
     "Servicio Electoral (SERVEL)"
@@ -1302,7 +1302,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de un bufete. La reforma es reciente y su fecha de vigencia -1/5/2021- es una deduccion del resumen, no un dato leido.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Tribunal Supremo de Elecciones",
     "Imprenta Nacional"
@@ -1320,7 +1320,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO CON RESERVA FUERTE: las APERTURAS -1/9 y 1/2- se leyeron en un compendio de la Suprema Corte, pero ese compendio llega al texto de 2014 y el articulo 65 fue reformado despues, por decretos del 10/2/2014 y del 24/1/2024, y el texto de 2024 NO SE LEYO. Los CIERRES -15/12 y 30/4- NO ESTAN VERIFICADOS en ninguna fuente. Un analista que razone desde este nodo tiene que abrir el Diario Oficial antes.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Instituto Nacional Electoral",
     "Instituto Estatal Electoral de Chihuahua",
@@ -1340,7 +1340,7 @@
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico.",
   "confirmacion": {
    "estado": "buscada y no hallada",
-   "revisado": "2026-12-02",
+   "revisado": "2026-12-05",
    "organismos": [
     "Diario de Centro America",
     "Ministerio de Gobernacion"
