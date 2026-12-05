@@ -52,7 +52,7 @@ GOBERNABILIDAD = {
            "voto de censura", "disolucion del congreso", "disolucion del parlamento",
            "juicio politico", "estado de sitio", "estado de excepcion",
            "cambio de gabinete", "nuevo gabinete", "huelga general", "paro general",
-           "manifestacion", "marcha de", "protesta"),
+           "manifestacion", "protesta"),
     "en": ("resign", "step down", "removed from office", "ousted",
            "no-confidence", "no confidence", "dissolve parliament",
            "dissolution of parliament", "prorogation", "impeach",
@@ -67,8 +67,8 @@ GOBERNABILIDAD = {
 # Medidas de excepción, no delitos.
 SEGURIDAD = {
     "es": ("toque de queda", "estado de emergencia", "despliegue militar",
-           "fuerzas armadas en las calles", "operativo de seguridad", "motin",
-           "amotinamiento", "fuga masiva", "masacre", "alerta de seguridad",
+           "fuerzas armadas en las calles", "motin",
+           "amotinamiento", "fuga masiva", "masacre", 
            "aviso a la poblacion", "cierre de frontera"),
     "en": ("curfew", "state of emergency", "state of public emergency",
            "emergency powers", "defence force deployed", "troops deployed", "joint operation", "riot", "prison unrest",
@@ -132,13 +132,43 @@ EXCLUSIONES = (
     "cup final", "olympic", "marathon", "carnival", "parade", "state visit",
     "official visit", "summit", "inauguration ceremony", "concert",
     "coupe du monde", "stade", "finale de la coupe", "defile", "carnaval",
-    "visite officielle", "visite d'etat", "sommet", "ceremonie",
-)
+    "visite officielle", "visite d'etat", "sommet", "ceremonie")
 
 
 def eje_de(materia):
     """A qué eje de la casa va lo que publique un organismo de esta materia."""
     return POR_MATERIA.get(materia, POR_MATERIA["electoral"])[1]
+
+
+# LOS QUE SI PUEDEN SEGUIR: raices, no palabras.
+#
+# El cotejo es por SUBCADENA, y eso es deliberado para las raices -«renunci»
+# tiene que agarrar «renuncia», «renuncio» y «renunciaron»-. Pero sobre una
+# palabra completa la misma regla muerde: el 3/12/2026 «marcha de» coincidio
+# dentro de «la marcha DEL programa de abasto de agua» -donde marcha significa
+# avance- y abrio un borrador de alerta sobre una visita presidencial a una obra
+# de agua. Es el segundo falso positivo de esta puerta en seis dias, y el primero
+# por polisemia y no por tema.
+#
+# Asi que las raices se declaran, y todo lo demas exige terminar en palabra: sin
+# esto «protesta» agarra «protestante», «gang» agarra «ganga» y «carte» agarra
+# «cartera».
+RAICES = frozenset({
+    "renunci", "destitu", "convoca", "posterga", "aplaza", "suspension de",
+    "inscripcion de candidat", "secuestr", "asesin", "homicid", "pandill",
+    "violen", "desinformac", "desinforma", "carte", "narco", "censur",
+    "resign", "postpone", "impeach", "demissionne",
+})
+
+
+def _coincide(palabra, plano):
+    i = plano.find(palabra)
+    if i < 0:
+        return False
+    if palabra in RAICES:
+        return True
+    fin = i + len(palabra)
+    return fin >= len(plano) or not plano[fin].isalpha()
 
 
 def menciona(titular, materia="electoral", idioma="es"):
@@ -157,7 +187,7 @@ def menciona(titular, materia="electoral", idioma="es"):
     orden = [idioma] + [k for k in tabla if k != idioma]
     for lengua in orden:
         for palabra in tabla.get(lengua, ()):
-            if palabra in plano:
+            if _coincide(palabra, plano):
                 return palabra
     return None
 
