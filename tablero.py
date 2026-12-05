@@ -1868,8 +1868,86 @@ def _cifras_publicas(alertas, metodo):
     }
     (SALIDA / "cifras.json").write_text(
         json.dumps(cifras, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    datos_alertas = _alertas_json(alertas)
+    (SALIDA / "alertas.json").write_text(
+        json.dumps(datos_alertas, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"alertas.json: {len(datos_alertas['alertas'])} alertas "
+          f"({datos_alertas['vigentes_total']} vigentes)")
     print(f"cifras.json: {cifras['estados']} Estados · {cifras['alertas']} alertas "
           f"· {cifras['fuentes']} fuentes")
+
+
+def _alertas_json(alertas):
+    """El mismo contenido de las páginas, en un archivo que una máquina pueda leer.
+
+    **POR QUE EXISTE.** Ysyry muestra las alertas de FEMÓNOE que tocan al
+    corredor de la Hidrovía, y hasta el 4/12/2026 las sacaba RASPANDO EL HTML.
+    Eso se rompió dos veces: una alerta descartada no lleva probabilidad y lo
+    leyó como un cambio de formato —se quedó sin mostrar ninguna—, y esperaba el
+    rótulo «vigente» donde el sello dice «publicada». Cualquier retoque de la
+    página puede volver a romperlo, y el que se rompe no es este sitio: es otro.
+
+    **SALE DE LA MISMA LISTA QUE LAS PAGINAS**, a propósito. Si se armara con su
+    propia consulta, el día que una cambie la otra queda mintiendo y nadie se
+    entera. Acá no puede haber una alerta en el archivo que no tenga página.
+
+    **SOLO LO QUE YA ES PUBLICO.** No entran los borradores —que no tienen
+    página— ni los motivos internos de descarte ni las lecturas del panel.
+    """
+    from datetime import datetime, timezone
+    SIGLA = {"gobernabilidad": "G", "seguridad": "S", "entorno informativo": "I"}
+    hoy = date.today()
+    salida = []
+    for a in sorted(alertas, key=lambda x: x["id"], reverse=True):
+        j = a.get("juicio") or {}
+        r = a.get("resultado") or {}
+        d = a.get("descarte") or {}
+        cierre = r.get("cerrada") or d.get("fecha")
+        if cierre:                       # las cerradas se ofrecen noventa días
+            try:
+                if (hoy - date.fromisoformat(cierre)).days > 90:
+                    continue
+            except ValueError:
+                pass
+
+        def _o_nulo(v):
+            return None if v in (None, "", "COMPLETAR") else v
+
+        salida.append({
+            "id": a["id"],
+            "url": f"{SITIO_PUBLICO}/alerta/{a['id']}.html",
+            "paises": (a.get("estados") or [a["iso3"]]) if a.get("zona") else [a["iso3"]],
+            "zona": a.get("pais") if a.get("zona") else None,
+            "eje": SIGLA.get(a.get("eje"), ""),
+            "estado": a.get("estado"),
+            "nacida": a.get("nace"),
+            "vence": _o_nulo(j.get("vence")),
+            "enunciado": _o_nulo(j.get("hecho_anunciado")),
+            "probabilidad": _o_nulo(j.get("probabilidad")),
+            "confianza": _o_nulo(j.get("confianza")),
+            "fuente_unica": bool((a.get("senal") or {}).get("fuente_unica")),
+            "resultado": _o_nulo(r.get("leyenda") or r.get("valor")),
+        })
+    return {
+        "version": 1,
+        "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "vigentes_total": sum(1 for x in salida if x["estado"] == "publicada"),
+        "alertas": salida,
+        "que_es": ("Las alertas de FEMONOE, con lo mismo que dice cada pagina. Las en "
+                   "curso siempre; las cerradas, noventa dias."),
+        "estados_posibles": {
+            "publicada": "en curso: la casa anuncia el hecho y se juega su marcador",
+            "vencida": "cumplio su plazo; `resultado` dice como se resolvio",
+            "descartada": "no llego a publicarse; puede no llevar juicio ni probabilidad",
+        },
+        "notas": {
+            "eje": "G gobernabilidad · S seguridad · I entorno informativo",
+            "paises": "codigos de tres letras; en alertas de zona, los Estados alcanzados",
+            "nulos": ("Una alerta descartada antes del juicio no tiene enunciado ni "
+                      "probabilidad: esos campos vienen en null, no vacios."),
+            "version": "sube si cambia la forma de este archivo",
+        },
+    }
 
 
 def construir():
