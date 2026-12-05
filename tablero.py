@@ -170,15 +170,29 @@ ES_ALERTA = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Z]{3}-[GSI]$")
 # trabajo en curso sin que nadie lo pidiera y retenerlo hasta que alguien lo
 # pida, lo segundo es lo conservador y lo reversible.
 #
-# LO QUE SÍ SIGUE SALIENDO, y a propósito: las **descartadas**. Una alerta
-# descartada es una decisión cerrada, y el acta fija que queda en el registro
-# «porque el disenso que la frenó es parte del método». Un borrador no es una
-# decisión: es una pregunta a medio escribir.
+# Y DESDE EL 4/12/2026 TAMPOCO SALEN LAS **DESCARTADAS**, por decisión expresa
+# de la dirección: «no los muestres... a los usuarios les interesa la
+# información final».
+#
+# REVIERTE UNA DECISIÓN ANTERIOR DEL ACTA, y queda dicho para que el registro
+# no quede incoherente: hasta hoy las descartadas se publicaban a propósito,
+# «porque el disenso que la frenó es parte del método». Lo que lo dio vuelta fue
+# mirar lo que de verdad se estaba publicando. La página de una descartada son
+# unos 2.500 caracteres que no informan de nada: dicen que la alerta no se
+# publicó, quién la descartó y por qué —con el motivo interno completo, escrito
+# para la casa y no para un lector—. Es el taller, no el producto.
+#
+# LO QUE NO SE PIERDE: el descarte sigue entero en el expediente y en el
+# registro de curaduría, que es de donde aprende el aprendiz. Deja de ser una
+# página pública; no deja de existir.
 #
 # SI LA DIRECCIÓN QUIERE LO CONTRARIO —mostrar el taller mientras trabaja— se
 # saca `"borrador"` de esta lista y vuelve a verse. Queda en una sola línea
 # justamente para que la decisión sea fácil de revertir.
-EN_BORRADOR = ("borrador",)
+# Lo que NO sale al público. «borrador» desde el 13/10/2026; «descartada»,
+# «en curaduria», «curada» y «detenida» desde el 4/12/2026: ninguna de las
+# cuatro es información para un lector, son estados del taller.
+EN_BORRADOR = ("borrador", "descartada", "en curaduria", "curada", "detenida")
 
 
 def _alertas(incluir_borradores=False):
@@ -2074,6 +2088,19 @@ def construir():
     carpeta.mkdir(exist_ok=True)
     for una in alertas:
         (carpeta / f"{una['id']}.html").write_text(_pagina_alerta(una), encoding="utf-8")
+    # Y SE BORRAN LAS QUE DEJARON DE SER PUBLICAS.
+    #
+    # Escribir las que corresponden no alcanza: una alerta que sale de la lista
+    # —porque se descartó, o porque la dirección cambió qué estados se
+    # publican— deja su página vieja en el disco, el flujo la empuja igual al
+    # depósito público y **sigue viva en el sitio**. Se descubrió el 4/12/2026
+    # al dejar de publicar las descartadas: el archivo de datos ya las había
+    # soltado y las dieciséis páginas seguían ahí.
+    publicables = {f"{una['id']}.html" for una in alertas}
+    for vieja in carpeta.glob("*.html"):
+        if vieja.name not in publicables:
+            vieja.unlink()
+            print(f"  baja del sitio: alerta/{vieja.name}")
     import metodo
     import prospectiva
     metodo.construir(SALIDA, FUNDACION, PUNTO_MEDIO, BANDAS)
