@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "campos_raiz": [
+  "alertas",
+  "estados_posibles",
+  "generado_utc",
+  "notas",
+  "que_es",
+  "version",
+  "vigentes_total"
+ ],
+ "campos_alerta": [
+  "confianza",
+  "eje",
+  "enunciado",
+  "estado",
+  "fuente_unica",
+  "id",
+  "nacida",
+  "paises",
+  "probabilidad",
+  "resultado",
+  "url",
+  "vence",
+  "zona"
+ ],
+ "_que_es": "La forma de alertas.json tal como la lee Ysyry. Si cambia sin que suba `version`, el control se pone en rojo."
+}

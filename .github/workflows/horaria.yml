@@ -317,6 +317,18 @@ jobs:
       - name: Tablero
         run: python tablero.py
 
+      # EL CONTRATO CON YSYRY. `alertas.json` dejo de ser un archivo nuestro el
+      # 4/12/2026: Ysyry lo lee para mostrar las alertas del corredor y dejo el
+      # raspado del HTML solo como respaldo. Su regla es que vuelve al respaldo
+      # SOLO si la version le resulta desconocida; con la misma version sigue
+      # leyendo, asi que un retoque nuestro le rompe el producto EN SILENCIO.
+      #
+      # Va despues del Tablero, que es quien escribe el archivo.
+      - name: Control · el contrato de alertas.json
+        run: python control_contrato.py
+        timeout-minutes: 2
+        continue-on-error: true
+
       - name: Guardar
         run: |
           # EL DRIVER DE `merge=ours`, SIN EL CUAL LAS MARCAS SON INERTES.
