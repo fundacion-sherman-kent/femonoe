@@ -1,12 +1,12 @@
 {
  "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
  "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
- "traido_el": "2026-12-05T09:21:03+00:00",
+ "traido_el": "2026-12-06T09:22:19+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
   "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
   "licencia": "CC BY 4.0",
-  "medido_en": "2026-12-05T00:10:06+00:00",
+  "medido_en": "2026-12-05T23:27:51+00:00",
   "calificacion": {
    "fiabilidad": "A",
    "credibilidad": 2,
@@ -379,19 +379,6 @@
    "medido_en": "2026-11-26T15:43:35+00:00"
   },
   {
-   "origen": "CRI",
-   "pais_origen": "Costa Rica",
-   "destino": "PAN",
-   "pais_destino": "Panamá",
-   "exportador_declara": 625847210,
-   "importador_declara": 497992914,
-   "brecha": -127854296,
-   "brecha_pct": -20.4,
-   "sentido": "el importador declara menos",
-   "llama_la_atencion": true,
-   "medido_en": "2026-11-20T23:20:56+00:00"
-  },
-  {
    "origen": "BRA",
    "pais_origen": "Brasil",
    "destino": "SUR",
@@ -545,7 +532,7 @@
    "brecha_pct": -1.9,
    "sentido": "el importador declara menos",
    "llama_la_atencion": false,
-   "medido_en": "2026-11-19T23:48:19+00:00"
+   "medido_en": "2026-12-05T14:41:06+00:00"
   }
  ],
  "vacios_declarados": [
@@ -561,7 +548,7 @@
   },
   {
    "que": "pares fronterizos medidos sin zona abierta en FEMÓNOE",
-   "cuantos": 19,
+   "cuantos": 18,
    "por_que": "El padrón de zonas se armó por criterio territorial, no por lo que hubiera medido. Estos pares son candidatos a discutir."
   }
  ]
