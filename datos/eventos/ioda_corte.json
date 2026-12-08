@@ -17746,5 +17746,41 @@
   "detalle": "alerta crítica de ping-slash24",
   "fuente": "IODA, Georgia Tech",
   "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-COL-1796689800-gtr",
+  "fecha": "2026-12-08",
+  "iso3": "COL",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de gtr",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-VEN-1796703000-bgp",
+  "fecha": "2026-12-08",
+  "iso3": "VEN",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-VEN-1796706300-bgp",
+  "fecha": "2026-12-08",
+  "iso3": "VEN",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-NIC-1796693400-gtr",
+  "fecha": "2026-12-08",
+  "iso3": "NIC",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de gtr",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
  }
 ]
