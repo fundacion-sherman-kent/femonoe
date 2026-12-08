@@ -242,14 +242,16 @@
   "titulo": "2026 Dominican general election",
   "fuente": "Wikidata",
   "url": "http://www.wikidata.org/entity/Q136350549",
-  "confirmado": false,
+  "confirmado": true,
   "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-07",
-   "organismos": [
-    "Dominica Government Printery - Gazettes"
-   ]
-  }
+   "organismo": "ElectionGuide (IFES)",
+   "donde": "https://www.electionguide.org/elections/type/upcoming/",
+   "fecha": "2026-12-08",
+   "textual": "La fuente la declara «(d)», fecha declarada, y no tentativa."
+  },
+  "cuerpos": [
+   "Dominican House of Assembly"
+  ]
  },
  {
   "iso3": "COL",
@@ -748,6 +750,20 @@
   "url": "https://www.planalto.gov.br/",
   "confirmado": true,
   "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. LEIDO EN PRIMARIO en el sitio del Planalto. Es el unico de los ocho sudamericanos que se leyo en la norma publicada por el Estado."
+ },
+ {
+  "fecha": "2027-07-18",
+  "iso3": "HTI",
+  "titulo": "Haitian Chamber of Deputies",
+  "confirmado": true,
+  "tipo": "eleccion",
+  "fuente": "ElectionGuide (IFES)",
+  "url": "https://www.electionguide.org/elections/type/upcoming/",
+  "origen": "nacional",
+  "cuerpos": [
+   "Haitian Senate",
+   "Haitian Presidency"
+  ]
  },
  {
   "iso3": "DOM",

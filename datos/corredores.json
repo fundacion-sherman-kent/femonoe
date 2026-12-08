@@ -1,12 +1,12 @@
 {
  "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
  "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
- "traido_el": "2026-12-07T09:24:24+00:00",
+ "traido_el": "2026-12-08T09:25:17+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
   "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
   "licencia": "CC BY 4.0",
-  "medido_en": "2026-12-06T23:38:54+00:00",
+  "medido_en": "2026-12-08T05:48:24+00:00",
   "calificacion": {
    "fiabilidad": "A",
    "credibilidad": 2,
@@ -49,19 +49,6 @@
      "sentido": "el importador declara más",
      "llama_la_atencion": false,
      "medido_en": "2026-11-23T16:26:33+00:00"
-    },
-    {
-     "origen": "ARG",
-     "pais_origen": "Argentina",
-     "destino": "BRA",
-     "pais_destino": "Brasil",
-     "exportador_declara": 11856694695,
-     "importador_declara": 12419263153,
-     "brecha": 562568458,
-     "brecha_pct": 4.7,
-     "sentido": "el importador declara más",
-     "llama_la_atencion": false,
-     "medido_en": "2026-11-22T22:46:42+00:00"
     }
    ],
    "marcados": 0
@@ -327,6 +314,19 @@
    "medido_en": "2026-12-06T19:30:47+00:00"
   },
   {
+   "origen": "CHL",
+   "pais_origen": "Chile",
+   "destino": "PRY",
+   "pais_destino": "Paraguay",
+   "exportador_declara": 560471624,
+   "importador_declara": 136219863,
+   "brecha": -424251761,
+   "brecha_pct": -75.7,
+   "sentido": "el importador declara menos",
+   "llama_la_atencion": true,
+   "medido_en": "2026-12-07T17:30:32+00:00"
+  },
+  {
    "origen": "GTM",
    "pais_origen": "Guatemala",
    "destino": "HND",
@@ -519,7 +519,7 @@
    "brecha_pct": -3.2,
    "sentido": "el importador declara menos",
    "llama_la_atencion": false,
-   "medido_en": "2026-11-22T18:39:55+00:00"
+   "medido_en": "2026-12-08T00:47:52+00:00"
   },
   {
    "origen": "NIC",
@@ -548,7 +548,7 @@
   },
   {
    "que": "pares fronterizos medidos sin zona abierta en FEMÓNOE",
-   "cuantos": 18,
+   "cuantos": 19,
    "por_que": "El padrón de zonas se armó por criterio territorial, no por lo que hubiera medido. Estos pares son candidatos a discutir."
   }
  ]
