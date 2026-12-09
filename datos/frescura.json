@@ -39,9 +39,9 @@
   "cloudflare_cortes": {
    "filas": 14058,
    "ultima_fila": "2026-12-09",
-   "ultimo_dato": "2026-11-06",
-   "rezago": 33,
-   "no_nulas": 31,
+   "ultimo_dato": "2026-12-09",
+   "rezago": 0,
+   "no_nulas": 32,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -59,7 +59,7 @@
    "ultima_fila": "2026-12-09",
    "ultimo_dato": "2026-12-09",
    "rezago": 0,
-   "no_nulas": 4216,
+   "no_nulas": 4218,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -68,7 +68,7 @@
    "ultima_fila": "2026-12-09",
    "ultimo_dato": "2026-12-09",
    "rezago": 0,
-   "no_nulas": 10271,
+   "no_nulas": 10276,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -190,7 +190,7 @@
    "todo_en_cero": false
   },
   "vigia_titulares_nuevos": {
-   "filas": 410,
+   "filas": 413,
    "ultima_fila": "2026-12-09",
    "ultimo_dato": "2026-12-09",
    "rezago": 0,

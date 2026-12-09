@@ -163,6 +163,69 @@ def _prensa(iso3, eje, hasta):
     return salida
 
 
+def _por_que_no_hay_fechas(iso3, todas):
+    """**La frase que engaño a seis analistas, y por que ya no se escribe.**
+
+    Hasta el 9/12/2026 este tramo del expediente decia, cuando no encontraba
+    nada: `Sin fechas institucionales en +-60 dias`. Se lee como un hallazgo
+    sobre el pais -no hay nada agendado- y lo que significaba era otra cosa: la
+    casa no tenia nada cargado. La diferencia decide juicios, y ya cobro seis:
+    Haiti y Belice el 17/11/2026, Venezuela y Colombia el 1/12/2026, Panama y
+    Guatemala el 9/12. Las notas de `calendario_base.json` citan esa frase dos
+    veces como la causa. Un vacio que se presenta como un dato es peor que un
+    vacio declarado.
+
+    Ahora distingue los tres casos, que son tres cosas distintas:
+
+    1. El Estado tiene calendario cargado y en ESTE tramo no cae ningun nodo. La
+       ausencia es del tramo y se puede usar.
+    2. El Estado no tiene NADA, ni una regla ni una fecha. La ausencia no dice
+       nada del pais: dice que falta trabajo de la casa, y se escribe asi, en
+       negrita, para que ningun juicio se apoye en ella.
+    3. El Estado lleva la regla declarada VACIA a proposito -buena parte del
+       Caribe es de tradicion parlamentaria britanica: el año abre cuando se lo
+       convoca-. Ahi el vacio es el dato, y se dice con su motivo.
+    """
+    tiene_nodos = any(e["iso3"] == iso3 for e in todas)
+    regla, vacia_a_proposito, motivo = False, False, ""
+    base = RAIZ / "calendario_base.json"
+    if base.exists():
+        try:
+            crudo = json.loads(base.read_text(encoding="utf-8"))
+        except ValueError:
+            crudo = []
+        if isinstance(crudo, dict):
+            for per in crudo.get("periodos") or []:
+                if per.get("iso3") != iso3:
+                    continue
+                if per.get("sesiones"):
+                    regla = True
+                else:
+                    vacia_a_proposito, motivo = True, str(per.get("nota", ""))
+            regla = regla or any(a.get("iso3") == iso3 for a in crudo.get("anuales") or [])
+            regla = regla or any(f.get("iso3") == iso3 for f in crudo.get("fechas") or [])
+
+    if vacia_a_proposito and not regla:
+        return ["- Sin fechas en +-60 dias, **y este Estado no tiene regla de sesiones "
+                "a proposito**: la regla declarada esta vacia. El vacio es el dato, no "
+                "una falta. Motivo asentado en el calendario de la casa:",
+                f"  > {motivo[:400]}" if motivo else "  > Sin motivo asentado.",
+                "", "  Si el juicio depende de un nodo institucional, hay que buscarlo "
+                "en la fuente del pais: en este Estado el calendario no lo va a tener."]
+    if tiene_nodos or regla:
+        return ["- Sin fechas institucionales en +-60 dias. **El calendario de este "
+                "Estado si esta cargado** -tiene regla o fechas en el archivo de la "
+                "casa-, asi que la ausencia es de este tramo y no del archivo."]
+    return ["- **EL CALENDARIO DE ESTE ESTADO ESTA VACIO: no hay una sola fecha ni una "
+            "sola regla cargada.** Esto NO dice que el Estado no tenga fechas "
+            "institucionales en la ventana; dice que la casa no cargo ninguna.",
+            "", "  No se puede escribir que no hay nodos institucionales, ni usar la "
+            "ausencia para sostener nada. Hay que ir a la fuente del pais -el "
+            "organo legislativo, el boletin oficial, la autoridad electoral-, y lo "
+            "que se encuentre se carga en `calendario_base.json` para que valga "
+            "tambien la proxima vez."]
+
+
 def armar(ident):
     a = json.loads((ALERTAS / f"{ident}.json").read_text(encoding="utf-8"))
     iso3, eje = a["iso3"], a["eje"]
@@ -200,12 +263,15 @@ def armar(ident):
 
     calendario = RAIZ / "calendario.json"
     if calendario.exists():
-        cerca = [e for e in json.loads(calendario.read_text(encoding="utf-8"))
+        todas = json.loads(calendario.read_text(encoding="utf-8"))
+        cerca = [e for e in todas
                  if e["iso3"] == iso3 and abs((date.fromisoformat(e["fecha"]) - dia).days) <= 60]
         L += ["## 3 · Calendario institucional en la ventana", ""]
-        L += ([f"- {e['fecha']} · {e['titulo']} "
-               f"({'confirmada' if e.get('confirmado') else 'sin confirmar'})" for e in cerca]
-              or ["- Sin fechas institucionales en ±60 días."])
+        if cerca:
+            L += [f"- {e['fecha']} · {e['titulo']} "
+                  f"({'confirmada' if e.get('confirmado') else 'sin confirmar'})" for e in cerca]
+        else:
+            L += _por_que_no_hay_fechas(iso3, todas)
 
     contexto = RAIZ / "datos" / "contexto.json"
     if contexto.exists():

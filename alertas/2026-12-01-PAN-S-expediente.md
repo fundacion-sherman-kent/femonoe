@@ -15,7 +15,9 @@ Tasa base de persistencia: la señal cruzó este valor 49 veces en 400 días y v
 
 ## 3 · Calendario institucional en la ventana
 
-- Sin fechas institucionales en ±60 días.
+- 2026-10-31 · Cierre del período ordinario de sesiones · Asamblea Nacional (sin confirmar)
+- 2026-12-20 · Dia de Duelo Nacional por la invasion de 1989, de descanso obligatorio (sin confirmar)
+- 2027-01-02 · Apertura del período ordinario de sesiones · Asamblea Nacional (sin confirmar)
 
 ## 4 · Contexto de desastres
 

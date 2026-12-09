@@ -313,6 +313,24 @@ jobs:
         timeout-minutes: 2   # medido: 1 s
         run: python control_frescura.py
 
+      # **El calendario falla callado, y este paso es su voz.** No se cae, no tira
+      # error: simplemente no tiene el nodo, y el expediente sale igual con la
+      # frase "sin fechas institucionales", que se lee como un hallazgo sobre el
+      # pais. Entre el 17/11 y el 9/12/2026 ese vacio se cobro seis juicios, y
+      # las seis veces lo encontro un analista leyendo. Lo que encuentra un
+      # analista, lo encuentra una vez.
+      #
+      # LLEVA `continue-on-error` A PROPOSITO, al contrario del control de
+      # frescura. Lo que marca en rojo es que una alerta viva no tiene ningun
+      # nodo institucional en su ventana, y eso se arregla leyendo una norma y
+      # decidiendo si la fuente alcanza: es juicio, y puede llevar dias. Frenar
+      # la edicion del dia por eso dejaria el sitio detenido mientras la falla
+      # no tiene nada que ver con lo que el detector escribe. Avisa, no tranca.
+      - name: Control del calendario · que el vacio tenga voz
+        timeout-minutes: 2   # medido: 1 s
+        continue-on-error: true
+        run: python control_calendario.py
+
       - name: Detector
         timeout-minutes: 2   # medido: 1 s
         run: python detector.py

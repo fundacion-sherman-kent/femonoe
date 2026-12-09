@@ -45,6 +45,23 @@ DIAS_ADELANTE = 540
 # constitucionales, asunciones— entra por `calendario_base.json`, a mano.
 CLASES = {"Q40231": "elección", "Q43109": "referéndum"}
 
+# **Las fechas que escribe OTRO colector, y por que hay que nombrarlas acá.**
+# `calendario.json` tiene dos escritores: este, que lo regenera ENTERO, y
+# `colectores/elecciones.py`, que trae las elecciones de ElectionGuide (IFES) y
+# fusiona sin pisar. El que regenera entero gana, y el 9/12/2026 se llevo puesta
+# una eleccion confirmada de Haiti -la Camara de Diputados del 18/7/2027- que
+# `_verificado()` no retuvo porque exige `confirmacion.organismo`, un campo que
+# ElectionGuide no escribe nunca. La corrida diaria siguiente la repone, asi que
+# el dato oscilaba en vez de perderse; entre una corrida y la otra el calendario
+# quedaba sin ella, y si ElectionGuide algun dia no responde -ahi no toca el
+# archivo, por diseño- se perdia de verdad.
+#
+# Es el mismo molde que ya costo tres fechas el 2/10/2026 y que `_verificado()`
+# vino a tapar: **un archivo con dos dueños donde uno escribe de nuevo todo.** Si
+# mañana un tercer colector escribe acá, su firma va en esta lista, y este
+# comentario es el motivo.
+AJENAS = ("ElectionGuide (IFES)",)
+
 
 def _consultar(consulta: str, segundos: int = 120) -> list:
     datos = urllib.parse.urlencode({"query": consulta, "format": "json"}).encode()
@@ -213,6 +230,55 @@ def _periodos(desde: date, hasta: date) -> list:
     return salida
 
 
+def _anuales(desde: date, hasta: date) -> list:
+    """Las fechas que caen el mismo dia todos los años, generadas desde su regla.
+
+    **POR QUE NO VAN EN `fechas`.** Por lo mismo que los periodos de sesiones: una
+    lista de fechas se vence en un año y nadie avisa cuando se vence. Un dia de
+    duelo nacional vuelve cada diciembre, y cargarlo a mano una vez por año es
+    justo lo que este colector existe para evitar.
+
+    **QUE ENTRA ACA.** La fecha que cambia lo que un Estado puede hacer o publicar
+    ese dia, o lo que pasa en la calle: un duelo nacional de descanso obligatorio
+    detiene la publicacion oficial, y la publicacion oficial es el resolvedor de
+    media docena de alertas de la casa. El feriado que no mueve nada de eso no
+    entra: el calendario no es una lista de feriados.
+
+    Lo pidieron los dos analistas de Panama el 1/12/2026 por el 20 de diciembre, y
+    el calendario no tenia donde ponerlo.
+    """
+    if not BASE.exists():
+        return []
+    crudo = json.loads(BASE.read_text(encoding="utf-8"))
+    if isinstance(crudo, list):
+        return []
+    salida = []
+    for a in crudo.get("anuales") or []:
+        try:
+            mes, dia = (int(x) for x in str(a["mes_dia"]).split("-"))
+        except (KeyError, ValueError):
+            continue
+        for anio in range(desde.year, hasta.year + 2):
+            try:
+                cuando = date(anio, mes, dia)
+            except ValueError:
+                continue
+            if not (desde <= cuando <= hasta):
+                continue
+            salida.append({
+                "iso3": a["iso3"], "fecha": cuando.isoformat(),
+                "tipo": a.get("tipo", "fecha anual"),
+                "titulo": a.get("titulo", ""),
+                "fuente": a.get("norma", "norma no declarada"),
+                "url": a.get("url", ""),
+                "confirmado": bool(a.get("confirmado", False)),
+                "nota": ("Generado desde la regla anual declarada en "
+                         "`calendario_base.json`, no cargado a mano. "
+                         + str(a.get("nota", ""))),
+            })
+    return salida
+
+
 def _verificado() -> list:
     """Lo que ya se coteja contra el organismo del país **no se vuelve a pedir**.
 
@@ -231,7 +297,8 @@ def _verificado() -> list:
     except (OSError, ValueError):
         return []
     return [e for e in previas
-            if e.get("confirmado") and (e.get("confirmacion") or {}).get("organismo")]
+            if (e.get("confirmado") and (e.get("confirmacion") or {}).get("organismo"))
+            or e.get("fuente") in AJENAS]
 
 
 def _fusionar(base: list, hallado: list) -> list:
@@ -284,7 +351,8 @@ def main():
             break
         for e in _fechas_del_pais(qids[iso], desde, hasta):
             hallado.append({"iso3": iso, **e})
-    entradas = _fusionar(_verificado() + _base() + _periodos(desde, hasta), hallado)
+    entradas = _fusionar(_verificado() + _base() + _periodos(desde, hasta)
+                         + _anuales(desde, hasta), hallado)
     SALIDA.write_text(json.dumps(entradas, ensure_ascii=False, indent=1), encoding="utf-8")
     paises = len({e["iso3"] for e in entradas})
     print(f"Calendario: {len(entradas)} fechas en {paises} Estados "

@@ -103,6 +103,16 @@
    "url": "https://www.icj-cij.org/case/177",
    "confirmado": false,
    "nota": "La misma audiencia, cargada también para Guatemala: el detector trabaja por Estado y un hecho bilateral tiene que bajar el umbral de los dos. Mismo rótulo y mismo motivo que la entrada de Belice."
+  },
+  {
+   "iso3": "GTM",
+   "fecha": "2026-12-14",
+   "tipo": "vencimiento de norma de excepcion",
+   "titulo": "Se agota la vigencia de treinta dias del Decreto Gubernativo 8-2026, estado de sitio circunscripto a Zacapa e Izabal",
+   "fuente": "Prensa guatemalteca y agencia estatal (Emisoras Unidas, 14 y 17/11/2026), con la ratificacion por el Decreto 29-2026 del Congreso del 17/11/2026",
+   "url": "https://dca.gob.gt/",
+   "confirmado": false,
+   "nota": "ENTRA POR EL PANEL DEL 9/12/2026, Y ES UN TIPO DE NODO QUE EL CALENDARIO NO TENIA. Hasta hoy el archivo guardaba elecciones, periodos de sesiones, audiencias y plazos presupuestarios: todos nodos de agenda, que se sabe de antemano. Un decreto de excepcion con vigencia contada en dias es otra cosa -nace de golpe y vence solo-, y es **el unico plazo que obliga a un actor a decidir** dentro de la ventana de la alerta `2026-12-02-GTM-S`. Sin este nodo, el calendario de Guatemala mostraba el cierre de sesiones del 30/11 y la apertura del 14/1 y nada en el medio, justo donde esta la decision. ROTULADA Y CON EL VACIO A LA VISTA: el numero del decreto, su entrada en vigor el 15/11/2026 y los treinta dias de vigencia vienen de prensa y de la agencia estatal; **el texto del decreto en el Diario de Centro America no se abrio**, asi que el dia exacto del vencimiento es el 14 o el 15 de diciembre y se carga el 14, el primero de los dos. La imprecision no molesta para lo que el calendario hace -bajar el umbral del detector en la ventana- y si molestaria para sostener un juicio, donde no debe usarse sin leer el decreto. SE LIMPIA SOLA: es una fecha de un solo uso, no una regla anual. Cuando la alerta cierre, este nodo ya no significa nada y se borra de aca."
   }
  ],
  "_sobre_los_periodos": "`periodos` guarda la REGLA anual de sesiones, no las fechas: el colector genera los nodos de cada año solo. Una lista de fechas se vence en un año y nadie avisa cuando se vence. Un Estado SIN fechas fijas lleva `sesiones: []` y su regla escrita en `nota`: un calendario honesto y vacio sirve, uno inventado no.",
@@ -233,7 +243,7 @@
    "norma": "Constitucion, art. 158",
    "url": "https://www.congreso.gob.gt/",
    "confirmado": false,
-   "nota": "SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico."
+   "nota": "SECUNDARIO: traduccion al ingles del texto constitucional. La reforma de 1993 no se verifico. AGREGADO EL 9/12/2026, POR EL PANEL DE `2026-12-02-GTM-S`: en el receso, del 1/12 al 13/1, el Congreso no desaparece -funciona la Comision Permanente, que puede convocar a sesiones extraordinarias-. No se carga como nodo porque no es una fecha sino un estado del organo, pero cambia la lectura de cualquier alerta que suponga que en receso el Legislativo no puede actuar: puede, por otra via y con otro plazo. Y el decreto de excepcion del Ejecutivo no necesita al Congreso para nacer: solo para ser ratificado despues."
   },
   {
    "iso3": "CRI",
@@ -437,11 +447,20 @@
   {
    "iso3": "PAN",
    "organo": "Asamblea Nacional",
-   "sesiones": [],
-   "norma": "",
-   "url": "",
+   "sesiones": [
+    [
+     "07-01",
+     "10-31"
+    ],
+    [
+     "01-02",
+     "04-30"
+    ]
+   ],
+   "norma": "Constitucion Politica de la Republica de Panama, ARTICULO 149: \"La Asamblea Nacional se reunira por derecho propio, sin previa convocatoria, en la Capital de la Republica, en sesiones que duraran ocho meses en el lapso de un año, dividido en dos legislaturas ordinarias de cuatro meses cada una. Dichas legislaturas se extenderan desde el primero de julio hasta el treinta y uno de octubre, y desde el dos de enero hasta el treinta de abril.\"",
+   "url": "https://www.gacetaoficial.gob.pa/gacetas/25176_2004.pdf",
    "confirmado": false,
-   "nota": "NO SE CARGA A PROPOSITO, Y ESTE ES EL CASO MAS IMPORTANTE DEL ARCHIVO. El texto que circula -art. 143, del 1/9 al 31/12 y del 1/3 al 30/6- es el de 1972 con reformas hasta 1994 y esta SUPERADO; el vigente es el art. 149 y no se pudo leer. El propio recolector lo señalo como «el error de Colombia», que es el que costo un juicio el 1/12/2026: construir sobre una regla derogada. Mejor sin nodo que con uno falso."
+   "nota": "CARGADO EL 9/12/2026, Y ERA EL CASO QUE ESTE ARCHIVO SEÑALABA COMO EL MAS IMPORTANTE. Estuvo vacio a proposito desde el 17/11/2026 porque el texto que circula -del 1/9 al 31/12 y del 1/3 al 30/6- es el de 1972 y esta superado. Se confirma que estaba superado, y por el propio texto: la disposicion transitoria del Texto Unico dice que \"los cambios referidos al inicio y terminacion de las legislaturas ordinarias entraran en vigencia a partir del primero de julio de 2009\". La regla vigente es la de arriba. DONDE SE LEYO, Y DONDE NO: se leyo el articulo completo, con el 150 a continuacion -que descarta la confusion con el texto de 1972, donde el 149 trataba la inmunidad de los diputados-, en la copia de la Constitucion que publica la OEA en oas.org/es/sla/ddi/docs. NO se leyo en una publicacion del Estado panameño, y por eso entra sin confirmar: el escaneo de la Gaceta Oficial 25.176 del 15/11/2004 no tiene capa de texto y en la casa no hay OCR instalado; asamblea.gob.pa/constitucion-politica devuelve 404 y la pagina equivalente del Organo Judicial devuelve su propio error con codigo 200. Para cotejarlo en primario hace falta OCR de ese escaneo. DOS AVISOS PARA QUIEN JUZGUE CON ESTO: el analista que pidio este nodo el 1/12/2026 propuso el cierre del primer periodo el 30 DE OCTUBRE, y el articulo dice el TREINTA Y UNO. Un dia de diferencia alcanza para que una alerta cierre con el hecho consumado afuera. Y el 31/10/2026 cayo sabado, igual que el 2/1/2027: el nodo marca lo que dice la norma, no el dia habil siguiente."
   },
   {
    "iso3": "SLV",
@@ -469,6 +488,37 @@
    "url": "",
    "confirmado": false,
    "nota": "NO SE CARGA, aunque su Constitucion SI fija periodos -del segundo lunes de enero al segundo lunes de mayo, y del segundo lunes de junio al segundo lunes de septiembre, art. 92-. Dos motivos. Primero, no se verifico si la enmienda de 2011 los cambio. Segundo y decisivo: no esta establecido que el Parlamento este funcionando. El Consejo Presidencial de Transicion termino el 7/2/2026 y los comicios estan anunciados para el 13/12/2026. Cargar el calendario de sesiones de un cuerpo que podria no estar reunido seria peor que no cargar nada. Los nodos del proceso electoral haitiano SI estan cargados, en `fechas`."
+  },
+  {
+   "iso3": "COL",
+   "organo": "Congreso de la Republica",
+   "sesiones": [
+    [
+     "07-20",
+     "12-16"
+    ],
+    [
+     "02-16",
+     "06-20"
+    ]
+   ],
+   "norma": "Constitucion Politica, articulo 138, con la reforma del Acto Legislativo 02 de 2023 (Diario Oficial 52.448 del 6/7/2023), que adelanto el inicio del segundo periodo del 16 de marzo al 16 de febrero",
+   "url": "https://www.senado.gov.co/",
+   "confirmado": false,
+   "nota": "CARGADO EL 9/12/2026, Y LA REGLA YA ESTABA EN ESTE ARCHIVO: estaba como tres fechas sueltas que cargaron el panel y el disenso de `2026-11-25-COL-S`, con el articulo 138 citado al pie de cada una. Fechas sueltas se vencen en un año y la regla no, que es el principio que este archivo declara: se promueve a regla y se generan todos los años de una vez. Las fechas sueltas se dejan donde estan porque llevan la lectura del disenso, que la regla no reproduce. DONDE SE LEYO: en resultados de busqueda sobre la compilacion de la Alcaldia de Bogota (sisjur), el Gestor Normativo de Funcion Publica y un documento legislativo de Uniandes, mas una noticia del propio Senado que informa que el Congreso inicio sesiones ordinarias el 16 de febrero de 2024, la primera vez con esa fecha. NO se abrio el Diario Oficial 52.448, asi que entra sin confirmar. LA EXCEPCION QUE ESTA REGLA NO SABE EXPRESAR, Y HAY QUE MIRARLA: en los años de elecciones al Congreso el segundo periodo empieza el 16 DE MARZO y no el 16 de febrero. El colector genera hasta 540 dias adelante y en esa ventana no cae ningun año electoral -las legislativas fueron en marzo de 2026 y las proximas son en 2030-, asi que hoy no produce ningun nodo falso. Antes de 2030 hay que volver aca: el nodo de apertura de ese año saldria corrido un mes. Y entre el 16/2 y el 15/3 no se pueden tramitar leyes estatutarias ni reformas constitucionales, que es justo la distincion de la que colgaba la alerta COL-S."
+  }
+ ],
+ "_sobre_los_anuales": "`anuales` guarda las fechas que se repiten todos los años en el mismo dia: dias de duelo, feriados que paran la publicacion oficial, conmemoraciones que mueven la calle. Van por la misma razon que `periodos` y no como lista de fechas: una lista se vence en un año y nadie avisa. El colector genera el nodo de cada año solo. QUE ENTRA Y QUE NO: entra la fecha que cambia lo que un Estado puede hacer o publicar ese dia, o lo que pasa en la calle. No entra el feriado comun, que no mueve nada que este calendario mida.",
+ "anuales": [
+  {
+   "iso3": "PAN",
+   "mes_dia": "12-20",
+   "tipo": "duelo nacional",
+   "titulo": "Dia de Duelo Nacional por la invasion de 1989, de descanso obligatorio",
+   "norma": "Ley 291 de 2022, segun La Estrella de Panama; antes regia por decreto, entre ellos el Decreto Ejecutivo 72 del 17/12/2021",
+   "url": "https://www.gacetaoficial.gob.pa/",
+   "confirmado": false,
+   "nota": "ENTRA POR EL PANEL DEL 9/12/2026. Lo pidieron los dos analistas de Panama y uno declaro expresamente no haber leido la base legal. ROTULADA: el texto de la Ley 291 de 2022 no se abrio en la Gaceta Oficial, y las fuentes secundarias no concuerdan entre si -hay versiones que describen el dia SIN cierre de oficinas, por decreto de 2019 y de 2021, y una que afirma descanso obligatorio por la ley de 2022-. Lo que el nodo sostiene es que ese dia pasa algo; que sea no laborable pide leer la ley. LO QUE NO CAMBIA, Y SE DICE: en 2026 el 20 de diciembre CAE DOMINGO, asi que no le saca ningun dia habil a la ventana de la alerta `2026-12-01-PAN-S`, que resuelve por publicacion en la Gaceta Oficial hasta el 23/12. El nodo se carga igual porque en otros años cae en dia habil y entonces si mueve la publicacion, y porque este calendario existe para mirar mejor en esas ventanas."
   }
  ]
 }
