@@ -2018,9 +2018,19 @@ def construir():
             'descartadas con el dictamen que las frenó.</p>')
     tarjetas = ("".join(_tarjeta(a) for a in alertas[:6]) or
         '<p class="vacio">Todavía no se abrió ninguna alerta.</p>')
+    # **78 caracteres cortaban cinco de los doce titulos, y sin avisar.** El
+    # corte no ponia puntos suspensivos, asi que un titulo cortado se leia como
+    # un titulo completo: "estado de sitio circunscri" parecia el final de la
+    # frase. Medido el 9/12/2026: de los doce nodos que muestra la portada,
+    # cinco pasaban de 78 caracteres y uno llegaba a 158. Ahora entran enteros
+    # -el mas largo del calendario mide 190- y lo que se corta lo dice.
+    def _titulo_de_nodo(t, tope=170):
+        t = _escapar(t)
+        return t if len(t) <= tope else t[:tope].rstrip() + "…"
+
     fechas = "".join(
         f'<li><b>{e["fecha"]}</b><span class="pais">{e["iso3"]}</span>'
-        f'<span class="que">{_escapar(e["titulo"])[:78]}</span>'
+        f'<span class="que">{_titulo_de_nodo(e["titulo"])}</span>'
         f'<span class="sello {"ok" if e.get("confirmado") else "porconf"}">'
         f'{"fecha cotejada" if e.get("confirmado") else "fecha sin cotejar"}</span></li>'
         for e in calendario) or '<li class="vacio">Calendario sin fechas cargadas.</li>'

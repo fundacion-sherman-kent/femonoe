@@ -196,8 +196,8 @@
   "iso3": "COL",
   "fecha": "2026-12-16",
   "tipo": "periodo legislativo",
-  "titulo": "Cierre del primer periodo de sesiones ordinarias del Congreso de la Republica · Cierre del período ordinario de sesiones · Congreso de la Republica",
-  "fuente": "Constitucion Politica de Colombia, articulo 138: el primer periodo corre del 20 de julio al 16 de diciembre · Constitucion Politica, articulo 138, con la reforma del Acto Legislativo 02 de 2023 (Diario Oficial 52.448 del 6/7/2023), que adelanto el inicio del segundo periodo del 16 de marzo al 16 de febrero",
+  "titulo": "Cierre del primer periodo de sesiones ordinarias del Congreso de la Republica",
+  "fuente": "Constitucion Politica de Colombia, articulo 138: el primer periodo corre del 20 de julio al 16 de diciembre",
   "url": "https://www.senado.gov.co/",
   "confirmado": false,
   "nota": "ENTRA POR EL DICTAMEN DEL 1/12/2026. Es el nodo que ordenaba toda la alerta 2026-11-25-COL-S y el expediente afirmaba 'sin fechas institucionales en +-60 dias'. Rotulada: la Oficina no la leyo en el Congreso mismo, la toma del texto constitucional citado por el disenso."
@@ -364,8 +364,8 @@
   "iso3": "COL",
   "fecha": "2027-02-16",
   "tipo": "periodo legislativo",
-  "titulo": "Inicio del segundo periodo de sesiones ordinarias, con prohibicion de tramitar leyes estatutarias hasta el 15 de marzo · Apertura del período ordinario de sesiones · Congreso de la Republica",
-  "fuente": "Acto Legislativo 02 de 2023, que reformo el articulo 138 · Constitucion Politica, articulo 138, con la reforma del Acto Legislativo 02 de 2023 (Diario Oficial 52.448 del 6/7/2023), que adelanto el inicio del segundo periodo del 16 de marzo al 16 de febrero",
+  "titulo": "Inicio del segundo periodo de sesiones ordinarias, con prohibicion de tramitar leyes estatutarias hasta el 15 de marzo",
+  "fuente": "Acto Legislativo 02 de 2023, que reformo el articulo 138",
   "url": "https://www.senado.gov.co/",
   "confirmado": false,
   "nota": "ROTULADA Y CON UN VACIO DECLARADO POR EL PROPIO DISENSO: no se verifico si una reforma posterior levanto la prohibicion de tramitar estatutarias entre el 16/2 y el 15/3, y se hallo mencion de un proyecto de 2025 con esa finalidad sin establecer su suerte. Se carga porque es el nodo que da vuelta el calculo de la alerta COL-S -para una ley estatutaria, radicar en diciembre o en marzo deja la misma ventana util- y porque un nodo rotulado sirve para bajar el umbral del detector, que es para lo que el calendario existe."

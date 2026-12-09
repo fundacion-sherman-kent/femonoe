@@ -328,7 +328,18 @@ def _fusionar(base: list, hallado: list) -> list:
         previa = por_dia.get(clave)
         if previa is None:
             por_dia[clave] = e
-        elif e["titulo"] and e["titulo"] not in previa["titulo"]:
+        elif (e["titulo"] and e["titulo"] not in previa["titulo"]
+              and e.get("tipo") != previa.get("tipo")):
+            # **Del mismo tipo no se juntan: se repiten.** Dos actos del mismo
+            # dia se suman cuando son cosas DISTINTAS -el plazo del presupuesto
+            # venezolano y el cierre del periodo-, porque ahi la suma explica.
+            # Cuando son del mismo tipo, la suma dice dos veces lo mismo con
+            # otras palabras: Colombia quedaba con "Cierre del primer periodo de
+            # sesiones ordinarias del Congreso de la Republica · Cierre del
+            # periodo ordinario de sesiones · Congreso de la Republica", que es
+            # el nodo escrito a mano y el generado por la regla diciendo lo
+            # mismo. Manda el escrito a mano, que lleva la lectura del panel, y
+            # el generado se descarta en silencio.
             previa["titulo"] = f"{previa['titulo']} · {e['titulo']}"
             previa["fuente"] = f"{previa.get('fuente', '')} · {e.get('fuente', '')}".strip(" ·")
     for e in hallado:
