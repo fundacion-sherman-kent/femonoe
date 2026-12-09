@@ -304,8 +304,33 @@ def _verificado() -> list:
 def _fusionar(base: list, hallado: list) -> list:
     """Una entrada por país y día. Lo confirmado manda: si la base ya tiene esa
     fecha, la de Wikidata no la duplica ni la pisa. Dos actos el mismo día en el
-    mismo país son la misma ventana: se juntan en una sola línea."""
-    por_dia = {(e["iso3"], e["fecha"]): e for e in base}
+    mismo país son la misma ventana: se juntan en una sola línea.
+
+    **DENTRO DE `base` TAMBIEN SE JUNTAN, Y ANTES NO.** Esto armaba el indice con
+    una comprension de diccionario, donde la ULTIMA entrada de la lista pisa a la
+    primera. Como la lista llega en el orden `_verificado + _base + _periodos +
+    _anuales`, una regla generada pisaba en silencio una fecha escrita a mano.
+    Lo encontre el 9/12/2026 al cargar la regla de sesiones de Venezuela: su
+    segundo periodo cierra el 15 de diciembre, justo el dia donde un panel habia
+    cargado a mano el plazo de sancion de las leyes de Presupuesto y de
+    Endeudamiento 2027, con la lectura del disenso al pie. El nodo generado
+    -"Cierre del periodo ordinario de sesiones"- habria borrado esa lectura, y el
+    expediente de la alerta `2026-11-27-VEN-G`, que corre hasta el 19/12, habria
+    perdido el plazo presupuestario sin que nadie se enterara.
+
+    Ahora manda la PRIMERA, que es la mas trabajada -lo cotejado, despues lo
+    escrito a mano, despues lo generado por regla-, y el titulo de la otra se
+    agrega al lado. Las dos cosas pasan el mismo dia y las dos importan: el
+    plazo del presupuesto vence el 15 PORQUE ese dia cierra el periodo."""
+    por_dia = {}
+    for e in base:
+        clave = (e["iso3"], e["fecha"])
+        previa = por_dia.get(clave)
+        if previa is None:
+            por_dia[clave] = e
+        elif e["titulo"] and e["titulo"] not in previa["titulo"]:
+            previa["titulo"] = f"{previa['titulo']} · {e['titulo']}"
+            previa["fuente"] = f"{previa.get('fuente', '')} · {e.get('fuente', '')}".strip(" ·")
     for e in hallado:
         clave = (e["iso3"], e["fecha"])
         previa = por_dia.get(clave)

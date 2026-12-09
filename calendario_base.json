@@ -506,6 +506,30 @@
    "url": "https://www.senado.gov.co/",
    "confirmado": false,
    "nota": "CARGADO EL 9/12/2026, Y LA REGLA YA ESTABA EN ESTE ARCHIVO: estaba como tres fechas sueltas que cargaron el panel y el disenso de `2026-11-25-COL-S`, con el articulo 138 citado al pie de cada una. Fechas sueltas se vencen en un año y la regla no, que es el principio que este archivo declara: se promueve a regla y se generan todos los años de una vez. Las fechas sueltas se dejan donde estan porque llevan la lectura del disenso, que la regla no reproduce. DONDE SE LEYO: en resultados de busqueda sobre la compilacion de la Alcaldia de Bogota (sisjur), el Gestor Normativo de Funcion Publica y un documento legislativo de Uniandes, mas una noticia del propio Senado que informa que el Congreso inicio sesiones ordinarias el 16 de febrero de 2024, la primera vez con esa fecha. NO se abrio el Diario Oficial 52.448, asi que entra sin confirmar. LA EXCEPCION QUE ESTA REGLA NO SABE EXPRESAR, Y HAY QUE MIRARLA: en los años de elecciones al Congreso el segundo periodo empieza el 16 DE MARZO y no el 16 de febrero. El colector genera hasta 540 dias adelante y en esa ventana no cae ningun año electoral -las legislativas fueron en marzo de 2026 y las proximas son en 2030-, asi que hoy no produce ningun nodo falso. Antes de 2030 hay que volver aca: el nodo de apertura de ese año saldria corrido un mes. Y entre el 16/2 y el 15/3 no se pueden tramitar leyes estatutarias ni reformas constitucionales, que es justo la distincion de la que colgaba la alerta COL-S."
+  },
+  {
+   "iso3": "VEN",
+   "organo": "Asamblea Nacional",
+   "sesiones": [
+    [
+     "01-05",
+     "08-15"
+    ],
+    [
+     "09-15",
+     "12-15"
+    ]
+   ],
+   "norma": "Constitucion de la Republica Bolivariana de Venezuela, articulo 219: \"El primer periodo de las sesiones ordinarias de la Asamblea Nacional comenzara, sin convocatoria previa, el cinco de enero de cada año o el dia posterior mas inmediato posible y durara hasta el quince de agosto. El segundo periodo comenzara el quince de septiembre o el dia posterior mas inmediato posible y terminara el quince de diciembre.\"",
+   "url": "https://ine.gob.ve/wp-content/uploads/2024/08/1-ConstitucionVzla_GacetaOficial_5908.pdf",
+   "confirmado": true,
+   "confirmacion": {
+    "donde": "https://ine.gob.ve/wp-content/uploads/2024/08/1-ConstitucionVzla_GacetaOficial_5908.pdf",
+    "organismo": "Gaceta Oficial de la Republica Bolivariana de Venezuela N.o 5.908 Extraordinario, publicada por el Instituto Nacional de Estadistica",
+    "textual": "La cabecera del documento dice: \"AÑO CXXXVI - MES V. Caracas, jueves 19 de febrero de 2009. N.o 5.908 Extraordinario. SUMARIO. Asamblea Nacional. Constitucion de la Republica Bolivariana de Venezuela, con la Enmienda N.o 1 aprobada por el Pueblo Soberano mediante Referendo Constitucional.\" El articulo 219 se leyo completo en ese texto.",
+    "fecha": "2026-12-09"
+   },
+   "nota": "CARGADO EL 9/12/2026, Y ES LA SEGUNDA REGLA DE SESIONES DE TODO EL ARCHIVO COTEJADA EN PRIMARIO, despues de Brasil. El control del calendario lo venia marcando como el unico Estado sin regla cargada ni declarada vacia a proposito. DONDE SE LEYO: en el texto de la Gaceta Oficial 5.908 Extraordinario del 19/2/2009 -la Constitucion CON la Enmienda N.o 1-, que publica el Instituto Nacional de Estadistica, un organismo del Estado venezolano. El documento trae la cabecera de la propia Gaceta. El sitio del Tribunal Supremo de Justicia rechazo la conexion y asambleanacional.gob.ve no se abrio. LA TRAMPA QUE SE ESQUIVO, Y COMO. Las dos primeras copias que se consiguieron -la de la OEA y la de un repositorio privado- resultaron ser el texto de 1999 y no el vigente: las dos conservan en el articulo 192 el limite de reeleccion de los diputados a \"dos periodos consecutivos como maximo\" y en el 230 la reeleccion presidencial \"de inmediato y por una sola vez\", que son justo las redacciones que la enmienda de 2009 cambio. Cargar sobre esas copias era repetir el error de Colombia del 1/12/2026: construir sobre una regla derogada. LA PRUEBA DE QUE EL 219 NO CAMBIO VIENE DEL PROPIO TEXTO OFICIAL. La Gaceta 5.908 conserva en el cuerpo la redaccion de 1999 de los articulos 192 y 230 y les pone al lado la marca \"(Ver Enmienda N.o 1 de fecha 15 de febrero de 2009)\". Es decir: el texto oficial señala uno por uno los articulos que la enmienda toco. **El articulo 219 no lleva esa marca.** Y como segundo testigo independiente, la edicion de constituteproject rotulada \"Venezuela 1999 (rev. 2009)\" trae los articulos 192 y 230 YA con la redaccion enmendada -sin los limites de reeleccion- y su articulo 219 identico al de 1999. Dos testigos fechados del texto posterior a la enmienda coinciden. LO QUE ESTA REGLA CAMBIA HOY MISMO: el segundo periodo cierra el 15 de diciembre, dentro de la ventana de la alerta viva `2026-11-27-VEN-G`, que corre hasta el 19/12. Ese dia ya tenia cargado a mano el plazo de sancion de las leyes de Presupuesto y de Endeudamiento 2027, y las dos cosas se explican juntas: el plazo del presupuesto vence el 15 porque ese dia cierra el periodo ordinario."
   }
  ],
  "_sobre_los_anuales": "`anuales` guarda las fechas que se repiten todos los años en el mismo dia: dias de duelo, feriados que paran la publicacion oficial, conmemoraciones que mueven la calle. Van por la misma razon que `periodos` y no como lista de fechas: una lista se vence en un año y nadie avisa. El colector genera el nodo de cada año solo. QUE ENTRA Y QUE NO: entra la fecha que cambia lo que un Estado puede hacer o publicar ese dia, o lo que pasa en la calle. No entra el feriado comun, que no mueve nada que este calendario mida.",
