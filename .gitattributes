@@ -69,3 +69,13 @@ sindicacion.json       merge=ours
 # cada corrida, y no lleva ninguna decisión escrita a mano: el juicio vive en
 # `alertas/`, que queda afuera a propósito. Faltaba, y el 17/11/2026 chocó.
 senales/*.json  merge=ours
+
+# tablero/alertas.json — SI. Lo reescribe entero `tablero.py` a partir de los
+# expedientes, y no lleva ninguna decision escrita a mano: es la proyeccion
+# publica de lo que ya se decidio en `alertas/`. Falto el 4/12/2026, el dia
+# que nacio, y el 9/12 choco en un rebase contra la corrida del robot de las
+# 16:10, que lo habia escrito con dos alertas vigentes mientras aca iban
+# cuatro. Lo correcto es siempre volver a generarlo, y eso es lo que hace el
+# flujo de publicacion antes de empujar.
+tablero/alertas.json merge=ours
+tablero/cifras.json  merge=ours
