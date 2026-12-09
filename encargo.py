@@ -106,7 +106,11 @@ def armar(ident, puesto):
               "`que_se_pierde_si_no_sale`, `vacios_declarados`.", ""]
     else:
         L += ["1. **Hecho anunciado** — concreto, fechado y comprobable.",
-              "2. **Probabilidad** en léxico de Kent.",
+              "2. **Probabilidad** en léxico de Kent, y **el campo lleva el término pelado**: "
+              "`muy improbable`, o `muy improbable (5-20 %)` con su rango y nada más. "
+              "Una glosa después del paréntesis rompe el lector de bandas y la Oficina no "
+              "convierte en juicio una cadena que no entiende — lo paga el panel de México "
+              "del 13/10/2026. Lo que quieras aclarar va en `fundamento`.",
               "3. **Confianza** (alta/media/baja) y por qué.",
               "4. **Plazo en días** y fecha de vencimiento.",
               "5. **Criterio de resolución**: quién lo resuelve, en qué dirección exacta "

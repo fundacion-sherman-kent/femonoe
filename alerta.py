@@ -26,6 +26,7 @@ plazo más corto.
 import json
 import re
 import sys
+import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -482,8 +483,24 @@ def consolidar(ident):
     # noviembre»— el vencimiento terminaba contradiciendo a la alerta misma. No
     # se notó antes porque las dos alertas de ese día se curaron y publicaron el
     # mismo día y las fechas coincidieron por casualidad.
-    j["vence"] = (date.today() + timedelta(days=int(j["plazo_dias"]))).isoformat()
+    # **El vencimiento tambien viaja, y esta linea costo encontrarlo.** Hasta el
+    # 9/12/2026 esta funcion prometia en su propio encabezado que el paquete
+    # viajaba entero y despues recalculaba `vence` desde el dia de la eleccion,
+    # tirando la fecha que el analista habia escrito. Medido ese dia sobre
+    # `2026-12-02-GTM-S`: el analista de contexto fijo la ventana del criterio
+    # entre el 9 y el 23/12 y puso `vence 2026-12-23`; la eleccion la movio al
+    # 27/12. **La alerta quedaba vigente cuatro dias despues de que su propio
+    # criterio dejara de poder resolverla** — y el criterio se fija al nacer y
+    # no se corrige despues, que es la leccion del 17/11/2026. El plazo no es
+    # una cuenta de dias: es el otro extremo de la ventana del criterio.
+    if lec.get("vence"):
+        j["vence"] = lec["vence"]
+        j["vence_lo_fijo"] = f"el analista de {quien}, con el criterio"
+    else:
+        j["vence"] = (date.today() + timedelta(days=int(j["plazo_dias"]))).isoformat()
+        j["vence_lo_fijo"] = "la Oficina: el analista no escribio fecha de vencimiento"
     j["vence_fijado_el"] = date.today().isoformat()
+    fuera = _vence_fuera_de_la_ventana(a.get("criterio_de_resolucion") or "", j["vence"])
     _guardar(a)
     print(f"{ident}: panel consolidado · {j['probabilidad']} · confianza {j['confianza']} "
           f"· {j['plazo_dias']} días · vence {j['vence']}")
@@ -525,8 +542,24 @@ def elegir(ident, quien, motivo):
             j[campo] = lec[campo]
     if lec.get("criterio_de_resolucion"):
         a["criterio_de_resolucion"] = lec["criterio_de_resolucion"]
-    j["vence"] = (date.today() + timedelta(days=int(j["plazo_dias"]))).isoformat()
+    # **El vencimiento tambien viaja, y esta linea costo encontrarlo.** Hasta el
+    # 9/12/2026 esta funcion prometia en su propio encabezado que el paquete
+    # viajaba entero y despues recalculaba `vence` desde el dia de la eleccion,
+    # tirando la fecha que el analista habia escrito. Medido ese dia sobre
+    # `2026-12-02-GTM-S`: el analista de contexto fijo la ventana del criterio
+    # entre el 9 y el 23/12 y puso `vence 2026-12-23`; la eleccion la movio al
+    # 27/12. **La alerta quedaba vigente cuatro dias despues de que su propio
+    # criterio dejara de poder resolverla** — y el criterio se fija al nacer y
+    # no se corrige despues, que es la leccion del 17/11/2026. El plazo no es
+    # una cuenta de dias: es el otro extremo de la ventana del criterio.
+    if lec.get("vence"):
+        j["vence"] = lec["vence"]
+        j["vence_lo_fijo"] = f"el analista de {quien}, con el criterio"
+    else:
+        j["vence"] = (date.today() + timedelta(days=int(j["plazo_dias"]))).isoformat()
+        j["vence_lo_fijo"] = "la Oficina: el analista no escribio fecha de vencimiento"
     j["vence_fijado_el"] = date.today().isoformat()
+    fuera = _vence_fuera_de_la_ventana(a.get("criterio_de_resolucion") or "", j["vence"])
     a["eleccion_de_la_oficina"] = {
         "fecha": date.today().isoformat(),
         "se_adopta": f"la formulación del analista de {quien}",
@@ -545,10 +578,65 @@ def elegir(ident, quien, motivo):
     _guardar(a)
     print(f"{ident}: se adopta {quien} · {j.get('probabilidad')} · confianza "
           f"{j.get('confianza')} · {j.get('plazo_dias')} días · vence {j.get('vence')}")
+    if fuera:
+        print(f"  ATENCION: {fuera}")
     for r in a["reglas_aplicadas"]:
         print(f"  regla de curaduría aplicada: {r}")
     for f in _pendientes(a):
         print(f"  falta: {f}")
+
+
+def _vence_fuera_de_la_ventana(criterio, vence):
+    """¿El vencimiento de la alerta coincide con el cierre de la ventana del acto?
+
+    No corrige nada: avisa. Si la ventana cierra antes del vencimiento, la
+    alerta queda viva sin nada que pueda resolverla; si cierra despues, el
+    vencimiento llega antes de que el acto pueda verse.
+
+    **Mira la ventana del ACTO y nada mas, y eso fue el segundo intento.** La
+    primera version tomaba la ultima fecha que el criterio nombrara, y el
+    9/12/2026 marco en falso la alerta de Guatemala: el criterio decia
+    «resuelve el 24/12 o despues», que es la fecha de QUIEN RESUELVE, no del
+    acto. El analista de contexto de Panama lo habia anticipado en sus vacios
+    el mismo dia. Un criterio bien escrito nombra las dos cosas, y confundirlas
+    convierte el control en ruido — y un control que marca en falso se empieza
+    a ignorar, que es peor que no tenerlo.
+
+    Por eso solo entiende la ventana cuando el criterio la escribe como la pide
+    el control c2: «entre el A y el B», o «del A al B». Si no la encuentra,
+    calla.
+    """
+    MES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+           "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+    plano = unicodedata.normalize("NFKD", (criterio or "").lower())
+    plano = "".join(c for c in plano if not unicodedata.combining(c))
+    cierre = None
+    pat = r"(?:entre el|entre|del)\s.{0,60}?\s(?:y el|al|y)\sDIA"
+    for texto, arma in (
+            (pat.replace("DIA", r"(\d{1,2}) de ([a-z]+) de (20\d\d)"),
+             lambda g: date(int(g[2]), MES.index(g[1]) + 1, int(g[0]))
+             if g[1] in MES else None),
+            (pat.replace("DIA", r"(20\d\d)-(\d\d)-(\d\d)"),
+             lambda g: date(int(g[0]), int(g[1]), int(g[2])))):
+        for m in re.finditer(texto, plano):
+            try:
+                f = arma(m.groups())
+            except (ValueError, IndexError):
+                f = None
+            if f and (cierre is None or f > cierre):
+                cierre = f
+    if cierre is None:
+        return None
+    v = date.fromisoformat(vence)
+    if v > cierre:
+        return (f"la ventana del acto cierra el {cierre.isoformat()} y la alerta vence "
+                f"el {vence}: quedan {(v - cierre).days} dias en los que esta vigente "
+                f"y nada puede ocurrir que la resuelva. Volve al analista.")
+    if v < cierre:
+        return (f"la ventana del acto cierra el {cierre.isoformat()}, despues del "
+                f"vencimiento {vence}: el acto podria ocurrir ya cerrada la alerta. "
+                f"Volve al analista.")
+    return None
 
 
 def _aplicar_reglas(a):
