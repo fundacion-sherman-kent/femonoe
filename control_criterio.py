@@ -271,7 +271,7 @@ MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "setiembre", "octubre", "noviembre", "diciembre")
 
 
-def _fechas_citadas(texto, anio_por_defecto=None):
+def _fechas_citadas(texto, anio_por_defecto=None, cerca_de=None):
     """Toda fecha que el texto nombre.
 
     **Con y sin año.** El fundamento de la alerta de Haití decía «15 de
@@ -304,11 +304,26 @@ def _fechas_citadas(texto, anio_por_defecto=None):
                 continue
             n = MESES.index(mes) + 1
             n = 12 if n >= 12 else n
+            candidatas = []
             for anio in (anio_por_defecto, anio_por_defecto + 1):
                 try:
-                    salida.add(date(anio, min(n, 12), int(dia)))
+                    candidatas.append(date(anio, min(n, 12), int(dia)))
                 except ValueError:
                     pass
+            # **Con referencia se queda UNA, y no las dos.** Una fecha sin año
+            # tiene dos lecturas posibles, y hasta el 9/12/2026 esto agregaba
+            # las dos: asi el control termino avisando sobre fechas que nadie
+            # escribio. En `2026-12-01-PAN-S` leyo "1 de diciembre" de un
+            # titular de prensa del 1/12/2026 y nombro tambien el 1/12/2027,
+            # trescientos sesenta y un dias despues, como fecha posterior al
+            # vencimiento. Con el dia que el texto esta mirando al lado, se
+            # elige la lectura mas cercana a ese dia, que es la que escribio
+            # quien escribio. Sin referencia se conserva lo de antes, porque
+            # quien no la pasa no tiene con que elegir.
+            if cerca_de and candidatas:
+                salida.add(min(candidatas, key=lambda f: abs((f - cerca_de).days)))
+            else:
+                salida.update(candidatas)
     return salida
 
 
@@ -348,7 +363,12 @@ def c7_plazo_mas_corto_que_el_proceso(a):
              "mas alla del plazo", "posterior al vencimiento", "excede el plazo",
              "fuera del periodo", "despues de que venza")
     dicho = [x for x in AVISA if x in _plano(texto)]
-    posteriores = sorted(f for f in _fechas_citadas(texto, vence.year)
+    # La referencia es el dia en que la alerta nacio: es el momento desde el
+    # que habla todo el expediente. Usar `vence` seria peor que no tener
+    # ninguna, porque empujaria cada fecha sin año al año siguiente.
+    nacio = a.get("nace")
+    nacio = date.fromisoformat(nacio) if nacio else None
+    posteriores = sorted(f for f in _fechas_citadas(texto, vence.year, cerca_de=nacio)
                          if vence < f <= vence.replace(year=vence.year + 1))
     avisos = []
     if dicho:

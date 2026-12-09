@@ -512,6 +512,50 @@ def consolidar(ident):
         print(f"  falta: {f}")
 
 
+def disenso(ident):
+    """Entra el dictamen del décimo hombre al expediente, sin que nadie lo copie.
+
+    **POR QUE EXISTE.** La lectura de cada analista entra por `consolidar`, que
+    la copia entera y se queja si falta algo. El dictamen no tenia ese paso:
+    hasta el 9/12/2026 alguien lo pegaba a mano desde `-dictamen.json` al campo
+    `dictamen` del expediente. Es la tercera vez en el dia que aparece el mismo
+    molde —el 1/12 fue un hecho que no se copio, hoy fue el vencimiento que no
+    viajaba y la banda sin formato declarado—, y el molde es siempre el mismo:
+    **lo que se copia a mano se copia mal el dia que nadie mira.**
+
+    No juzga y no toca el juicio. Solo copia, avisa si el veredicto pide mover
+    la banda, y deja constancia.
+    """
+    a = _cargar(ident)
+    f = ALERTAS / f"{ident}-dictamen.json"
+    if not f.exists():
+        sys.exit(f"No esta el dictamen. Falta `{f.name}`: "
+                 f"corré antes `python encargo.py {ident} decimo` y mandalo al puesto.")
+    try:
+        d = json.loads(f.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        sys.exit(f"`{f.name}` no parsea: {e}. No se copia un dictamen a medias.")
+    faltan = [k for k in ("veredicto", "tesis_contraria", "evidencia",
+                          "defectos_del_criterio", "que_se_pierde_si_no_sale",
+                          "vacios_declarados") if not d.get(k)]
+    if faltan:
+        sys.exit(f"El dictamen no trae: {', '.join(faltan)}. "
+                 f"El disenso incompleto no entra al expediente.")
+    a["dictamen"] = d
+    _registrar(a, "disenso", f"veredicto {d.get('veredicto')}")
+    _guardar(a)
+    ver = str(d.get("veredicto") or "")
+    print(f"{ident}: dictamen incorporado · veredicto {ver}")
+    if d.get("probabilidad_alternativa"):
+        print(f"  el décimo hombre propone otra banda: {d['probabilidad_alternativa']}")
+        print(f"  la que lleva el juicio adoptado: {(a.get('juicio') or {}).get('probabilidad')}")
+    n = d.get("defectos_del_criterio")
+    if isinstance(n, (list, tuple)):
+        print(f"  defectos del criterio señalados: {len(n)}")
+    for x in _pendientes(a):
+        print(f"  falta: {x}")
+
+
 def elegir(ident, quien, motivo):
     """La Oficina elige una de las dos formulaciones, y el paquete viaja entero.
 
@@ -963,15 +1007,37 @@ def tarjeta(a):
     if not d:
         L.append("*Pendiente. Sin dictamen, esta alerta no pasa a la dirección.*")
     else:
-        L += [f"El décimo hombre sostiene que {d['tesis']}", ""]
-        for r in d.get("razones", []):
+        # **Lee las claves que el encargo pide, y despues las viejas.** Hasta el
+        # 9/12/2026 esta tarjeta exigia `d['tesis']` y `d['razones']`, dos
+        # nombres que el encargo del decimo hombre no pide desde que existe:
+        # pide `tesis_contraria` y `evidencia`. Incorporar los dos dictamenes de
+        # ese dia volteo el guardado con KeyError. Es el cuarto caso del mismo
+        # molde en la jornada: **un consumidor que exige un nombre que nadie
+        # pide no revela un dictamen incompleto, revela dos listas que dejaron
+        # de ser la misma**. Los nombres viejos se conservan por las alertas ya
+        # cerradas, que no se reescriben.
+        tesis = d.get("tesis_contraria") or d.get("tesis")
+        L += [f"El décimo hombre sostiene que {tesis}" if tesis
+              else "*El dictamen no trae tesis contraria escrita.*", ""]
+        for r in (d.get("evidencia") or d.get("razones") or []):
             L += [f"- {x}" for x in _en_lineas(r)]
-        alternativa = f" ({d['probabilidad_alternativa']})" if d.get("probabilidad_alternativa") else ""
-        L += ["", f"Tasa base: {d.get('tasa_base')}",
-              f"Veredicto: **{d.get('veredicto')}**" + alternativa,
-              f"Lo que lo daría por refutado: {d.get('que_me_haria_cambiar')}", "",
-              "### Respuesta de la Oficina", ""] + _respuesta_en_markdown(
-                  a["respuesta_de_la_oficina"]) + [""]
+        defectos = d.get("defectos_del_criterio")
+        if defectos:
+            L += ["", "**Defectos del criterio que señala:**"]
+            L += [f"- {x}" for x in _en_lineas(defectos)]
+        alternativa = (f" ({d['probabilidad_alternativa']})"
+                       if d.get("probabilidad_alternativa") else "")
+        L += [""]
+        if d.get("tasa_base"):
+            L.append(f"Tasa base: {d['tasa_base']}")
+        L.append(f"Veredicto: **{d.get('veredicto')}**" + alternativa)
+        if d.get("que_me_haria_cambiar"):
+            L.append(f"Lo que lo daría por refutado: {d['que_me_haria_cambiar']}")
+        if d.get("que_se_pierde_si_no_sale"):
+            L += ["", "**Qué se pierde si no sale:**"]
+            L += [f"- {x}" for x in _en_lineas(d["que_se_pierde_si_no_sale"])]
+        L += ["", "### Respuesta de la Oficina", ""] + _respuesta_en_markdown(
+            a["respuesta_de_la_oficina"]) + [""]
     if a.get("resultado"):
         L += ["## Resultado", "",
               f"{a['resultado']['leyenda']} · cerrada el {a['resultado']['cerrada']}", ""]
@@ -997,6 +1063,8 @@ def main():
         if len(resto) < 3:
             sys.exit("python alerta.py elegir <id> <indicadores|contexto> <motivo>")
         elegir(resto[0], resto[1], " ".join(resto[2:]))
+    elif orden == "disenso":
+        disenso(resto[0])
     elif orden == "revisar":
         revisar(resto[0])
     elif orden == "reservar":
