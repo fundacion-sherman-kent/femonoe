@@ -15,6 +15,7 @@ nueva se agrega una vez a `trampas.json` y desde entonces llega sola a todos
 los encargos siguientes, que es exactamente lo que fallo.
 
     python encargo.py <id-de-alerta> <indicadores|contexto|decimo>
+        (con `decimo`, el encargo se invierte solo si la banda esta en el piso)
     python encargo.py <id-de-alerta>            # los tres, uno abajo del otro
 """
 import json
@@ -35,12 +36,36 @@ PUESTOS = {
     "decimo": ("DÉCIMO HOMBRE",
                "Sostené que el hecho anunciado NO va a ocurrir, con tu propia evidencia. "
                "No critiques el razonamiento punto por punto: construí el caso contrario."),
+    "decimo_piso": ("DÉCIMO HOMBRE · ENCARGO INVERTIDO",
+                    "El panel ya dijo que el hecho es improbable, así que sostener que no "
+                    "va a ocurrir sería coincidir. Tu caso contrario es el otro: sostené "
+                    "que la banda está DEMASIADO BAJA, o que esta alerta NO DEBERÍA "
+                    "EXISTIR porque en el piso no advierte nada. Elegí una de las dos y "
+                    "construila con evidencia propia."),
 }
+
+# Las bandas en las que el encargo del décimo hombre se da vuelta solo.
+#
+# **POR QUE.** El 9/12/2026, sobre `2026-12-01-PAN-S`, los dos analistas ciegos
+# coincidieron en «muy improbable» y el de indicadores escribió que la alerta
+# «no advierte una escalada: desinfla la señal». Mandarle a esa alerta el
+# encargo de siempre —«sostené que el hecho no va a ocurrir»— es pedirle al
+# décimo hombre que le dé la razón al panel: el disenso se vuelve tramite.
+#
+# En el piso el caso contrario es el otro, y son dos y no uno: que la banda
+# quedó corta, o que la alerta no tiene razon de ser. Las dos impugnan, y las
+# dos pueden matar la alerta o subirla, que es lo que el disenso existe para
+# hacer. La direccion lo autorizo ese mismo dia.
+#
+# Arriba no hace falta invertir nada: contra «casi con certeza», sostener que
+# el hecho no va a ocurrir ya es la objecion mas fuerte que hay.
+PISO = ("casi con certeza no", "muy improbable")
 
 ENTREGA = {
     "indicadores": "alertas/{id}-indicadores.json",
     "contexto": "alertas/{id}-contexto.json",
     "decimo": "alertas/{id}-dictamen.json",
+    "decimo_piso": "alertas/{id}-dictamen.json",
 }
 
 
@@ -54,9 +79,21 @@ def _cumple(cuando, a):
             "zona": bool(a.get("zona"))}.get(cuando, True)
 
 
+def _banda_adoptada(a):
+    """La banda del juicio ya adoptado, en minuscula y sin el rango al lado."""
+    cruda = str((a.get("juicio") or {}).get("probabilidad") or "").lower()
+    cruda = cruda.split("(")[0].strip().rstrip(".")
+    return cruda
+
+
 def armar(ident, puesto):
     a = json.loads((ALERTAS / f"{ident}.json").read_text(encoding="utf-8"))
     d = json.loads(TRAMPAS.read_text(encoding="utf-8"))
+    # El encargo del décimo hombre se da vuelta solo cuando la banda está en el
+    # piso. No hay que acordarse: si hubiera que acordarse, el día que nadie se
+    # acuerde sale un disenso que le da la razón al panel.
+    if puesto == "decimo" and _banda_adoptada(a) in PISO:
+        puesto = "decimo_piso"
     titulo, mirada = PUESTOS[puesto]
     s = a.get("senal") or {}
 
@@ -71,7 +108,7 @@ def armar(ident, puesto):
               f"Fuente única: {'sí' if s.get('fuente_unica') else 'no'}. "
               f"Hecho duro: {'sí' if s.get('hecho_duro') else 'no'}.", ""]
 
-    if puesto == "decimo":
+    if puesto.startswith("decimo"):
         j = a.get("juicio") or {}
         L += ["## El juicio que tenés que atacar", "",
               f"> {j.get('hecho_anunciado')}", "",
@@ -90,7 +127,8 @@ def armar(ident, puesto):
           "- Antecedentes: `fuentes/juicios.md`, `fuentes/serie-informes.md`",
           "- El léxico de probabilidad: `doctrina/lexico.md`", ""]
 
-    aplican = [t for t in d["trampas"] if puesto in t["para"] and _cumple(t.get("cuando"), a)]
+    clave = "decimo" if puesto.startswith("decimo") else puesto
+    aplican = [t for t in d["trampas"] if clave in t["para"] and _cumple(t.get("cuando"), a)]
     L += [f"## Lo que esta casa ya pagó ({len(aplican)} advertencias)", "",
           "No son consejos: cada una costó una alerta muerta o un trabajo perdido, "
           "y al lado va el expediente que la pagó.", ""]
@@ -98,7 +136,18 @@ def armar(ident, puesto):
         L += [f"**{t['texto']}**", f"— *{t['caso']}*", ""]
 
     L += ["## Lo que tenés que entregar", ""]
-    if puesto == "decimo":
+    if puesto == "decimo_piso":
+        L += ["Veredicto explícito —¿la banda quedó corta, o la alerta no debería "
+              "existir?—, el caso con evidencia propia, los defectos del criterio, y "
+              "qué se pierde si no sale y qué se pierde si sale así.", "",
+              "**No sostengas que el hecho no va a ocurrir: eso ya lo dice el panel.** "
+              "Si después de buscar no encontrás con qué subir la banda ni con qué "
+              "sostener que la alerta no advierte, decilo —el disenso que no encuentra "
+              "nada es un dictamen válido y vale más que uno armado para cumplir.", "",
+              f"Escribilo en `{ENTREGA[puesto].format(id=ident)}` con las claves "
+              "`veredicto`, `tesis_contraria`, `evidencia`, `defectos_del_criterio`, "
+              "`que_se_pierde_si_no_sale`, `vacios_declarados`.", ""]
+    elif puesto == "decimo":
         L += ["Veredicto explícito, el caso contrario con evidencia propia, los defectos "
               "del criterio, y qué se pierde si no se publica.", "",
               f"Escribilo en `{ENTREGA[puesto].format(id=ident)}` con las claves "
