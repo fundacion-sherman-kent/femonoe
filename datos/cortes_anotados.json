@@ -3,12 +3,28 @@
  "atraso_de_aparicion": {
   "_nota": "Días entre el inicio del corte y la primera corrida que vio la anotación. Se mide POR PRESENCIA porque la fuente no publica cuándo anotó: sólo las anotaciones vistas por primera vez cuentan, las heredadas quedan en nulo para no contarse dos veces. Arranca vacío y se llena solo.",
   "linea_de_base": false,
-  "medidos_en_esta_corrida": 0,
-  "muestra": []
+  "medidos_en_esta_corrida": 1,
+  "muestra": [
+   0
+  ]
  },
  "nota": "Cortes de internet anotados por Cloudflare, con la causa que la fuente declara. «deliberado» es lo que Cloudflare atribuye a una decisión de gobierno: es su juicio, no el de la casa, y así se cita.",
  "anotaciones_sin_leer": 0,
  "cortes": [
+  {
+   "fecha": "2026-12-09",
+   "iso3": "PRY",
+   "causa": "WEATHER",
+   "deliberado": false,
+   "alcance": null,
+   "tipo": "NATIONWIDE",
+   "escala": null,
+   "redes": [],
+   "enlace": "https://x.com/CloudflareRadar/status/2130610476849549684",
+   "descripcion": "A severe storm caused power outages in Asunción and Central Department, resulting in a significant drop in Internet traffic across Paraguay.",
+   "visto_primero": "2026-12-09T12:07:36+00:00",
+   "atraso_de_aparicion_dias": 0
+  },
   {
    "fecha": "2026-11-06",
    "iso3": "DOM",
