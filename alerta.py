@@ -496,9 +496,19 @@ def consolidar(ident):
     if lec.get("vence"):
         j["vence"] = lec["vence"]
         j["vence_lo_fijo"] = f"el analista de {quien}, con el criterio"
+        # **De donde se cuenta el plazo, que no es lo mismo que cuando se
+        # fijo.** Los analistas cuentan los dias DESDE EL NACIMIENTO de la
+        # alerta y lo escriben asi; la Oficina elige dias despues. Sin esta
+        # distincion, `publicar` comparaba el plazo contra el dia de la
+        # eleccion y se negaba a publicar las dos alertas del 9/12/2026: para
+        # Guatemala leia 18 dias desde el 9/12, o sea el 27, contra el 23 que
+        # habia fijado el analista contando desde el 5. Las dos cuentas eran
+        # correctas y median cosas distintas.
+        j["plazo_contado_desde"] = a.get("nace") or date.today().isoformat()
     else:
         j["vence"] = (date.today() + timedelta(days=int(j["plazo_dias"]))).isoformat()
         j["vence_lo_fijo"] = "la Oficina: el analista no escribio fecha de vencimiento"
+        j["plazo_contado_desde"] = date.today().isoformat()
     j["vence_fijado_el"] = date.today().isoformat()
     fuera = _vence_fuera_de_la_ventana(a.get("criterio_de_resolucion") or "", j["vence"])
     _guardar(a)
@@ -841,7 +851,11 @@ def publicar(ident):
     # El plazo declarado y el vencimiento tienen que decir lo mismo, contados
     # desde el día en que el panel lo fijó. Si no coinciden, alguien movió uno
     # de los dos sin el otro y el lector vería dos plazos distintos.
-    fijado = a["juicio"].get("vence_fijado_el")
+    # El plazo se cuenta desde `plazo_contado_desde` cuando esta -el
+    # nacimiento, si el vencimiento lo trajo el analista-, y desde el dia en
+    # que se fijo cuando no, que es como se comportaba antes de que la
+    # distincion existiera.
+    fijado = a["juicio"].get("plazo_contado_desde") or a["juicio"].get("vence_fijado_el")
     if fijado:
         try:
             esperado = date.fromisoformat(fijado) + timedelta(days=int(a["juicio"]["plazo_dias"]))
