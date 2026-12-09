@@ -109,11 +109,19 @@ def armar(ident, puesto):
               "2. **Probabilidad** en léxico de Kent.",
               "3. **Confianza** (alta/media/baja) y por qué.",
               "4. **Plazo en días** y fecha de vencimiento.",
-              "5. **Criterio de resolución**: quién lo resuelve, en qué dirección exacta, "
-              "y qué cuenta como ocurrido y qué como no ocurrido.", "",
+              "5. **Criterio de resolución**: quién lo resuelve, en qué dirección exacta "
+              "—la URL completa, no el organismo—, con dos fechas que acoten la ventana, "
+              "y qué cuenta como ocurrido y qué como no ocurrido.",
+              "6. **Prueba del criterio corrida hacia atrás**: aplicalo a los casos "
+              "anteriores comparables y decí en cuántos se habría cumplido y en cuántos "
+              "no. Si no falla nunca, el criterio no mide: estrechá el hecho o subí la "
+              "banda. **Sin esta prueba el control mecánico frena la alerta**, y es el "
+              "control, no un criterio de nadie: corre antes del panel y lo paga "
+              "`2026-11-11-BLZ-S`.", "",
               f"Escribilo en `{ENTREGA[puesto].format(id=ident)}` con las claves "
               "`hecho_anunciado`, `probabilidad`, `confianza`, `plazo_dias`, `vence`, "
-              "`criterio_de_resolucion`, `fundamento`, `vacios_declarados`.", "",
+              "`criterio_de_resolucion`, `prueba_del_criterio`, `fundamento`, "
+              "`vacios_declarados`.", "",
               f"**No toques `alertas/{ident}.json`** ni el archivo del otro analista: "
               "la consolidación la hace la Oficina, y el panel es ciego.", ""]
     return "\n".join(L)
