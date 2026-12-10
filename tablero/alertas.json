@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado_utc": "2026-12-10T00:13:30Z",
+ "generado_utc": "2026-12-10T01:48:39Z",
  "vigentes_total": 4,
  "alertas": [
   {
@@ -49,7 +49,7 @@
    "nacida": "2026-11-28",
    "vence": "2026-12-19",
    "enunciado": "La Asamblea Nacional de Venezuela sancionaría —aprobación en segunda discusión— el instrumento que deroga expresamente la Ley Orgánica Libertador Simón Bolívar contra el Bloqueo Imperialista y en Defensa de la República Bolivariana de Venezuela, entre el 28 de noviembre y el 19 de diciembre de 2026 inclusive.",
-   "probabilidad": "probable",
+   "probabilidad": "posibilidades parejas",
    "confianza": "media",
    "fuente_unica": false,
    "resultado": null

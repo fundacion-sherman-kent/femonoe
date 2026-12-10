@@ -1422,14 +1422,34 @@ def _salvedades(a):
     ver = _escapar(str((a.get("dictamen") or {}).get("veredicto", "")).replace("_", " "))
     # Una corrección posterior a la publicación se muestra, con su fecha. Corregir
     # en silencio una alerta ya publicada es reescribir lo que se dijo.
-    cs = a.get("correcciones_despues_de_publicar") or []
-    aviso = ("".join(
-        f'<p class="corregida"><b>Corregida el {_escapar(c.get("fecha", ""))}.</b> '
-        f'{_escapar(c.get("por_que", ""))}</p>' for c in cs))
     return (f'<section class="salvedades"><h3>Lo que este juicio no afirma</h3>'
             f'<p class="porque">El décimo hombre dictaminó <b>{ver}</b>. La dirección '
             f'resolvió publicar igual, y estas son las salvedades con que se '
-            f'publica.</p><ul>{filas}</ul>{aviso}</section>')
+            f'publica.</p><ul>{filas}</ul></section>')
+
+
+
+def _correcciones(a):
+    """Lo que se corrigio DESPUES de publicar, con su fecha y su motivo.
+
+    **Esto vivia adentro de `_salvedades`, y `_salvedades` devuelve vacio cuando
+    la alerta no tiene salvedades.** O sea: una alerta corregida que no hubiera
+    sido objetada por el decimo hombre se corregia EN SILENCIO, que es
+    exactamente lo que el comentario de aquel bloque decia que no debia pasar.
+    Se descubrio el 9/12/2026 al corregir la banda de `2026-11-27-VEN-G`, que no
+    tiene salvedades: el aviso se cargo bien en el expediente y no se dibujaba
+    en ningun lado. Ahora es un bloque propio y no depende de otra cosa.
+
+    Un juicio publicado que cambia lo dice. No se reescribe lo que se dijo."""
+    cs = a.get("correcciones_despues_de_publicar") or []
+    if not cs:
+        return ""
+    filas = "".join(
+        f'<p class="corregida"><b>Corregida el {_escapar(c.get("fecha", ""))}.</b> '
+        f'{_escapar(c.get("que_cambio", ""))} {_escapar(c.get("por_que", ""))}</p>'
+        for c in cs)
+    return (f'<section class="salvedades"><h3>Esta alerta se corrigió después '
+            f'de publicada</h3>{filas}</section>')
 
 
 def _disarm(a):
@@ -1549,7 +1569,7 @@ def _pagina_alerta(a):
                      else '<i class="pendiente">No se fijó: el juicio no se escribió, '
                           'así que no hay criterio que publicar.</i>'),
         "disarm": _disarm(a) + _reparto(a),
-        "salvedades": _salvedades(a),
+        "salvedades": _correcciones(a) + _salvedades(a),
         "disenso": disenso, "tira": _tira(a["iso3"], a.get("estados")),
         "vacios": _bloque_de_vacios(a),
         "estilos": hoja_de_estilo("../"), "base": "../", "fundacion": FUNDACION,
