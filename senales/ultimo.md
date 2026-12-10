@@ -7,4 +7,4 @@ Umbrales versión 1.4 (huella 756646726932). **3 señales** pasaron el umbral. N
 2. **Honduras** · seguridad · familias: hechos_gdelt, redes
    - S-1 `eventos_violencia`: valor 17.0 contra mediana 3.0
 3. **Brasil** · seguridad · familias: hechos_gdelt, redes
-   - S-1 `eventos_violencia`: valor 35.0 contra mediana 9.0
+   - S-1 `eventos_violencia`: valor 41.0 contra mediana 9.0

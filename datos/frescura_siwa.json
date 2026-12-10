@@ -1,11 +1,11 @@
 {
  "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
- "traido_el": "2026-12-10T00:13:24+00:00",
+ "traido_el": "2026-12-10T09:22:57+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent",
   "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
   "licencia": "CC BY 4.0",
-  "corrida_de_siwa": "2026-12-09T19:55:39+00:00"
+  "corrida_de_siwa": "2026-12-10T07:55:22+00:00"
  },
  "cortes_del_termometro": {
   "al_dia": "≤1 año",
@@ -181,8 +181,6 @@
   "desplegado": true,
   "organismos": 59,
   "vigilados": [
-   "DOM",
-   "MEX",
    "MEX-CHH",
    "GUY",
    "BHS-OPM",
@@ -191,6 +189,7 @@
    "ARG-GOB",
    "ARG-SEG",
    "BOL-SEG",
+   "BRA-GOB",
    "BRA-SEG",
    "CHL-SEG",
    "COL-GOB2",
@@ -230,6 +229,10 @@
     "por_que": "HTTP 403"
    },
    {
+    "clave": "DOM",
+    "por_que": "HTTP 405"
+   },
+   {
     "clave": "ECU",
     "por_que": "HTTP 403"
    },
@@ -240,6 +243,10 @@
    {
     "clave": "HND",
     "por_que": "HTTP 403"
+   },
+   {
+    "clave": "MEX",
+    "por_que": "sin titulares: desde acá no es vigilable"
    },
    {
     "clave": "NIC",
@@ -276,10 +283,6 @@
    {
     "clave": "BOL-GOB",
     "por_que": "HTTP 530"
-   },
-   {
-    "clave": "BRA-GOB",
-    "por_que": "HTTP 522"
    },
    {
     "clave": "COL-GOB",

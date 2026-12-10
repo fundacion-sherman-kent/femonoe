@@ -79,7 +79,7 @@
      "sensible": false
     }
    ],
-   "redes_por_presencia": 112
+   "redes_por_presencia": 116
   },
   {
    "iso3": "BRA",
@@ -99,7 +99,7 @@
    ],
    "familias_en_puesta_en_marcha": [],
    "fuente_unica": false,
-   "tamano": 3.9,
+   "tamano": 4.6,
    "senales": [
     {
      "iso3": "BRA",
@@ -111,13 +111,13 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 8,
-     "valor": 35.0,
+     "valor": 41.0,
      "mediana": 9.0,
-     "veces": 3.9,
+     "veces": 4.6,
      "sensible": true
     }
    ],
-   "redes_por_presencia": 145
+   "redes_por_presencia": 150
   }
  ]
 }
