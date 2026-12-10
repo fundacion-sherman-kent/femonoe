@@ -551,6 +551,18 @@ def disenso(ident):
     if faltan:
         sys.exit(f"El dictamen no trae: {', '.join(faltan)}. "
                  f"El disenso incompleto no entra al expediente.")
+    # **El dictamen viejo no se pisa: se guarda al lado.** `a["dictamen"] = d`
+    # borraba el anterior sin decir nada, y una alerta puede recibir un segundo
+    # disenso cuando aparece un hecho que el expediente no tenia —le paso a
+    # `2026-11-27-VEN-G` el 9/12/2026, con el cierre del periodo de sesiones de
+    # la Asamblea venezolana—. Perder el primero seria borrar la objecion que ya
+    # se respondio y la respuesta que la Oficina le dio. Es el septimo caso del
+    # mismo molde en dos dias: un campo con dos escritores y uno que reescribe.
+    previo = a.get("dictamen")
+    if previo and previo.get("firma") != d.get("firma"):
+        a.setdefault("dictamenes_previos", []).append(previo)
+        print(f"  el dictamen anterior queda guardado: ya van "
+              f"{len(a['dictamenes_previos']) + 1} sobre esta alerta")
     a["dictamen"] = d
     _registrar(a, "disenso", f"veredicto {d.get('veredicto')}")
     _guardar(a)
