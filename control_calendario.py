@@ -169,6 +169,40 @@ def revisar():
                           + ". Puede que tengan fechas a mano y parezcan atendidos, pero una "
                           "fecha a mano se vence en un año y una regla no."))
 
+    # 6 · LO ESCRITO A MANO QUE DESAPARECIO DEL CALENDARIO GENERADO.
+    #
+    # **Este control existe por un defecto real, encontrado el 9/12/2026.** El
+    # calendario se arma mezclando cuatro origenes —lo cotejado, lo escrito a
+    # mano en `calendario_base.json`, lo que generan las reglas de sesiones y lo
+    # que generan las fechas anuales— y el que mezclaba armaba su indice con una
+    # comprension de diccionario, donde la ULTIMA entrada pisa a la primera. Una
+    # regla generada borraba en silencio una fecha que un panel habia cargado a
+    # mano: el cierre del periodo venezolano, el 15 de diciembre, iba a tapar el
+    # plazo de sancion del Presupuesto 2027 que estaba cargado ese mismo dia,
+    # dentro de la ventana de una alerta viva.
+    #
+    # El defecto se arreglo. Este control esta para el proximo: cada entrada
+    # escrita a mano tiene que seguir estando, con su texto, en el calendario
+    # que se publica. **En rojo, porque lo que se pierde es trabajo de un panel
+    # y nadie se entera: el archivo generado se ve completo.**
+    por_clave = {(e["iso3"], e["fecha"]): e for e in cal}
+    perdidas = []
+    for f in (base.get("fechas") or []):
+        if not (f.get("iso3") and f.get("fecha")):
+            continue
+        viva = por_clave.get((f["iso3"], f["fecha"]))
+        titulo = (f.get("titulo") or "").strip()
+        if viva is None:
+            perdidas.append(f"{f['iso3']} {f['fecha']} desaparecio entero")
+        elif titulo and titulo not in (viva.get("titulo") or ""):
+            perdidas.append(f"{f['iso3']} {f['fecha']} perdio su texto: "
+                            f"dice \"{(viva.get('titulo') or '')[:60]}\"")
+    if perdidas:
+        hallazgos.append(("lo escrito a mano se perdio", "rojo",
+                          f"{len(perdidas)} entrada(s) de `calendario_base.json` no llegaron "
+                          f"enteras al calendario publicado: " + " · ".join(perdidas)
+                          + ". Eso es trabajo de un panel borrado por un proceso."))
+
     return hallazgos, {
         "estados": len(isos), "con_nodo": len(con_nodo),
         "con_regla": len(con_regla), "a_mano": len(a_mano),
