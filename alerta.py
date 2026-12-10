@@ -558,8 +558,12 @@ def disenso(ident):
     # la Asamblea venezolana—. Perder el primero seria borrar la objecion que ya
     # se respondio y la respuesta que la Oficina le dio. Es el septimo caso del
     # mismo molde en dos dias: un campo con dos escritores y uno que reescribe.
+    # La comparacion NO puede ser por firma: los dos dictamenes salen del mismo
+    # puesto y la firma es la misma. Se comparo asi la primera vez y el guardado
+    # no se activo: el primer dictamen se piso igual, y se recupero de una copia
+    # hecha a mano. **La unica comparacion que sirve es el contenido entero.**
     previo = a.get("dictamen")
-    if previo and previo.get("firma") != d.get("firma"):
+    if previo and previo != d:
         a.setdefault("dictamenes_previos", []).append(previo)
         print(f"  el dictamen anterior queda guardado: ya van "
               f"{len(a['dictamenes_previos']) + 1} sobre esta alerta")
