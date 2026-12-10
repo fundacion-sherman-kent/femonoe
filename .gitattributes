@@ -79,3 +79,4 @@ senales/*.json  merge=ours
 # flujo de publicacion antes de empujar.
 tablero/alertas.json merge=ours
 tablero/cifras.json  merge=ours
+datos/control-criterio.json merge=ours
