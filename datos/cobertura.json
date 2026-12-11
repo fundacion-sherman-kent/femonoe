@@ -1,22 +1,22 @@
 {
- "medido": "2026-12-10",
+ "medido": "2026-12-11",
  "senales_por_ano_por_estado": {
-  "CUB": 43.7,
-  "COL": 26.6,
+  "CUB": 43.5,
+  "COL": 26.5,
   "VEN": 25.0,
   "ECU": 14.5,
-  "HTI": 14.5,
-  "BRA": 10.6,
-  "PAN": 8.4,
+  "HTI": 14.4,
+  "BRA": 11.4,
   "ARG": 8.3,
+  "PAN": 8.3,
   "CHL": 7.6,
   "MEX": 7.6,
   "BOL": 6.9,
   "TTO": 6.9,
   "SLV": 6.8,
+  "HND": 4.6,
   "PER": 4.5,
   "CRI": 3.8,
-  "HND": 3.8,
   "DOM": 3.1,
   "PRY": 3.0,
   "GRD": 3.0,
@@ -194,6 +194,7 @@
    "eventos_violencia",
    "ioda_alertas",
    "redes_gobernabilidad",
+   "redes_informativo",
    "redes_seguridad"
   ],
   "GTM": [
@@ -457,6 +458,7 @@
    "eventos_violencia",
    "ioda_alertas",
    "redes_gobernabilidad",
+   "redes_informativo",
    "redes_seguridad"
   ],
   "GTM": [
@@ -595,7 +597,7 @@
   "ARG": 5,
   "BRA": 5,
   "CHL": 5,
-  "PRY": 4,
+  "PRY": 5,
   "URY": 5,
   "BOL": 5,
   "COL": 5,
@@ -606,13 +608,13 @@
   "SUR": 4,
   "MEX": 5,
   "BLZ": 4,
-  "CRI": 5,
+  "CRI": 4,
   "SLV": 5,
-  "GTM": 5,
+  "GTM": 4,
   "HND": 5,
   "NIC": 4,
-  "PAN": 5,
-  "CUB": 5,
+  "PAN": 4,
+  "CUB": 4,
   "DOM": 5,
   "HTI": 5,
   "JAM": 5,
@@ -628,7 +630,7 @@
  },
  "familias": {
   "hechos_gdelt": {
-   "ultima_fila": "2026-12-10",
+   "ultima_fila": "2026-12-11",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -646,21 +648,24 @@
    ]
   },
   "ooni": {
-   "ultima_fila": "2026-12-10",
+   "ultima_fila": "2026-12-11",
    "atraso_dias": 0,
-   "estados_con_lectura": 19,
+   "estados_con_lectura": 16,
    "estados_sin_lectura": [
     "ATG",
     "BHS",
     "BLZ",
     "BRB",
+    "CRI",
+    "CUB",
     "DMA",
     "GRD",
+    "GTM",
     "GUY",
     "KNA",
     "LCA",
     "NIC",
-    "PRY",
+    "PAN",
     "SUR",
     "TTO",
     "VCT"
@@ -693,7 +698,7 @@
    ]
   },
   "ioda": {
-   "ultima_fila": "2026-12-10",
+   "ultima_fila": "2026-12-11",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -707,7 +712,7 @@
    ]
   },
   "cloudflare": {
-   "ultima_fila": "2026-12-10",
+   "ultima_fila": "2026-12-11",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -740,7 +745,7 @@
    ]
   },
   "redes": {
-   "ultima_fila": "2026-12-10",
+   "ultima_fila": "2026-12-11",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],

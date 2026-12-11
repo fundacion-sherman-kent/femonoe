@@ -9283,14 +9283,70 @@
    "flujo": "FEMÓNOE · corrida diaria",
    "deposito": "femonoe",
    "minutos": 14
+  },
+  "48678692334": {
+   "mes": "2026-12",
+   "dia": "2026-12-11",
+   "hora": "00:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "48636166642": {
+   "mes": "2026-12",
+   "dia": "2026-12-10",
+   "hora": "20:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "48628732493": {
+   "mes": "2026-12",
+   "dia": "2026-12-10",
+   "hora": "19:29",
+   "flujo": "FEMÓNOE · buzón",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "48588682004": {
+   "mes": "2026-12",
+   "dia": "2026-12-10",
+   "hora": "16:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "48542267337": {
+   "mes": "2026-12",
+   "dia": "2026-12-10",
+   "hora": "12:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "48514034942": {
+   "mes": "2026-12",
+   "dia": "2026-12-10",
+   "hora": "09:23",
+   "flujo": "FEMÓNOE · publicar el sitio",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "48512074406": {
+   "mes": "2026-12",
+   "dia": "2026-12-10",
+   "hora": "09:12",
+   "flujo": "FEMÓNOE · corrida diaria",
+   "deposito": "femonoe",
+   "minutos": 12
   }
  },
- "medido": "2026-12-10T09:23:07+00:00",
+ "medido": "2026-12-11T02:43:41+00:00",
  "resumen": {
   "mes": "2026-12",
-  "minutos": 957,
+  "minutos": 987,
   "cuota": 2000,
   "sin_contar": 0,
-  "proyeccion": 1841
+  "proyeccion": 1855
  }
 }
