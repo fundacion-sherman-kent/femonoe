@@ -59,7 +59,7 @@
    "ultima_fila": "2026-12-11",
    "ultimo_dato": "2026-12-11",
    "rezago": 0,
-   "no_nulas": 4224,
+   "no_nulas": 4227,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -68,34 +68,34 @@
    "ultima_fila": "2026-12-11",
    "ultimo_dato": "2026-12-11",
    "rezago": 0,
-   "no_nulas": 10309,
+   "no_nulas": 10320,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "ioda_alertas": {
    "filas": 15873,
    "ultima_fila": "2026-12-11",
-   "ultimo_dato": "2026-12-10",
-   "rezago": 1,
-   "no_nulas": 1094,
+   "ultimo_dato": "2026-12-11",
+   "rezago": 0,
+   "no_nulas": 1096,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "ioda_criticas": {
    "filas": 15873,
    "ultima_fila": "2026-12-11",
-   "ultimo_dato": "2026-12-10",
-   "rezago": 1,
-   "no_nulas": 958,
+   "ultimo_dato": "2026-12-11",
+   "rezago": 0,
+   "no_nulas": 960,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "ioda_sostenidas": {
    "filas": 15411,
    "ultima_fila": "2026-12-11",
-   "ultimo_dato": "2026-12-10",
-   "rezago": 1,
-   "no_nulas": 287,
+   "ultimo_dato": "2026-12-11",
+   "rezago": 0,
+   "no_nulas": 288,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -136,7 +136,7 @@
    "todo_en_cero": false
   },
   "ooni_panel": {
-   "filas": 3976,
+   "filas": 3979,
    "ultima_fila": "2026-12-11",
    "ultimo_dato": "2026-12-11",
    "rezago": 0,
@@ -167,7 +167,7 @@
    "ultima_fila": "2026-12-11",
    "ultimo_dato": "2026-12-11",
    "rezago": 0,
-   "no_nulas": 1964,
+   "no_nulas": 1967,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -176,7 +176,7 @@
    "ultima_fila": "2026-12-11",
    "ultimo_dato": "2026-12-11",
    "rezago": 0,
-   "no_nulas": 1577,
+   "no_nulas": 1587,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -185,16 +185,16 @@
    "ultima_fila": "2026-12-11",
    "ultimo_dato": "2026-12-11",
    "rezago": 0,
-   "no_nulas": 2283,
+   "no_nulas": 2288,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "vigia_titulares_nuevos": {
-   "filas": 422,
-   "ultima_fila": "2026-12-10",
-   "ultimo_dato": "2026-12-10",
-   "rezago": 1,
-   "no_nulas": 103,
+   "filas": 428,
+   "ultima_fila": "2026-12-11",
+   "ultimo_dato": "2026-12-11",
+   "rezago": 0,
+   "no_nulas": 107,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   }

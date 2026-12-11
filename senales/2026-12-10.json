@@ -22,7 +22,7 @@
    ],
    "familias_en_puesta_en_marcha": [],
    "fuente_unica": false,
-   "tamano": 4.5,
+   "tamano": 4.7,
    "senales": [
     {
      "iso3": "BRA",
@@ -34,9 +34,9 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 8,
-     "valor": 52.0,
+     "valor": 54.0,
      "mediana": 11.5,
-     "veces": 4.5,
+     "veces": 4.7,
      "sensible": true
     }
    ],
