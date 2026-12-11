@@ -1,23 +1,9 @@
 {
- "medido": "2026-12-10",
+ "medido": "2026-12-11",
  "modelo": "openai/gpt-oss-120b",
  "_nota": "Pasada gratuita de guardia. Decide si una señal merece panel; NO juzga. Si el modelo no contesta, la señal pasa igual: un filtro que descarta en silencio cuando su modelo está caído es peor que no tener filtro.",
  "abiertos_en_esta_pasada": 0,
  "cola": [
-  {
-   "dia": "2026-12-03",
-   "iso3": "CUB",
-   "eje": "gobernabilidad",
-   "veredicto": "YA ABIERTA",
-   "motivo": "existe 2026-12-03-CUB-G"
-  },
-  {
-   "dia": "2026-12-03",
-   "iso3": "PAN",
-   "eje": "seguridad",
-   "veredicto": "YA ABIERTA",
-   "motivo": "existe 2026-12-01-PAN-S"
-  },
   {
    "dia": "2026-12-09",
    "iso3": "PRY",
@@ -41,6 +27,20 @@
    "eje": "seguridad",
    "veredicto": "YA ABIERTA",
    "motivo": "existe 2026-12-09-BRA-S"
+  },
+  {
+   "dia": "2026-12-10",
+   "iso3": "BRA",
+   "eje": "seguridad",
+   "veredicto": "YA ABIERTA",
+   "motivo": "existe 2026-12-09-BRA-S"
+  },
+  {
+   "dia": "2026-12-10",
+   "iso3": "HND",
+   "eje": "seguridad",
+   "veredicto": "YA ABIERTA",
+   "motivo": "existe 2026-12-09-HND-S"
   }
  ]
 }

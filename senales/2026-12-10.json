@@ -1,0 +1,84 @@
+{
+ "fecha": "2026-12-10",
+ "umbrales_version": "1.4",
+ "umbrales_huella": "756646726932",
+ "cantidad": 2,
+ "senales": [
+  {
+   "iso3": "BRA",
+   "eje": "seguridad",
+   "pais": "Brasil",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 4.5,
+   "senales": [
+    {
+     "iso3": "BRA",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 52.0,
+     "mediana": 11.5,
+     "veces": 4.5,
+     "sensible": true
+    }
+   ],
+   "redes_por_presencia": 140
+  },
+  {
+   "iso3": "HND",
+   "eje": "seguridad",
+   "pais": "Honduras",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 4.0,
+   "senales": [
+    {
+     "iso3": "HND",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 12.0,
+     "mediana": 3.0,
+     "veces": 4.0,
+     "sensible": false
+    }
+   ],
+   "redes_por_presencia": 85
+  }
+ ]
+}
