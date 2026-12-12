@@ -59,7 +59,7 @@
    "ultima_fila": "2026-12-12",
    "ultimo_dato": "2026-12-12",
    "rezago": 0,
-   "no_nulas": 4233,
+   "no_nulas": 4236,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -68,34 +68,34 @@
    "ultima_fila": "2026-12-12",
    "ultimo_dato": "2026-12-12",
    "rezago": 0,
-   "no_nulas": 10335,
+   "no_nulas": 10344,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "ioda_alertas": {
    "filas": 15906,
    "ultima_fila": "2026-12-12",
-   "ultimo_dato": "2026-12-11",
-   "rezago": 1,
-   "no_nulas": 1097,
+   "ultimo_dato": "2026-12-12",
+   "rezago": 0,
+   "no_nulas": 1098,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "ioda_criticas": {
    "filas": 15906,
    "ultima_fila": "2026-12-12",
-   "ultimo_dato": "2026-12-11",
-   "rezago": 1,
-   "no_nulas": 961,
+   "ultimo_dato": "2026-12-12",
+   "rezago": 0,
+   "no_nulas": 962,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "ioda_sostenidas": {
    "filas": 15444,
    "ultima_fila": "2026-12-12",
-   "ultimo_dato": "2026-12-11",
-   "rezago": 1,
-   "no_nulas": 288,
+   "ultimo_dato": "2026-12-12",
+   "rezago": 0,
+   "no_nulas": 289,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -136,11 +136,11 @@
    "todo_en_cero": false
   },
   "ooni_panel": {
-   "filas": 3992,
+   "filas": 3997,
    "ultima_fila": "2026-12-12",
-   "ultimo_dato": "2026-12-11",
-   "rezago": 1,
-   "no_nulas": 281,
+   "ultimo_dato": "2026-12-12",
+   "rezago": 0,
+   "no_nulas": 282,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -167,7 +167,7 @@
    "ultima_fila": "2026-12-12",
    "ultimo_dato": "2026-12-12",
    "rezago": 0,
-   "no_nulas": 1987,
+   "no_nulas": 1990,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -176,7 +176,7 @@
    "ultima_fila": "2026-12-12",
    "ultimo_dato": "2026-12-12",
    "rezago": 0,
-   "no_nulas": 1608,
+   "no_nulas": 1612,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -185,7 +185,7 @@
    "ultima_fila": "2026-12-12",
    "ultimo_dato": "2026-12-12",
    "rezago": 0,
-   "no_nulas": 2315,
+   "no_nulas": 2319,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },

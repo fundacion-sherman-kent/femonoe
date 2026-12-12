@@ -2,6 +2,83 @@
  "fecha": "2026-12-11",
  "umbrales_version": "1.4",
  "umbrales_huella": "756646726932",
- "cantidad": 0,
- "senales": []
+ "cantidad": 2,
+ "senales": [
+  {
+   "iso3": "BLZ",
+   "eje": "seguridad",
+   "pais": "Belice",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 6.0,
+   "senales": [
+    {
+     "iso3": "BLZ",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 9.0,
+     "mediana": 1.5,
+     "veces": 6.0,
+     "sensible": false
+    }
+   ],
+   "redes_por_presencia": 26
+  },
+  {
+   "iso3": "COL",
+   "eje": "seguridad",
+   "pais": "Colombia",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 2.6,
+   "senales": [
+    {
+     "iso3": "COL",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 41.0,
+     "mediana": 16.0,
+     "veces": 2.6,
+     "sensible": true
+    }
+   ],
+   "redes_por_presencia": 291
+  }
+ ]
 }
