@@ -1,0 +1,47 @@
+{
+ "fecha": "2026-12-12",
+ "umbrales_version": "1.4",
+ "umbrales_huella": "756646726932",
+ "cantidad": 1,
+ "senales": [
+  {
+   "iso3": "PRY",
+   "eje": "entorno informativo",
+   "pais": "Paraguay",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "ioda",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "PRY",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-12",
+     "valor": 3.0,
+     "sostenidas": 2.0,
+     "detalle": "3 alertas críticas de corte en el día, 2 sin recuperarse en seis horas"
+    }
+   ],
+   "redes_por_presencia": 14
+  }
+ ]
+}

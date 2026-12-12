@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-12-PRY-I-1",
+ "fecha": "2026-12-12",
+ "iso3": "PRY",
+ "pais": "Paraguay",
+ "eje": "entorno informativo",
+ "codigo": "I-1",
+ "clase": "corte de internet",
+ "detalle": "3 alertas críticas de corte en el día, 2 sin recuperarse en seis horas",
+ "familia": "ioda",
+ "familias": [
+  "ioda",
+  "redes"
+ ],
+ "visto_a_las": "2026-12-12T16:10:28+00:00",
+ "leyenda": "Esto NO es una alerta y no anuncia nada. Es un hecho ocurrido, medido por instrumentos independientes y publicado sin juicio de esta casa. No lleva probabilidad ni plazo porque no hay nada que predecir."
+}
