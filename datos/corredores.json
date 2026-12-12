@@ -1,12 +1,12 @@
 {
  "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
  "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
- "traido_el": "2026-12-11T09:21:38+00:00",
+ "traido_el": "2026-12-12T02:33:51+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
   "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
   "licencia": "CC BY 4.0",
-  "medido_en": "2026-12-11T04:45:23+00:00",
+  "medido_en": "2026-12-11T22:22:42+00:00",
   "calificacion": {
    "fiabilidad": "A",
    "credibilidad": 2,
@@ -24,6 +24,19 @@
     "PRY"
    ],
    "corredores": [
+    {
+     "origen": "BRA",
+     "pais_origen": "Brasil",
+     "destino": "PRY",
+     "pais_destino": "Paraguay",
+     "exportador_declara": 3668617673,
+     "importador_declara": 3922150280,
+     "brecha": 253532607,
+     "brecha_pct": 6.9,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": false,
+     "medido_en": "2026-12-11T08:41:11+00:00"
+    },
     {
      "origen": "ARG",
      "pais_origen": "Argentina",
@@ -496,19 +509,6 @@
    "medido_en": "2026-11-28T19:08:14+00:00"
   },
   {
-   "origen": "BRA",
-   "pais_origen": "Brasil",
-   "destino": "BOL",
-   "pais_destino": "Bolivia",
-   "exportador_declara": 1798535294,
-   "importador_declara": 1914433544,
-   "brecha": 115898250,
-   "brecha_pct": 6.4,
-   "sentido": "el importador declara más",
-   "llama_la_atencion": false,
-   "medido_en": "2026-11-25T01:35:46+00:00"
-  },
-  {
    "origen": "URY",
    "pais_origen": "Uruguay",
    "destino": "PRY",
@@ -548,7 +548,7 @@
   },
   {
    "que": "pares fronterizos medidos sin zona abierta en FEMÓNOE",
-   "cuantos": 19,
+   "cuantos": 18,
    "por_que": "El padrón de zonas se armó por criterio territorial, no por lo que hubiera medido. Estos pares son candidatos a discutir."
   }
  ]

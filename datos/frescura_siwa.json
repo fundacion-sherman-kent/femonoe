@@ -1,11 +1,11 @@
 {
  "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
- "traido_el": "2026-12-11T09:21:44+00:00",
+ "traido_el": "2026-12-12T02:33:58+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent",
   "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
   "licencia": "CC BY 4.0",
-  "corrida_de_siwa": "2026-12-11T05:28:58+00:00"
+  "corrida_de_siwa": "2026-12-11T22:58:35+00:00"
  },
  "cortes_del_termometro": {
   "al_dia": "≤1 año",
@@ -184,6 +184,7 @@
    "DOM",
    "MEX-CHH",
    "GUY",
+   "BHS-POL",
    "BHS-OPM",
    "GUY-DPI",
    "KNA-SKNIS",
@@ -194,7 +195,6 @@
    "BRA-SEG",
    "CHL-SEG",
    "COL-GOB2",
-   "ECU-GOB",
    "PER-GOB",
    "URY-SEG",
    "MEX-SEG",
@@ -203,9 +203,10 @@
    "BLZ-GOB",
    "NIC-GOB",
    "PAN-GOB",
-   "PAN-SEG",
+   "CUB-GOB2",
    "DOM-GOB",
    "JAM-GOB",
+   "TTO-GOB",
    "GUY-SEG",
    "GUY-GOB",
    "SUR-GOB2",
@@ -268,10 +269,6 @@
     "por_que": "HTTP 526"
    },
    {
-    "clave": "BHS-POL",
-    "por_que": "HTTP 429"
-   },
-   {
     "clave": "KNA-GOB",
     "por_que": "HTTP 504"
    },
@@ -282,6 +279,10 @@
    {
     "clave": "COL-GOB",
     "por_que": "HTTP 525"
+   },
+   {
+    "clave": "ECU-GOB",
+    "por_que": "HTTP 522"
    },
    {
     "clave": "PRY-SEG",
@@ -296,12 +297,12 @@
     "por_que": "HTTP 522"
    },
    {
-    "clave": "CUB-GOB",
-    "por_que": "HTTP 403"
+    "clave": "PAN-SEG",
+    "por_que": "HTTP 522"
    },
    {
-    "clave": "CUB-GOB2",
-    "por_que": "HTTP 522"
+    "clave": "CUB-GOB",
+    "por_que": "HTTP 403"
    },
    {
     "clave": "CUB-GOB3",
@@ -310,10 +311,6 @@
    {
     "clave": "DOM-SEG",
     "por_que": "HTTP 403"
-   },
-   {
-    "clave": "TTO-GOB",
-    "por_que": "HTTP 522"
    },
    {
     "clave": "BRB-GOB",
