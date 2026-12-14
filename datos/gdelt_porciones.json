@@ -1,11 +1,12 @@
 {
  "dia": "20261214",
- "ultimo_sello": "20261214001500",
+ "ultimo_sello": "20261214004500",
  "protesta": {},
  "violencia": {
   "HTI": 8,
-  "MEX": 2
+  "MEX": 2,
+  "ECU": 1
  },
- "porciones_contadas": 2,
- "medido": "2026-12-14T00:07:38+00:00"
+ "porciones_contadas": 4,
+ "medido": "2026-12-14T00:48:20+00:00"
 }
