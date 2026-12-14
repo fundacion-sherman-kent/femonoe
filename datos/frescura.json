@@ -57,9 +57,9 @@
   "eventos_protesta": {
    "filas": 16005,
    "ultima_fila": "2026-12-14",
-   "ultimo_dato": "2026-12-13",
-   "rezago": 1,
-   "no_nulas": 4246,
+   "ultimo_dato": "2026-12-14",
+   "rezago": 0,
+   "no_nulas": 4249,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -68,7 +68,7 @@
    "ultima_fila": "2026-12-14",
    "ultimo_dato": "2026-12-14",
    "rezago": 0,
-   "no_nulas": 10370,
+   "no_nulas": 10377,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -136,11 +136,11 @@
    "todo_en_cero": false
   },
   "ooni_panel": {
-   "filas": 4035,
+   "filas": 4041,
    "ultima_fila": "2026-12-14",
-   "ultimo_dato": "2026-12-13",
-   "rezago": 1,
-   "no_nulas": 284,
+   "ultimo_dato": "2026-12-14",
+   "rezago": 0,
+   "no_nulas": 285,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -167,7 +167,7 @@
    "ultima_fila": "2026-12-14",
    "ultimo_dato": "2026-12-14",
    "rezago": 0,
-   "no_nulas": 2032,
+   "no_nulas": 2039,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -176,7 +176,7 @@
    "ultima_fila": "2026-12-14",
    "ultimo_dato": "2026-12-14",
    "rezago": 0,
-   "no_nulas": 1643,
+   "no_nulas": 1652,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -185,12 +185,12 @@
    "ultima_fila": "2026-12-14",
    "ultimo_dato": "2026-12-14",
    "rezago": 0,
-   "no_nulas": 2361,
+   "no_nulas": 2377,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
   "vigia_titulares_nuevos": {
-   "filas": 443,
+   "filas": 444,
    "ultima_fila": "2026-12-14",
    "ultimo_dato": "2026-12-14",
    "rezago": 0,
