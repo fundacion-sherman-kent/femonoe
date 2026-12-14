@@ -1,0 +1,20 @@
+[
+ {
+  "letra": "?",
+  "fundamento": "El legajo carece de información suficiente sobre la actividad reciente, la verificación oficial del medio y su historial de publicaciones, por lo que no es posible asignar una calificación de fiabilidad.",
+  "seguro": false,
+  "fuente": "Paraguay TV",
+  "iso3": "PRY",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Falta información sobre historial, reputación y estándares editoriales de The Grenada Informer para evaluar su fiabilidad.",
+  "seguro": false,
+  "fuente": "The Grenada Informer",
+  "iso3": "GRD",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ }
+]
