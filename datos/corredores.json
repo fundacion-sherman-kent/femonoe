@@ -1,12 +1,12 @@
 {
  "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
  "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
- "traido_el": "2026-12-14T09:24:00+00:00",
+ "traido_el": "2026-12-15T06:45:18+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
   "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
   "licencia": "CC BY 4.0",
-  "medido_en": "2026-12-14T07:11:27+00:00",
+  "medido_en": "2026-12-14T23:19:03+00:00",
   "calificacion": {
    "fiabilidad": "A",
    "credibilidad": 2,
@@ -392,19 +392,6 @@
    "medido_en": "2026-12-06T14:40:45+00:00"
   },
   {
-   "origen": "BRA",
-   "pais_origen": "Brasil",
-   "destino": "SUR",
-   "pais_destino": "Surinam",
-   "exportador_declara": 46087412,
-   "importador_declara": 38041257,
-   "brecha": -8046155,
-   "brecha_pct": -17.5,
-   "sentido": "el importador declara menos",
-   "llama_la_atencion": true,
-   "medido_en": "2026-11-27T01:09:28+00:00"
-  },
-  {
    "origen": "BOL",
    "pais_origen": "Bolivia",
    "destino": "PRY",
@@ -561,7 +548,7 @@
   },
   {
    "que": "pares fronterizos medidos sin zona abierta en FEMÓNOE",
-   "cuantos": 19,
+   "cuantos": 18,
    "por_que": "El padrón de zonas se armó por criterio territorial, no por lo que hubiera medido. Estos pares son candidatos a discutir."
   }
  ]
