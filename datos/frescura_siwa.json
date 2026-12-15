@@ -1,6 +1,6 @@
 {
  "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
- "traido_el": "2026-12-15T06:45:25+00:00",
+ "traido_el": "2026-12-15T09:21:11+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent",
   "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
@@ -197,7 +197,6 @@
    "COL-GOB2",
    "PER-GOB",
    "URY-SEG",
-   "VEN-GOB",
    "MEX-SEG",
    "GTM-GOB",
    "GTM-SEG",
@@ -208,6 +207,7 @@
    "CUB-GOB2",
    "DOM-GOB",
    "JAM-GOB",
+   "TTO-GOB",
    "GUY-SEG",
    "GUY-GOB",
    "SUR-GOB2",
@@ -290,6 +290,10 @@
     "por_que": "HTTP 522"
    },
    {
+    "clave": "VEN-GOB",
+    "por_que": "HTTP 530"
+   },
+   {
     "clave": "CRI-GOB",
     "por_que": "HTTP 522"
    },
@@ -304,10 +308,6 @@
    {
     "clave": "DOM-SEG",
     "por_que": "HTTP 403"
-   },
-   {
-    "clave": "TTO-GOB",
-    "por_que": "HTTP 522"
    },
    {
     "clave": "BRB-GOB",
