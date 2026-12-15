@@ -1547,7 +1547,7 @@
    "tipo": "oficial",
    "url_rss": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/RSS",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: quieta hace 1435 días. Apagada el 2026-11-30: quieta hace 1428 días. Sin acceso el 2026-11-23: no responde (RemoteDisconnected) (1 de 3). Apagada el 2026-11-17: quieta hace 1414 días. Apagada el 2026-11-17: quieta hace 1414 días. Apagada el 2026-11-16: quieta hace 1414 días. Apagada el 2026-11-09: quieta hace 1407 días. Apagada el 2026-11-02: quieta hace 1400 días. Apagada el 2026-10-26: quieta hace 1393 días. Apagada el 2026-10-19: quieta hace 46 días. Apagada el 2026-10-12: quieta hace 39 días. Apagada el 2026-10-05: quieta hace 32 días. Presidencia de la República (gov.br/planalto)",
+   "nota": "Apagada el 2026-12-15: quieta hace 1442 días. Apagada el 2026-12-07: quieta hace 1435 días. Apagada el 2026-11-30: quieta hace 1428 días. Sin acceso el 2026-11-23: no responde (RemoteDisconnected) (1 de 3). Apagada el 2026-11-17: quieta hace 1414 días. Apagada el 2026-11-17: quieta hace 1414 días. Apagada el 2026-11-16: quieta hace 1414 días. Apagada el 2026-11-09: quieta hace 1407 días. Apagada el 2026-11-02: quieta hace 1400 días. Apagada el 2026-10-26: quieta hace 1393 días. Apagada el 2026-10-19: quieta hace 46 días. Apagada el 2026-10-12: quieta hace 39 días. Apagada el 2026-10-05: quieta hace 32 días. Presidencia de la República (gov.br/planalto)",
    "fallos": 1
   },
   {
@@ -1556,7 +1556,7 @@
    "tipo": "oficial",
    "url_rss": "https://www.gov.br/defesa/pt-br/centrais-de-conteudo/noticias/RSS",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: quieta hace 1650 días. Apagada el 2026-11-30: quieta hace 1643 días. Apagada el 2026-11-23: quieta hace 1636 días. Apagada el 2026-11-17: quieta hace 1629 días. Apagada el 2026-11-17: quieta hace 1629 días. Apagada el 2026-11-16: quieta hace 1629 días. Apagada el 2026-11-09: quieta hace 1622 días. Apagada el 2026-11-02: quieta hace 1615 días. Apagada el 2026-10-26: quieta hace 280 días. Apagada el 2026-10-19: quieta hace 273 días. Apagada el 2026-10-12: quieta hace 266 días. Apagada el 2026-10-05: quieta hace 258 días. Apagada el 2026-10-02: quieta hace 256 días. Apagada el 2026-09-23: quieta hace 247 días. Ministerio de Defensa (gov.br)"
+   "nota": "Apagada el 2026-12-15: quieta hace 1657 días. Apagada el 2026-12-07: quieta hace 1650 días. Apagada el 2026-11-30: quieta hace 1643 días. Apagada el 2026-11-23: quieta hace 1636 días. Apagada el 2026-11-17: quieta hace 1629 días. Apagada el 2026-11-17: quieta hace 1629 días. Apagada el 2026-11-16: quieta hace 1629 días. Apagada el 2026-11-09: quieta hace 1622 días. Apagada el 2026-11-02: quieta hace 1615 días. Apagada el 2026-10-26: quieta hace 280 días. Apagada el 2026-10-19: quieta hace 273 días. Apagada el 2026-10-12: quieta hace 266 días. Apagada el 2026-10-05: quieta hace 258 días. Apagada el 2026-10-02: quieta hace 256 días. Apagada el 2026-09-23: quieta hace 247 días. Ministerio de Defensa (gov.br)"
   },
   {
    "nombre": "Agência Senado",
@@ -1579,8 +1579,8 @@
    "iso3": "CHL",
    "tipo": "prensa",
    "url_rss": "https://feeds.feedburner.com/radiobiobio/NNeJ",
-   "activo": true,
-   "nota": "Radio Bío-Bío, independiente regional"
+   "activo": false,
+   "nota": "Apagada el 2026-12-15: quieta hace 34 días. Radio Bío-Bío, independiente regional"
   },
   {
    "nombre": "CIPER",
@@ -1628,8 +1628,8 @@
    "tipo": "oficial",
    "url_rss": "https://www.subdere.gov.cl/rss.xml",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: HTTP 418 tres veces seguidas. Apagada el 2026-11-30: HTTP 418 tres veces seguidas. Apagada el 2026-11-23: HTTP 418 tres veces seguidas. Apagada el 2026-11-17: HTTP 418 tres veces seguidas. Sin acceso el 2026-11-17: HTTP 418 (2 de 3). Sin acceso el 2026-11-16: HTTP 418 (1 de 3). Subsecretaría de Desarrollo Regional (Interior)",
-   "fallos": 6
+   "nota": "Apagada el 2026-12-15: HTTP 418 tres veces seguidas. Apagada el 2026-12-07: HTTP 418 tres veces seguidas. Apagada el 2026-11-30: HTTP 418 tres veces seguidas. Apagada el 2026-11-23: HTTP 418 tres veces seguidas. Apagada el 2026-11-17: HTTP 418 tres veces seguidas. Sin acceso el 2026-11-17: HTTP 418 (2 de 3). Sin acceso el 2026-11-16: HTTP 418 (1 de 3). Subsecretaría de Desarrollo Regional (Interior)",
+   "fallos": 7
   },
   {
    "nombre": "ABC Color",
@@ -1669,8 +1669,8 @@
    "tipo": "prensa",
    "url_rss": "https://www.unicanal.com.py/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: HTTP 404 tres veces seguidas. Apagada el 2026-11-30: HTTP 404 tres veces seguidas. Apagada el 2026-11-23: HTTP 404 tres veces seguidas. Apagada el 2026-11-17: HTTP 404 tres veces seguidas. Apagada el 2026-11-17: HTTP 404 tres veces seguidas. Apagada el 2026-11-16: HTTP 404 tres veces seguidas. Apagada el 2026-11-09: HTTP 404 tres veces seguidas. Apagada el 2026-11-02: HTTP 404 tres veces seguidas. Apagada el 2026-10-26: HTTP 404 tres veces seguidas. Sin acceso el 2026-10-19: HTTP 404 (2 de 3). Sin acceso el 2026-10-12: HTTP 404 (1 de 3). Televisión, generalista",
-   "fallos": 11
+   "nota": "Apagada el 2026-12-15: HTTP 404 tres veces seguidas. Apagada el 2026-12-07: HTTP 404 tres veces seguidas. Apagada el 2026-11-30: HTTP 404 tres veces seguidas. Apagada el 2026-11-23: HTTP 404 tres veces seguidas. Apagada el 2026-11-17: HTTP 404 tres veces seguidas. Apagada el 2026-11-17: HTTP 404 tres veces seguidas. Apagada el 2026-11-16: HTTP 404 tres veces seguidas. Apagada el 2026-11-09: HTTP 404 tres veces seguidas. Apagada el 2026-11-02: HTTP 404 tres veces seguidas. Apagada el 2026-10-26: HTTP 404 tres veces seguidas. Sin acceso el 2026-10-19: HTTP 404 (2 de 3). Sin acceso el 2026-10-12: HTTP 404 (1 de 3). Televisión, generalista",
+   "fallos": 12
   },
   {
    "nombre": "Megacadena",
@@ -1678,8 +1678,8 @@
    "tipo": "prensa",
    "url_rss": "https://www.megacadena.com.py/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-16: HTTP 403 tres veces seguidas. Apagada el 2026-11-09: HTTP 403 tres veces seguidas. Apagada el 2026-11-02: HTTP 403 tres veces seguidas. Apagada el 2026-10-26: HTTP 403 tres veces seguidas. Apagada el 2026-10-19: HTTP 403 tres veces seguidas. Apagada el 2026-10-12: HTTP 403 tres veces seguidas. Sin acceso el 2026-10-05: HTTP 403 (2 de 3). Sin acceso el 2026-10-02: HTTP 403 (1 de 3). Radio y TV, generalista",
-   "fallos": 13
+   "nota": "Apagada el 2026-12-15: HTTP 403 tres veces seguidas. Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-16: HTTP 403 tres veces seguidas. Apagada el 2026-11-09: HTTP 403 tres veces seguidas. Apagada el 2026-11-02: HTTP 403 tres veces seguidas. Apagada el 2026-10-26: HTTP 403 tres veces seguidas. Apagada el 2026-10-19: HTTP 403 tres veces seguidas. Apagada el 2026-10-12: HTTP 403 tres veces seguidas. Sin acceso el 2026-10-05: HTTP 403 (2 de 3). Sin acceso el 2026-10-02: HTTP 403 (1 de 3). Radio y TV, generalista",
+   "fallos": 14
   },
   {
    "nombre": "Ministerio del Interior PY",
@@ -1759,8 +1759,8 @@
    "tipo": "oficial",
    "url_rss": "https://parlamento.gub.uy/rss.xml",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-16: HTTP 403 tres veces seguidas. Apagada el 2026-11-09: HTTP 403 tres veces seguidas. Apagada el 2026-11-02: HTTP 403 tres veces seguidas. Apagada el 2026-10-26: no responde (RemoteDisconnected) tres veces seguidas. Apagada el 2026-10-19: no responde (RemoteDisconnected) tres veces seguidas. Apagada el 2026-10-12: no responde (RemoteDisconnected) tres veces seguidas. Apagada el 2026-10-05: no responde (RemoteDisconnected) tres veces seguidas. Sin acceso el 2026-10-02: no responde (RemoteDisconnected) (2 de 3). Sin acceso el 2026-09-23: no responde (RemoteDisconnected). Parlamento del Uruguay",
-   "fallos": 14
+   "nota": "Apagada el 2026-12-15: HTTP 403 tres veces seguidas. Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-16: HTTP 403 tres veces seguidas. Apagada el 2026-11-09: HTTP 403 tres veces seguidas. Apagada el 2026-11-02: HTTP 403 tres veces seguidas. Apagada el 2026-10-26: no responde (RemoteDisconnected) tres veces seguidas. Apagada el 2026-10-19: no responde (RemoteDisconnected) tres veces seguidas. Apagada el 2026-10-12: no responde (RemoteDisconnected) tres veces seguidas. Apagada el 2026-10-05: no responde (RemoteDisconnected) tres veces seguidas. Sin acceso el 2026-10-02: no responde (RemoteDisconnected) (2 de 3). Sin acceso el 2026-09-23: no responde (RemoteDisconnected). Parlamento del Uruguay",
+   "fallos": 15
   },
   {
    "nombre": "El Deber",
@@ -1776,8 +1776,8 @@
    "tipo": "prensa",
    "url_rss": "https://www.la-razon.com/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-16: HTTP 403 tres veces seguidas. Apagada el 2026-11-09: HTTP 403 tres veces seguidas. Apagada el 2026-11-02: HTTP 403 tres veces seguidas. Apagada el 2026-10-26: HTTP 403 tres veces seguidas. Apagada el 2026-10-19: HTTP 403 tres veces seguidas. Apagada el 2026-10-12: HTTP 403 tres veces seguidas. Apagada el 2026-10-05: HTTP 403 tres veces seguidas. Sin acceso el 2026-10-02: HTTP 403 (2 de 3). Sin acceso el 2026-09-23: HTTP 403. La Paz, generalista",
-   "fallos": 14
+   "nota": "Apagada el 2026-12-15: HTTP 403 tres veces seguidas. Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-16: HTTP 403 tres veces seguidas. Apagada el 2026-11-09: HTTP 403 tres veces seguidas. Apagada el 2026-11-02: HTTP 403 tres veces seguidas. Apagada el 2026-10-26: HTTP 403 tres veces seguidas. Apagada el 2026-10-19: HTTP 403 tres veces seguidas. Apagada el 2026-10-12: HTTP 403 tres veces seguidas. Apagada el 2026-10-05: HTTP 403 tres veces seguidas. Sin acceso el 2026-10-02: HTTP 403 (2 de 3). Sin acceso el 2026-09-23: HTTP 403. La Paz, generalista",
+   "fallos": 15
   },
   {
    "nombre": "Opinión",
@@ -1793,7 +1793,7 @@
    "tipo": "prensa",
    "url_rss": "https://www.brujuladigital.net/rss.xml",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: quieta hace 1769 días. Apagada el 2026-11-30: quieta hace 1762 días. Apagada el 2026-11-23: quieta hace 1755 días. Apagada el 2026-11-17: quieta hace 1748 días. Apagada el 2026-11-17: quieta hace 1748 días. Apagada el 2026-11-16: quieta hace 1748 días. Apagada el 2026-11-09: quieta hace 1741 días. Apagada el 2026-11-02: quieta hace 1734 días. Apagada el 2026-10-26: quieta hace 1727 días. Apagada el 2026-10-19: quieta hace 1720 días. Apagada el 2026-10-12: quieta hace 1713 días. Apagada el 2026-10-05: quieta hace 1705 días. Apagada el 2026-10-02: quieta hace 1703 días. Apagada el 2026-09-23: quieta hace 1694 días. Digital independiente, crítico"
+   "nota": "Apagada el 2026-12-15: quieta hace 1776 días. Apagada el 2026-12-07: quieta hace 1769 días. Apagada el 2026-11-30: quieta hace 1762 días. Apagada el 2026-11-23: quieta hace 1755 días. Apagada el 2026-11-17: quieta hace 1748 días. Apagada el 2026-11-17: quieta hace 1748 días. Apagada el 2026-11-16: quieta hace 1748 días. Apagada el 2026-11-09: quieta hace 1741 días. Apagada el 2026-11-02: quieta hace 1734 días. Apagada el 2026-10-26: quieta hace 1727 días. Apagada el 2026-10-19: quieta hace 1720 días. Apagada el 2026-10-12: quieta hace 1713 días. Apagada el 2026-10-05: quieta hace 1705 días. Apagada el 2026-10-02: quieta hace 1703 días. Apagada el 2026-09-23: quieta hace 1694 días. Digital independiente, crítico"
   },
   {
    "nombre": "El Diario",
@@ -1809,8 +1809,8 @@
    "tipo": "oficial",
    "url_rss": "https://abi.bo/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: no responde (URLError) tres veces seguidas. Apagada el 2026-11-30: no responde (URLError) tres veces seguidas. Apagada el 2026-11-23: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Sin acceso el 2026-11-17: no responde (URLError) (2 de 3). Sin acceso el 2026-11-16: no responde (URLError) (1 de 3). Agencia Boliviana de Información (estatal)",
-   "fallos": 6
+   "nota": "Apagada el 2026-12-15: no responde (URLError) tres veces seguidas. Apagada el 2026-12-07: no responde (URLError) tres veces seguidas. Apagada el 2026-11-30: no responde (URLError) tres veces seguidas. Apagada el 2026-11-23: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Sin acceso el 2026-11-17: no responde (URLError) (2 de 3). Sin acceso el 2026-11-16: no responde (URLError) (1 de 3). Agencia Boliviana de Información (estatal)",
+   "fallos": 7
   },
   {
    "nombre": "Presidencia BO",
@@ -1818,7 +1818,7 @@
    "tipo": "oficial",
    "url_rss": "https://www.presidencia.gob.bo/index.php/feed",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: quieta hace 53 días. Apagada el 2026-11-30: quieta hace 46 días. Apagada el 2026-11-23: quieta hace 39 días. Apagada el 2026-11-17: quieta hace 32 días. Apagada el 2026-11-17: quieta hace 32 días. Apagada el 2026-11-16: quieta hace 31 días. Presidencia del Estado Plurinacional"
+   "nota": "Apagada el 2026-12-15: quieta hace 60 días. Apagada el 2026-12-07: quieta hace 53 días. Apagada el 2026-11-30: quieta hace 46 días. Apagada el 2026-11-23: quieta hace 39 días. Apagada el 2026-11-17: quieta hace 32 días. Apagada el 2026-11-17: quieta hace 32 días. Apagada el 2026-11-16: quieta hace 31 días. Presidencia del Estado Plurinacional"
   },
   {
    "nombre": "El Tiempo",
@@ -1882,8 +1882,8 @@
    "tipo": "oficial",
    "url_rss": "https://www.cancilleria.gov.co/rss.xml",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-16: HTTP 403 tres veces seguidas. Apagada el 2026-11-09: HTTP 403 tres veces seguidas. Sin acceso el 2026-11-02: HTTP 403 (2 de 3). Sin acceso el 2026-10-26: HTTP 403 (1 de 3). Apagada el 2026-10-19: quieta hace 1694 días. Apagada el 2026-10-12: quieta hace 1687 días. Apagada el 2026-10-05: quieta hace 1679 días. Apagada el 2026-10-02: quieta hace 1677 días. Apagada el 2026-09-23: quieta hace 1668 días. Ministerio de Relaciones Exteriores",
-   "fallos": 9
+   "nota": "Apagada el 2026-12-15: HTTP 403 tres veces seguidas. Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-16: HTTP 403 tres veces seguidas. Apagada el 2026-11-09: HTTP 403 tres veces seguidas. Sin acceso el 2026-11-02: HTTP 403 (2 de 3). Sin acceso el 2026-10-26: HTTP 403 (1 de 3). Apagada el 2026-10-19: quieta hace 1694 días. Apagada el 2026-10-12: quieta hace 1687 días. Apagada el 2026-10-05: quieta hace 1679 días. Apagada el 2026-10-02: quieta hace 1677 días. Apagada el 2026-09-23: quieta hace 1668 días. Ministerio de Relaciones Exteriores",
+   "fallos": 10
   },
   {
    "nombre": "El Universo",
@@ -1907,8 +1907,8 @@
    "tipo": "prensa",
    "url_rss": "https://www.expreso.ec/rss",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: no es un feed tres veces seguidas. Apagada el 2026-11-30: no es un feed tres veces seguidas. Apagada el 2026-11-23: no es un feed tres veces seguidas. Apagada el 2026-11-17: no es un feed tres veces seguidas. Apagada el 2026-11-17: no es un feed tres veces seguidas. Apagada el 2026-11-16: no es un feed tres veces seguidas. Apagada el 2026-11-09: no es un feed tres veces seguidas. Sin acceso el 2026-11-02: no es un feed (2 de 3). Sin acceso el 2026-10-26: no es un feed (1 de 3). Guayaquil, centroderecha",
-   "fallos": 9
+   "nota": "Apagada el 2026-12-15: no es un feed tres veces seguidas. Apagada el 2026-12-07: no es un feed tres veces seguidas. Apagada el 2026-11-30: no es un feed tres veces seguidas. Apagada el 2026-11-23: no es un feed tres veces seguidas. Apagada el 2026-11-17: no es un feed tres veces seguidas. Apagada el 2026-11-17: no es un feed tres veces seguidas. Apagada el 2026-11-16: no es un feed tres veces seguidas. Apagada el 2026-11-09: no es un feed tres veces seguidas. Sin acceso el 2026-11-02: no es un feed (2 de 3). Sin acceso el 2026-10-26: no es un feed (1 de 3). Guayaquil, centroderecha",
+   "fallos": 10
   },
   {
    "nombre": "Plan V",
@@ -2012,8 +2012,8 @@
    "tipo": "prensa",
    "url_rss": "https://talcualdigital.com/feed/",
    "activo": true,
-   "nota": "Sin acceso el 2026-12-07: HTTP 403 (1 de 3). Independiente, crítico",
-   "fallos": 1
+   "nota": "Sin acceso el 2026-12-15: HTTP 403 (2 de 3). Sin acceso el 2026-12-07: HTTP 403 (1 de 3). Independiente, crítico",
+   "fallos": 2
   },
   {
    "nombre": "Runrunes",
@@ -2053,8 +2053,8 @@
    "tipo": "oficial",
    "url_rss": "https://www.radiomundial.com.ve/feed",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: no responde (URLError) tres veces seguidas. Apagada el 2026-11-30: no responde (URLError) tres veces seguidas. Apagada el 2026-11-23: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Apagada el 2026-11-16: no responde (URLError) tres veces seguidas. Apagada el 2026-11-09: no responde (URLError) tres veces seguidas. Apagada el 2026-11-02: no responde (URLError) tres veces seguidas. Apagada el 2026-10-26: no responde (URLError) tres veces seguidas. Apagada el 2026-10-19: no responde (URLError) tres veces seguidas. Apagada el 2026-10-12: no responde (URLError) tres veces seguidas. Apagada el 2026-10-05: no responde (URLError) tres veces seguidas. Sin acceso el 2026-10-02: no responde (URLError) (2 de 3). Sin acceso el 2026-09-23: no responde (URLError). Emisora del Estado venezolano (RNV). Sustituto: ningún portal .gob.ve respondió (VTV, MinCI, Cancillería, Mindefensa, Ministerio Público)",
-   "fallos": 14
+   "nota": "Apagada el 2026-12-15: no responde (URLError) tres veces seguidas. Apagada el 2026-12-07: no responde (URLError) tres veces seguidas. Apagada el 2026-11-30: no responde (URLError) tres veces seguidas. Apagada el 2026-11-23: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Apagada el 2026-11-16: no responde (URLError) tres veces seguidas. Apagada el 2026-11-09: no responde (URLError) tres veces seguidas. Apagada el 2026-11-02: no responde (URLError) tres veces seguidas. Apagada el 2026-10-26: no responde (URLError) tres veces seguidas. Apagada el 2026-10-19: no responde (URLError) tres veces seguidas. Apagada el 2026-10-12: no responde (URLError) tres veces seguidas. Apagada el 2026-10-05: no responde (URLError) tres veces seguidas. Sin acceso el 2026-10-02: no responde (URLError) (2 de 3). Sin acceso el 2026-09-23: no responde (URLError). Emisora del Estado venezolano (RNV). Sustituto: ningún portal .gob.ve respondió (VTV, MinCI, Cancillería, Mindefensa, Ministerio Público)",
+   "fallos": 15
   },
   {
    "nombre": "Kaieteur News",
@@ -2118,8 +2118,7 @@
    "tipo": "prensa",
    "url_rss": "https://srherald.com/feed/",
    "activo": true,
-   "nota": "Sin acceso el 2026-12-07: no responde (TimeoutError) (1 de 3). Digital, generalista",
-   "fallos": 1
+   "nota": "Digital, generalista"
   },
   {
    "nombre": "Waterkant",
@@ -2239,8 +2238,8 @@
    "tipo": "prensa",
    "url_rss": "https://edition.channel5belize.com/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: no responde (URLError) tres veces seguidas. Apagada el 2026-11-30: no responde (URLError) tres veces seguidas. Apagada el 2026-11-23: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Apagada el 2026-11-16: no responde (URLError) tres veces seguidas. Apagada el 2026-11-09: no responde (URLError) tres veces seguidas. Apagada el 2026-11-02: no responde (URLError) tres veces seguidas. Apagada el 2026-10-26: no responde (URLError) tres veces seguidas. Apagada el 2026-10-19: no responde (URLError) tres veces seguidas. Apagada el 2026-10-12: no responde (URLError) tres veces seguidas. Apagada el 2026-10-05: no responde (URLError) tres veces seguidas. Sin acceso el 2026-10-02: no responde (URLError) (2 de 3). Sin acceso el 2026-09-23: no responde (URLError). Televisión, generalista",
-   "fallos": 14
+   "nota": "Apagada el 2026-12-15: no responde (URLError) tres veces seguidas. Apagada el 2026-12-07: no responde (URLError) tres veces seguidas. Apagada el 2026-11-30: no responde (URLError) tres veces seguidas. Apagada el 2026-11-23: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Apagada el 2026-11-16: no responde (URLError) tres veces seguidas. Apagada el 2026-11-09: no responde (URLError) tres veces seguidas. Apagada el 2026-11-02: no responde (URLError) tres veces seguidas. Apagada el 2026-10-26: no responde (URLError) tres veces seguidas. Apagada el 2026-10-19: no responde (URLError) tres veces seguidas. Apagada el 2026-10-12: no responde (URLError) tres veces seguidas. Apagada el 2026-10-05: no responde (URLError) tres veces seguidas. Sin acceso el 2026-10-02: no responde (URLError) (2 de 3). Sin acceso el 2026-09-23: no responde (URLError). Televisión, generalista",
+   "fallos": 15
   },
   {
    "nombre": "Belize Press Office",
@@ -2264,8 +2263,8 @@
    "tipo": "prensa",
    "url_rss": "https://www.semanariouniversidad.com/feed",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: HTTP 530 tres veces seguidas. Apagada el 2026-11-30: HTTP 530 tres veces seguidas. Apagada el 2026-11-23: HTTP 530 tres veces seguidas. Apagada el 2026-11-17: HTTP 530 tres veces seguidas. Sin acceso el 2026-11-17: HTTP 530 (2 de 3). Sin acceso el 2026-11-16: HTTP 530 (1 de 3). Universidad de Costa Rica, independiente",
-   "fallos": 6
+   "nota": "Apagada el 2026-12-15: HTTP 530 tres veces seguidas. Apagada el 2026-12-07: HTTP 530 tres veces seguidas. Apagada el 2026-11-30: HTTP 530 tres veces seguidas. Apagada el 2026-11-23: HTTP 530 tres veces seguidas. Apagada el 2026-11-17: HTTP 530 tres veces seguidas. Sin acceso el 2026-11-17: HTTP 530 (2 de 3). Sin acceso el 2026-11-16: HTTP 530 (1 de 3). Universidad de Costa Rica, independiente",
+   "fallos": 7
   },
   {
    "nombre": "Delfino",
@@ -2337,8 +2336,8 @@
    "tipo": "oficial",
    "url_rss": "https://www.presidencia.gob.sv/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Sin acceso el 2026-11-17: HTTP 403 (2 de 3). Sin acceso el 2026-11-16: HTTP 403 (1 de 3). Presidencia de la República",
-   "fallos": 6
+   "nota": "Apagada el 2026-12-15: HTTP 403 tres veces seguidas. Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Sin acceso el 2026-11-17: HTTP 403 (2 de 3). Sin acceso el 2026-11-16: HTTP 403 (1 de 3). Presidencia de la República",
+   "fallos": 7
   },
   {
    "nombre": "Protección Civil SV",
@@ -2450,8 +2449,8 @@
    "tipo": "oficial",
    "url_rss": "https://www.seguridad.gob.hn/feed/",
    "activo": false,
-   "nota": "Sin acceso el 2026-12-07: HTTP 500 (2 de 3). Sin acceso el 2026-11-30: HTTP 500 (1 de 3). Apagada el 2026-11-23: quieta hace 74 días. Apagada el 2026-11-17: quieta hace 67 días. Apagada el 2026-11-17: quieta hace 67 días. Apagada el 2026-11-16: quieta hace 66 días. Apagada el 2026-11-09: quieta hace 59 días. Apagada el 2026-11-02: quieta hace 52 días. Apagada el 2026-10-26: quieta hace 45 días. Apagada el 2026-10-19: quieta hace 38 días. Apagada el 2026-10-12: quieta hace 31 días. Secretaría de Seguridad",
-   "fallos": 2
+   "nota": "Apagada el 2026-12-15: HTTP 500 tres veces seguidas. Sin acceso el 2026-12-07: HTTP 500 (2 de 3). Sin acceso el 2026-11-30: HTTP 500 (1 de 3). Apagada el 2026-11-23: quieta hace 74 días. Apagada el 2026-11-17: quieta hace 67 días. Apagada el 2026-11-17: quieta hace 67 días. Apagada el 2026-11-16: quieta hace 66 días. Apagada el 2026-11-09: quieta hace 59 días. Apagada el 2026-11-02: quieta hace 52 días. Apagada el 2026-10-26: quieta hace 45 días. Apagada el 2026-10-19: quieta hace 38 días. Apagada el 2026-10-12: quieta hace 31 días. Secretaría de Seguridad",
+   "fallos": 3
   },
   {
    "nombre": "Policía HN",
@@ -2499,7 +2498,7 @@
    "tipo": "prensa",
    "url_rss": "https://www.tn8.tv/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: quieta hace 97 días. Apagada el 2026-11-30: quieta hace 90 días. Apagada el 2026-11-23: quieta hace 83 días. Apagada el 2026-11-17: quieta hace 77 días. Apagada el 2026-11-17: quieta hace 77 días. Apagada el 2026-11-16: quieta hace 76 días. Apagada el 2026-11-09: quieta hace 69 días. Apagada el 2026-11-02: quieta hace 62 días. Apagada el 2026-10-26: quieta hace 55 días. Apagada el 2026-10-19: quieta hace 48 días. Apagada el 2026-10-12: quieta hace 41 días. Apagada el 2026-10-05: quieta hace 34 días. Apagada el 2026-10-02: quieta hace 31 días. Oficialista (grupo afín a la familia presidencial)"
+   "nota": "Apagada el 2026-12-15: quieta hace 105 días. Apagada el 2026-12-07: quieta hace 97 días. Apagada el 2026-11-30: quieta hace 90 días. Apagada el 2026-11-23: quieta hace 83 días. Apagada el 2026-11-17: quieta hace 77 días. Apagada el 2026-11-17: quieta hace 77 días. Apagada el 2026-11-16: quieta hace 76 días. Apagada el 2026-11-09: quieta hace 69 días. Apagada el 2026-11-02: quieta hace 62 días. Apagada el 2026-10-26: quieta hace 55 días. Apagada el 2026-10-19: quieta hace 48 días. Apagada el 2026-10-12: quieta hace 41 días. Apagada el 2026-10-05: quieta hace 34 días. Apagada el 2026-10-02: quieta hace 31 días. Oficialista (grupo afín a la familia presidencial)"
   },
   {
    "nombre": "Viva Nicaragua",
@@ -2523,8 +2522,8 @@
    "tipo": "prensa",
    "url_rss": "https://www.prensa.com/arc/outboundfeeds/rss/?outputType=xml",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Sin acceso el 2026-11-17: HTTP 403 (2 de 3). Sin acceso el 2026-11-16: HTTP 403 (1 de 3). Diario de referencia, crítico",
-   "fallos": 6
+   "nota": "Apagada el 2026-12-15: HTTP 403 tres veces seguidas. Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Sin acceso el 2026-11-17: HTTP 403 (2 de 3). Sin acceso el 2026-11-16: HTTP 403 (1 de 3). Diario de referencia, crítico",
+   "fallos": 7
   },
   {
    "nombre": "TVN Noticias",
@@ -2548,7 +2547,7 @@
    "tipo": "prensa",
    "url_rss": "https://www.critica.com.pa/rss.xml",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: quieta hace 590 días. Apagada el 2026-11-30: quieta hace 583 días. Apagada el 2026-11-23: quieta hace 576 días. Apagada el 2026-11-17: quieta hace 570 días. Apagada el 2026-11-17: quieta hace 570 días. Apagada el 2026-11-16: quieta hace 569 días. Apagada el 2026-11-09: quieta hace 562 días. Apagada el 2026-11-02: quieta hace 555 días. Apagada el 2026-10-26: quieta hace 548 días. Apagada el 2026-10-19: quieta hace 541 días. Apagada el 2026-10-12: quieta hace 534 días. Apagada el 2026-10-05: quieta hace 527 días. Apagada el 2026-10-02: quieta hace 524 días. Apagada el 2026-09-23: quieta hace 515 días. Popular, grupo Epasa"
+   "nota": "Apagada el 2026-12-15: quieta hace 597 días. Apagada el 2026-12-07: quieta hace 590 días. Apagada el 2026-11-30: quieta hace 583 días. Apagada el 2026-11-23: quieta hace 576 días. Apagada el 2026-11-17: quieta hace 570 días. Apagada el 2026-11-17: quieta hace 570 días. Apagada el 2026-11-16: quieta hace 569 días. Apagada el 2026-11-09: quieta hace 562 días. Apagada el 2026-11-02: quieta hace 555 días. Apagada el 2026-10-26: quieta hace 548 días. Apagada el 2026-10-19: quieta hace 541 días. Apagada el 2026-10-12: quieta hace 534 días. Apagada el 2026-10-05: quieta hace 527 días. Apagada el 2026-10-02: quieta hace 524 días. Apagada el 2026-09-23: quieta hace 515 días. Popular, grupo Epasa"
   },
   {
    "nombre": "Ministerio de Seguridad PA",
@@ -2636,8 +2635,8 @@
    "tipo": "oficial",
    "url_rss": "http://www.cubadebate.cu/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-16: HTTP 403 tres veces seguidas. Apagada el 2026-11-09: HTTP 403 tres veces seguidas. Apagada el 2026-11-02: HTTP 403 tres veces seguidas. Apagada el 2026-10-26: HTTP 403 tres veces seguidas. Apagada el 2026-10-19: HTTP 403 tres veces seguidas. Apagada el 2026-10-12: HTTP 403 tres veces seguidas. Apagada el 2026-10-05: HTTP 403 tres veces seguidas. Sin acceso el 2026-10-02: HTTP 403 (2 de 3). Sin acceso el 2026-09-23: HTTP 403. Portal estatal de la Unión de Periodistas / ICRT; portavoz oficioso",
-   "fallos": 14
+   "nota": "Apagada el 2026-12-15: HTTP 403 tres veces seguidas. Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-16: HTTP 403 tres veces seguidas. Apagada el 2026-11-09: HTTP 403 tres veces seguidas. Apagada el 2026-11-02: HTTP 403 tres veces seguidas. Apagada el 2026-10-26: HTTP 403 tres veces seguidas. Apagada el 2026-10-19: HTTP 403 tres veces seguidas. Apagada el 2026-10-12: HTTP 403 tres veces seguidas. Apagada el 2026-10-05: HTTP 403 tres veces seguidas. Sin acceso el 2026-10-02: HTTP 403 (2 de 3). Sin acceso el 2026-09-23: HTTP 403. Portal estatal de la Unión de Periodistas / ICRT; portavoz oficioso",
+   "fallos": 15
   },
   {
    "nombre": "Diario Libre",
@@ -2765,8 +2764,8 @@
    "tipo": "prensa",
    "url_rss": "https://jamaica-star.com/rss.xml",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: no responde (URLError) tres veces seguidas. Apagada el 2026-11-30: no responde (URLError) tres veces seguidas. Apagada el 2026-11-23: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Apagada el 2026-11-16: no responde (URLError) tres veces seguidas. Apagada el 2026-11-09: no responde (URLError) tres veces seguidas. Apagada el 2026-11-02: no responde (URLError) tres veces seguidas. Apagada el 2026-10-26: no responde (URLError) tres veces seguidas. Apagada el 2026-10-19: no responde (URLError) tres veces seguidas. Apagada el 2026-10-12: no responde (URLError) tres veces seguidas. Apagada el 2026-10-05: no responde (URLError) tres veces seguidas. Sin acceso el 2026-10-02: no responde (URLError) (2 de 3). Sin acceso el 2026-09-23: no responde (URLError). Popular, mismo grupo que The Gleaner",
-   "fallos": 14
+   "nota": "Apagada el 2026-12-15: no responde (URLError) tres veces seguidas. Apagada el 2026-12-07: no responde (URLError) tres veces seguidas. Apagada el 2026-11-30: no responde (URLError) tres veces seguidas. Apagada el 2026-11-23: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Apagada el 2026-11-17: no responde (URLError) tres veces seguidas. Apagada el 2026-11-16: no responde (URLError) tres veces seguidas. Apagada el 2026-11-09: no responde (URLError) tres veces seguidas. Apagada el 2026-11-02: no responde (URLError) tres veces seguidas. Apagada el 2026-10-26: no responde (URLError) tres veces seguidas. Apagada el 2026-10-19: no responde (URLError) tres veces seguidas. Apagada el 2026-10-12: no responde (URLError) tres veces seguidas. Apagada el 2026-10-05: no responde (URLError) tres veces seguidas. Sin acceso el 2026-10-02: no responde (URLError) (2 de 3). Sin acceso el 2026-09-23: no responde (URLError). Popular, mismo grupo que The Gleaner",
+   "fallos": 15
   },
   {
    "nombre": "JIS",
@@ -2830,7 +2829,8 @@
    "tipo": "prensa",
    "url_rss": "https://thenassauguardian.com/search/?f=rss&t=article&l=50&s=start_time&sd=desc",
    "activo": true,
-   "nota": "Diario de referencia (canal de búsqueda BLOX)"
+   "nota": "Sin acceso el 2026-12-15: HTTP 429 (1 de 3). Diario de referencia (canal de búsqueda BLOX)",
+   "fallos": 1
   },
   {
    "nombre": "Eye Witness News",
@@ -2838,8 +2838,8 @@
    "tipo": "prensa",
    "url_rss": "https://ewnews.com/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-16: HTTP 403 tres veces seguidas. Apagada el 2026-11-09: HTTP 403 tres veces seguidas. Sin acceso el 2026-11-02: HTTP 403 (2 de 3). Sin acceso el 2026-10-26: HTTP 403 (1 de 3). Digital, generalista",
-   "fallos": 9
+   "nota": "Apagada el 2026-12-15: HTTP 403 tres veces seguidas. Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Apagada el 2026-11-30: HTTP 403 tres veces seguidas. Apagada el 2026-11-23: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-17: HTTP 403 tres veces seguidas. Apagada el 2026-11-16: HTTP 403 tres veces seguidas. Apagada el 2026-11-09: HTTP 403 tres veces seguidas. Sin acceso el 2026-11-02: HTTP 403 (2 de 3). Sin acceso el 2026-10-26: HTTP 403 (1 de 3). Digital, generalista",
+   "fallos": 10
   },
   {
    "nombre": "ZNS Bahamas",
@@ -2871,8 +2871,7 @@
    "tipo": "prensa",
    "url_rss": "https://www.cbc.bb/feed/",
    "activo": true,
-   "nota": "Sin acceso el 2026-12-07: no responde (TimeoutError) (1 de 3). Caribbean Broadcasting Corporation, estatal",
-   "fallos": 1
+   "nota": "Caribbean Broadcasting Corporation, estatal"
   },
   {
    "nombre": "Starcom Network",
@@ -2928,8 +2927,8 @@
    "tipo": "prensa",
    "url_rss": "https://emonewsdm.com/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: no es un feed tres veces seguidas. Apagada el 2026-11-30: no es un feed tres veces seguidas. Apagada el 2026-11-23: no es un feed tres veces seguidas. Apagada el 2026-11-17: no es un feed tres veces seguidas. Apagada el 2026-11-17: no es un feed tres veces seguidas. Apagada el 2026-11-16: no es un feed tres veces seguidas. Apagada el 2026-11-09: no es un feed tres veces seguidas. Apagada el 2026-11-02: no es un feed tres veces seguidas. Apagada el 2026-10-26: no es un feed tres veces seguidas. Apagada el 2026-10-19: no es un feed tres veces seguidas. Apagada el 2026-10-12: no es un feed tres veces seguidas. Sin acceso el 2026-10-05: no es un feed (2 de 3). Sin acceso el 2026-10-02: no es un feed (1 de 3). Digital, generalista",
-   "fallos": 13
+   "nota": "Apagada el 2026-12-15: no es un feed tres veces seguidas. Apagada el 2026-12-07: no es un feed tres veces seguidas. Apagada el 2026-11-30: no es un feed tres veces seguidas. Apagada el 2026-11-23: no es un feed tres veces seguidas. Apagada el 2026-11-17: no es un feed tres veces seguidas. Apagada el 2026-11-17: no es un feed tres veces seguidas. Apagada el 2026-11-16: no es un feed tres veces seguidas. Apagada el 2026-11-09: no es un feed tres veces seguidas. Apagada el 2026-11-02: no es un feed tres veces seguidas. Apagada el 2026-10-26: no es un feed tres veces seguidas. Apagada el 2026-10-19: no es un feed tres veces seguidas. Apagada el 2026-10-12: no es un feed tres veces seguidas. Sin acceso el 2026-10-05: no es un feed (2 de 3). Sin acceso el 2026-10-02: no es un feed (1 de 3). Digital, generalista",
+   "fallos": 14
   },
   {
    "nombre": "Dominica Broadcasting",
@@ -2953,7 +2952,7 @@
    "tipo": "oficial",
    "url_rss": "https://grenadaparliament.gd/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: quieta hace 83 días. Apagada el 2026-11-30: quieta hace 76 días. Apagada el 2026-11-23: quieta hace 69 días. Apagada el 2026-11-17: quieta hace 63 días. Apagada el 2026-11-17: quieta hace 63 días. Apagada el 2026-11-16: quieta hace 62 días. Apagada el 2026-11-09: quieta hace 55 días. Apagada el 2026-11-02: quieta hace 48 días. Apagada el 2026-10-26: quieta hace 41 días. Apagada el 2026-10-19: quieta hace 34 días. Parlamento de Granada"
+   "nota": "Apagada el 2026-12-15: quieta hace 91 días. Apagada el 2026-12-07: quieta hace 83 días. Apagada el 2026-11-30: quieta hace 76 días. Apagada el 2026-11-23: quieta hace 69 días. Apagada el 2026-11-17: quieta hace 63 días. Apagada el 2026-11-17: quieta hace 63 días. Apagada el 2026-11-16: quieta hace 62 días. Apagada el 2026-11-09: quieta hace 55 días. Apagada el 2026-11-02: quieta hace 48 días. Apagada el 2026-10-26: quieta hace 41 días. Apagada el 2026-10-19: quieta hace 34 días. Parlamento de Granada"
   },
   {
    "nombre": "The St Kitts Nevis Observer",
@@ -3009,7 +3008,7 @@
    "tipo": "prensa",
    "url_rss": "https://stluciastar.com/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: quieta hace 40 días. Apagada el 2026-11-30: quieta hace 33 días. Semanario; cadencia baja (último ítem a 26 días)"
+   "nota": "Apagada el 2026-12-15: quieta hace 47 días. Apagada el 2026-12-07: quieta hace 40 días. Apagada el 2026-11-30: quieta hace 33 días. Semanario; cadencia baja (último ítem a 26 días)"
   },
   {
    "nombre": "Govt Saint Lucia news",
@@ -3017,8 +3016,8 @@
    "tipo": "oficial",
    "url_rss": "https://www.govt.lc/news/rss",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: HTTP 307 tres veces seguidas. Apagada el 2026-11-30: HTTP 307 tres veces seguidas. Apagada el 2026-11-23: HTTP 307 tres veces seguidas. Apagada el 2026-11-17: HTTP 500 tres veces seguidas. Sin acceso el 2026-11-17: HTTP 500 (2 de 3). Sin acceso el 2026-11-16: HTTP 500 (1 de 3). Portal del Gobierno de Santa Lucía",
-   "fallos": 6
+   "nota": "Apagada el 2026-12-15: HTTP 307 tres veces seguidas. Apagada el 2026-12-07: HTTP 307 tres veces seguidas. Apagada el 2026-11-30: HTTP 307 tres veces seguidas. Apagada el 2026-11-23: HTTP 307 tres veces seguidas. Apagada el 2026-11-17: HTTP 500 tres veces seguidas. Sin acceso el 2026-11-17: HTTP 500 (2 de 3). Sin acceso el 2026-11-16: HTTP 500 (1 de 3). Portal del Gobierno de Santa Lucía",
+   "fallos": 7
   },
   {
    "nombre": "Searchlight",
@@ -3026,7 +3025,7 @@
    "tipo": "prensa",
    "url_rss": "https://searchlight.vc/feed/",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: quieta hace 63 días. Apagada el 2026-11-30: quieta hace 56 días. Apagada el 2026-11-23: quieta hace 49 días. Apagada el 2026-11-17: quieta hace 43 días. Apagada el 2026-11-17: quieta hace 43 días. Apagada el 2026-11-16: quieta hace 42 días. Apagada el 2026-11-09: quieta hace 35 días. Diario, generalista"
+   "nota": "Apagada el 2026-12-15: quieta hace 70 días. Apagada el 2026-12-07: quieta hace 63 días. Apagada el 2026-11-30: quieta hace 56 días. Apagada el 2026-11-23: quieta hace 49 días. Apagada el 2026-11-17: quieta hace 43 días. Apagada el 2026-11-17: quieta hace 43 días. Apagada el 2026-11-16: quieta hace 42 días. Apagada el 2026-11-09: quieta hace 35 días. Diario, generalista"
   },
   {
    "nombre": "iWitness News",
@@ -3066,8 +3065,8 @@
    "tipo": "oficial",
    "url_rss": "https://nemo.gov.vc/nemo/index.php?format=feed&type=rss",
    "activo": false,
-   "nota": "Apagada el 2026-12-07: no responde (URLError) tres veces seguidas. Sin acceso el 2026-11-30: no responde (URLError) (2 de 3). Apagada el 2026-11-23: quieta hace 42 días. Apagada el 2026-11-17: quieta hace 35 días. Apagada el 2026-11-17: quieta hace 35 días. Apagada el 2026-11-16: quieta hace 35 días. Sin acceso el 2026-11-09: no responde (URLError) (1 de 3). National Emergency Management Organisation (Joomla; 4 ítems)",
-   "fallos": 3
+   "nota": "Apagada el 2026-12-15: no responde (URLError) tres veces seguidas. Apagada el 2026-12-07: no responde (URLError) tres veces seguidas. Sin acceso el 2026-11-30: no responde (URLError) (2 de 3). Apagada el 2026-11-23: quieta hace 42 días. Apagada el 2026-11-17: quieta hace 35 días. Apagada el 2026-11-17: quieta hace 35 días. Apagada el 2026-11-16: quieta hace 35 días. Sin acceso el 2026-11-09: no responde (URLError) (1 de 3). National Emergency Management Organisation (Joomla; 4 ítems)",
+   "fallos": 4
   },
   {
    "nombre": "La Nación",
@@ -3091,14 +3090,14 @@
    "url_rss": "https://cbn.globo.com/rss/cbn/",
    "activo": true,
    "calidad": "B",
-   "nota": "Sin acceso el 2026-12-07: no es un feed (1 de 3). Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada B el 2026-09-27.",
+   "nota": "Sin acceso el 2026-12-15: no es un feed (2 de 3). Sin acceso el 2026-12-07: no es un feed (1 de 3). Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada B el 2026-09-27.",
    "calificada": {
     "fecha": "2026-09-27",
     "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
     "fundamento": "Emisora informativa del Grupo Globo, con dominio propio y responsable editorial declarado. 154 mensajes en cuatro días, todos a dominio propio.",
     "reversible": "poner calidad en «sin calificar»"
    },
-   "fallos": 1
+   "fallos": 2
   },
   {
    "nombre": "Servicio Electoral (SERVEL)",
@@ -3227,13 +3226,14 @@
    "url_rss": "https://ine.mx/feed/",
    "activo": true,
    "calidad": "A",
-   "nota": "Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27.",
+   "nota": "Sin acceso el 2026-12-15: no es un feed (1 de 3). Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27.",
    "calificada": {
     "fecha": "2026-09-27",
     "por": "Oficina, sobre legajo medido y propuesta del modelo gratuito",
     "fundamento": "Autoridad electoral del Estado mexicano. Lo que publica es registro oficial, aunque el dominio sea ine.mx y no .gob.mx.",
     "reversible": "poner calidad en «sin calificar»"
-   }
+   },
+   "fallos": 1
   },
   {
    "nombre": "Love FM",
@@ -3292,14 +3292,14 @@
    "url_rss": "https://gobernacion.gob.sv/feed/",
    "activo": false,
    "calidad": "A",
-   "nota": "Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Sin acceso el 2026-11-30: HTTP 403 (2 de 3). Sin acceso el 2026-11-23: HTTP 403 (1 de 3). Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "nota": "Apagada el 2026-12-15: HTTP 403 tres veces seguidas. Apagada el 2026-12-07: HTTP 403 tres veces seguidas. Sin acceso el 2026-11-30: HTTP 403 (2 de 3). Sin acceso el 2026-11-23: HTTP 403 (1 de 3). Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
    "calificada": {
     "fecha": "2026-09-27",
     "por": "tabla de fiabilidad · dominio de Estado",
     "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
     "reversible": "poner calidad en «sin calificar» y borrar este bloque"
    },
-   "fallos": 3
+   "fallos": 4
   },
   {
    "nombre": "Presidencia de Guatemala",
@@ -3428,7 +3428,7 @@
    "url_rss": "https://thegrenadainformer.com/feed/",
    "activo": false,
    "calidad": "sin calificar",
-   "nota": "Apagada el 2026-12-07: quieta hace 31 días. Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Grenada y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique.",
+   "nota": "Apagada el 2026-12-15: quieta hace 38 días. Apagada el 2026-12-07: quieta hace 31 días. Propuesta por openai/gpt-oss-120b, atribuida por el sitio se nombra en Grenada y verificada el 2026-09-23. Corrobora, pero no cuenta como familia independiente hasta que se la califique.",
    "revisada": {
     "fecha": "2026-10-01",
     "por": "Oficina",
@@ -3460,16 +3460,16 @@
    "iso3": "VCT",
    "tipo": "oficial",
    "url_rss": "https://electoral.gov.vc/electoral/index.php?format=feed&amp;type=atom",
-   "activo": true,
+   "activo": false,
    "calidad": "A",
-   "nota": "Sin acceso el 2026-12-07: no responde (URLError) (2 de 3). Sin acceso el 2026-11-30: no responde (URLError) (1 de 3). Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "nota": "Apagada el 2026-12-15: no responde (URLError) tres veces seguidas. Sin acceso el 2026-12-07: no responde (URLError) (2 de 3). Sin acceso el 2026-11-30: no responde (URLError) (1 de 3). Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
    "calificada": {
     "fecha": "2026-09-27",
     "por": "tabla de fiabilidad · dominio de Estado",
     "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
     "reversible": "poner calidad en «sin calificar» y borrar este bloque"
    },
-   "fallos": 2
+   "fallos": 3
   },
   {
    "nombre": "Corte Suprema de Justicia",
@@ -3601,16 +3601,16 @@
    "iso3": "VCT",
    "tipo": "oficial",
    "url_rss": "https://pmoffice.gov.vc/pmoffice/index.php?format=feed&amp;type=atom",
-   "activo": true,
+   "activo": false,
    "calidad": "A",
-   "nota": "Sin acceso el 2026-12-07: no responde (URLError) (2 de 3). Sin acceso el 2026-11-30: no responde (URLError) (1 de 3). Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
+   "nota": "Apagada el 2026-12-15: no responde (URLError) tres veces seguidas. Sin acceso el 2026-12-07: no responde (URLError) (2 de 3). Sin acceso el 2026-11-30: no responde (URLError) (1 de 3). Propuesta por openai/gpt-oss-120b, atribuida por dominio nacional y verificada el 2026-09-23. Calificada A el 2026-09-27 por dominio de Estado; cuenta como familia independiente.",
    "calificada": {
     "fecha": "2026-09-27",
     "por": "tabla de fiabilidad · dominio de Estado",
     "fundamento": "Registro oficial en dominio de Estado. `doctrina/fuentes.md` §1: A = documento primario. La letra es de la fuente; el interés del organismo en un dato concreto se resuelve en la credibilidad del dato, no acá.",
     "reversible": "poner calidad en «sin calificar» y borrar este bloque"
    },
-   "fallos": 2
+   "fallos": 3
   },
   {
    "nombre": "NODAL",

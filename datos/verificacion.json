@@ -1,18 +1,23 @@
 {
- "fecha": "2026-12-07",
+ "fecha": "2026-12-15",
  "revisadas": 249,
- "vivas": 212,
- "con_problema": 37,
+ "vivas": 211,
+ "con_problema": 38,
  "detalle": [
   {
    "iso3": "BRA",
    "nombre": "Planalto notícias",
-   "estado": "quieta hace 1435 días"
+   "estado": "quieta hace 1442 días"
   },
   {
    "iso3": "BRA",
    "nombre": "Ministério da Defesa",
-   "estado": "quieta hace 1650 días"
+   "estado": "quieta hace 1657 días"
+  },
+  {
+   "iso3": "CHL",
+   "nombre": "BioBioChile",
+   "estado": "quieta hace 34 días"
   },
   {
    "iso3": "CHL",
@@ -42,7 +47,7 @@
   {
    "iso3": "BOL",
    "nombre": "Brújula Digital",
-   "estado": "quieta hace 1769 días"
+   "estado": "quieta hace 1776 días"
   },
   {
    "iso3": "BOL",
@@ -52,7 +57,7 @@
   {
    "iso3": "BOL",
    "nombre": "Presidencia BO",
-   "estado": "quieta hace 53 días"
+   "estado": "quieta hace 60 días"
   },
   {
    "iso3": "COL",
@@ -73,11 +78,6 @@
    "iso3": "VEN",
    "nombre": "Radio Mundial",
    "estado": "no responde (URLError)"
-  },
-  {
-   "iso3": "SUR",
-   "nombre": "Suriname Herald",
-   "estado": "no responde (TimeoutError)"
   },
   {
    "iso3": "BLZ",
@@ -102,7 +102,7 @@
   {
    "iso3": "NIC",
    "nombre": "TN8",
-   "estado": "quieta hace 97 días"
+   "estado": "quieta hace 105 días"
   },
   {
    "iso3": "PAN",
@@ -112,7 +112,7 @@
   {
    "iso3": "PAN",
    "nombre": "Crítica",
-   "estado": "quieta hace 590 días"
+   "estado": "quieta hace 597 días"
   },
   {
    "iso3": "CUB",
@@ -126,13 +126,13 @@
   },
   {
    "iso3": "BHS",
-   "nombre": "Eye Witness News",
-   "estado": "HTTP 403"
+   "nombre": "Nassau Guardian",
+   "estado": "HTTP 429"
   },
   {
-   "iso3": "BRB",
-   "nombre": "CBC Barbados",
-   "estado": "no responde (TimeoutError)"
+   "iso3": "BHS",
+   "nombre": "Eye Witness News",
+   "estado": "HTTP 403"
   },
   {
    "iso3": "DMA",
@@ -142,12 +142,12 @@
   {
    "iso3": "GRD",
    "nombre": "Parliament GD",
-   "estado": "quieta hace 83 días"
+   "estado": "quieta hace 91 días"
   },
   {
    "iso3": "LCA",
    "nombre": "St Lucia Star",
-   "estado": "quieta hace 40 días"
+   "estado": "quieta hace 47 días"
   },
   {
    "iso3": "LCA",
@@ -157,7 +157,7 @@
   {
    "iso3": "VCT",
    "nombre": "Searchlight",
-   "estado": "quieta hace 63 días"
+   "estado": "quieta hace 70 días"
   },
   {
    "iso3": "VCT",
@@ -170,6 +170,11 @@
    "estado": "no es un feed"
   },
   {
+   "iso3": "MEX",
+   "nombre": "Instituto Nacional Electoral",
+   "estado": "no es un feed"
+  },
+  {
    "iso3": "SLV",
    "nombre": "Ministerio de Gobernación",
    "estado": "HTTP 403"
@@ -177,7 +182,7 @@
   {
    "iso3": "GRD",
    "nombre": "The Grenada Informer",
-   "estado": "quieta hace 31 días"
+   "estado": "quieta hace 38 días"
   },
   {
    "iso3": "VCT",

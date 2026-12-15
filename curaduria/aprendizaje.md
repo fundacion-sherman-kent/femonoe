@@ -1,12 +1,12 @@
-# FEMÓNOE · aprendiz de curaduría — 2026-12-07
+# FEMÓNOE · aprendiz de curaduría — 2026-12-15
 
-Registros leídos: **18**. El aprendiz propone; **la dirección aprueba, y recién ahí una regla empieza a aplicarse**.
+Registros leídos: **39**. El aprendiz propone; **la dirección aprueba, y recién ahí una regla empieza a aplicarse**.
 
 ## Cuánto se automatizó
 
-- Alertas curadas: **7**
-- Llegaron sin necesitar corrección: **5** (**71 %**)
-- En las últimas 7: **71 %**
+- Alertas curadas: **9**
+- Llegaron sin necesitar corrección: **7** (**78 %**)
+- En las últimas 9: **78 %**
 
 ## Reglas
 
