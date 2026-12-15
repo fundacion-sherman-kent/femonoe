@@ -19429,5 +19429,14 @@
   "detalle": "alerta crítica de bgp",
   "fuente": "IODA, Georgia Tech",
   "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-COL-1797363600-bgp",
+  "fecha": "2026-12-15",
+  "iso3": "COL",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
  }
 ]
