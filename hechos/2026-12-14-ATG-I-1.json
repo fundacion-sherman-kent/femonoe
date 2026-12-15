@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-14-ATG-I-1",
+ "fecha": "2026-12-14",
+ "iso3": "ATG",
+ "pais": "Antigua y Barbuda",
+ "eje": "entorno informativo",
+ "codigo": "I-1",
+ "clase": "corte de internet",
+ "detalle": "6 alertas críticas de corte en el día, 1 sin recuperarse en seis horas",
+ "familia": "ioda",
+ "familias": [
+  "ioda"
+ ],
+ "visto_a_las": "2026-12-15T00:10:11+00:00",
+ "leyenda": "Esto NO es una alerta y no anuncia nada. Es un hecho ocurrido, medido por instrumentos independientes y publicado sin juicio de esta casa. No lleva probabilidad ni plazo porque no hay nada que predecir."
+}
