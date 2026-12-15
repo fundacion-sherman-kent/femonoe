@@ -1,7 +1,28 @@
-# FEMÓNOE · señales del 2026-12-14
+# FEMÓNOE · señales del 2026-12-15
 
-Umbrales versión 1.4 (huella 756646726932). **1 señal** pasó el umbral. Ninguna es una alerta todavía: la alerta la escribe una persona.
+Umbrales versión 1.4 (huella 756646726932). **12 señales** pasaron el umbral. Ninguna es una alerta todavía: la alerta la escribe una persona.
 
-1. **Bahamas** · entorno informativo · HECHO DURO · familias: ioda · **fuente única**
-   - I-1 `ioda_corte`: 5 alertas críticas de corte en el día, 1 sin recuperarse en seis horas
-   - I-1b `ioda_alertas`: valor 11.0 contra mediana 0.0
+1. **Antigua y Barbuda** · entorno informativo · HECHO DURO · familias: ioda, redes
+   - I-1 `ioda_corte`: 3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas
+2. **Barbados** · entorno informativo · HECHO DURO · familias: ioda, redes
+   - I-1 `ioda_corte`: 3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas
+3. **Haití** · entorno informativo · HECHO DURO · familias: ioda, redes
+   - I-1 `ioda_corte`: 3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas
+4. **Bahamas** · entorno informativo · HECHO DURO · familias: ioda · **fuente única**
+   - I-1 `ioda_corte`: 3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas
+5. **Belice** · entorno informativo · HECHO DURO · familias: ioda · **fuente única**
+   - I-1 `ioda_corte`: 3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas
+6. **Dominica** · entorno informativo · HECHO DURO · familias: ioda · **fuente única**
+   - I-1 `ioda_corte`: 3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas
+7. **Granada** · entorno informativo · HECHO DURO · familias: ioda · **fuente única**
+   - I-1 `ioda_corte`: 3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas
+8. **Guyana** · entorno informativo · HECHO DURO · familias: ioda · **fuente única**
+   - I-1 `ioda_corte`: 3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas
+9. **San Cristóbal y Nieves** · entorno informativo · HECHO DURO · familias: ioda · **fuente única**
+   - I-1 `ioda_corte`: 3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas
+10. **Santa Lucía** · entorno informativo · HECHO DURO · familias: ioda · **fuente única**
+   - I-1 `ioda_corte`: 3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas
+11. **Surinam** · entorno informativo · HECHO DURO · familias: ioda · **fuente única**
+   - I-1 `ioda_corte`: 3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas
+12. **San Vicente y las Granadinas** · entorno informativo · HECHO DURO · familias: ioda · **fuente única**
+   - I-1 `ioda_corte`: 3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas

@@ -2,5 +2,9 @@
  "hechos_oficiales_avisados": [
   "vigia-CUB-GOB2-2026-12-02T16:40:54.773Z-1569281133",
   "vigia-URY-SEG-2026-11-28T17:54:54.865Z-825404316"
- ]
+ ],
+ "BHS|entorno informativo": {
+  "cuando": "2026-12-15",
+  "dias": 2
+ }
 }
