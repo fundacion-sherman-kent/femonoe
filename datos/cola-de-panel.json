@@ -78,7 +78,7 @@
   },
   {
    "dia": "2026-12-15",
-   "iso3": "ATG",
+   "iso3": "GUY",
    "eje": "entorno informativo",
    "n": 1,
    "veredicto": "PANEL",
@@ -88,7 +88,7 @@
   },
   {
    "dia": "2026-12-15",
-   "iso3": "BRB",
+   "iso3": "ATG",
    "eje": "entorno informativo",
    "n": 2,
    "veredicto": "PANEL",
@@ -98,7 +98,7 @@
   },
   {
    "dia": "2026-12-15",
-   "iso3": "HTI",
+   "iso3": "BHS",
    "eje": "entorno informativo",
    "n": 3,
    "veredicto": "PANEL",
@@ -108,7 +108,7 @@
   },
   {
    "dia": "2026-12-15",
-   "iso3": "BHS",
+   "iso3": "BRB",
    "eje": "entorno informativo",
    "n": 4,
    "veredicto": "PANEL",
@@ -118,7 +118,7 @@
   },
   {
    "dia": "2026-12-15",
-   "iso3": "BLZ",
+   "iso3": "HTI",
    "eje": "entorno informativo",
    "n": 5,
    "veredicto": "PANEL",
@@ -128,7 +128,7 @@
   },
   {
    "dia": "2026-12-15",
-   "iso3": "DMA",
+   "iso3": "BLZ",
    "eje": "entorno informativo",
    "n": 6,
    "veredicto": "PANEL",
@@ -138,7 +138,7 @@
   },
   {
    "dia": "2026-12-15",
-   "iso3": "GRD",
+   "iso3": "DMA",
    "eje": "entorno informativo",
    "n": 7,
    "veredicto": "PANEL",
@@ -148,7 +148,7 @@
   },
   {
    "dia": "2026-12-15",
-   "iso3": "GUY",
+   "iso3": "GRD",
    "eje": "entorno informativo",
    "n": 8,
    "veredicto": "PANEL",
