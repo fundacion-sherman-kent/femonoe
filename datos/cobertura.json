@@ -1,7 +1,7 @@
 {
- "medido": "2026-12-15",
+ "medido": "2026-12-16",
  "senales_por_ano_por_estado": {
-  "CUB": 42.9,
+  "CUB": 42.8,
   "COL": 26.3,
   "VEN": 24.8,
   "ECU": 14.3,
@@ -162,6 +162,7 @@
    "redes_seguridad"
   ],
   "SUR": [
+   "eventos_protesta",
    "eventos_violencia",
    "ioda_alertas",
    "redes_gobernabilidad",
@@ -429,6 +430,7 @@
    "redes_seguridad"
   ],
   "SUR": [
+   "eventos_protesta",
    "eventos_violencia",
    "ioda_alertas",
    "redes_gobernabilidad",
@@ -604,23 +606,23 @@
   "BRA": 5,
   "CHL": 5,
   "PRY": 5,
-  "URY": 5,
+  "URY": 4,
   "BOL": 5,
   "COL": 5,
   "ECU": 5,
   "PER": 5,
   "VEN": 5,
   "GUY": 4,
-  "SUR": 4,
+  "SUR": 5,
   "MEX": 5,
   "BLZ": 4,
   "CRI": 5,
   "SLV": 5,
-  "GTM": 4,
-  "HND": 4,
-  "NIC": 5,
+  "GTM": 5,
+  "HND": 5,
+  "NIC": 4,
   "PAN": 5,
-  "CUB": 4,
+  "CUB": 5,
   "DOM": 5,
   "HTI": 5,
   "JAM": 4,
@@ -636,7 +638,7 @@
  },
  "familias": {
   "hechos_gdelt": {
-   "ultima_fila": "2026-12-15",
+   "ultima_fila": "2026-12-16",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -654,24 +656,22 @@
    ]
   },
   "ooni": {
-   "ultima_fila": "2026-12-15",
+   "ultima_fila": "2026-12-16",
    "atraso_dias": 0,
-   "estados_con_lectura": 18,
+   "estados_con_lectura": 20,
    "estados_sin_lectura": [
     "ATG",
     "BHS",
     "BLZ",
     "BRB",
-    "CUB",
     "DMA",
     "GRD",
-    "GTM",
     "GUY",
-    "HND",
     "JAM",
     "KNA",
     "LCA",
-    "SUR",
+    "NIC",
+    "URY",
     "VCT"
    ],
    "estados_con_algun_valor": 18,
@@ -702,7 +702,7 @@
    ]
   },
   "ioda": {
-   "ultima_fila": "2026-12-15",
+   "ultima_fila": "2026-12-16",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -716,7 +716,7 @@
    ]
   },
   "cloudflare": {
-   "ultima_fila": "2026-12-15",
+   "ultima_fila": "2026-12-16",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -749,7 +749,7 @@
    ]
   },
   "redes": {
-   "ultima_fila": "2026-12-15",
+   "ultima_fila": "2026-12-16",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
