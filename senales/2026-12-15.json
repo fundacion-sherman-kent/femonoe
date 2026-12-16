@@ -5,6 +5,42 @@
  "cantidad": 12,
  "senales": [
   {
+   "iso3": "GUY",
+   "eje": "entorno informativo",
+   "pais": "Guyana",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": true,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "GUY",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-15",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ]
+  },
+  {
    "iso3": "ATG",
    "eje": "entorno informativo",
    "pais": "Antigua y Barbuda",
@@ -42,6 +78,45 @@
     }
    ],
    "redes_por_presencia": 6
+  },
+  {
+   "iso3": "BHS",
+   "eje": "entorno informativo",
+   "pais": "Bahamas",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "ioda",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "BHS",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-15",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ],
+   "redes_por_presencia": 5
   },
   {
    "iso3": "BRB",
@@ -119,43 +194,7 @@
      "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
     }
    ],
-   "redes_por_presencia": 6
-  },
-  {
-   "iso3": "BHS",
-   "eje": "entorno informativo",
-   "pais": "Bahamas",
-   "zona": false,
-   "estados": null,
-   "hecho_duro": true,
-   "dos_ejes": false,
-   "familias": [
-    "ioda"
-   ],
-   "familias_que_corroboran": [
-    "ioda"
-   ],
-   "familias_en_puesta_en_marcha": [],
-   "fuente_unica": true,
-   "tamano": 0,
-   "senales": [
-    {
-     "eje": "entorno informativo",
-     "codigo": "I-1",
-     "familia": "ioda",
-     "nivel": "critical",
-     "criticas_minimas": 3,
-     "sostenidas_minimas": 1,
-     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
-     "iso3": "BHS",
-     "senal": "ioda_corte",
-     "clase": "hecho_duro",
-     "fecha": "2026-12-15",
-     "valor": 3.0,
-     "sostenidas": 1.0,
-     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
-    }
-   ]
+   "redes_por_presencia": 7
   },
   {
    "iso3": "BLZ",
@@ -256,42 +295,6 @@
      "sostenidas_minimas": 1,
      "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
      "iso3": "GRD",
-     "senal": "ioda_corte",
-     "clase": "hecho_duro",
-     "fecha": "2026-12-15",
-     "valor": 3.0,
-     "sostenidas": 1.0,
-     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
-    }
-   ]
-  },
-  {
-   "iso3": "GUY",
-   "eje": "entorno informativo",
-   "pais": "Guyana",
-   "zona": false,
-   "estados": null,
-   "hecho_duro": true,
-   "dos_ejes": false,
-   "familias": [
-    "ioda"
-   ],
-   "familias_que_corroboran": [
-    "ioda"
-   ],
-   "familias_en_puesta_en_marcha": [],
-   "fuente_unica": true,
-   "tamano": 0,
-   "senales": [
-    {
-     "eje": "entorno informativo",
-     "codigo": "I-1",
-     "familia": "ioda",
-     "nivel": "critical",
-     "criticas_minimas": 3,
-     "sostenidas_minimas": 1,
-     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
-     "iso3": "GUY",
      "senal": "ioda_corte",
      "clase": "hecho_duro",
      "fecha": "2026-12-15",
