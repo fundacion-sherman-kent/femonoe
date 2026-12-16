@@ -1,5 +1,5 @@
 {
- "medido": "2026-12-15",
+ "medido": "2026-12-16",
  "con_red": false,
  "_nota": "Controles mecánicos del criterio de resolución, corridos ANTES del panel. No juzgan el hecho: dicen si el criterio tiene uno de los defectos que la casa ya pagó el 17/11/2026, cuando dos alertas murieron en el disenso y ninguna por el juicio.",
  "revisadas": {
@@ -76,6 +76,24 @@
    }
   ],
   "2026-12-11-COL-S": [
+   {
+    "control": "sin dirección exacta",
+    "que_dice": "El criterio nombra fuentes pero **ninguna dirección exacta**. Quien resuelve tiene que buscar y elegir, que es lo que el criterio vino a evitar; y sin dirección no se puede comprobar si la fuente responde ni si está al día."
+   },
+   {
+    "control": "sin ventana",
+    "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
+   },
+   {
+    "control": "no puede fallar",
+    "que_dice": "Ningún analista escribió la prueba del criterio corrida hacia atrás. Sin eso no se sabe si el criterio discrimina o se cumple siempre."
+   },
+   {
+    "control": "fuente ciega",
+    "que_dice": "El criterio no nombra ninguna fuente consultable. Sin fuente nombrada, resolver la alerta es una opinión."
+   }
+  ],
+  "2026-12-12-PRY-I": [
    {
     "control": "sin dirección exacta",
     "que_dice": "El criterio nombra fuentes pero **ninguna dirección exacta**. Quien resuelve tiene que buscar y elegir, que es lo que el criterio vino a evitar; y sin dirección no se puede comprobar si la fuente responde ni si está al día."
