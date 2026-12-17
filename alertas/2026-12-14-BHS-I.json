@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-14-BHS-I",
+ "estado": "borrador",
+ "nace": "2026-12-17",
+ "firma": "Equipo de Análisis · Fundación Sherman Kent",
+ "iso3": "BHS",
+ "pais": "Bahamas",
+ "eje": "entorno informativo",
+ "zona": false,
+ "estados": null,
+ "reparto": null,
+ "tambien_como_pais": null,
+ "tambien_como_zona": null,
+ "senal": {
+  "fecha": "2026-12-14",
+  "orden": 1,
+  "hecho_duro": true,
+  "familias": [
+   "ioda"
+  ],
+  "fuente_unica": true,
+  "umbrales_version": "1.4",
+  "umbrales_huella": "756646726932",
+  "detalle": [
+   {
+    "codigo": "I-1",
+    "senal": "ioda_corte",
+    "familia": "ioda",
+    "valor": 5.0,
+    "mediana": null,
+    "detalle": "5 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+   },
+   {
+    "codigo": "I-1b",
+    "senal": "ioda_alertas",
+    "familia": "ioda",
+    "valor": 11.0,
+    "mediana": 0.0,
+    "detalle": null
+   }
+  ]
+ },
+ "juicio": {
+  "hecho_anunciado": "COMPLETAR",
+  "probabilidad": "COMPLETAR",
+  "confianza": "COMPLETAR",
+  "plazo_dias": "COMPLETAR",
+  "vence": "COMPLETAR",
+  "fundamento": "COMPLETAR"
+ },
+ "criterio_de_resolucion": "COMPLETAR",
+ "panel": {
+  "indicadores": null,
+  "contexto": null,
+  "divergencia": null
+ },
+ "dictamen": null,
+ "respuesta_de_la_oficina": "COMPLETAR",
+ "reserva": null,
+ "curaduria": null,
+ "resultado": null,
+ "rotulo": "Fuente única: una sola familia de fuentes sostiene esta señal. La credibilidad desciende y no sostiene confianza alta."
+}
