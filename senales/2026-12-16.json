@@ -22,7 +22,7 @@
    ],
    "familias_en_puesta_en_marcha": [],
    "fuente_unica": false,
-   "tamano": 3.2,
+   "tamano": 3.5,
    "senales": [
     {
      "iso3": "VEN",
@@ -34,13 +34,13 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 8,
-     "valor": 56.0,
+     "valor": 62.0,
      "mediana": 17.5,
-     "veces": 3.2,
+     "veces": 3.5,
      "sensible": true
     }
    ],
-   "redes_por_presencia": 61
+   "redes_por_presencia": 77
   }
  ]
 }
