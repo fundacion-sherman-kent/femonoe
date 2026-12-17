@@ -1,6 +1,6 @@
 {
  "dia": "20261217",
- "ultimo_sello": "20261217153000",
+ "ultimo_sello": "20261217161500",
  "protesta": {
   "GUY": 2,
   "SUR": 1,
@@ -12,7 +12,7 @@
   "CHL": 4,
   "VEN": 29,
   "SLV": 14,
-  "MEX": 45,
+  "MEX": 49,
   "GTM": 6,
   "JAM": 8,
   "CUB": 8,
@@ -25,8 +25,9 @@
   "TTO": 1,
   "ECU": 1,
   "ARG": 4,
-  "NIC": 2
+  "NIC": 2,
+  "GUY": 3
  },
- "porciones_contadas": 63,
- "medido": "2026-12-17T15:46:31+00:00"
+ "porciones_contadas": 66,
+ "medido": "2026-12-17T16:07:43+00:00"
 }
