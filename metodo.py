@@ -208,6 +208,20 @@ PLANTILLA = """<!doctype html>
     proyectos, y lo dice.</p>
   <ul class="creditos">@@creditos@@</ul>
 
+  <h2 class="revela">Quién paga esto</h2>
+  <p class="referencia">La Fundación le vende informes y formación a instituciones
+    de los mismos Estados que esta plataforma vigila. El lector tiene derecho a
+    saberlo antes de preguntarlo.</p>
+  <p>FEMÓNOE lo sostiene la <b>Fundación Sherman Kent</b> con recursos propios.
+    La Fundación vende informes, evaluaciones y formación. <b>Ningún cliente,
+    patrocinador ni suscriptor decide qué Estado se vigila, qué alerta se abre ni
+    qué banda lleva.</b> Las alertas se resuelven contra un criterio fijado al
+    nacer, que no se corrige al vencer, y los errores quedan en el marcador de
+    aciertos, a la vista y con su número.</p>
+  <p>La plataforma es pública y gratuita, y su código es abierto: cualquiera
+    puede leer con qué reglas se decide que una señal pasa a ser alerta. Esa es
+    la garantía que vale, porque no depende de que se nos crea.</p>
+
   <h2 class="revela">Lo que FEMÓNOE no hace</h2>
   <p class="referencia">Un producto sin vacíos declarados se rechaza. Éstos son
     los de la plataforma, no los de un informe.</p>
