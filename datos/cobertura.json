@@ -1,7 +1,7 @@
 {
- "medido": "2026-12-17",
+ "medido": "2026-12-18",
  "senales_por_ano_por_estado": {
-  "CUB": 42.7,
+  "CUB": 42.6,
   "COL": 26.2,
   "VEN": 24.7,
   "ECU": 14.2,
@@ -286,6 +286,7 @@
    "redes_seguridad"
   ],
   "BRB": [
+   "eventos_protesta",
    "eventos_violencia",
    "ioda_alertas",
    "redes_gobernabilidad",
@@ -554,6 +555,7 @@
    "redes_seguridad"
   ],
   "BRB": [
+   "eventos_protesta",
    "eventos_violencia",
    "ioda_alertas",
    "redes_gobernabilidad",
@@ -618,11 +620,11 @@
   "BLZ": 4,
   "CRI": 4,
   "SLV": 5,
-  "GTM": 4,
+  "GTM": 5,
   "HND": 5,
   "NIC": 4,
   "PAN": 5,
-  "CUB": 5,
+  "CUB": 4,
   "DOM": 5,
   "HTI": 4,
   "JAM": 5,
@@ -638,7 +640,7 @@
  },
  "familias": {
   "hechos_gdelt": {
-   "ultima_fila": "2026-12-17",
+   "ultima_fila": "2026-12-18",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -656,7 +658,7 @@
    ]
   },
   "ooni": {
-   "ultima_fila": "2026-12-17",
+   "ultima_fila": "2026-12-18",
    "atraso_dias": 0,
    "estados_con_lectura": 18,
    "estados_sin_lectura": [
@@ -665,9 +667,9 @@
     "BLZ",
     "BRB",
     "CRI",
+    "CUB",
     "DMA",
     "GRD",
-    "GTM",
     "GUY",
     "HTI",
     "KNA",
@@ -704,7 +706,7 @@
    ]
   },
   "ioda": {
-   "ultima_fila": "2026-12-17",
+   "ultima_fila": "2026-12-18",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -718,7 +720,7 @@
    ]
   },
   "cloudflare": {
-   "ultima_fila": "2026-12-17",
+   "ultima_fila": "2026-12-18",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -751,7 +753,7 @@
    ]
   },
   "redes": {
-   "ultima_fila": "2026-12-17",
+   "ultima_fila": "2026-12-18",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
