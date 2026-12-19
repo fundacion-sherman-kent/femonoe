@@ -89,15 +89,29 @@ GOBERNABILIDAD = {
 
 # Medidas de excepción, no delitos.
 SEGURIDAD = {
-    "es": ("toque de queda", "estado de emergencia", "despliegue militar",
+    # "estado de sitio" y sus pares, autorizados el 18/12/2026. Estaban en el
+    # vocabulario de GOBERNABILIDAD y faltaban en este, que es el que la casa
+    # declara como el de las medidas de excepcion. Guatemala declaro y amplio un
+    # estado de sitio -a Escuintla y dos municipios de San Marcos-, lo publico, y
+    # los dos titulares quedaron en la pila de descartes: Guatemala tiene
+    # organismo de gobernabilidad y de seguridad, y si hubieran pasado por el
+    # primero habrian coincidido, asi que los juzgo el que no tenia el termino.
+    #
+    # "ley marcial" y "martial law" NO entran: es otra figura juridica, no la
+    # traduccion de esta, y ensancharla de paso seria meter sin medir lo que no
+    # se autorizo.
+    "es": ("estado de sitio", "toque de queda", "estado de emergencia",
+           "despliegue militar",
            "fuerzas armadas en las calles", "motin",
            "amotinamiento", "fuga masiva", "masacre", 
            "aviso a la poblacion", "cierre de frontera"),
-    "en": ("curfew", "state of emergency", "state of public emergency",
+    "en": ("state of siege", "curfew", "state of emergency",
+           "state of public emergency",
            "emergency powers", "defence force deployed", "troops deployed", "joint operation", "riot", "prison unrest",
            "mass escape", "prison break", "massacre", "mass casualty", "public safety advisory", "border closure",
            "border closed"),
-    "fr": ("couvre-feu", "etat d'urgence", "deploiement militaire", "mutinerie", "emeute", "evasion massive",
+    "fr": ("etat de siege", "couvre-feu", "etat d'urgence",
+           "deploiement militaire", "mutinerie", "emeute", "evasion massive",
            "massacre", "alerte de securite", "fermeture de la frontiere"),
 }
 
