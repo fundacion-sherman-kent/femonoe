@@ -1,0 +1,12 @@
+Medido del 2017-02-12 al 2026-12-18 · 3596 días de historia
+
+MUDOS con la regla vigente: 7 · ATG, BHS, GUY, KNA, LCA, NIC, URY
+  con PISO  : dejan de estar mudos  0 · ninguno
+  con UNDIA : dejan de estar mudos  1 · URY
+  con SOLO  : dejan de estar mudos  1 · URY
+
+CARGA, señales por semana en toda la región:
+  BASE     268 señales ·   0.5 por semana · el tope de la casa es 5 alertas nuevas
+  PISO     268 señales ·   0.5 por semana · el tope de la casa es 5 alertas nuevas
+  UNDIA    224 señales ·   0.4 por semana · el tope de la casa es 5 alertas nuevas
+  SOLO     269 señales ·   0.5 por semana · el tope de la casa es 5 alertas nuevas

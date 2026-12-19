@@ -102,7 +102,14 @@ def _sensibles(dia: date) -> set:
     return salida
 
 
-def _desvio_diario(senal, reglas, dia, sensibles):
+def _desvio_diario(senal, reglas, dia, sensibles, persistencia=2):
+    """`persistencia` existe SOLO para poder medir la regla sin tocarla.
+
+    Por defecto vale 2 y el comportamiento es el de siempre: el umbral tiene que
+    cruzarse hoy y ayer. `prueba_reglas.py` la baja a 1 para medir contra el
+    historico que pasaria si la persistencia temporal se cambiara por
+    corroboracion entre familias. **Ningun camino de produccion le pasa otro
+    valor**, y los umbrales siguen congelados durante la prueba."""
     serie = leer_serie(senal)
     salida = []
     for iso, s in serie.items():
@@ -125,7 +132,8 @@ def _desvio_diario(senal, reglas, dia, sensibles):
             if v >= veces * med and z >= zmin:
                 return {"valor": v, "mediana": med, "veces": round(v / med, 1)}
             return None
-        hoy, ayer = cruza(dia), cruza(dia - timedelta(days=1))
+        hoy = cruza(dia)
+        ayer = cruza(dia - timedelta(days=1)) if persistencia >= 2 else True
         if hoy and ayer:  # persistencia: dos corridas seguidas
             salida.append({"iso3": iso, "senal": senal, "clase": "desvio", **reglas, **hoy,
                            "sensible": iso in sensibles})
