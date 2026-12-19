@@ -25,10 +25,24 @@ juicio.**
 organismo tal día. Qué significa lo decide la Oficina, y si decide algo, lo
 decide con una técnica declarada.
 
-**Lo que todavía no está medido.** La *sensibilidad*: que el vigía dispare ante
-una publicación real. Lo que se midió el 2/10/2026 es lo contrario —que no
-dispara sin motivo, 13 de 15 organismos quietos en tres pasadas—. Hasta que
-pase la primera publicación verificada, la sensibilidad es un vacío declarado.
+**La sensibilidad, medida el 18/12/2026 y ya no es un vacío.** Lo que se había
+medido el 2/10/2026 era lo contrario —que no dispara sin motivo, 13 de 15
+organismos quietos en tres pasadas— y faltaba la primera publicación verificada.
+Llegó, y es grande: el 13/12/2026 detuvieron en Miami al ex jefe de la Policía
+Real de Bahamas por cargos de narcotráfico, con más de una decena de policías y
+marinos imputados en la misma causa. El vigía **vio los tres comunicados de la
+Oficina del Primer Ministro a las pocas horas** —el mensaje a la nación y los
+comisionados de la comisión independiente el 16/12 a las 04:07 UTC, la
+declaración sobre las sanciones del Tesoro y las restricciones de visa el 17/12 a
+las 00:07 UTC— y quedaron registrados, textuales, en `datos/vigia_descartados.jsonl`.
+
+**Así que el vigía dispara. Lo que falló fue lo que viene después**, y conviene
+que quede escrito acá y no sólo en el registro: el vocabulario de seguridad son
+actos de excepción —toque de queda, estado de emergencia, motín, cierre de
+frontera— y ninguna de esas palabras entra en un comunicado sobre la detención
+de un jefe policial. Los tres se descartaron. La sensibilidad del instrumento y
+la amplitud del vocabulario son dos cosas distintas, y medir la primera no dice
+nada sobre la segunda.
 
 **Si el vigía no está desplegado**, este programa no falla: avisa y se va. La
 corrida diaria no se pone en rojo por una capa que la dirección todavía no
