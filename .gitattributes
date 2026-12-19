@@ -80,3 +80,4 @@ senales/*.json  merge=ours
 tablero/alertas.json merge=ours
 tablero/cifras.json  merge=ours
 datos/control-criterio.json merge=ours
+datos/minutos.json merge=ours

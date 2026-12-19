@@ -10059,14 +10059,94 @@
    "flujo": "FEMÓNOE · corrida diaria",
    "deposito": "femonoe",
    "minutos": 11
+  },
+  "50413080733": {
+   "mes": "2026-12",
+   "dia": "2026-12-18",
+   "hora": "23:47",
+   "flujo": "FEMÓNOE · publicar el sitio",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "50381708986": {
+   "mes": "2026-12",
+   "dia": "2026-12-18",
+   "hora": "20:27",
+   "flujo": "FEMÓNOE · buzón",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "50378403488": {
+   "mes": "2026-12",
+   "dia": "2026-12-18",
+   "hora": "20:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "50334222942": {
+   "mes": "2026-12",
+   "dia": "2026-12-18",
+   "hora": "16:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "50329843832": {
+   "mes": "2026-12",
+   "dia": "2026-12-18",
+   "hora": "15:44",
+   "flujo": "FEMÓNOE · publicar el sitio",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "50329666737": {
+   "mes": "2026-12",
+   "dia": "2026-12-18",
+   "hora": "15:43",
+   "flujo": "FEMÓNOE · corrida diaria",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "50320247223": {
+   "mes": "2026-12",
+   "dia": "2026-12-18",
+   "hora": "14:53",
+   "flujo": "FEMÓNOE · buzón",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "50291913894": {
+   "mes": "2026-12",
+   "dia": "2026-12-18",
+   "hora": "12:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "50265982806": {
+   "mes": "2026-12",
+   "dia": "2026-12-18",
+   "hora": "09:25",
+   "flujo": "FEMÓNOE · publicar el sitio",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "50263827571": {
+   "mes": "2026-12",
+   "dia": "2026-12-18",
+   "hora": "09:12",
+   "flujo": "FEMÓNOE · corrida diaria",
+   "deposito": "femonoe",
+   "minutos": 14
   }
  },
- "medido": "2026-12-18T09:24:54+00:00",
+ "medido": "2026-12-18T23:50:07+00:00",
  "resumen": {
   "mes": "2026-12",
-  "minutos": 1361,
+  "minutos": 1390,
   "cuota": 2000,
   "sin_contar": 0,
-  "proyeccion": 1972
+  "proyeccion": 1997
  }
 }
