@@ -1206,6 +1206,96 @@ _ENCABEZADO = re.compile(
     re.IGNORECASE)
 
 
+def _sin_gritar(t):
+    """Una frase escrita entera en mayúsculas, puesta en caja normal.
+
+    **Por qué.** Cuatro de las doce respuestas de la Oficina estan escritas
+    enteras en mayusculas —«LA OFICINA CONCEDE LAS SEIS OBJECIONES Y NO MUEVE LA
+    BANDA»—. En el expediente eso es enfasis y se entiende; en la pagina publica
+    es lo unico en mayusculas de toda la tarjeta y queda como un grito. Ordenado
+    por la direccion el 19/12/2026.
+
+    **Sobre que se aplica y sobre que no.** Solo sobre el texto de la OFICINA,
+    que es de la casa y la casa fija su tipografia. **No sobre el dictamen**: la
+    posicion del decimo hombre se consigna, no se edita. Y el expediente conserva
+    el original: esto es como se muestra, no como se guarda.
+
+    **El limite, dicho antes de que muerda.** Bajar a minuscula pierde los
+    nombres propios, porque no hay forma de saber cuales eran. Las cuatro frases
+    de hoy no tienen ninguno —todas empiezan «La Oficina concede…»—, pero una
+    futura que nombre un pais saldra con el pais en minuscula. El arreglo de
+    fondo es no escribir en mayusculas en el expediente.
+    """
+    if not isinstance(t, str):
+        return t
+    letras = [c for c in t if c.isalpha()]
+    if len(letras) <= 8 or any(c.islower() for c in letras):
+        return t
+    bajo = re.sub(r"(^|(?<=[.;:!?])\s+)([a-záéíóúñü])",
+                  lambda m: m.group(1) + m.group(2).upper(), t.lower())
+    return _nombres_propios(bajo)
+
+
+# Los nombres propios que bajar a minúscula estropea. La lista corta se escribe
+# acá; los 33 Estados salen del padrón, que es la fuente única. Medido el
+# 19/12/2026: sin esto, las cuatro respuestas quedaban «La oficina concede…».
+# **«estado» no está en la lista, y es deliberado.** En esta casa «los 33
+# Estados» va con mayúscula y «estado de sitio» no, y desde el 18/12/2026 esa
+# segunda forma es vocabulario del vigía. Entre equivocarse en una o en la otra,
+# no se pone ninguna.
+_PROPIOS = {"oficina": "Oficina", "fundacion": "Fundación",
+            "fundación": "Fundación", "femonoe": "FEMÓNOE",
+            "femónoe": "FEMÓNOE"}
+_PAISES_CARGADOS = False
+
+
+def _nombres_propios(t):
+    """Devuelve a su mayúscula los nombres propios que bajar la caja estropea.
+
+    **Sin red.** La primera versión leía la clave `pais` del padrón, que no
+    existe —es `nombre`—, y un `try/except` se tragaba el error: no se cargaba
+    un solo país y la página decía «en guatemala» sin que nada avisara. Es el
+    mismo molde que costó 72 días de la familia oficial. Si el padrón no se
+    puede leer, esto revienta, que es lo que corresponde: el padrón es la fuente
+    única y un tablero sin padrón no se publica igual.
+    """
+    global _PAISES_CARGADOS
+    if not _PAISES_CARGADOS:
+        import json as _json
+        pad = _json.loads((RAIZ / "padron.json").read_text(encoding="utf-8"))
+        for e in pad["estados"]:
+            for clave in ("nombre", "nombre_en"):
+                for palabra in str(e.get(clave) or "").split():
+                    if len(palabra) > 3:
+                        _PROPIOS.setdefault(palabra.lower(), palabra)
+        assert len(_PROPIOS) > 20, f"el padrón no dio nombres: {len(_PROPIOS)}"
+        _PAISES_CARGADOS = True
+    return re.sub(r"\b[\wáéíóúñü]+\b",
+                  lambda m: _PROPIOS.get(m.group(0), m.group(0)), t)
+
+
+def _veredicto_legible(v):
+    """El veredicto, sin guiones bajos y sin gritos.
+
+    Es una etiqueta del sistema, no prosa del décimo hombre: ya se le sacaban
+    los guiones bajos, y la misma razón vale para las mayúsculas. El 19/12/2026
+    una tarjeta mostraba «probabilidad menor · PUBLICAR CON CAMBIOS».
+    """
+    v = str(v or "").replace("_", " ")
+    return re.sub(r"\b[A-ZÁÉÍÓÚÑÜ]{3,}\b", lambda m: m.group(0).lower(), v)
+
+
+def _valor_sin_gritar(v):
+    """Lo mismo, dentro de una estructura: listas, objetos y pares."""
+    if isinstance(v, str):
+        return _sin_gritar(v)
+    if isinstance(v, dict):
+        return {k: _valor_sin_gritar(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [_valor_sin_gritar(x) for x in v]
+    return v
+
+
 def _tesis_del_dictamen(d):
     """Lo que el décimo hombre sostiene, se llame como se llame en su dictamen."""
     for clave in ("tesis_contraria", "tesis", "posicion_final",
@@ -1233,14 +1323,17 @@ def _primera_oracion(t, tope):
     return corte.rstrip(" ,;:") + "…"
 
 
-def _dos_lineas(a, d, tope=230):
+# 110 caracteres y no 230: medido el 19/12/2026 sobre la pagina real, 230
+# daban siete renglones en monitor y ocho en telefono, o sea media tarjeta.
+# Entra la afirmacion central y nada mas; el resto esta en el anexo.
+def _dos_lineas(a, d, tope=110):
     """Las dos líneas del disenso: qué sostiene él, qué contesta la casa."""
     tesis = _primera_oracion(_tesis_del_dictamen(d), tope)
-    ver = _escapar(str(d.get("veredicto", "")).replace("_", " "))
+    ver = _escapar(_veredicto_legible(d.get("veredicto")))
     prosa = re.sub(r"(?m)^\s*#{1,6}\s*", "",
                    _respuesta_en_prosa(a.get("respuesta_de_la_oficina")))
     prosa = re.sub(r"\s+", " ", prosa).strip()
-    primera = re.split(r"(?<=\.)\s", prosa)[0][:tope] if prosa else ""
+    primera = _sin_gritar(_primera_oracion(prosa, tope))
     l1 = (f"<p class=\"voz\"><b>El décimo hombre</b> sostiene que "
           f"{_negritas(tesis)}" if tesis else
           "<p class=\"voz\"><b>El décimo hombre</b> dictaminó")
@@ -1282,7 +1375,7 @@ def _anexo_del_dictamen(a):
         # son una enumeración del expediente. A la vista del lector van en
         # palabras, como ya iban en el resumen de dos líneas.
         if clave.startswith("veredicto") and isinstance(valor, str):
-            valor = valor.replace("_", " ")
+            valor = _veredicto_legible(valor)
         cuerpo = _valor_en_html(valor)
         if cuerpo:
             L.append(f"<h4>{_escapar(_rotulo(clave))}</h4>{cuerpo}")
@@ -1290,10 +1383,10 @@ def _anexo_del_dictamen(a):
     if r:
         L.append("<h4>La respuesta de la Oficina</h4>")
         if isinstance(r, str):
-            L.append(f"<p>{_negritas(r)}</p>")
+            L.append(f"<p>{_negritas(_sin_gritar(r))}</p>")
         else:
             for k in ("resultado", "banda_resultante", "lo_que_la_oficina_destaca"):
-                cuerpo = _valor_en_html(r.get(k))
+                cuerpo = _valor_en_html(_valor_sin_gritar(r.get(k)))
                 if cuerpo:
                     L.append(f"<h5>{_escapar(_rotulo(k))}</h5>{cuerpo}")
             pares = r.get("objecion_por_objecion") or []
@@ -1303,8 +1396,10 @@ def _anexo_del_dictamen(a):
                     if not isinstance(par, dict):
                         L.append(f"<dd>{_valor_en_html(par)}</dd>")
                         continue
+                    # La objeción es del décimo hombre y va como la escribió;
+                    # la respuesta es de la Oficina y deja de gritar.
                     L.append(f"<dt>{_negritas(str(par.get('objecion') or ''))}</dt>"
-                             f"<dd>{_valor_en_html(par.get('respuesta'))}</dd>")
+                             f"<dd>{_valor_en_html(_valor_sin_gritar(par.get('respuesta')))}</dd>")
                 L.append("</dl>")
     firma = _escapar(str(d.get("firma") or ""))
     if firma:
@@ -1754,7 +1849,7 @@ def _pagina_alerta(a):
     d = a.get("dictamen")
     if d:
         # Dos líneas arriba; el dictamen entero, en el anexo de más abajo.
-        disenso = _dos_lineas(a, d, tope=260) + _anexo_del_dictamen(a)
+        disenso = _dos_lineas(a, d, tope=150) + _anexo_del_dictamen(a)
     else:
         disenso = ('<p class="disenso falta">Sin dictamen del décimo hombre: '
                    'esta alerta no puede publicarse.</p>')
