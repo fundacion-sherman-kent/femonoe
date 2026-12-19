@@ -58,7 +58,30 @@ GOBERNABILIDAD = {
            "dissolution of parliament", "prorogation", "impeach",
            "state of emergency", "cabinet reshuffle", "sworn in as minister",
            "general strike", "industrial action", "demonstration",
-           "protest march", "rally"),
+           "protest march", "rally",
+           # LA RESPUESTA INSTITUCIONAL A UNA CRISIS DE INTEGRIDAD. Autorizadas
+           # el 18/12/2026. No son hechos -una detencion la ordena otro Estado-
+           # sino actos del propio: su jefe de gobierno habla a la nacion, se
+           # nombra una comision, se responde a sanciones extranjeras.
+           #
+           # POR QUE HICIERON FALTA. El 13/12/2026 el ex jefe de la Policia Real
+           # de Bahamas fue detenido en Miami por narcotrafico, con mas de una
+           # decena de policias y marinos imputados. El vigia mira la Oficina
+           # del Primer Ministro y la policia de Bahamas, recibio los tres
+           # comunicados oficiales y los descarto: el vocabulario de seguridad
+           # son actos de excepcion -toque de queda, motin, cierre de frontera-
+           # y ninguna de esas palabras entra en un comunicado asi.
+           #
+           # MEDIDAS ANTES DE ENTRAR, contra los 460 titulares que el vocabulario
+           # ya habia descartado: pegan en 3 titulares, los 3 de Bahamas, con
+           # CERO falsos positivos. `prueba_vocabulario.py` lo repite.
+           #
+           # "sanctions" a secas NO entra, y "sancion" en castellano tampoco:
+           # sancionar una ley es promulgarla, y el calendario de Venezuela
+           # lleva escrito "plazo de sancion de las leyes de Presupuesto". Esa
+           # raiz marcaria como crisis el tramite ordinario de un parlamento.
+           "national address", "independent commission", "visa restrictions",
+           "treasury department sanctions"),
     "fr": ("demission", "demissionne", "destitu", "revocation",
            "motion de censure", "dissolution du parlement", "etat d'urgence",
            "remaniement", "greve generale", "manifestation"),
