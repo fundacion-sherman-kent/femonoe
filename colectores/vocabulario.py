@@ -208,7 +208,55 @@ def _coincide(palabra, plano):
     return fin >= len(plano) or not plano[fin].isalpha()
 
 
-def menciona(titular, materia="electoral", idioma="es"):
+# LOS ACTOS DE EXCEPCION, UN CONJUNTO COMUN · PREPARADO EL 18/12/2026, INERTE
+#
+# **Por que.** Hasta hoy los actos de excepcion estaban repartidos entre la
+# lista de gobernabilidad y la de seguridad, y `menciona` consulta UNA sola
+# segun la materia del organismo. Medidas las dos, cinco de siete vivian en una
+# sola lista: "estado de emergencia", "toque de queda", "curfew" y "state of
+# siege" solo en seguridad; "estado de excepcion" solo en gobernabilidad. O sea
+# que un acto de excepcion se reconocia o no SEGUN QUIEN LO ANUNCIABA, que no
+# tiene nada que ver con el acto.
+#
+# Lo que costo, en un solo dia de revision: los dos titulares del estado de
+# sitio de Guatemala y la prorroga del estado de emergencia en Pataz, Peru,
+# los tres en la pila de descartes. Agregar la palabra que falta tapa un caso
+# por vez y deja el reparto intacto.
+#
+# **Que es.** Los actos de excepcion de una autoridad, que valen cualquiera sea
+# el organismo que los publique. NO entran acá las protestas, las huelgas ni las
+# manifestaciones -no son actos de autoridad- ni los motines, las fugas y las
+# masacres -son hechos, no actos-. Esos siguen donde estaban.
+#
+# **Esta INERTE.** `menciona` no lo consulta salvo que se le pase `comun=True`,
+# y ningun camino de produccion se lo pasa. `prueba_comun.py` lo mide contra los
+# 460 titulares que el vocabulario ya descarto. Cambiar que cuenta como senal se
+# autoriza; esto es la propuesta medida, no la aplicacion.
+EXCEPCION = {
+    "es": ("estado de sitio", "estado de emergencia", "estado de excepcion",
+           "toque de queda", "despliegue militar", "fuerzas armadas en las calles",
+           "cierre de frontera"),
+    "en": ("state of siege", "state of emergency", "state of public emergency",
+           "emergency powers", "curfew", "troops deployed", "defence force deployed",
+           "border closure", "border closed"),
+    "fr": ("etat de siege", "etat d'urgence", "couvre-feu", "deploiement militaire",
+           "fermeture de la frontiere"),
+}
+
+
+def es_excepcion(palabra):
+    """Si la palabra que coincidio es un acto de excepcion.
+
+    Existe para que el EJE lo decida el acto y no el organismo: un toque de
+    queda es del eje de seguridad lo anuncie el ministerio del interior o la
+    autoridad electoral. Sin esto, el mismo hecho publicado por dos organismos
+    de materias distintas cae en ejes distintos y **no se corrobora a si mismo**,
+    que es el precio escondido del reparto viejo.
+    """
+    return any(palabra in raices for raices in EXCEPCION.values())
+
+
+def menciona(titular, materia="electoral", idioma="es", comun=False):
     """La palabra del vocabulario que aparece en el titular, o None.
 
     Se busca **en el idioma del organismo y además en los otros dos**: un
@@ -220,12 +268,17 @@ def menciona(titular, materia="electoral", idioma="es"):
     for fuera in EXCLUSIONES:
         if fuera in plano:
             return None
-    tabla = POR_MATERIA.get(materia, POR_MATERIA["electoral"])[0]
-    orden = [idioma] + [k for k in tabla if k != idioma]
-    for lengua in orden:
-        for palabra in tabla.get(lengua, ()):
-            if _coincide(palabra, plano):
-                return palabra
+    tablas = [POR_MATERIA.get(materia, POR_MATERIA["electoral"])[0]]
+    if comun:
+        # El conjunto comun va PRIMERO: si un titular trae un acto de excepcion
+        # y ademas una palabra de la materia, manda el acto.
+        tablas.insert(0, EXCEPCION)
+    for tabla in tablas:
+        orden = [idioma] + [k for k in tabla if k != idioma]
+        for lengua in orden:
+            for palabra in tabla.get(lengua, ()):
+                if _coincide(palabra, plano):
+                    return palabra
     return None
 
 
