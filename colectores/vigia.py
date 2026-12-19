@@ -350,15 +350,18 @@ def main():
 
     cuando = datetime.now(timezone.utc).isoformat(timespec="seconds")
     hoy = cuando[:10]
-    acum = {"eventos": [], "por_pais": {}, "sin_senal": [], "por_eje": {}}
+    acum = {"eventos": [], "por_pais": {}, "sin_senal": [], "por_eje": {},
+            "fallados": set()}
     confirmadas = []
 
     # 1 · Lo que encontró el vigía de Cloudflare, que es el camino rápido.
+    retiro_ok = True
     try:
         pendientes = _llamar(url, "/novedades", clave).get("novedades", [])
     except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError) as e:
         print(f"Vigía: no se pudo retirar ({type(e).__name__}). No se toca nada.")
         pendientes = []
+        retiro_ok = False
     if pendientes:
         print(f"Vigía: {len(pendientes)} organismos se movieron")
     else:
@@ -373,6 +376,11 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"  {clave_org}: se movió pero no respondió al leerlo "
                   f"({type(e).__name__}). Queda pendiente para la próxima.")
+            # Ese Estado queda SIN MIRAR, y por eso no puede escribir un cero:
+            # un cero diría que no pasó nada, y lo que pasó es que no se pudo
+            # ver. Son cosas distintas y la serie no las puede confundir.
+            if n.get("iso3"):
+                acum["fallados"].add(n["iso3"])
             continue
         ficha = _padron().get(clave_org, {})
         _juzgar(clave_org, n.get("iso3"), n.get("organismo", "el organismo"),
@@ -393,10 +401,33 @@ def main():
                   [(hoy, iso3, n) for iso3, n in acum["por_pais"].items()])
     # Una serie por eje: es lo que convierte al vigía en una FAMILIA que el
     # detector puede contar, y no en un registro suelto de eventos.
+    #
+    # **EL SILENCIO SE ESCRIBE.** Hasta el 18/12/2026 esto decía `if filas:`, y
+    # un día sin coincidencias no escribía nada. Una serie rota y una región
+    # tranquila se veían igual, que es la falla muda de siempre: la que ya costó
+    # el reloj de actualidad y los contadores de la portada. `oficial_seguridad`
+    # llevaba 72 días con el archivo vacío —sólo el encabezado— y
+    # `oficial_gobernabilidad` una sola fila en toda su vida, y nadie lo vio,
+    # porque no escribir nada no se distingue de no tener nada que escribir.
+    #
+    # Ahora, cuando el retiro funcionó, cada Estado vigilado escribe su número,
+    # cero incluido. Si el retiro falló no se escribe nada, y ese hueco en la
+    # serie es el que tiene que ponerse en rojo: **la ausencia de fila pasa a
+    # significar una sola cosa, que la corrida no pudo mirar.**
+    vigilados = {}
+    for ficha in _padron().values():
+        if ficha.get("iso3"):
+            vigilados.setdefault(_voc.eje_de(ficha.get("materia", "electoral")),
+                                 set()).add(ficha["iso3"])
     for eje, serie in (("gobernabilidad", "oficial_gobernabilidad"),
                        ("seguridad", "oficial_seguridad"),
                        ("entorno informativo", "oficial_entorno")):
-        filas = [(hoy, iso3, n) for (iso3, e), n in acum["por_eje"].items() if e == eje]
+        if retiro_ok:
+            filas = [(hoy, iso3, acum["por_eje"].get((iso3, eje), 0))
+                     for iso3 in sorted(vigilados.get(eje, set()))
+                     if iso3 not in acum["fallados"]]
+        else:
+            filas = [(hoy, iso3, n) for (iso3, e), n in acum["por_eje"].items() if e == eje]
         if filas:
             guardar_serie(serie, filas)
     guardar_eventos("vigia_organismo", acum["eventos"])
