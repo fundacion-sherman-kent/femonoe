@@ -228,10 +228,13 @@ def _coincide(palabra, plano):
 # manifestaciones -no son actos de autoridad- ni los motines, las fugas y las
 # masacres -son hechos, no actos-. Esos siguen donde estaban.
 #
-# **Esta INERTE.** `menciona` no lo consulta salvo que se le pase `comun=True`,
-# y ningun camino de produccion se lo pasa. `prueba_comun.py` lo mide contra los
-# 460 titulares que el vocabulario ya descarto. Cambiar que cuenta como senal se
-# autoriza; esto es la propuesta medida, no la aplicacion.
+# **ENCENDIDO el 18/12/2026 por orden de la direccion.** `menciona` lo consulta
+# siempre, y `comun=False` queda solo para poder medir contra el reparto viejo:
+# asi `prueba_comun.py` sigue sirviendo. Medido antes de encenderlo contra los
+# 460 titulares descartados: recupera uno -la prorroga del estado de emergencia
+# en Pataz y en provincias fronterizas de Loreto, Peru- y ningun falso positivo.
+# Su valor es hacia adelante, no hacia atras: evita el proximo caso partido
+# entre dos listas.
 EXCEPCION = {
     "es": ("estado de sitio", "estado de emergencia", "estado de excepcion",
            "toque de queda", "despliegue militar", "fuerzas armadas en las calles",
@@ -256,7 +259,7 @@ def es_excepcion(palabra):
     return any(palabra in raices for raices in EXCEPCION.values())
 
 
-def menciona(titular, materia="electoral", idioma="es", comun=False):
+def menciona(titular, materia="electoral", idioma="es", comun=True):
     """La palabra del vocabulario que aparece en el titular, o None.
 
     Se busca **en el idioma del organismo y además en los otros dos**: un

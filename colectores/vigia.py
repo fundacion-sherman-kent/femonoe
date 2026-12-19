@@ -236,14 +236,20 @@ def _juzgar(clave_org, iso3, organismo, sitio, html, cuando, acum,
             acum["sin_senal"].append((iso3, t))
             continue
         con_senal += 1
-        acum["por_eje"][(iso3, eje)] = acum["por_eje"].get((iso3, eje), 0) + 1
+        # **El eje lo decide el ACTO, no el organismo.** Un toque de queda es del
+        # eje de seguridad lo anuncie el ministerio del interior o la autoridad
+        # electoral. Sin esto, el mismo hecho publicado por dos organismos de
+        # materias distintas cae en ejes distintos y no se corrobora a si mismo,
+        # que es el precio escondido del reparto viejo. Encendido el 18/12/2026.
+        eje_t = "seguridad" if _voc.es_excepcion(palabra) else eje
+        acum["por_eje"][(iso3, eje_t)] = acum["por_eje"].get((iso3, eje_t), 0) + 1
         acum["eventos"].append({
             # El identificador lleva la hora de la mirada, no la de la corrida:
             # así dos corridas que vean lo mismo no lo cuentan dos veces.
             "id": f"vigia-{clave_org}-{cuando}-{abs(hash(t.lower())) % 10**10}",
             "fecha": str(cuando)[:10],
             "iso3": iso3, "senal": "vigia_organismo",
-            "eje": eje, "familia": "oficial", "materia": materia,
+            "eje": eje_t, "familia": "oficial", "materia": materia,
             "detalle": f"«{t[:220]}» — publicado por {organismo}; "
                        f"coincide con «{palabra}» ({materia})",
             "fuente": organismo, "url": sitio})
