@@ -1,11 +1,11 @@
 {
  "que_es": "Qué tan fresca está la base de SIWA con la que se interpretaría lo que el vigía encuentre, y sobre qué organismos el vigía no llega.",
- "traido_el": "2026-12-18T09:24:44+00:00",
+ "traido_el": "2026-12-19T09:22:55+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent",
   "url": "https://siwa.fundacionkent.org/datos/publico/frescura.json",
   "licencia": "CC BY 4.0",
-  "corrida_de_siwa": "2026-12-18T05:18:48+00:00"
+  "corrida_de_siwa": "2026-12-19T06:15:51+00:00"
  },
  "cortes_del_termometro": {
   "al_dia": "≤1 año",
@@ -181,8 +181,9 @@
   "desplegado": true,
   "organismos": 59,
   "vigilados": [
-   "MEX-CHH",
+   "DOM",
    "GUY",
+   "BLZ",
    "BHS-POL",
    "BHS-OPM",
    "GUY-DPI",
@@ -192,9 +193,8 @@
    "BOL-SEG",
    "BRA-GOB",
    "BRA-SEG",
-   "CHL-SEG",
    "COL-GOB2",
-   "ECU-GOB",
+   "PER-GOB",
    "URY-SEG",
    "VEN-GOB",
    "MEX-SEG",
@@ -204,7 +204,6 @@
    "NIC-GOB",
    "PAN-GOB",
    "CUB-GOB2",
-   "CUB-GOB3",
    "DOM-GOB",
    "JAM-GOB",
    "BRB-GOB",
@@ -212,7 +211,6 @@
    "GUY-GOB",
    "SUR-GOB2",
    "VCT-GOB",
-   "DMA-GOB",
    "GRD-GOB",
    "ATG-SEG"
   ],
@@ -228,10 +226,6 @@
    {
     "clave": "CRI",
     "por_que": "HTTP 403"
-   },
-   {
-    "clave": "DOM",
-    "por_que": "HTTP 405"
    },
    {
     "clave": "ECU",
@@ -250,6 +244,10 @@
     "por_que": "sin titulares: desde acá no es vigilable"
    },
    {
+    "clave": "MEX-CHH",
+    "por_que": "HTTP 522"
+   },
+   {
     "clave": "NIC",
     "por_que": "HTTP 525"
    },
@@ -266,10 +264,6 @@
     "por_que": "HTTP 530"
    },
    {
-    "clave": "BLZ",
-    "por_que": "HTTP 500"
-   },
-   {
     "clave": "BRB",
     "por_que": "HTTP 526"
    },
@@ -279,18 +273,22 @@
    },
    {
     "clave": "BOL-GOB",
-    "por_que": "HTTP 404"
+    "por_que": "HTTP 530"
+   },
+   {
+    "clave": "CHL-SEG",
+    "por_que": "HTTP 520"
    },
    {
     "clave": "COL-GOB",
     "por_que": "HTTP 525"
    },
    {
-    "clave": "PRY-SEG",
+    "clave": "ECU-GOB",
     "por_que": "HTTP 522"
    },
    {
-    "clave": "PER-GOB",
+    "clave": "PRY-SEG",
     "por_que": "HTTP 522"
    },
    {
@@ -306,6 +304,10 @@
     "por_que": "HTTP 403"
    },
    {
+    "clave": "CUB-GOB3",
+    "por_que": "HTTP 522"
+   },
+   {
     "clave": "DOM-SEG",
     "por_que": "HTTP 403"
    },
@@ -316,6 +318,10 @@
    {
     "clave": "SUR-GOB",
     "por_que": "sin titulares: desde acá no es vigilable"
+   },
+   {
+    "clave": "DMA-GOB",
+    "por_que": "HTTP 530"
    }
   ]
  }
