@@ -1,0 +1,13 @@
+     serie                    piso  desvío  2 días  2 fam  tapón
+NIC  eventos_protesta            2       2       0      0  los dos días seguidos
+NIC  eventos_violencia          20      14       0      0  los dos días seguidos
+NIC  ooni_panel                  0       0       0      0  el piso
+NIC  cloudflare_cortes           0       0       0      0  el piso
+NIC  cloudflare_deliberados      0       0       0      0  el piso
+
+GUY  eventos_protesta            9       7       0     32  los dos días seguidos
+GUY  eventos_violencia         103      11       0     32  los dos días seguidos
+GUY  ooni_panel                  0       0       0     32  el piso
+GUY  cloudflare_cortes           2       0       0     32  la prueba de desvío
+GUY  cloudflare_deliberados      0       0       0     32  el piso
+
