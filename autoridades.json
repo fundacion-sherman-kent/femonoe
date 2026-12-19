@@ -588,6 +588,26 @@
    "nombre": "Office of National Drug and Money Laundering Control Policy",
    "sitio": "https://ondcp.gov.ag/",
    "nota": "Entra el 20/11/2026. Probado desde la red de la Oficina ese dia: HTTP 200, publicacion mas reciente 2026-09-30 (hace 51 dias), sin feed: se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta: el 20/11 se descarto la policia de Antigua, que respondia 200 y tenia feed, porque su ultima publicacion era del 25/3/2025. Un sitio congelado no avisa de nada."
+  },
+  {
+   "iso3": "HTI",
+   "clave": "HTI-GOB",
+   "ambito": "nacional",
+   "idioma": "fr",
+   "materia": "gobernabilidad",
+   "nombre": "Primature de la Republique d'Haiti",
+   "sitio": "https://www.primature.gouv.ht/",
+   "nota": "Entra el 19/12/2026. Haiti era el unico Estado del padron que NUNCA se habia probado: el otro que falta, Santa Lucia, estaba probado y bloqueado. Probado ese dia con pedido automatico: HTTP 200 y se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta. Publicacion mas reciente 2026-12-11, la reunion del Consejo Superior de la Policia Nacional, y detras notas del 10, 8, 7 y 3 de diciembre. Publica en frances y algun titular en criollo haitiano, y por eso `menciona` busca en los tres idiomas y no solo en el declarado. CUIDADO MEDIDO: los bloques laterales «Dernieres publications» y «Actions du Gouvernement» muestran entradas de febrero de 2025 y junio de 2024. Si el extractor de titulares los toma, la portada entera entra como novedad el primer dia. El arranque de un colector no es un hecho de la region, y la instantanea inicial lo absorbe, pero queda dicho porque es la cuarta vez que esta casa paga ese defecto."
+  },
+  {
+   "iso3": "HTI",
+   "clave": "HTI-SEG",
+   "ambito": "nacional",
+   "idioma": "fr",
+   "materia": "seguridad",
+   "nombre": "Ministere de la Justice et de la Securite Publique",
+   "sitio": "https://www.mjsp.gouv.ht/",
+   "nota": "Entra el 19/12/2026. Haiti era el unico Estado del padron que NUNCA se habia probado: el otro que falta, Santa Lucia, estaba probado y bloqueado. Probado ese dia con pedido automatico: HTTP 200 y se lee la portada. LA FECHA ES LA PRUEBA, no el codigo de respuesta. Publicacion mas reciente 2026-12-12, la inauguracion de la Direccion Departamental de Nippes de la Policia Nacional. Es ademas el organismo de SEGURIDAD que le faltaba a Haiti: de los 33 Estados solo 13 tenian uno. Las notas de prensa viven en otro subdominio, cms.mjsp.gouv.ht, que no se probo. El ministerio de salud, mspp.gouv.ht, responde 200 pero su publicacion mas nueva es de noviembre y la fecha sale de la ruta de la direccion y no del texto, asi que no entra. cep.ht y haiti.gouv.ht no resuelven por DNS, pnh.ht da un fallo de DNS que puede ser pasajero y presidence.ht rechaza la conexion."
   }
  ],
  "no_respondieron": [
