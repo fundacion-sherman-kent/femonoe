@@ -1086,6 +1086,233 @@ def _zonas_seccion(por_pais):
             f'<div class="mosaico zonas">{celdas}</div>')
 
 
+# --- El dictamen: dos líneas en la página y el anexo completo aparte ---------
+#
+# **Qué cambió el 19/12/2026 y por qué.** La dirección preguntó si hacía falta
+# poner el dictamen del décimo hombre en el tablero, y al mirarlo aparecieron
+# dos cosas peores que una decisión de diseño.
+#
+# La primera: estas dos funciones leían `d["tesis"]`, un nombre que el encargo
+# del décimo hombre **no pide desde que existe** —pide `tesis_contraria`—. De
+# los doce expedientes con dictamen, cuatro traen sólo el nombre nuevo, así que
+# el sitio publicaba «Sostiene que» y nada detrás. `alerta.py` se había
+# arreglado el 9/12/2026; estos dos lugares no. Es, otra vez, la lección de
+# `_respuesta_en_prosa`: **al cambiarle la forma a un campo hay que buscar todos
+# sus consumidores**, y van cinco veces.
+#
+# La segunda: el enlace «Leer el dictamen» no llevaba al dictamen. Llevaba al
+# mismo resumen recortado, un poco más largo. La evidencia, la tasa base, los
+# defectos del criterio, lo que se perdería si la alerta no sale y la respuesta
+# objeción por objeción —que la regla 14 manda contestar— **no se publicaban en
+# ninguna parte**: vivían en el expediente y en el JSON.
+#
+# **Por qué el anexo se arma solo y no con campos escritos a mano.** Los doce
+# dictámenes traen entre todos más de cuarenta claves distintas, porque cada
+# puesto escribe su documento. Una lista escrita a mano publicaría unas pocas y
+# callaría el resto, que es el mismo defecto que se está arreglando. El anexo
+# recorre lo que el dictamen trae, **en el orden en que su autor lo escribió**,
+# y sólo saltea lo administrativo. Un dictamen con una clave nueva se publica
+# entero sin tocar este archivo.
+
+_ADMIN = ("alerta", "id", "pieza", "puesto", "fecha_de_corte", "firma",
+          "cuerpo_recuento_de_palabras")
+
+_ROTULOS = {
+    "tesis_contraria": "Tesis contraria",
+    "tesis": "Tesis contraria",
+    "veredicto": "Veredicto",
+    "veredicto_desarrollado": "El veredicto, desarrollado",
+    "evidencia": "Evidencia",
+    "razones": "Razones",
+    "defectos_del_criterio": "Defectos del criterio de resolución",
+    "el_defecto_de_criterio": "Defecto del criterio de resolución",
+    "el_defecto_que_queda_abierto": "El defecto que queda abierto",
+    "tasa_base": "Tasa base",
+    "probabilidad_alternativa": "La banda que propone en su lugar",
+    "que_me_haria_cambiar": "Qué lo daría por refutado",
+    "que_haria_falta_para_refutarte": "Qué haría falta para refutarlo",
+    "que_haria_falta_para_convencerme": "Qué haría falta para convencerlo",
+    "que_se_pierde_si_no_sale": "Qué se pierde si la alerta no sale",
+    "si_se_publica_igual": "Si se publica igual",
+    "vacios_declarados": "Vacíos que declara",
+    "lo_que_no_se_hallo": "Lo que no se halló",
+    "lo_que_se_concede_a_la_oficina": "Lo que le concede a la Oficina",
+    "lo_que_se_concede_al_panel": "Lo que le concede al panel",
+    "objeciones": "Objeciones",
+    "objeciones_al_proceso": "Objeciones al proceso",
+    "impugnacion_de_la_eleccion_del_hecho": "Impugna la elección del hecho anunciado",
+    "donde_esta_el_primer_disenso": "Dónde está el primer disenso",
+    "cambios_exigidos": "Cambios que exige",
+    "recomendacion": "Recomendación",
+    "motivo_de_la_recomendacion": "Motivo de la recomendación",
+    "decision_en_una_linea": "La decisión, en una línea",
+    "posicion_final": "Posición final",
+    "confianza_de_esta_posicion": "Confianza de esta posición",
+    "cuanto_pesa_el_cierre_del_periodo": "Cuánto pesa el cierre del período",
+    "nota_de_rotulo": "Nota de rótulo",
+    "nota_sobre_el_veredicto": "Nota sobre el veredicto",
+    "nota_sobre_el_signo_del_disenso": "Nota sobre el signo del disenso",
+    "resultado": "Resultado",
+    "banda_resultante": "La banda que quedó",
+    "lo_que_la_oficina_destaca": "Lo que la Oficina destaca",
+    "objecion": "Objeción",
+    "respuesta": "Respuesta de la Oficina",
+    "a_favor_de_la_tesis_contraria": "A favor de la tesis contraria",
+    "evidencia_que_corre_contra_esta_posicion_y_se_declara_igual":
+        "Evidencia que corre en contra de esta posición, y se declara igual",
+}
+
+
+def _rotulo(clave):
+    """El nombre de un campo, legible. El que no tiene rótulo propio igual sale."""
+    if clave in _ROTULOS:
+        return _ROTULOS[clave]
+    return clave.replace("_", " ").capitalize()
+
+
+def _valor_en_html(v, nivel=0):
+    """Un valor del dictamen en HTML, sea texto, lista o estructura.
+
+    No supone la forma: `evidencia` llega como texto en unos dictámenes, como
+    lista en otros y como objeto en otros. Suponer una sola es lo que volteó el
+    guardado dos veces en octubre.
+    """
+    if v is None or v == "" or v == [] or v == {}:
+        return ""
+    if isinstance(v, dict):
+        partes = []
+        for k, x in v.items():
+            cuerpo = _valor_en_html(x, nivel + 1)
+            if cuerpo:
+                partes.append(f"<dt>{_escapar(_rotulo(k))}</dt><dd>{cuerpo}</dd>")
+        return f"<dl>{''.join(partes)}</dl>" if partes else ""
+    if isinstance(v, (list, tuple)):
+        partes = [_valor_en_html(x, nivel + 1) for x in v]
+        partes = [x for x in partes if x]
+        return f"<ul>{''.join(f'<li>{x}</li>' for x in partes)}</ul>" if partes else ""
+    if isinstance(v, bool):
+        return "<p>sí</p>" if v else "<p>no</p>"
+    return f"<p>{_negritas(str(v))}</p>"
+
+
+# La tesis suele venir con su propio encabezado adentro —«El décimo hombre
+# sostiene que…»—, y el rótulo de la línea ya lo dice. Se saca. **Sin tilde
+# también**: dos de los doce dictámenes escriben «El decimo hombre sostiene
+# que», y el 19/12/2026 el patrón con tilde los dejó pasar, así que la página
+# publicó «sostiene que El decimo hombre sostiene que…». Y uno intercala su
+# condición antes del «que» —«sostiene, como posicion de minoria, que»—.
+_ENCABEZADO = re.compile(
+    r"^El d[eé]cimo hombre sostiene\s*(?:,\s*como [^,]{1,40},)?\s*que\s+",
+    re.IGNORECASE)
+
+
+def _tesis_del_dictamen(d):
+    """Lo que el décimo hombre sostiene, se llame como se llame en su dictamen."""
+    for clave in ("tesis_contraria", "tesis", "posicion_final",
+                  "decision_en_una_linea"):
+        t = (d.get(clave) or "").strip() if isinstance(d.get(clave), str) else ""
+        if t:
+            return _ENCABEZADO.sub("", t)
+    return ""
+
+
+def _primera_oracion(t, tope):
+    """La primera oración, y si aún no entra, cortada por palabra.
+
+    En la tarjeta «dos líneas» tiene que ser dos líneas: hay dictámenes cuya
+    tesis es un párrafo de dos mil caracteres. Cortar es honesto acá porque el
+    texto entero está en el anexo, a un clic.
+    """
+    t = re.sub(r"\s+", " ", (t or "").strip())
+    if not t:
+        return ""
+    primera = re.split(r"(?<=[.;])\s", t)[0]
+    if len(primera) <= tope:
+        return primera
+    corte = primera[:tope].rsplit(" ", 1)[0]
+    return corte.rstrip(" ,;:") + "…"
+
+
+def _dos_lineas(a, d, tope=230):
+    """Las dos líneas del disenso: qué sostiene él, qué contesta la casa."""
+    tesis = _primera_oracion(_tesis_del_dictamen(d), tope)
+    ver = _escapar(str(d.get("veredicto", "")).replace("_", " "))
+    prosa = re.sub(r"(?m)^\s*#{1,6}\s*", "",
+                   _respuesta_en_prosa(a.get("respuesta_de_la_oficina")))
+    prosa = re.sub(r"\s+", " ", prosa).strip()
+    primera = re.split(r"(?<=\.)\s", prosa)[0][:tope] if prosa else ""
+    l1 = (f"<p class=\"voz\"><b>El décimo hombre</b> sostiene que "
+          f"{_negritas(tesis)}" if tesis else
+          "<p class=\"voz\"><b>El décimo hombre</b> dictaminó")
+    l1 += (f" · <b>{ver}</b></p>" if ver else "</p>")
+    l2 = (f"<p class=\"voz\"><b>La Oficina responde</b> {_negritas(primera)}</p>"
+          if primera else
+          "<p class=\"voz falta\"><b>La Oficina</b> todavía no contestó el dictamen.</p>")
+    return f'<div class="disenso dos-lineas">{l1}{l2}</div>'
+
+
+def _anexo_del_dictamen(a):
+    """El dictamen completo y la respuesta objeción por objeción, en anexo propio.
+
+    La regla 14 de la casa manda que el disenso vaya en **anexo propio y en
+    tercera persona**: el décimo hombre no habla por la Fundación, es otro
+    analista cuya posición se consigna y a quien la Oficina le contesta objeción
+    por objeción. En los informes se cumplía; acá el dictamen estaba en el cuerpo
+    y recortado. Va después del disenso y antes de los vacíos declarados.
+    """
+    d = a.get("dictamen")
+    if not d:
+        return ""
+    L = ['<section class="anexo" id="anexo-disenso">',
+         "<h3>Anexo · El dictamen del décimo hombre</h3>",
+         '<p class="nota">Lo que sigue es la posición de otro analista, no la de '
+         "la Fundación. Se publica entera, y la Oficina le contesta objeción por "
+         "objeción.</p>"]
+    puesto = _escapar(str(d.get("puesto") or ""))
+    corte = _escapar(str(d.get("fecha_de_corte") or ""))
+    if puesto or corte:
+        L.append('<p class="procedencia">'
+                 + (f"Puesto: {puesto}. " if puesto else "")
+                 + (f"Información cerrada al {corte}." if corte else "")
+                 + "</p>")
+    for clave, valor in d.items():
+        if clave in _ADMIN:
+            continue
+        # Los veredictos se guardan con guiones bajos —`nace_como_esta`— porque
+        # son una enumeración del expediente. A la vista del lector van en
+        # palabras, como ya iban en el resumen de dos líneas.
+        if clave.startswith("veredicto") and isinstance(valor, str):
+            valor = valor.replace("_", " ")
+        cuerpo = _valor_en_html(valor)
+        if cuerpo:
+            L.append(f"<h4>{_escapar(_rotulo(clave))}</h4>{cuerpo}")
+    r = a.get("respuesta_de_la_oficina")
+    if r:
+        L.append("<h4>La respuesta de la Oficina</h4>")
+        if isinstance(r, str):
+            L.append(f"<p>{_negritas(r)}</p>")
+        else:
+            for k in ("resultado", "banda_resultante", "lo_que_la_oficina_destaca"):
+                cuerpo = _valor_en_html(r.get(k))
+                if cuerpo:
+                    L.append(f"<h5>{_escapar(_rotulo(k))}</h5>{cuerpo}")
+            pares = r.get("objecion_por_objecion") or []
+            if pares:
+                L.append("<h5>Objeción por objeción</h5><dl class=\"objeciones\">")
+                for par in pares:
+                    if not isinstance(par, dict):
+                        L.append(f"<dd>{_valor_en_html(par)}</dd>")
+                        continue
+                    L.append(f"<dt>{_negritas(str(par.get('objecion') or ''))}</dt>"
+                             f"<dd>{_valor_en_html(par.get('respuesta'))}</dd>")
+                L.append("</dl>")
+    firma = _escapar(str(d.get("firma") or ""))
+    if firma:
+        L.append(f'<p class="firma-anexo">{firma}</p>')
+    L.append("</section>")
+    return "".join(L)
+
+
 def _tarjeta(a):
     j, d = a["juicio"], a.get("dictamen")
     hecho = (_escapar(j["hecho_anunciado"]) if not str(j["hecho_anunciado"]).startswith(FALTA)
@@ -1093,22 +1320,8 @@ def _tarjeta(a):
              if a.get("estado") == "descartada"
              else '<i class="pendiente">Borrador: el juicio todavía no está escrito.</i>')
     if d:
-        # La tesis suele venir con «El décimo hombre sostiene que» adentro: el
-        # título de la columna ya lo dice, y repetirlo queda torpe.
-        tesis = re.sub(r"^El décimo hombre sostiene que\s*", "",
-                       (d.get("tesis") or "").strip())
-        # La respuesta se muestra en prosa: se le sacan las marcas de formato y se
-        # toman las dos primeras oraciones, que son las que cierran el asunto.
-        prosa = re.sub(r"(?m)^\s*#{1,6}\s*", "", _respuesta_en_prosa(a.get("respuesta_de_la_oficina")))
-        prosa = re.sub(r"\s+", " ", prosa).strip()
-        oraciones = re.split(r"(?<=\.)\s", prosa)
-        resumen = " ".join(oraciones[:2])[:340]
-        disenso = ('<div class="dos-voces">'
-                   '<div><h3>El décimo hombre</h3>'
-                   f'<p>Sostiene que {_negritas(tesis)}</p>'
-                   f'<p><b>{_escapar(d.get("veredicto", "").replace("_", " "))}</b></p></div>'
-                   '<div><h3>La Oficina responde</h3>'
-                   f'<p>{_negritas(resumen)}</p></div></div>')
+        # Dos líneas y nada más: el dictamen entero está en el anexo de su página.
+        disenso = _dos_lineas(a, d)
     else:
         disenso = ('<p class="disenso falta">Sin dictamen del décimo hombre: '
                    'esta alerta no puede publicarse.</p>')
@@ -1155,7 +1368,7 @@ def _tarjeta(a):
             + (f'<figure class="grafico">{chispa}{pie}</figure>' if chispa else "")
             + _aviso_descarte(a) + _bloque_propuestas(a) + _plazo(a) + aviso_reserva
             + panel + disenso
-            + f'<a class="leer" href="alerta/{a["id"]}.html">Leer el dictamen &rarr;</a>'
+            + f'<a class="leer" href="alerta/{a["id"]}.html#anexo-disenso">Leer el dictamen completo &rarr;</a>'
             + '</article>')
 
 
@@ -1540,16 +1753,8 @@ def _pagina_alerta(a):
                       'porque el juicio no se escribió. El motivo está arriba.</p>')
     d = a.get("dictamen")
     if d:
-        tesis = re.sub(r"^El décimo hombre sostiene que\s*", "", (d.get("tesis") or "").strip())
-        prosa = re.sub(r"(?m)^\s*#{1,6}\s*", "", _respuesta_en_prosa(a.get("respuesta_de_la_oficina")))
-        prosa = re.sub(r"\s+", " ", prosa).strip()
-        resumida = " ".join(re.split(r"(?<=\.)\s", prosa)[:3])[:520]
-        disenso = ('<div class="dos-voces">'
-                   '<div><h3>El décimo hombre</h3>'
-                   f'<p>Sostiene que {_negritas(tesis)}</p>'
-                   f'<p><b>{_escapar(str(d.get("veredicto", "")).replace("_", " "))}</b></p></div>'
-                   '<div><h3>La Oficina responde</h3>'
-                   f'<p>{_negritas(resumida)}</p></div></div>')
+        # Dos líneas arriba; el dictamen entero, en el anexo de más abajo.
+        disenso = _dos_lineas(a, d, tope=260) + _anexo_del_dictamen(a)
     else:
         disenso = ('<p class="disenso falta">Sin dictamen del décimo hombre: '
                    'esta alerta no puede publicarse.</p>')
@@ -2325,6 +2530,48 @@ ESTILOS = """
     .dos-voces { grid-template-columns: 1fr; }
     .dos-voces > *:first-child { border-right: 0; border-bottom: 1px solid var(--linea);
       padding-bottom: 10px; padding-left: 12px; }
+  }
+
+  /* ---- El disenso en dos líneas, y el dictamen entero en su anexo ----
+     Puesto el 19/12/2026 por orden de la dirección. En la página van dos
+     líneas —qué sostiene el décimo hombre y qué contesta la casa—; el
+     dictamen completo vive en el anexo, que es donde la regla 14 lo manda. */
+  .dos-lineas { margin-top: 12px; border-top: 1px solid var(--linea); padding-top: 10px; }
+  .voz { margin: 0 0 6px; font-size: .84rem; line-height: 1.5; color: var(--texto2); }
+  .voz:last-child { margin-bottom: 0; }
+  .voz b:first-child { color: var(--azul); }
+  .voz.falta { color: var(--texto3, var(--texto2)); font-style: italic; }
+
+  .anexo {
+    margin: 26px 0 0; padding: 18px 20px 20px;
+    border: 1px solid var(--linea); border-left: 3px solid var(--violeta-claro);
+    border-radius: 3px; background: var(--fondo2, transparent);
+  }
+  .anexo h3 {
+    margin: 0 0 6px; font-size: .74rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--azul);
+  }
+  .anexo h4 {
+    margin: 18px 0 4px; font-size: .78rem; letter-spacing: .04em; color: var(--texto);
+  }
+  .anexo h5 { margin: 12px 0 4px; font-size: .72rem; color: var(--texto2); }
+  .anexo p, .anexo li, .anexo dd { font-size: .84rem; line-height: 1.6; color: var(--texto2); }
+  .anexo p { margin: 0 0 8px; }
+  .anexo ul { margin: 0 0 8px; padding-left: 18px; }
+  .anexo dl { margin: 0 0 8px; }
+  .anexo dt { font-weight: 600; color: var(--texto); margin-top: 8px; font-size: .8rem; }
+  .anexo dd { margin: 2px 0 0 0; padding-left: 12px;
+    border-left: 1px solid var(--linea); }
+  .anexo .nota, .anexo .procedencia { font-size: .76rem; font-style: italic; }
+  .anexo .objeciones dt { font-style: normal; }
+  .anexo .firma-anexo { margin-top: 16px; font-size: .74rem; color: var(--texto2); }
+  @media (max-width: 620px) {
+    .anexo { padding: 14px 14px 16px; }
+    .anexo dd { padding-left: 8px; }
+  }
+  @media print {
+    .anexo { break-inside: auto; border-left-width: 2px; }
+    .anexo h3, .anexo h4 { break-after: avoid; }
   }
   .disenso {
     border-left: 3px solid var(--violeta-claro); padding-left: 10px; margin: 0;
