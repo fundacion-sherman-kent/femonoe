@@ -1344,6 +1344,28 @@ def _dos_lineas(a, d, tope=110):
     return f'<div class="disenso dos-lineas">{l1}{l2}</div>'
 
 
+# El anexo arranca por la tesis y despues el veredicto; lo demas sigue en el
+# orden en que su autor lo escribio. Ordenado por la direccion el 19/12/2026:
+# la primera version respetaba el orden del autor tambien para estos dos, y el
+# dictamen de Guatemala abria con «Veredicto: nace como esta» antes de decir
+# que sostiene, que se lee al reves. Dos campos encabezan y el resto no se
+# toca: imponerle un orden entero al documento de otro seria reescribirlo.
+_PRIMEROS = ("tesis_contraria", "tesis", "posicion_final",
+             "decision_en_una_linea", "veredicto", "veredicto_desarrollado")
+
+
+def _ordenadas(d):
+    """Los campos del dictamen: la tesis y el veredicto al frente, lo demás igual."""
+    vistas = set()
+    for clave in _PRIMEROS:
+        if clave in d:
+            vistas.add(clave)
+            yield clave, d[clave]
+    for clave, valor in d.items():
+        if clave not in vistas:
+            yield clave, valor
+
+
 def _anexo_del_dictamen(a):
     """El dictamen completo y la respuesta objeción por objeción, en anexo propio.
 
@@ -1368,7 +1390,7 @@ def _anexo_del_dictamen(a):
                  + (f"Puesto: {puesto}. " if puesto else "")
                  + (f"Información cerrada al {corte}." if corte else "")
                  + "</p>")
-    for clave, valor in d.items():
+    for clave, valor in _ordenadas(d):
         if clave in _ADMIN:
             continue
         # Los veredictos se guardan con guiones bajos —`nace_como_esta`— porque
