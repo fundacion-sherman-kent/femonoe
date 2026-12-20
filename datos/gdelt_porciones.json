@@ -1,6 +1,6 @@
 {
  "dia": "20261220",
- "ultimo_sello": "20261220091500",
+ "ultimo_sello": "20261220121500",
  "protesta": {
   "MEX": 1,
   "JAM": 1
@@ -8,13 +8,15 @@
  "violencia": {
   "CUB": 1,
   "CRI": 1,
-  "MEX": 9,
+  "MEX": 14,
   "BLZ": 5,
   "COL": 9,
   "ARG": 1,
   "TTO": 1,
-  "JAM": 2
+  "JAM": 3,
+  "NIC": 1,
+  "BOL": 3
  },
- "porciones_contadas": 38,
- "medido": "2026-12-20T09:12:43+00:00"
+ "porciones_contadas": 50,
+ "medido": "2026-12-20T12:07:48+00:00"
 }
