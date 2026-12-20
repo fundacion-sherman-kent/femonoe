@@ -1430,6 +1430,25 @@ def _anexo_del_dictamen(a):
     return "".join(L)
 
 
+def _vencio_el_plazo(a, hoy=None):
+    """¿Esta alerta ya pasó su fecha de vencimiento sin resultado?
+
+    Vigente es una fecha y no un estado: el 20/12/2026 la portada anunciaba
+    cuatro alertas en curso y dos habían vencido hacía uno y dos días. El
+    control que lo avisa es `control_vencimientos.py`; esto es para que la
+    página no lo diga mal mientras tanto.
+    """
+    if a.get("resultado"):
+        return False
+    vence = (a.get("juicio") or {}).get("vence")
+    if not vence or str(vence).startswith(FALTA) or str(vence).startswith("COMPLETAR"):
+        return False
+    try:
+        return date.fromisoformat(str(vence)) < (hoy or date.today())
+    except ValueError:
+        return False
+
+
 def _tarjeta(a):
     j, d = a["juicio"], a.get("dictamen")
     hecho = (_escapar(j["hecho_anunciado"]) if not str(j["hecho_anunciado"]).startswith(FALTA)
@@ -2283,11 +2302,19 @@ def _alertas_json(alertas):
             "confianza": _o_nulo(j.get("confianza")),
             "fuente_unica": bool((a.get("senal") or {}).get("fuente_unica")),
             "resultado": _o_nulo(r.get("leyenda") or r.get("valor")),
+            # Vigente es una fecha, no un estado. Quien consuma este archivo
+            # tiene que poder distinguir una alerta en curso de una que ya
+            # vencio y espera veredicto, porque publicar la segunda como
+            # abierta es afirmar algo falso. Lo pidio la conversacion de redes
+            # el 20/12/2026, y ese mismo dia era el caso de dos de las cuatro.
+            "plazo_vencido": _vencio_el_plazo(a, hoy),
         })
     return {
         "version": 1,
         "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "vigentes_total": sum(1 for x in salida if x["estado"] == "publicada"),
+        "vigentes_total": sum(1 for x in salida if x["estado"] == "publicada"
+                              and not x.get("plazo_vencido")),
+        "esperan_veredicto": sum(1 for x in salida if x.get("plazo_vencido")),
         "alertas": salida,
         "que_es": ("Las alertas de FEMONOE, con lo mismo que dice cada pagina. Las en "
                    "curso siempre; las cerradas, noventa dias."),
@@ -2308,7 +2335,15 @@ def _alertas_json(alertas):
 
 def construir():
     alertas = _alertas()
-    vigentes = [a for a in alertas if a["estado"] in ("publicada", "curada")]
+    # **Vigente es una fecha, no un estado.** Hasta el 20/12/2026 esto contaba
+    # por `estado`, y el 20 la portada anunciaba «4 alertas vigentes» cuando dos
+    # habian vencido —Colombia el 18, Venezuela el 19— sin que nadie las juzgara.
+    # Una alerta cuyo plazo paso no esta en curso: esta esperando veredicto, y
+    # decir lo contrario es afirmar algo falso en la cara del lector.
+    vigentes = [a for a in alertas
+                if a["estado"] in ("publicada", "curada") and not _vencio_el_plazo(a)]
+    esperan = [a for a in alertas
+               if a["estado"] in ("publicada", "curada") and _vencio_el_plazo(a)]
     por_pais = {}
     for a in alertas:
         por_pais.setdefault(a["iso3"], []).append(a)
@@ -2404,6 +2439,14 @@ def construir():
         "tarjetas": tarjetas, "bandas": _bandas(alertas), "fechas": fechas,
         "zonas": _zonas_seccion(por_pais),
         "marca": marca, "vigentes": str(len(vigentes)), "corrida": _ultima_corrida(),
+        # Las que pasaron su fecha y esperan veredicto se dicen, no se esconden
+        # ni se cuentan como vigentes. Callarlas fue lo que el 20/12/2026 hizo
+        # que la portada anunciara cuatro en curso cuando habia dos.
+        "esperan": (f'<span class="esperan" title="El plazo se cumplio y la Oficina '
+                    f'todavia no dictamino si el hecho ocurrio.">'
+                    f'<b>{len(esperan)}</b> '
+                    f'{"espera" if len(esperan) == 1 else "esperan"} veredicto</span>'
+                    if esperan else ""),
         "aviso_alertas": aviso_vacio,
         "focos": _texto_de_focos(len(con_alerta | zonas_vivas),
                                  len(set(senales) - (con_alerta | zonas_vivas))),
@@ -2532,6 +2575,12 @@ ESTILOS = """
     display: flex; align-items: center; gap: 18px; font-size: .8rem; color: var(--texto2);
   }
   .franja-derecha b { color: var(--azul); }
+  /* Las que vencieron y esperan veredicto: se dicen, y se distinguen de las
+     vigentes. Puestas el 20/12/2026, cuando la portada anunciaba cuatro en
+     curso y dos habian vencido hacia uno y dos dias. */
+  .franja-derecha .esperan { color: var(--texto2); }
+  .franja-derecha .esperan b { color: var(--ambar, #b06a00); }
+  @media (max-width: 760px) { .franja-derecha .esperan { display: none; } }
   .tema {
     border: 1px solid var(--linea); background: transparent; color: var(--texto2);
     font-family: inherit; font-size: .72rem; letter-spacing: .04em; padding: 5px 10px;
@@ -2910,7 +2959,7 @@ PLANTILLA = """<!doctype html>
   </div>
   @@nav@@
   <div class="franja-derecha">
-    <span><b>@@vigentes@@</b> alertas vigentes</span>
+    <span><b>@@vigentes@@</b> alertas vigentes</span>@@esperan@@
     <span title="El detector evalúa el día de AYER, porque el de hoy todavía está incompleto y daría desvíos falsos. El robot corre cada dos horas.">Último día evaluado <b>@@corrida@@</b></span>
     <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
   </div>

@@ -313,6 +313,18 @@ jobs:
         timeout-minutes: 2   # medido: 1 s
         run: python control_frescura.py
 
+      # **Una alerta que vence y nadie juzga es un juicio que la casa evitó.**
+      # El 20/12/2026 la dirección pidió las vigentes para difusión y aparecieron
+      # dos ya vencidas sin evaluar —Colombia el 18, Venezuela el 19— mientras la
+      # portada seguía anunciando cuatro en curso. No avisó nada: el plazo se
+      # cumplió y no pasó nada. Lo encontró una persona preguntando por otra cosa.
+      # Tiene tres días de gracia declarados, porque el criterio suele apoyarse en
+      # un boletín oficial que sale con atraso. Pasada la gracia va en rojo y la
+      # edición del día no sale: a esa altura no es un trámite demorado.
+      - name: Control de vencimientos · ninguna alerta vence sin que alguien la juzgue
+        timeout-minutes: 2   # medido: 1 s
+        run: python control_vencimientos.py
+
       # **El calendario falla callado, y este paso es su voz.** No se cae, no tira
       # error: simplemente no tiene el nodo, y el expediente sale igual con la
       # frase "sin fechas institucionales", que se lee como un hallazgo sobre el
