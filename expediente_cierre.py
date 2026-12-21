@@ -41,7 +41,10 @@ import sys
 from datetime import date
 from pathlib import Path
 
-import control_criterio as cc          # _dominios y _responde, ya probados ahí
+import control_criterio as cc          # _canales y _responde: una sola prueba
+                                       # para los dos programas, corregida el
+                                       # 21/12/2026 y medida contra canales
+                                       # leídos en vivo el día anterior.
 import expediente as exp               # _prensa, el mismo que usa la apertura
 from control_vencimientos import vencidas_sin_juzgar
 
@@ -54,22 +57,6 @@ SILENCIO = ("clausula de silencio", "cláusula de silencio",
             "no prueba la ausencia", "no resuelve la alerta por si sola",
             "no resuelve la alerta por sí sola", "no evaluable",
             "la ausencia de publicacion", "la ausencia de publicación")
-
-# Dominios que aparecen en los criterios pero no son canales a probar.
-NO_SON_CANAL = {"gob.ve", "gov.co", "gov.ht", "com.ar", "org.ve"}
-
-
-def _canales(criterio):
-    """Los dominios que el criterio nombra, sin los fragmentos que no lo son."""
-    fuera = set()
-    for d in cc._dominios(criterio):
-        if d in NO_SON_CANAL or d.count(".") == 0:
-            continue
-        if len(d) < 6 or d.rsplit(".", 1)[-1].isdigit():
-            continue
-        fuera.add(d)
-    return sorted(fuera)
-
 
 def _lo_que_no_cuenta(criterio):
     """El pasaje de exclusiones, tal como está escrito."""
@@ -84,68 +71,18 @@ def _lo_que_no_cuenta(criterio):
     return ""
 
 
-def _responde_de_verdad(dominio, segundos=12):
-    """Si el canal contesta, y de qué muere cuando no.
-
-    **Tres defectos de la prueba ingenua, los tres medidos el 21/12/2026** sobre
-    los criterios de Colombia y Venezuela:
-
-    1. **HEAD no alcanza.** Muchos servidores rechazan el método o lo ignoran.
-    2. **El dominio pelado no alcanza, y es el que escriben los criterios.**
-       `camara.gov.co` y `presidencia.gov.co` no resuelven sin `www.`; con el
-       prefijo contestan 200 las dos. La primera versión de esta tabla las daba
-       por caídas, cuando se habían leído en vivo el día anterior.
-    3. **«No respondió» no dice nada.** No es lo mismo un dominio que no
-       resuelve que un servidor que corta la conexión o un certificado vencido:
-       el primero puede ser un error del criterio, el segundo una caída del día.
-
-    Una entrada falsa en la tabla de lo que no se pudo leer es peor que no tener
-    tabla: inventa un canal ciego y el analista declara un vacío que no existe.
-
-    Devuelve (código, motivo). El código es None si no contestó por ninguna vía.
-    """
-    import http.client
-    import socket
-    import urllib.error
-    import urllib.request
-    motivo = None
-    for anfitrion in (dominio, f"www.{dominio}") if not dominio.startswith("www.") \
-            else (dominio,):
-        for esquema in ("https://", "http://"):
-            for metodo in ("HEAD", "GET"):
-                try:
-                    req = urllib.request.Request(esquema + anfitrion, method=metodo,
-                                                 headers={"User-Agent": cc.UA})
-                    with urllib.request.urlopen(req, timeout=segundos) as r:
-                        if metodo == "GET":
-                            r.read(1024)       # que de verdad entregue algo
-                        return r.status, ("con www" if anfitrion != dominio else "")
-                except urllib.error.HTTPError as e:
-                    return e.code, ("con www" if anfitrion != dominio else "")
-                except urllib.error.URLError as e:
-                    razon = str(getattr(e, "reason", e))
-                    if "certificate" in razon.lower():
-                        motivo = "certificado"
-                    elif isinstance(getattr(e, "reason", None), socket.gaierror):
-                        motivo = "no resuelve"
-                    elif "timed out" in razon.lower():
-                        motivo = "tiempo agotado"
-                    else:
-                        motivo = motivo or "no conecta"
-                except (http.client.HTTPException, socket.timeout):
-                    motivo = "corta la conexion"
-                except Exception:                           # noqa: BLE001
-                    motivo = motivo or "no conecta"
-    return None, motivo or "no conecta"
-
-
+# El motivo lo nombra `control_criterio._responde`; acá se explica qué implica
+# para quien va a juzgar. Un canal que no responde NO es un canal sin novedades:
+# es un canal que no se leyó, y así entra en el expediente.
 POR_QUE_MUERE = {
-    "no resuelve": "el dominio no resuelve: puede ser una caída de DNS o un error "
-                   "del propio criterio. Queda como canal no consultado",
-    "certificado": "el certificado está vencido: el canal existe y no se puede leer "
-                   "por vía automática. Queda como canal no consultado",
+    "el dominio no resuelve": "el dominio no resuelve: puede ser una caída de DNS o "
+                              "un error del propio criterio. Queda como canal no "
+                              "consultado",
+    "certificado vencido": "el certificado está vencido: el canal existe y no se "
+                           "puede leer por vía automática. Queda como canal no "
+                           "consultado",
     "tiempo agotado": "no contesta a tiempo. Queda como canal no consultado",
-    "corta la conexion": "el servidor acepta y corta la conexión. Queda como canal "
+    "corta la conexión": "el servidor acepta y corta la conexión. Queda como canal "
                          "no consultado",
     "no conecta": "no se pudo conectar por ninguna vía. Queda como canal no "
                   "consultado",
@@ -154,7 +91,7 @@ POR_QUE_MUERE = {
 
 def _lectura(dominio):
     """Qué contestó el canal, hoy. Lo que contestó, no lo que se espera."""
-    codigo, nota = _responde_de_verdad(dominio)
+    codigo, nota = cc._responde(dominio)
     if codigo is None:
         return "no respondió", POR_QUE_MUERE.get(nota, POR_QUE_MUERE["no conecta"])
     sufijo = f" ({nota})" if nota else ""
@@ -197,7 +134,7 @@ def armar(a, atraso, probar=True):
           criterio.strip() or "_El expediente no trae criterio escrito, y eso es "
           "por sí solo un defecto: una alerta sin criterio no puede cerrarse._", ""]
 
-    canales = _canales(criterio)
+    canales = sorted(cc._canales(criterio))
     L += ["## Los canales que el criterio nombra, probados hoy", ""]
     if not canales:
         L += ["_El criterio no nombra ningún dominio. Hay que leerlo y anotar a mano "

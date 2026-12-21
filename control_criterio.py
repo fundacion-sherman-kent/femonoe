@@ -33,6 +33,8 @@ import json
 import re
 import sys
 import unicodedata
+import http.client
+import socket
 import urllib.error
 import urllib.request
 from datetime import date
@@ -74,18 +76,86 @@ def _dominios(texto):
                           _plano(texto)))
 
 
-def _responde(dominio, segundos=12):
-    for esquema in ("https://", "http://"):
-        try:
-            req = urllib.request.Request(esquema + dominio, method="HEAD",
-                                         headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=segundos) as r:
-                return r.status
-        except urllib.error.HTTPError as e:
-            return e.code
-        except Exception:  # noqa: BLE001
+ARCHIVOS = (".json", ".csv", ".md", ".py", ".html", ".pdf", ".xml", ".txt")
+
+
+def _canales(texto):
+    """Los dominios de un texto que de verdad son canales consultables.
+
+    **Por qué no alcanza `_dominios`.** Extrae cualquier cosa con un punto, y un
+    criterio está lleno de cosas con punto que no son sitios. Medido el
+    21/12/2026 sobre el criterio de Venezuela, el control de fuente ciega
+    informaba como fuentes que no responden a **«00.00», «23.59» y «6.859»**: la
+    hora de apertura de la ventana, la de cierre, y el número de la Gaceta
+    Oficial donde se publicó la ley. Tres hallazgos falsos que ahogaban al único
+    verdadero, en un control que habilita el panel.
+
+    Un canal tiene un dominio de primer nivel alfabético y ninguna etiqueta
+    puramente numérica. Eso basta para separar un sitio de una hora.
+    """
+    fuera = set()
+    for d in _dominios(texto):
+        if d.endswith(ARCHIVOS) or "." not in d:
             continue
-    return None
+        etiquetas = d.split(".")
+        tope = etiquetas[-1]
+        if len(tope) < 2 or not tope.isalpha():
+            continue
+        if any(e.isdigit() for e in etiquetas):
+            continue
+        fuera.add(d)
+    return fuera
+
+
+def _responde(dominio, segundos=12):
+    """Si el canal contesta, y de qué muere cuando no. Devuelve (código, nota).
+
+    **Tres defectos de la versión anterior, los tres medidos el 21/12/2026** al
+    contrastar este control contra canales leídos en vivo el día antes:
+
+    1. **Probaba sólo con HEAD.** Muchos servidores rechazan el método o lo
+       ignoran, y el control los daba por muertos.
+    2. **Probaba sólo el dominio pelado, que es el que escriben los criterios.**
+       `camara.gov.co` y `presidencia.gov.co` no resuelven sin `www.`; con el
+       prefijo contestan 200 las dos. El control las informaba como fuentes que
+       no responden, y por ese hallazgo falso una alerta podía quedar observada
+       al nacer.
+    3. **«No respondió» no dice nada.** No es lo mismo un dominio que no
+       resuelve —que puede ser un error del propio criterio— que un servidor que
+       corta la conexión o un certificado vencido, que son caídas del día.
+
+    Un canal informado como mudo cuando está vivo es peor que no probar: manda a
+    corregir un criterio que no tiene ese defecto.
+    """
+    motivo = None
+    anfitriones = (dominio,) if dominio.startswith("www.") else (dominio, f"www.{dominio}")
+    for anfitrion in anfitriones:
+        for esquema in ("https://", "http://"):
+            for metodo in ("HEAD", "GET"):
+                try:
+                    req = urllib.request.Request(esquema + anfitrion, method=metodo,
+                                                 headers={"User-Agent": UA})
+                    with urllib.request.urlopen(req, timeout=segundos) as r:
+                        if metodo == "GET":
+                            r.read(1024)        # que de verdad entregue algo
+                        return r.status, ("con www" if anfitrion != dominio else "")
+                except urllib.error.HTTPError as e:
+                    return e.code, ("con www" if anfitrion != dominio else "")
+                except urllib.error.URLError as e:
+                    razon = str(getattr(e, "reason", e)).lower()
+                    if "certificate" in razon:
+                        motivo = "certificado vencido"
+                    elif isinstance(getattr(e, "reason", None), socket.gaierror):
+                        motivo = "el dominio no resuelve"
+                    elif "timed out" in razon:
+                        motivo = "tiempo agotado"
+                    else:
+                        motivo = motivo or "no conecta"
+                except (http.client.HTTPException, socket.timeout):
+                    motivo = "corta la conexión"
+                except Exception:               # noqa: BLE001
+                    motivo = motivo or "no conecta"
+    return None, motivo or "no conecta"
 
 
 # ── LOS CONTROLES ────────────────────────────────────────────────────────────
@@ -247,8 +317,7 @@ def c5_fuente_ciega(a, con_red):
     contestar el día de resolver**.
     """
     criterio = a.get("criterio_de_resolucion") or ""
-    doms = {d for d in _dominios(criterio)
-            if not d.endswith((".json", ".csv", ".md", ".py", ".html"))}
+    doms = _canales(criterio)
     if not doms:
         return ("El criterio no nombra ninguna fuente consultable. Sin fuente "
                 "nombrada, resolver la alerta es una opinión.")
@@ -256,9 +325,11 @@ def c5_fuente_ciega(a, con_red):
         return None
     mudas = []
     for d in sorted(doms):
-        estado = _responde(d)
-        if estado is None or estado >= 500:
-            mudas.append(f"{d} ({estado or 'no respondió'})")
+        estado, nota = _responde(d)
+        if estado is None:
+            mudas.append(f"{d} ({nota})")
+        elif estado >= 500:
+            mudas.append(f"{d} (error {estado} del servidor)")
     if mudas:
         return ("Fuentes del criterio que no responden hoy: {}. Una fuente que "
                 "no contesta ahora tampoco va a contestar el día de resolver, y "
