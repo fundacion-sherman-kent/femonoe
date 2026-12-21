@@ -140,11 +140,7 @@
   "fuente": "Calendario electoral revisado del 28/10/2026, sobre el decreto electoral del 6/10/2026",
   "url": "https://www.cep.ht/",
   "confirmado": false,
-  "nota": "NO CONFIRMADA EN PRIMARIO. La trajo el analista de contexto al juzgar la alerta 2026-11-10-HTI-G, que además declaró no haber abierto Le Moniteur ni la Primature. El mismo analista la señaló como **el disparador institucional más cargado del trimestre** —unas 8.600 candidaturas registradas y 48 horas para impugnar— y recomendó una alerta sucesora que la abrace. Entra rotulada y pide confirmación contra el CEP o Le Moniteur antes de sostener un juicio.",
-  "confirmacion": {
-   "estado": "sin autoridad electoral en el padrón",
-   "revisado": "2026-12-15"
-  }
+  "nota": "NO CONFIRMADA EN PRIMARIO. La trajo el analista de contexto al juzgar la alerta 2026-11-10-HTI-G, que además declaró no haber abierto Le Moniteur ni la Primature. El mismo analista la señaló como **el disparador institucional más cargado del trimestre** —unas 8.600 candidaturas registradas y 48 horas para impugnar— y recomendó una alerta sucesora que la abrace. Entra rotulada y pide confirmación contra el CEP o Le Moniteur antes de sostener un juicio."
  },
  {
   "iso3": "MEX",
@@ -171,15 +167,7 @@
   "fuente": "Ley 606, arts. 4 y 8; la Constitucion no fija fechas",
   "url": "https://www.asamblea.gob.ni/",
   "confirmado": false,
-  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de una copia privada. RESERVA GRAVE: hubo reforma constitucional en 2025 y otra en debate en julio de 2026; si la Ley 606 cambio, no esta verificado. Recesos en julio-agosto y del 16/12 al 8/1, que no se cargan como nodos.",
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-15",
-   "organismos": [
-    "Consejo Supremo Electoral",
-    "La Gaceta, Diario Oficial"
-   ]
-  }
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO, de una copia privada. RESERVA GRAVE: hubo reforma constitucional en 2025 y otra en debate en julio de 2026; si la Ley 606 cambio, no esta verificado. Recesos en julio-agosto y del 16/12 al 8/1, que no se cargan como nodos."
  },
  {
   "iso3": "PER",
@@ -189,15 +177,7 @@
   "fuente": "Reglamento del Congreso, art. 49 (no la Constitucion)",
   "url": "https://www.congreso.gob.pe/",
   "confirmado": false,
-  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura.",
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-15",
-   "organismos": [
-    "Jurado Nacional de Elecciones",
-    "Congreso de la Republica"
-   ]
-  }
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO Y CON RESERVA EXPRESA: la Ley 31988 del 20/3/2024 volvio bicameral al Congreso y el Reglamento no se pudo leer. La regla vigente en la estructura bicameral NO ESTA CONFIRMADA, y hay iniciativas para adelantar la segunda legislatura."
  },
  {
   "iso3": "URY",
@@ -207,15 +187,7 @@
   "fuente": "Constitucion, art. 104",
   "url": "https://parlamento.gub.uy/",
   "confirmado": false,
-  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. En ano electoral el cierre se adelanta al 15/9, y eso NO esta modelado: el nodo de diciembre va a sobrar en esos anos.",
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-15",
-   "organismos": [
-    "Corte Electoral",
-    "Ministerio del Interior"
-   ]
-  }
+  "nota": "Generado desde la regla declarada en `calendario_base.json`, no cargado a mano: si la regla cambia, cambian todos los años de una vez. SECUNDARIO. En ano electoral el cierre se adelanta al 15/9, y eso NO esta modelado: el nodo de diciembre va a sobrar en esos anos."
  },
  {
   "iso3": "VEN",
@@ -225,14 +197,7 @@
   "fuente": "Prensa venezolana · Constitucion de la Republica Bolivariana de Venezuela, articulo 219: \"El primer periodo de las sesiones ordinarias de la Asamblea Nacional comenzara, sin convocatoria previa, el cinco de enero de cada año o el dia posterior mas inmediato posible y durara hasta el quince de agosto. El segundo periodo comenzara el quince de septiembre o el dia posterior mas inmediato posible y terminara el quince de diciembre.\"",
   "url": "https://www.asambleanacional.gob.ve/",
   "confirmado": false,
-  "nota": "ROTULADA Y CON RESERVA EXPRESA DEL ANALISTA: no se verifico el plazo en norma ni hay cronograma publicado, y los proyectos no estan en linea. Entra igual porque una fecha sin confirmar sirve para mirar mejor, que nunca es el riesgo.",
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-15",
-   "organismos": [
-    "Asamblea Nacional"
-   ]
-  }
+  "nota": "ROTULADA Y CON RESERVA EXPRESA DEL ANALISTA: no se verifico el plazo en norma ni hay cronograma publicado, y los proyectos no estan en linea. Entra igual porque una fecha sin confirmar sirve para mirar mejor, que nunca es el riesgo."
  },
  {
   "iso3": "COL",
@@ -242,15 +207,7 @@
   "fuente": "Constitucion Politica de Colombia, articulo 138: el primer periodo corre del 20 de julio al 16 de diciembre",
   "url": "https://www.senado.gov.co/",
   "confirmado": false,
-  "nota": "ENTRA POR EL DICTAMEN DEL 1/12/2026. Es el nodo que ordenaba toda la alerta 2026-11-25-COL-S y el expediente afirmaba 'sin fechas institucionales en +-60 dias'. Rotulada: la Oficina no la leyo en el Congreso mismo, la toma del texto constitucional citado por el disenso.",
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-15",
-   "organismos": [
-    "Camara de Representantes",
-    "Senado de la Republica"
-   ]
-  }
+  "nota": "ENTRA POR EL DICTAMEN DEL 1/12/2026. Es el nodo que ordenaba toda la alerta 2026-11-25-COL-S y el expediente afirmaba 'sin fechas institucionales en +-60 dias'. Rotulada: la Oficina no la leyo en el Congreso mismo, la toma del texto constitucional citado por el disenso."
  },
  {
   "iso3": "DMA",
@@ -278,15 +235,7 @@
   "fuente": "Prensa nacional al 1/12/2026 (Portafolio, Infobae, El Colombiano, El Universal, El Pais de Cali)",
   "url": "https://www.camara.gov.co/",
   "confirmado": false,
-  "nota": "IMPORTA MAS DE LO QUE PARECE: sin este nodo, la alerta COL-S cerraba su plazo el 16/12 suponiendo que la via legislativa se cerraba ahi. Una radicacion el 17 habria resuelto NO OCURRIDO con el hecho consumado. Lo hallo el decimo hombre y lo declaro aunque corria en contra de su propia posicion.",
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-15",
-   "organismos": [
-    "Camara de Representantes",
-    "Senado de la Republica"
-   ]
-  }
+  "nota": "IMPORTA MAS DE LO QUE PARECE: sin este nodo, la alerta COL-S cerraba su plazo el 16/12 suponiendo que la via legislativa se cerraba ahi. Una radicacion el 17 habria resuelto NO OCURRIDO con el hecho consumado. Lo hallo el decimo hombre y lo declaro aunque corria en contra de su propia posicion."
  },
  {
   "iso3": "VEN",
@@ -296,14 +245,7 @@
   "fuente": "Prevision periodistica, no cronograma dictado",
   "url": "https://www.asambleanacional.gob.ve/",
   "confirmado": false,
-  "nota": "LA MAS DEBIL DE LAS SEIS Y SE DICE: es una prevision de prensa sobre cuando se entregaria, no una fecha dictada por el organismo. Se carga rotulada; si se confirma o se cae, se corrige aca.",
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-15",
-   "organismos": [
-    "Asamblea Nacional"
-   ]
-  }
+  "nota": "LA MAS DEBIL DE LAS SEIS Y SE DICE: es una prevision de prensa sobre cuando se entregaria, no una fecha dictada por el organismo. Se carga rotulada; si se confirma o se cae, se corrige aca."
  },
  {
   "iso3": "PAN",
@@ -313,15 +255,7 @@
   "fuente": "Ley 291 de 2022, segun La Estrella de Panama; antes regia por decreto, entre ellos el Decreto Ejecutivo 72 del 17/12/2021",
   "url": "https://www.gacetaoficial.gob.pa/",
   "confirmado": false,
-  "nota": "Generado desde la regla anual declarada en `calendario_base.json`, no cargado a mano. ENTRA POR EL PANEL DEL 9/12/2026. Lo pidieron los dos analistas de Panama y uno declaro expresamente no haber leido la base legal. ROTULADA: el texto de la Ley 291 de 2022 no se abrio en la Gaceta Oficial, y las fuentes secundarias no concuerdan entre si -hay versiones que describen el dia SIN cierre de oficinas, por decreto de 2019 y de 2021, y una que afirma descanso obligatorio por la ley de 2022-. Lo que el nodo sostiene es que ese dia pasa algo; que sea no laborable pide leer la ley. LO QUE NO CAMBIA, Y SE DICE: en 2026 el 20 de diciembre CAE DOMINGO, asi que no le saca ningun dia habil a la ventana de la alerta `2026-12-01-PAN-S`, que resuelve por publicacion en la Gaceta Oficial hasta el 23/12. El nodo se carga igual porque en otros años cae en dia habil y entonces si mueve la publicacion, y porque este calendario existe para mirar mejor en esas ventanas.",
-  "confirmacion": {
-   "estado": "buscada y no hallada",
-   "revisado": "2026-12-15",
-   "organismos": [
-    "Asamblea Nacional",
-    "Ministerio de Seguridad Publica"
-   ]
-  }
+  "nota": "Generado desde la regla anual declarada en `calendario_base.json`, no cargado a mano. ENTRA POR EL PANEL DEL 9/12/2026. Lo pidieron los dos analistas de Panama y uno declaro expresamente no haber leido la base legal. ROTULADA: el texto de la Ley 291 de 2022 no se abrio en la Gaceta Oficial, y las fuentes secundarias no concuerdan entre si -hay versiones que describen el dia SIN cierre de oficinas, por decreto de 2019 y de 2021, y una que afirma descanso obligatorio por la ley de 2022-. Lo que el nodo sostiene es que ese dia pasa algo; que sea no laborable pide leer la ley. LO QUE NO CAMBIA, Y SE DICE: en 2026 el 20 de diciembre CAE DOMINGO, asi que no le saca ningun dia habil a la ventana de la alerta `2026-12-01-PAN-S`, que resuelve por publicacion en la Gaceta Oficial hasta el 23/12. El nodo se carga igual porque en otros años cae en dia habil y entonces si mueve la publicacion, y porque este calendario existe para mirar mejor en esas ventanas."
  },
  {
   "iso3": "BRA",
