@@ -1,7 +1,8 @@
 {
  "version": 1,
- "generado_utc": "2026-12-20T20:10:13Z",
- "vigentes_total": 4,
+ "generado_utc": "2026-12-21T00:10:42Z",
+ "vigentes_total": 2,
+ "esperan_veredicto": 2,
  "alertas": [
   {
    "id": "2026-12-02-GTM-S",
@@ -18,7 +19,8 @@
    "probabilidad": "probable",
    "confianza": "media",
    "fuente_unica": false,
-   "resultado": null
+   "resultado": null,
+   "plazo_vencido": false
   },
   {
    "id": "2026-12-01-PAN-S",
@@ -35,7 +37,8 @@
    "probabilidad": "improbable",
    "confianza": "media",
    "fuente_unica": false,
-   "resultado": null
+   "resultado": null,
+   "plazo_vencido": false
   },
   {
    "id": "2026-11-27-VEN-G",
@@ -52,7 +55,8 @@
    "probabilidad": "posibilidades parejas",
    "confianza": "media",
    "fuente_unica": false,
-   "resultado": null
+   "resultado": null,
+   "plazo_vencido": true
   },
   {
    "id": "2026-11-25-COL-S",
@@ -69,7 +73,8 @@
    "probabilidad": "improbable",
    "confianza": "media",
    "fuente_unica": false,
-   "resultado": null
+   "resultado": null,
+   "plazo_vencido": true
   },
   {
    "id": "2026-10-22-BRA-G",
@@ -86,7 +91,8 @@
    "probabilidad": "muy improbable",
    "confianza": "baja",
    "fuente_unica": true,
-   "resultado": "Cerrada sin evidencia suficiente: las fuentes que el criterio nombra no se pudieron leer. Queda fuera del puntaje, que es lo que la casa hace con lo que no se resolvió — puntuarla sería inventar un resultado."
+   "resultado": "Cerrada sin evidencia suficiente: las fuentes que el criterio nombra no se pudieron leer. Queda fuera del puntaje, que es lo que la casa hace con lo que no se resolvió — puntuarla sería inventar un resultado.",
+   "plazo_vencido": false
   },
   {
    "id": "2026-10-15-COL-G",
@@ -103,7 +109,8 @@
    "probabilidad": "posibilidades parejas",
    "confianza": "media",
    "fuente_unica": true,
-   "resultado": "El hecho anunciado no ocurrió: el paro nacional quedó convocado para el 19 de noviembre, siete días después del cierre del plazo. El juicio dijo «posibilidades parejas», así que no acertó ni erró: aportó el puntaje de una moneda."
+   "resultado": "El hecho anunciado no ocurrió: el paro nacional quedó convocado para el 19 de noviembre, siete días después del cierre del plazo. El juicio dijo «posibilidades parejas», así que no acertó ni erró: aportó el puntaje de una moneda.",
+   "plazo_vencido": false
   },
   {
    "id": "2026-10-13-MEX-I",
@@ -120,7 +127,8 @@
    "probabilidad": "improbable",
    "confianza": "baja",
    "fuente_unica": true,
-   "resultado": "Cerrada sin evidencia suficiente: las fuentes que el criterio nombra no se pudieron leer. Queda fuera del puntaje, que es lo que la casa hace con lo que no se resolvió — puntuarla sería inventar un resultado."
+   "resultado": "Cerrada sin evidencia suficiente: las fuentes que el criterio nombra no se pudieron leer. Queda fuera del puntaje, que es lo que la casa hace con lo que no se resolvió — puntuarla sería inventar un resultado.",
+   "plazo_vencido": false
   },
   {
    "id": "2026-09-25-CUB-I",
@@ -137,7 +145,8 @@
    "probabilidad": "posibilidades parejas",
    "confianza": "baja",
    "fuente_unica": true,
-   "resultado": "El hecho anunciado ocurrió: el episodio de bloqueos en Cuba se sostuvo. Ninguna ventana de siete días bajó del 2 %."
+   "resultado": "El hecho anunciado ocurrió: el episodio de bloqueos en Cuba se sostuvo. Ninguna ventana de siete días bajó del 2 %.",
+   "plazo_vencido": false
   },
   {
    "id": "2026-09-22-PER-S",
@@ -154,7 +163,8 @@
    "probabilidad": "improbable",
    "confianza": "baja",
    "fuente_unica": true,
-   "resultado": "El hecho anunciado no ocurrió: el mismo titular sigue en el cargo. El juicio dijo «improbable», así que acertó."
+   "resultado": "El hecho anunciado no ocurrió: el mismo titular sigue en el cargo. El juicio dijo «improbable», así que acertó.",
+   "plazo_vencido": false
   }
  ],
  "que_es": "Las alertas de FEMONOE, con lo mismo que dice cada pagina. Las en curso siempre; las cerradas, noventa dias.",
