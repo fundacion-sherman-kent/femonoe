@@ -1,0 +1,20 @@
+[
+ {
+  "letra": "C",
+  "fundamento": "Paraguay TV es el canal oficial del Estado paraguayo; como medio estatal tiene un sesgo conocido pero sus publicaciones pueden verificarse, aunque el historial en la muestra es limitado.",
+  "seguro": true,
+  "fuente": "Paraguay TV",
+  "iso3": "PRY",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ },
+ {
+  "letra": "?",
+  "fundamento": "Falta información sobre la trayectoria, reputación, estándares editoriales y propietarios de The Grenada Informer para evaluar su fiabilidad.",
+  "seguro": false,
+  "fuente": "The Grenada Informer",
+  "iso3": "GRD",
+  "modelo": "openai/gpt-oss-120b",
+  "legajo": "sin-calificar-2026-10-05.json"
+ }
+]
