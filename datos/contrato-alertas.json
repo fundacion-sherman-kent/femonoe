@@ -1,7 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "campos_raiz": [
   "alertas",
+  "esperan_veredicto",
   "estados_posibles",
   "generado_utc",
   "notas",
@@ -18,6 +19,7 @@
   "id",
   "nacida",
   "paises",
+  "plazo_vencido",
   "probabilidad",
   "resultado",
   "url",

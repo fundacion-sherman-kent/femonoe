@@ -2310,7 +2310,11 @@ def _alertas_json(alertas):
             "plazo_vencido": _vencio_el_plazo(a, hoy),
         })
     return {
-        "version": 1,
+        # 2 desde el 21/12/2026: entraron `plazo_vencido` por alerta y
+        # `esperan_veredicto` en la raiz. Se sube la version porque Ysyry solo
+        # vuelve a su respaldo si la version le resulta desconocida: con la
+        # misma version sigue leyendo, y lo que le llega esta mal.
+        "version": 2,
         "generado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "vigentes_total": sum(1 for x in salida if x["estado"] == "publicada"
                               and not x.get("plazo_vencido")),
