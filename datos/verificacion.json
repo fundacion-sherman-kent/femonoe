@@ -1,23 +1,23 @@
 {
- "fecha": "2026-12-15",
+ "fecha": "2026-12-21",
  "revisadas": 249,
- "vivas": 211,
- "con_problema": 38,
+ "vivas": 196,
+ "con_problema": 53,
  "detalle": [
   {
    "iso3": "BRA",
    "nombre": "Planalto notícias",
-   "estado": "quieta hace 1442 días"
+   "estado": "quieta hace 1449 días"
   },
   {
    "iso3": "BRA",
    "nombre": "Ministério da Defesa",
-   "estado": "quieta hace 1657 días"
+   "estado": "quieta hace 1664 días"
   },
   {
    "iso3": "CHL",
    "nombre": "BioBioChile",
-   "estado": "quieta hace 34 días"
+   "estado": "quieta hace 40 días"
   },
   {
    "iso3": "CHL",
@@ -47,17 +47,22 @@
   {
    "iso3": "BOL",
    "nombre": "Brújula Digital",
-   "estado": "quieta hace 1776 días"
-  },
-  {
-   "iso3": "BOL",
-   "nombre": "ABI",
-   "estado": "no responde (URLError)"
+   "estado": "quieta hace 1783 días"
   },
   {
    "iso3": "BOL",
    "nombre": "Presidencia BO",
-   "estado": "quieta hace 60 días"
+   "estado": "quieta hace 66 días"
+  },
+  {
+   "iso3": "COL",
+   "nombre": "Vorágine",
+   "estado": "HTTP 415"
+  },
+  {
+   "iso3": "COL",
+   "nombre": "Ejército CO",
+   "estado": "HTTP 403"
   },
   {
    "iso3": "COL",
@@ -71,7 +76,7 @@
   },
   {
    "iso3": "VEN",
-   "nombre": "TalCual",
+   "nombre": "El Pitazo",
    "estado": "HTTP 403"
   },
   {
@@ -80,9 +85,29 @@
    "estado": "no responde (URLError)"
   },
   {
+   "iso3": "GUY",
+   "nombre": "DPI Guyana",
+   "estado": "HTTP 415"
+  },
+  {
+   "iso3": "SUR",
+   "nombre": "Waterkant",
+   "estado": "HTTP 403"
+  },
+  {
+   "iso3": "SUR",
+   "nombre": "Politie Suriname",
+   "estado": "HTTP 415"
+  },
+  {
    "iso3": "BLZ",
    "nombre": "Channel 5 Belize",
    "estado": "no responde (URLError)"
+  },
+  {
+   "iso3": "BLZ",
+   "nombre": "Belize Press Office",
+   "estado": "HTTP 500"
   },
   {
    "iso3": "CRI",
@@ -97,12 +122,12 @@
   {
    "iso3": "HND",
    "nombre": "Secretaría de Seguridad HN",
-   "estado": "HTTP 500"
+   "estado": "no responde (URLError)"
   },
   {
    "iso3": "NIC",
    "nombre": "TN8",
-   "estado": "quieta hace 105 días"
+   "estado": "quieta hace 111 días"
   },
   {
    "iso3": "PAN",
@@ -112,7 +137,7 @@
   {
    "iso3": "PAN",
    "nombre": "Crítica",
-   "estado": "quieta hace 597 días"
+   "estado": "quieta hace 604 días"
   },
   {
    "iso3": "CUB",
@@ -120,8 +145,28 @@
    "estado": "HTTP 403"
   },
   {
+   "iso3": "HTI",
+   "nombre": "Le National",
+   "estado": "HTTP 415"
+  },
+  {
+   "iso3": "HTI",
+   "nombre": "Rezo Nodwes",
+   "estado": "HTTP 415"
+  },
+  {
    "iso3": "JAM",
    "nombre": "The Star JM",
+   "estado": "no responde (URLError)"
+  },
+  {
+   "iso3": "TTO",
+   "nombre": "Trinidad Express",
+   "estado": "HTTP 429"
+  },
+  {
+   "iso3": "BHS",
+   "nombre": "Tribune 242",
    "estado": "no responde (URLError)"
   },
   {
@@ -135,6 +180,16 @@
    "estado": "HTTP 403"
   },
   {
+   "iso3": "ATG",
+   "nombre": "Antigua Observer",
+   "estado": "HTTP 415"
+  },
+  {
+   "iso3": "ATG",
+   "nombre": "Real News Antigua",
+   "estado": "quieta hace 33 días"
+  },
+  {
    "iso3": "DMA",
    "nombre": "Emonews Dominica",
    "estado": "no es un feed"
@@ -142,12 +197,17 @@
   {
    "iso3": "GRD",
    "nombre": "Parliament GD",
-   "estado": "quieta hace 91 días"
+   "estado": "HTTP 415"
+  },
+  {
+   "iso3": "KNA",
+   "nombre": "The St Kitts Nevis Observer",
+   "estado": "no es un feed"
   },
   {
    "iso3": "LCA",
    "nombre": "St Lucia Star",
-   "estado": "quieta hace 47 días"
+   "estado": "quieta hace 54 días"
   },
   {
    "iso3": "LCA",
@@ -157,7 +217,7 @@
   {
    "iso3": "VCT",
    "nombre": "Searchlight",
-   "estado": "quieta hace 70 días"
+   "estado": "quieta hace 77 días"
   },
   {
    "iso3": "VCT",
@@ -165,13 +225,13 @@
    "estado": "no responde (URLError)"
   },
   {
-   "iso3": "BRA",
-   "nombre": "CBN Radio",
+   "iso3": "VEN",
+   "nombre": "Globovisión",
    "estado": "no es un feed"
   },
   {
-   "iso3": "MEX",
-   "nombre": "Instituto Nacional Electoral",
+   "iso3": "BLZ",
+   "nombre": "Love FM",
    "estado": "no es un feed"
   },
   {
@@ -180,14 +240,29 @@
    "estado": "HTTP 403"
   },
   {
+   "iso3": "DOM",
+   "nombre": "Fundación Global Democracia y Desarrollo",
+   "estado": "HTTP 415"
+  },
+  {
    "iso3": "GRD",
    "nombre": "The Grenada Informer",
-   "estado": "quieta hace 38 días"
+   "estado": "no es un feed"
+  },
+  {
+   "iso3": "GRD",
+   "nombre": "The New Today",
+   "estado": "no es un feed"
   },
   {
    "iso3": "VCT",
    "nombre": "Oficina Electoral de San Vicente y las Granadinas",
    "estado": "no responde (URLError)"
+  },
+  {
+   "iso3": "TTO",
+   "nombre": "Elections and Boundaries Commission",
+   "estado": "HTTP 415"
   },
   {
    "iso3": "VCT",
