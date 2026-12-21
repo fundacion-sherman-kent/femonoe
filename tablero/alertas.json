@@ -1,8 +1,8 @@
 {
- "version": 1,
- "generado_utc": "2026-12-21T12:10:16Z",
+ "version": 2,
+ "generado_utc": "2026-12-21T13:59:40Z",
  "vigentes_total": 2,
- "esperan_veredicto": 2,
+ "esperan_veredicto": 0,
  "alertas": [
   {
    "id": "2026-12-02-GTM-S",
@@ -48,15 +48,15 @@
    ],
    "zona": null,
    "eje": "G",
-   "estado": "publicada",
+   "estado": "vencida",
    "nacida": "2026-11-28",
    "vence": "2026-12-19",
    "enunciado": "La Asamblea Nacional de Venezuela sancionaría —aprobación en segunda discusión— el instrumento que deroga expresamente la Ley Orgánica Libertador Simón Bolívar contra el Bloqueo Imperialista y en Defensa de la República Bolivariana de Venezuela, entre el 28 de noviembre y el 19 de diciembre de 2026 inclusive.",
    "probabilidad": "posibilidades parejas",
    "confianza": "media",
    "fuente_unica": false,
-   "resultado": null,
-   "plazo_vencido": true
+   "resultado": "El hecho anunciado no ocurrió: la Asamblea Nacional no sancionó la derogatoria dentro del plazo. No se cierra por el silencio oficial —que en Venezuela no prueba nada— sino por la corroboración activa que el propio criterio exige. El juicio dijo “posibilidades parejas”, así que no acertó ni erró: aportó el puntaje de una moneda.",
+   "plazo_vencido": false
   },
   {
    "id": "2026-11-25-COL-S",
@@ -66,15 +66,15 @@
    ],
    "zona": null,
    "eje": "S",
-   "estado": "publicada",
+   "estado": "vencida",
    "nacida": "2026-11-28",
    "vence": "2026-12-18",
    "enunciado": "El Gobierno Nacional de Colombia radicaría ante el Congreso de la República, entre el 28 de noviembre y el 16 de diciembre de 2026 inclusive, el proyecto de Estatuto Antiterrorista —en cualquiera de sus dos piezas anunciadas, la estatutaria o la ordinaria—, suscrito por un ministro del despacho, antes del cierre de las sesiones ordinarias del período.",
    "probabilidad": "improbable",
    "confianza": "media",
    "fuente_unica": false,
-   "resultado": null,
-   "plazo_vencido": true
+   "resultado": "El hecho anunciado no ocurrió: el Estatuto Antiterrorista no se radicó ante el Congreso dentro del plazo, ni con firma ministerial ni sin ella. El juicio dijo “improbable”, así que acertó.",
+   "plazo_vencido": false
   },
   {
    "id": "2026-10-22-BRA-G",
