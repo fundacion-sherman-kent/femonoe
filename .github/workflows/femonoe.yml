@@ -325,6 +325,20 @@ jobs:
         timeout-minutes: 2   # medido: 1 s
         run: python control_vencimientos.py
 
+      # **El gemelo de cierre de `expediente.py`.** Aquél arma lo que el panel
+      # necesita para ABRIR una alerta; éste, lo que la dirección necesita para
+      # CERRARLA. El 20/12/2026 armar a mano los dos expedientes vencidos llevó
+      # una tarde: copiar el criterio, probar uno por uno los canales que nombra,
+      # buscar la cláusula de silencio y la lista de exclusiones. Todo eso es
+      # trabajo de robot, y además caduca —probar los canales el día que se juzga
+      # vale más que haberlos probado al abrir la alerta—. No decide nada: deja
+      # los apartados de evidencia vacíos y rotulados, y no pisa un expediente
+      # que ya exista. Va DESPUÉS del control, que es quien sabe cuáles vencieron.
+      - name: Expediente de cierre · armado solo al vencer la alerta
+        timeout-minutes: 6   # medido: 27 s la alerta con más canales
+        continue-on-error: true
+        run: python expediente_cierre.py
+
       # **El calendario falla callado, y este paso es su voz.** No se cae, no tira
       # error: simplemente no tiene el nodo, y el expediente sale igual con la
       # frase "sin fechas institucionales", que se lee como un hallazgo sobre el
