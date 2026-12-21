@@ -142,13 +142,5 @@
   "titulo": "3 km S of Nueva Palestina, Mexico",
   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4",
   "fecha": "2026-11-30"
- },
- {
-  "iso3": "PER",
-  "fuente": "USGS",
-  "nivel": "M6.7",
-  "titulo": "13 km NE of Carhuamayo, Peru",
-  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucfm",
-  "fecha": "2026-11-21"
  }
 ]
