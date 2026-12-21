@@ -36,6 +36,13 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 ALERTAS = RAIZ / "alertas"
 TOLERANCIA = 3
+# Desde este día el cierre sin prosa ni vías verificadas va en ROJO. Antes de él
+# se informa y no frena: al nacer el control había tres cierres del 17/11/2026
+# con leyenda en prosa pero sin vías, y un control que frena la corrida por algo
+# ya sabido deja la plataforma sin salir todos los días, y a los quince nadie lo
+# mira. Es la regla de la casa: lo ya declarado se publica a la vista, el rojo
+# se guarda para la novedad.
+DESDE_QUE_EXIGE_PROSA = "2026-12-21"
 
 
 def vencidas_sin_juzgar(hoy=None):
@@ -60,11 +67,48 @@ def vencidas_sin_juzgar(hoy=None):
     return fuera
 
 
+def cerradas_sin_prosa():
+    """Las cerradas cuya leyenda es el valor crudo que escribe el motor.
+
+    `alerta.py vencer` guarda como leyenda el texto de RESULTADOS —"no ocurrió",
+    a secas—, pero la casa cierra en prosa: por qué se resolvió así, si la banda
+    acertó, y el detalle de cada vía verificada con enlace y fecha de lectura.
+    El 21/12/2026 las dos primeras alertas que se cerraron con el control ya
+    puesto salieron con el veredicto pelado, y lo encontró una persona
+    comparándolas a mano con una cerrada anterior. Lo que se encuentra a mano se
+    encuentra una vez.
+    """
+    crudas = {"ocurrió", "no ocurrió", "vencida sin evidencia suficiente"}
+    flojas = []
+    for f in sorted(ALERTAS.glob("*.json")):
+        if f.name.endswith("-dictamen.json"):
+            continue
+        a = json.loads(f.read_text(encoding="utf-8"))
+        r = a.get("resultado") or {}
+        if not r or a.get("estado") != "vencida":
+            continue
+        falta = []
+        if (r.get("leyenda") or "").strip() in crudas:
+            falta.append("leyenda sin prosa")
+        if not r.get("verificacion"):
+            falta.append("sin vías de verificación")
+        if falta:
+            flojas.append((a, falta))
+    return flojas
+
+
 def main():
     fuera = vencidas_sin_juzgar()
-    if not fuera:
-        print("Control de vencimientos: ninguna alerta venció sin juzgar.")
+    flojas = cerradas_sin_prosa()
+    if not fuera and not flojas:
+        print("Control de vencimientos: ninguna alerta venció sin juzgar, "
+              "y toda cerrada explica por qué.")
         return 0
+    if not fuera:
+        print(f"Control de vencimientos: ninguna venció sin juzgar, pero "
+              f"{len(flojas)} cerrada{'s' if len(flojas) != 1 else ''} "
+              f"sin explicar por qué.\n")
+        return _informar_flojas(flojas)
     graves = [x for x in fuera if x[1] is None or x[1] > TOLERANCIA]
     print(f"Control de vencimientos: {len(fuera)} "
           f"{'alerta venció' if len(fuera) == 1 else 'alertas vencieron'} sin juzgar.\n")
@@ -86,10 +130,38 @@ def main():
         print(f"  Pasados {TOLERANCIA} días no es un trámite demorado: es un juicio")
         print("  abandonado, y la página sigue diciendo que esas alertas están abiertas.")
         return 1
+    if flojas:
+        _informar_flojas(flojas)
     print(f"  Dentro de la gracia de {TOLERANCIA} días: no frena la corrida.")
     print("  El criterio suele apoyarse en un boletín oficial que sale con atraso,")
     print("  y juzgar antes de que la fuente publique es juzgar sin la fuente.")
     return 0
+
+
+def _informar_flojas(flojas):
+    """Una alerta cerrada que no dice por qué no es un cierre: es un número."""
+    nuevas = [(a, f) for a, f in flojas
+              if (a["resultado"].get("cerrada") or "") >= DESDE_QUE_EXIGE_PROSA]
+    for a, falta in flojas:
+        r = a["resultado"]
+        print(f"  {a['id']} · {a['pais']} · cerrada el {r.get('cerrada')} "
+              f"como “{r.get('leyenda')}”")
+        print(f"      le falta: {', y '.join(falta)}")
+        print("")
+    print("  El marcador cuenta el resultado, pero el lector lee la leyenda: una")
+    print("  alerta cerrada que no dice por qué se resolvió así, ni contra qué se")
+    print("  verificó, publica un veredicto sin rastro. Se escribe en el campo")
+    print("  `resultado.leyenda` y en `resultado.verificacion` del expediente.")
+    if not nuevas:
+        print(f"\n  Todas son anteriores al {DESDE_QUE_EXIGE_PROSA}: ya estaban "
+              "así cuando nació este\n  control, así que se informan y no frenan "
+              "la corrida. Se completan cuando\n  la dirección lo disponga, "
+              "porque reescribir un cierre ya publicado es\n  corregir algo "
+              "entregado.")
+        return 0
+    print(f"\n  EN ROJO: {', '.join(a['id'] for a, _ in nuevas)}. Se cerró con este "
+          "control ya\n  puesto, así que no hay excusa de herencia.")
+    return 1
 
 
 if __name__ == "__main__":
