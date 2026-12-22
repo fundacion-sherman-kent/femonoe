@@ -1,0 +1,443 @@
+{
+ "fecha": "2026-12-21",
+ "umbrales_version": "1.4",
+ "umbrales_huella": "756646726932",
+ "cantidad": 12,
+ "senales": [
+  {
+   "iso3": "ATG",
+   "eje": "entorno informativo",
+   "pais": "Antigua y Barbuda",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "ioda",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "ATG",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-21",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ],
+   "redes_por_presencia": 5
+  },
+  {
+   "iso3": "BHS",
+   "eje": "entorno informativo",
+   "pais": "Bahamas",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "BHS",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-21",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ]
+  },
+  {
+   "iso3": "BLZ",
+   "eje": "entorno informativo",
+   "pais": "Belice",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "BLZ",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-21",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ]
+  },
+  {
+   "iso3": "BRB",
+   "eje": "entorno informativo",
+   "pais": "Barbados",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "BRB",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-21",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ]
+  },
+  {
+   "iso3": "DMA",
+   "eje": "entorno informativo",
+   "pais": "Dominica",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "DMA",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-21",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ]
+  },
+  {
+   "iso3": "GRD",
+   "eje": "entorno informativo",
+   "pais": "Granada",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "GRD",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-21",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ]
+  },
+  {
+   "iso3": "GUY",
+   "eje": "entorno informativo",
+   "pais": "Guyana",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "GUY",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-21",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ]
+  },
+  {
+   "iso3": "HTI",
+   "eje": "entorno informativo",
+   "pais": "Haití",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "HTI",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-21",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ]
+  },
+  {
+   "iso3": "KNA",
+   "eje": "entorno informativo",
+   "pais": "San Cristóbal y Nieves",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "KNA",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-21",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ]
+  },
+  {
+   "iso3": "LCA",
+   "eje": "entorno informativo",
+   "pais": "Santa Lucía",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "LCA",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-21",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ]
+  },
+  {
+   "iso3": "SUR",
+   "eje": "entorno informativo",
+   "pais": "Surinam",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "SUR",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-21",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ]
+  },
+  {
+   "iso3": "VCT",
+   "eje": "entorno informativo",
+   "pais": "San Vicente y las Granadinas",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": true,
+   "dos_ejes": false,
+   "familias": [
+    "ioda"
+   ],
+   "familias_que_corroboran": [
+    "ioda"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 0,
+   "senales": [
+    {
+     "eje": "entorno informativo",
+     "codigo": "I-1",
+     "familia": "ioda",
+     "nivel": "critical",
+     "criticas_minimas": 3,
+     "sostenidas_minimas": 1,
+     "que_es_sostenida": "Una crítica que no registra alerta de recuperación de la misma medición dentro de las seis horas. Sin alerta de recuperación cuenta como sostenida: el corte sigue abierto, que es lo más grave y no lo menos.",
+     "iso3": "VCT",
+     "senal": "ioda_corte",
+     "clase": "hecho_duro",
+     "fecha": "2026-12-21",
+     "valor": 3.0,
+     "sostenidas": 1.0,
+     "detalle": "3 alertas críticas de corte en el día, 1 sin recuperarse en seis horas"
+    }
+   ]
+  }
+ ]
+}
