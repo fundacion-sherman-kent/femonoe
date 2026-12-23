@@ -18468,6 +18468,15 @@
   "url": "https://ioda.inetintel.cc.gatech.edu/"
  },
  {
+  "id": "ioda-GUY-1797195600-bgp",
+  "fecha": "2026-12-13",
+  "iso3": "GUY",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
   "id": "ioda-GUY-1797210000-bgp",
   "fecha": "2026-12-14",
   "iso3": "GUY",
@@ -20154,6 +20163,15 @@
   "id": "ioda-VCT-1797907500-bgp",
   "fecha": "2026-12-22",
   "iso3": "VCT",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-VEN-1798044600-bgp",
+  "fecha": "2026-12-23",
+  "iso3": "VEN",
   "senal": "ioda_corte",
   "detalle": "alerta crítica de bgp",
   "fuente": "IODA, Georgia Tech",
