@@ -20185,5 +20185,77 @@
   "detalle": "alerta crítica de bgp",
   "fuente": "IODA, Georgia Tech",
   "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-ARG-1798082460-merit-nt",
+  "fecha": "2026-12-24",
+  "iso3": "ARG",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de merit-nt",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-BRA-1798082520-merit-nt",
+  "fecha": "2026-12-24",
+  "iso3": "BRA",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de merit-nt",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-CHL-1798082460-merit-nt",
+  "fecha": "2026-12-24",
+  "iso3": "CHL",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de merit-nt",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-COL-1798082520-merit-nt",
+  "fecha": "2026-12-24",
+  "iso3": "COL",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de merit-nt",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-ECU-1798082520-merit-nt",
+  "fecha": "2026-12-24",
+  "iso3": "ECU",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de merit-nt",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-VEN-1798082460-merit-nt",
+  "fecha": "2026-12-24",
+  "iso3": "VEN",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de merit-nt",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-MEX-1798082460-merit-nt",
+  "fecha": "2026-12-24",
+  "iso3": "MEX",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de merit-nt",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-DOM-1798082460-merit-nt",
+  "fecha": "2026-12-24",
+  "iso3": "DOM",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de merit-nt",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
  }
 ]

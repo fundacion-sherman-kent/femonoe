@@ -13,10 +13,6 @@
     "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
    },
    {
-    "control": "no puede fallar",
-    "que_dice": "Ningún analista escribió la prueba del criterio corrida hacia atrás. Sin eso no se sabe si el criterio discrimina o se cumple siempre."
-   },
-   {
     "control": "fuente ciega",
     "que_dice": "El criterio no nombra ninguna fuente consultable. Sin fuente nombrada, resolver la alerta es una opinión."
    }
@@ -29,10 +25,6 @@
    {
     "control": "sin ventana",
     "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
-   },
-   {
-    "control": "no puede fallar",
-    "que_dice": "Ningún analista escribió la prueba del criterio corrida hacia atrás. Sin eso no se sabe si el criterio discrimina o se cumple siempre."
    },
    {
     "control": "fuente ciega",
@@ -49,10 +41,6 @@
     "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
    },
    {
-    "control": "no puede fallar",
-    "que_dice": "Ningún analista escribió la prueba del criterio corrida hacia atrás. Sin eso no se sabe si el criterio discrimina o se cumple siempre."
-   },
-   {
     "control": "fuente ciega",
     "que_dice": "El criterio no nombra ninguna fuente consultable. Sin fuente nombrada, resolver la alerta es una opinión."
    }
@@ -65,10 +53,6 @@
    {
     "control": "sin ventana",
     "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
-   },
-   {
-    "control": "no puede fallar",
-    "que_dice": "Ningún analista escribió la prueba del criterio corrida hacia atrás. Sin eso no se sabe si el criterio discrimina o se cumple siempre."
    },
    {
     "control": "fuente ciega",
@@ -85,10 +69,6 @@
     "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
    },
    {
-    "control": "no puede fallar",
-    "que_dice": "Ningún analista escribió la prueba del criterio corrida hacia atrás. Sin eso no se sabe si el criterio discrimina o se cumple siempre."
-   },
-   {
     "control": "fuente ciega",
     "que_dice": "El criterio no nombra ninguna fuente consultable. Sin fuente nombrada, resolver la alerta es una opinión."
    }
@@ -101,10 +81,6 @@
    {
     "control": "sin ventana",
     "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
-   },
-   {
-    "control": "no puede fallar",
-    "que_dice": "Ningún analista escribió la prueba del criterio corrida hacia atrás. Sin eso no se sabe si el criterio discrimina o se cumple siempre."
    },
    {
     "control": "fuente ciega",
@@ -121,10 +97,6 @@
     "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
    },
    {
-    "control": "no puede fallar",
-    "que_dice": "Ningún analista escribió la prueba del criterio corrida hacia atrás. Sin eso no se sabe si el criterio discrimina o se cumple siempre."
-   },
-   {
     "control": "fuente ciega",
     "que_dice": "El criterio no nombra ninguna fuente consultable. Sin fuente nombrada, resolver la alerta es una opinión."
    }
@@ -137,10 +109,6 @@
    {
     "control": "sin ventana",
     "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
-   },
-   {
-    "control": "no puede fallar",
-    "que_dice": "Ningún analista escribió la prueba del criterio corrida hacia atrás. Sin eso no se sabe si el criterio discrimina o se cumple siempre."
    },
    {
     "control": "fuente ciega",
@@ -157,10 +125,6 @@
     "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
    },
    {
-    "control": "no puede fallar",
-    "que_dice": "Ningún analista escribió la prueba del criterio corrida hacia atrás. Sin eso no se sabe si el criterio discrimina o se cumple siempre."
-   },
-   {
     "control": "fuente ciega",
     "que_dice": "El criterio no nombra ninguna fuente consultable. Sin fuente nombrada, resolver la alerta es una opinión."
    }
@@ -173,10 +137,6 @@
    {
     "control": "sin ventana",
     "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
-   },
-   {
-    "control": "no puede fallar",
-    "que_dice": "Ningún analista escribió la prueba del criterio corrida hacia atrás. Sin eso no se sabe si el criterio discrimina o se cumple siempre."
    },
    {
     "control": "fuente ciega",
