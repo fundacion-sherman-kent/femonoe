@@ -76,7 +76,14 @@ def _dominios(texto):
                           _plano(texto)))
 
 
-ARCHIVOS = (".json", ".csv", ".md", ".py", ".html", ".pdf", ".xml", ".txt")
+# Extensiones que una URL o una cita de archivo trae al final. **Ninguna de
+# estas es un dominio de primer nivel**, y por eso se filtran por extension; las
+# que SI lo son -.py Paraguay, .md Moldavia, .sh Santa Elena- las salva
+# `_parece_anfitrion`. `.htm` falto hasta el 23/12/2026 y por eso el control
+# informaba `mpv1405.htm`, el nombre de archivo de una norma brasilena en el
+# repositorio de Planalto, como una fuente que no responde: lo encontro el panel.
+ARCHIVOS = (".json", ".csv", ".md", ".py", ".html", ".htm", ".pdf", ".xml",
+            ".txt", ".php", ".asp", ".aspx", ".jsp", ".shtml", ".docx", ".xlsx")
 
 
 SEGUNDO_NIVEL = {"com", "gov", "org", "net", "edu", "mil", "co", "ac", "gob", "web"}
