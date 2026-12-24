@@ -79,6 +79,47 @@ def _dominios(texto):
 ARCHIVOS = (".json", ".csv", ".md", ".py", ".html", ".pdf", ".xml", ".txt")
 
 
+SEGUNDO_NIVEL = {"com", "gov", "org", "net", "edu", "mil", "co", "ac", "gob", "web"}
+
+
+def _parece_anfitrion(d):
+    """Distingue `abc.com.py` de `control_criterio.py`, que terminan igual.
+
+    **EL DEFECTO QUE ESTO REPARA, Y QUE FUE MIO.** El 21/12/2026 escribi
+    `_canales` para sacar del control los numeros que un criterio escribe con
+    punto —la hora «23.59», la Gaceta «6.859»—, y filtre por extension de
+    archivo. Pero **`.py` no es solo la extension de Python: es el dominio de
+    primer nivel del Paraguay.** El filtro borraba `abc.com.py`,
+    `hoy.com.py`, `conatel.gov.py` y `copaco.com.py`, o sea TODOS los canales
+    paraguayos, y un criterio del Paraguay que citara solo canales nacionales
+    disparaba el hallazgo falso «no nombra ninguna fuente consultable» en el
+    control que habilita al panel. Con `--con-red` esos canales ademas no se
+    probaban nunca.
+
+    Lo encontraron dos analistas del panel del 23/12/2026, cada uno por su
+    cuenta y los dos con la reproduccion escrita. **Es exactamente la falla que
+    yo habia ido a corregir esa misma manana** —informar como muerto un canal
+    que esta vivo— cometida de nuevo dos horas despues y en el mismo archivo.
+    La leccion no es sobre Paraguay: es que una lista de extensiones no sabe
+    nada de dominios, y la colision estaba a la vista (`.md` es Moldavia y
+    `.sh` es Santa Elena).
+
+    **La regla.** Un anfitrion de verdad tiene tres etiquetas o mas
+    —`abc.com.py`, `www.conatel.gov.py`— o lleva un segundo nivel de los que
+    usan los Estados —`com`, `gov`, `org`...—. Un archivo tiene dos y su
+    primera etiqueta no es ninguna de esas: `control_criterio.py`,
+    `tecnicas.md`, `frescura.json`.
+
+    **Lo que esta regla NO resuelve, y queda dicho:** un dominio paraguayo de
+    dos etiquetas sin segundo nivel, del tipo `senatics.py`, se sigue leyendo
+    como archivo. No aparece en ningun criterio vigente y se prefirio no
+    ensanchar la regla hasta tener un caso real, porque ensancharla devuelve el
+    ruido que `_canales` vino a sacar.
+    """
+    e = d.split(".")
+    return len(e) >= 3 or (len(e) == 2 and e[0].lower() in SEGUNDO_NIVEL)
+
+
 def _canales(texto):
     """Los dominios de un texto que de verdad son canales consultables.
 
@@ -95,7 +136,9 @@ def _canales(texto):
     """
     fuera = set()
     for d in _dominios(texto):
-        if d.endswith(ARCHIVOS) or "." not in d:
+        if "." not in d:
+            continue
+        if d.endswith(ARCHIVOS) and not _parece_anfitrion(d):
             continue
         etiquetas = d.split(".")
         tope = etiquetas[-1]
