@@ -4,7 +4,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
+  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
  },
  {
@@ -12,7 +12,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
+  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
  },
  {
@@ -20,7 +20,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
+  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
  },
  {
@@ -28,7 +28,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
+  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
  },
  {
@@ -36,7 +36,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
+  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
  },
  {
@@ -44,7 +44,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
+  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
  },
  {
@@ -52,7 +52,15 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
+  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
+  "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
+ },
+ {
+  "iso3": "PAN",
+  "fuente": "GDACS",
+  "nivel": "orange",
+  "fecha": "2026-07-03",
+  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
  },
  {
@@ -60,7 +68,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
+  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
  },
  {
@@ -68,7 +76,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salvador",
+  "titulo": "Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, Panama, El Salvador",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1027449"
  },
  {
@@ -76,7 +84,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
+  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
  },
  {
@@ -84,7 +92,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
+  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
  },
  {
@@ -92,7 +100,15 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
+  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
+  "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
+ },
+ {
+  "iso3": "ECU",
+  "fuente": "GDACS",
+  "nivel": "orange",
+  "fecha": "2026-07-03",
+  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
  },
  {
@@ -100,7 +116,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
+  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
  },
  {
@@ -108,7 +124,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
+  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
  },
  {
@@ -116,7 +132,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
+  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
  },
  {
@@ -124,7 +140,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
+  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
  },
  {
@@ -132,7 +148,7 @@
   "fuente": "GDACS",
   "nivel": "orange",
   "fecha": "2026-07-03",
-  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
+  "titulo": "Drought is on going in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
  },
  {
