@@ -19107,6 +19107,15 @@
   "url": "https://ioda.inetintel.cc.gatech.edu/"
  },
  {
+  "id": "ioda-LCA-1797210000-bgp",
+  "fecha": "2026-12-14",
+  "iso3": "LCA",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
   "id": "ioda-GUY-1797300000-bgp",
   "fecha": "2026-12-15",
   "iso3": "GUY",
