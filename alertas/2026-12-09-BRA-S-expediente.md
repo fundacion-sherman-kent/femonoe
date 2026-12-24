@@ -9,7 +9,7 @@ Señal del 2026-12-09. Umbrales 1.4. Familias que la sostienen: hechos_gdelt, re
 ## 2 · La serie, ya medida
 
 **eventos_violencia** · 90 días: mediana 15.0, desviación mediana 7.0, máximo 51.
-Últimos 30 días: 14 8 15 13 8 1 10 35 8 8 5 5 7 7 5 22 8 14 16 2 17 17 17 22 16 3 8 20 32 35
+Últimos 30 días: 14 8 15 13 8 1 10 35 8 8 5 5 7 7 5 22 8 14 16 2 17 17 17 22 16 3 8 20 32 41
 
 Tasa base de persistencia: la señal cruzó este valor 20 veces en 400 días y volvió a cruzarlo dentro de los 21 días siguientes en 12 de ellas (63%). **Mide persistencia de la señal, no probabilidad del hecho.**
 
@@ -21,7 +21,7 @@ Tasa base de persistencia: la señal cruzó este valor 20 veces en 400 días y v
 
 ## 4 · Contexto de desastres
 
-- 2026-07-03 · orange · Drought is on going in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venez
+- 2026-07-03 · orange · Drought is on going in Aruba, Bolivia, Brazil, Colombia, , French Guiana, Guyana, Panama, Peru, Suriname, Vene
 
 ## 5 · Mensajes públicos de cuentas del país, 5 días, filtrados por el eje
 

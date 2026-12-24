@@ -19,7 +19,7 @@ Tasa base de persistencia: la señal cruzó este valor 105 veces en 400 días y 
 
 ## 4 · Contexto de desastres
 
-- 2026-07-03 · orange · Drought is on going in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, E
+- 2026-07-03 · orange · Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salv
 
 ## 5 · Mensajes públicos de cuentas del país, 5 días, filtrados por el eje
 

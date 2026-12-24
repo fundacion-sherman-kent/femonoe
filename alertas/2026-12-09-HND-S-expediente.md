@@ -18,6 +18,10 @@ Tasa base de persistencia: la señal cruzó este valor 8 veces en 400 días y vo
 - 2026-10-31 · Cierre del período ordinario de sesiones · Congreso Nacional (sin confirmar)
 - 2027-01-25 · Apertura del período ordinario de sesiones · Congreso Nacional (sin confirmar)
 
+## 4 · Contexto de desastres
+
+- 2026-07-03 · orange · Drought is on going in Belize, Costa Rica, Dominican Republic, Guatemala, Honduras, Mexico, Nicaragua, El Salv
+
 ## 5 · Mensajes públicos de cuentas del país, 5 días, filtrados por el eje
 
 > No es prensa y no debe leerse como tal: son mensajes de redes de cuentas radicadas en el país, sin emisor acreditado. Sirven para ver de qué se habla, no para sostener un hecho. Un dato que sólo aparece acá entra marcado y con la credibilidad descendida.

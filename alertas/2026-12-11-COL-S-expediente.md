@@ -20,7 +20,7 @@ Tasa base de persistencia: la señal cruzó este valor 30 veces en 400 días y v
 
 ## 4 · Contexto de desastres
 
-- 2026-07-03 · orange · Drought is on going in Aruba, Brazil, Colombia, , French Guiana, Guyana, Panama, Suriname, Venezuela
+- 2026-07-03 · orange · Drought is on going in Aruba, Bolivia, Brazil, Colombia, , French Guiana, Guyana, Panama, Peru, Suriname, Vene
 
 ## 5 · Mensajes públicos de cuentas del país, 5 días, filtrados por el eje
 
@@ -69,8 +69,8 @@ Tasa base de persistencia: la señal cruzó este valor 30 veces en 400 días y v
 
 ## 6 · Antecedentes de este Estado
 
-- 2026-11-28 · seguridad · publicada
 - 2026-10-22 · gobernabilidad · vencida · El hecho anunciado no ocurrió: el paro nacional quedó convocado para el 19 de noviembre, siete días después del cierre del plazo. El juicio dijo «posibilidades parejas», así que no acertó ni erró: aportó el puntaje de una moneda.
+- 2026-11-28 · seguridad · vencida · El hecho anunciado no ocurrió: el Estatuto Antiterrorista no se radicó ante el Congreso dentro del plazo, ni con firma ministerial ni sin ella. El juicio dijo “improbable”, así que acertó.
 
 ---
 
