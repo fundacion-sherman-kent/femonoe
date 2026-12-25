@@ -1,6 +1,6 @@
 {
  "dia": "20261225",
- "ultimo_sello": "20261225074500",
+ "ultimo_sello": "20261225091500",
  "protesta": {
   "VEN": 1,
   "CUB": 2
@@ -9,16 +9,16 @@
   "BLZ": 2,
   "CUB": 6,
   "VEN": 2,
-  "MEX": 10,
+  "MEX": 19,
   "BRB": 2,
   "BRA": 1,
-  "ARG": 2,
+  "ARG": 4,
   "CHL": 2,
   "COL": 1,
   "SUR": 1,
   "ECU": 2,
   "PER": 2
  },
- "porciones_contadas": 32,
- "medido": "2026-12-25T08:07:48+00:00"
+ "porciones_contadas": 38,
+ "medido": "2026-12-25T09:12:45+00:00"
 }
