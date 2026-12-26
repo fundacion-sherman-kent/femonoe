@@ -20329,5 +20329,14 @@
   "detalle": "alerta crítica de merit-nt",
   "fuente": "IODA, Georgia Tech",
   "url": "https://ioda.inetintel.cc.gatech.edu/"
+ },
+ {
+  "id": "ioda-VEN-1798240500-bgp",
+  "fecha": "2026-12-25",
+  "iso3": "VEN",
+  "senal": "ioda_corte",
+  "detalle": "alerta crítica de bgp",
+  "fuente": "IODA, Georgia Tech",
+  "url": "https://ioda.inetintel.cc.gatech.edu/"
  }
 ]
