@@ -1,33 +1,33 @@
 {
- "fecha": "2026-12-21",
+ "fecha": "2026-12-28",
  "revisadas": 249,
- "vivas": 196,
- "con_problema": 53,
+ "vivas": 204,
+ "con_problema": 45,
  "detalle": [
   {
    "iso3": "BRA",
    "nombre": "Planalto notícias",
-   "estado": "quieta hace 1449 días"
+   "estado": "quieta hace 1456 días"
   },
   {
    "iso3": "BRA",
    "nombre": "Ministério da Defesa",
-   "estado": "quieta hace 1664 días"
+   "estado": "quieta hace 1671 días"
   },
   {
    "iso3": "CHL",
    "nombre": "BioBioChile",
-   "estado": "quieta hace 40 días"
+   "estado": "quieta hace 47 días"
+  },
+  {
+   "iso3": "CHL",
+   "nombre": "Fiscalía CL",
+   "estado": "quieta hace 34 días"
   },
   {
    "iso3": "CHL",
    "nombre": "Subdere",
    "estado": "HTTP 418"
-  },
-  {
-   "iso3": "PRY",
-   "nombre": "Unicanal",
-   "estado": "HTTP 404"
   },
   {
    "iso3": "PRY",
@@ -47,22 +47,12 @@
   {
    "iso3": "BOL",
    "nombre": "Brújula Digital",
-   "estado": "quieta hace 1783 días"
+   "estado": "quieta hace 1790 días"
   },
   {
    "iso3": "BOL",
    "nombre": "Presidencia BO",
-   "estado": "quieta hace 66 días"
-  },
-  {
-   "iso3": "COL",
-   "nombre": "Vorágine",
-   "estado": "HTTP 415"
-  },
-  {
-   "iso3": "COL",
-   "nombre": "Ejército CO",
-   "estado": "HTTP 403"
+   "estado": "quieta hace 74 días"
   },
   {
    "iso3": "COL",
@@ -76,7 +66,7 @@
   },
   {
    "iso3": "VEN",
-   "nombre": "El Pitazo",
+   "nombre": "TalCual",
    "estado": "HTTP 403"
   },
   {
@@ -86,8 +76,8 @@
   },
   {
    "iso3": "GUY",
-   "nombre": "DPI Guyana",
-   "estado": "HTTP 415"
+   "nombre": "Ministry of Home Affairs GY",
+   "estado": "quieta hace 37 días"
   },
   {
    "iso3": "SUR",
@@ -95,24 +85,24 @@
    "estado": "HTTP 403"
   },
   {
-   "iso3": "SUR",
-   "nombre": "Politie Suriname",
-   "estado": "HTTP 415"
-  },
-  {
    "iso3": "BLZ",
    "nombre": "Channel 5 Belize",
    "estado": "no responde (URLError)"
   },
   {
-   "iso3": "BLZ",
-   "nombre": "Belize Press Office",
-   "estado": "HTTP 500"
-  },
-  {
    "iso3": "CRI",
    "nombre": "Semanario Universidad",
    "estado": "HTTP 530"
+  },
+  {
+   "iso3": "CRI",
+   "nombre": "Presidencia CR",
+   "estado": "quieta hace 31 días"
+  },
+  {
+   "iso3": "SLV",
+   "nombre": "Revista Factum",
+   "estado": "quieta hace 34 días"
   },
   {
    "iso3": "SLV",
@@ -127,7 +117,7 @@
   {
    "iso3": "NIC",
    "nombre": "TN8",
-   "estado": "quieta hace 111 días"
+   "estado": "quieta hace 118 días"
   },
   {
    "iso3": "PAN",
@@ -137,7 +127,17 @@
   {
    "iso3": "PAN",
    "nombre": "Crítica",
-   "estado": "quieta hace 604 días"
+   "estado": "quieta hace 611 días"
+  },
+  {
+   "iso3": "CUB",
+   "nombre": "Granma",
+   "estado": "no responde (URLError)"
+  },
+  {
+   "iso3": "CUB",
+   "nombre": "Presidencia CU",
+   "estado": "no responde (URLError)"
   },
   {
    "iso3": "CUB",
@@ -145,33 +145,13 @@
    "estado": "HTTP 403"
   },
   {
-   "iso3": "HTI",
-   "nombre": "Le National",
-   "estado": "HTTP 415"
-  },
-  {
-   "iso3": "HTI",
-   "nombre": "Rezo Nodwes",
-   "estado": "HTTP 415"
-  },
-  {
    "iso3": "JAM",
    "nombre": "The Star JM",
    "estado": "no responde (URLError)"
   },
   {
-   "iso3": "TTO",
-   "nombre": "Trinidad Express",
-   "estado": "HTTP 429"
-  },
-  {
    "iso3": "BHS",
    "nombre": "Tribune 242",
-   "estado": "no responde (URLError)"
-  },
-  {
-   "iso3": "BHS",
-   "nombre": "Nassau Guardian",
    "estado": "HTTP 429"
   },
   {
@@ -181,13 +161,8 @@
   },
   {
    "iso3": "ATG",
-   "nombre": "Antigua Observer",
-   "estado": "HTTP 415"
-  },
-  {
-   "iso3": "ATG",
    "nombre": "Real News Antigua",
-   "estado": "quieta hace 33 días"
+   "estado": "quieta hace 40 días"
   },
   {
    "iso3": "DMA",
@@ -197,17 +172,12 @@
   {
    "iso3": "GRD",
    "nombre": "Parliament GD",
-   "estado": "HTTP 415"
-  },
-  {
-   "iso3": "KNA",
-   "nombre": "The St Kitts Nevis Observer",
-   "estado": "no es un feed"
+   "estado": "quieta hace 104 días"
   },
   {
    "iso3": "LCA",
    "nombre": "St Lucia Star",
-   "estado": "quieta hace 54 días"
+   "estado": "quieta hace 61 días"
   },
   {
    "iso3": "LCA",
@@ -217,7 +187,7 @@
   {
    "iso3": "VCT",
    "nombre": "Searchlight",
-   "estado": "quieta hace 77 días"
+   "estado": "quieta hace 84 días"
   },
   {
    "iso3": "VCT",
@@ -230,9 +200,9 @@
    "estado": "no es un feed"
   },
   {
-   "iso3": "BLZ",
-   "nombre": "Love FM",
-   "estado": "no es un feed"
+   "iso3": "SUR",
+   "nombre": "STVS",
+   "estado": "HTTP 403"
   },
   {
    "iso3": "SLV",
@@ -240,19 +210,9 @@
    "estado": "HTTP 403"
   },
   {
-   "iso3": "DOM",
-   "nombre": "Fundación Global Democracia y Desarrollo",
-   "estado": "HTTP 415"
-  },
-  {
    "iso3": "GRD",
    "nombre": "The Grenada Informer",
-   "estado": "no es un feed"
-  },
-  {
-   "iso3": "GRD",
-   "nombre": "The New Today",
-   "estado": "no es un feed"
+   "estado": "quieta hace 51 días"
   },
   {
    "iso3": "VCT",
@@ -262,7 +222,7 @@
   {
    "iso3": "TTO",
    "nombre": "Elections and Boundaries Commission",
-   "estado": "HTTP 415"
+   "estado": "HTTP 403"
   },
   {
    "iso3": "VCT",
