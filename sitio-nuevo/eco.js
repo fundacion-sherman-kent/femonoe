@@ -36,8 +36,18 @@ function pintarFemonoe() {
 
 /* ---------- cabecera: contadores y lectura en vivo ---------- */
 function contadores(vig, esp, ultimo, vivo) {
-  $('#c-vig').innerHTML = `<b>${vig}</b><span class="c-largo">alertas </span>vigentes`;
-  $('#c-esp').innerHTML = `<b>${esp}</b>esperan veredicto`;
+  // **DOS CEROS SEGUIDOS SON UNA PAGINA QUE PARECE APAGADA.** Sin alertas
+  // abiertas esta franja -lo primero que se ve- decia "0 alertas vigentes, 0
+  // esperan veredicto". Es cierto y es lo que hay que decir, pero asi leido no
+  // distingue entre una casa que vigila y no encontro nada y una que no mira.
+  // El cero se queda y se aclara que es de hoy; al lado va lo que si existe.
+  const sinAbiertas = !vig && !esp;
+  $('#c-vig').innerHTML = sinAbiertas
+    ? `<b>0</b><span class="c-largo">alertas </span>abiertas hoy`
+    : `<b>${vig}</b><span class="c-largo">alertas </span>vigentes`;
+  $('#c-esp').innerHTML = sinAbiertas
+    ? `<b>${S.marcador.de}</b><span class="c-largo">alertas </span>ya puntuadas`
+    : `<b>${esp}</b>esperan veredicto`;
   $('#c-dia').innerHTML = `<span class="c-largo">Último día </span>evaluado <b>${corta(ultimo)}<span class="c-largo"> ${ultimo.slice(0, 4)}</span></b>`;
   const v = $('#c-vivo'); v.className = 'vivo' + (vivo ? '' : ' no');
   v.innerHTML = `<i></i>${vivo ? 'contadores leídos en vivo' : 'copia del ' + corta(S.generado)}`;

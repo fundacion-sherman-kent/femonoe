@@ -41,7 +41,7 @@ const PASOS_S = () => { const m = D_F.marcador; return [
     ley: '<span><i style="background:var(--serie)"></i>país y fecha de la señal</span><span>Toque un anillo para abrir la ficha.</span>'},
   {c: 'Alertas', n: D_F.alertas.length, q: `alertas anunciadas desde el ${FEM.corta(D_F.desde)}`, d: 'Cada línea empieza el día en que se anunció y termina el día en que vence. Antes pasó por dos analistas que no se ven, el décimo hombre y la dirección.', ir: ['Recorrer la línea de tiempo', '#/tiempo'],
     ley: '<span><i style="background:var(--serie)"></i>plazo de la alerta</span><span><i style="background:#FB6500"></i>cerró sin evidencia suficiente</span><span>Toque una línea para leer el expediente.</span>'},
-  {c: 'Resultado', n: `${D_F.si} de ${m.de}`, q: 'alertas puntuadas ocurrió', d: `Puntaje Brier ${coma(m.brier)} contra ${coma(m.brier_base)} de la referencia: <b>hoy es peor que la referencia</b>. ${comillas(m.leyenda).replace(/^e/, 'E')}. La que ocurrió, en Cuba, mide una sola fuente y se publicó con reservas frente al disenso interno.`, ir: ['Ver el marcador', '#/marcador'],
+  {c: 'Resultado', n: `${D_F.si} de ${m.de}`, q: `alertas puntuadas ${D_F.si === 1 ? 'ocurrió' : 'ocurrieron'}`, d: `Puntaje Brier ${coma(m.brier)} contra ${coma(m.brier_base)} de la referencia: <b>${brierFrase()}</b>. ${comillas(m.leyenda).replace(/^e/, 'E')}.`, ir: ['Ver el marcador', '#/marcador'],
     ley: '<span><i class="p-si"></i>ocurrió</span><span><i class="p-no"></i>no ocurrió</span><span><i class="p-sin"></i>sin evidencia</span><span><i class="p-esp"></i>espera veredicto</span>'}
 ]; };
 
@@ -55,8 +55,8 @@ function vistaSenal() {
     <ol class="sn-pasos" id="sn-pasos">${PASOS_S().map((p, i) => `<li><button type="button" data-paso="${i + 1}"><i><s></s></i><span>${i + 1}</span>${p.c}</button></li>`).join('')}</ol>
   </div></section>
   <nav class="rutas" aria-label="Por dónde seguir">
-    <a href="#/alertas"><small>Qué puede pasar</small><b>${vigentes().length}</b><span>${vigentes().length === 1 ? 'alerta vigente' : 'alertas vigentes'} · ${esperan().length} esperan veredicto</span></a>
-    <a href="#/marcador"><small>Cuánto acertó</small><b>${coma(S.marcador.brier)}</b><span>puntaje Brier · referencia ${coma(S.marcador.brier_base)} · en calibración</span></a>
+    <a href="#/alertas"><small>Qué puede pasar</small><b>${vigentes().length}</b><span>${vigentes().length || esperan().length ? `${vigentes().length === 1 ? 'alerta vigente' : 'alertas vigentes'} · ${esperan().length} esperan veredicto` : `ninguna abierta hoy · ${S.marcador.de} ya puntuadas`}</span></a>
+    <a href="#/marcador"><small>Cuánto acertó</small><b>${coma(S.marcador.brier)}</b><span>puntaje Brier, más bajo es mejor · ${S.marcador.comparable ? `${brierContra().rel} la referencia ${coma(S.marcador.brier_base)}` : `referencia ${coma(S.marcador.brier_base)}, todavía sin comparar`}</span></a>
     <label><small>Su país</small><b>33</b><select id="sn-pais" aria-label="Abrir la ficha de un país"><option value="">Elija un país</option>${S.padron.slice().sort((a, b) => a.nombre.localeCompare(b.nombre)).map(p => `<option value="${p.iso}">${esc(p.nombre)}</option>`).join('')}</select></label>
   </nav>`;
 }
@@ -215,7 +215,7 @@ function vistaRegla() {
   const l = PUNTUADAS().slice().reverse(), m = S.marcador, pila = {};
   return `<section class="sec marcador-v">
     <div class="mv-dos"><div class="mv-n"><b>${coma(m.brier)}</b><span>FEMÓNOE, sobre ${m.de} alertas</span></div><div class="mv-n ref"><b>${coma(m.brier_base)}</b><span>referencia: anunciar siempre la frecuencia observada</span></div></div>
-    <p class="mv-l">Más bajo es mejor. <b>Hoy es peor que la referencia.</b> El marcador está en calibración.</p>
+    <p class="mv-l">Más bajo es mejor. <b>${brierFrase().replace(/^h/, 'H')}.</b>${m.leyenda ? ` El marcador está ${m.leyenda}.` : ''}</p>
     <div class="carta mv-regla"><h3>Las ${l.length} puntuadas, donde se anunciaron</h3><div class="mv-r">
       <i class="mv-eje"></i>${[0, 25, 50, 75, 100].map(v => `<span class="mv-t" style="left:${v}%">${v} %</span>`).join('')}
       ${l.map(a => { const p = S.puntos[a.prob] * 100, k = pila[p] = (pila[p] || 0) + 1; return `<a href="#/alerta/${a.id}" class="mv-p" style="left:${p}%;--n:${k - 1};--i:${l.indexOf(a)}" data-tip="${esc(a.pais + '\n' + a.prob + ' · ' + GRUPO[a.resultado][1].toLowerCase())}">${pta(a, 'grande')}</a>`; }).join('')}

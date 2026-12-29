@@ -21,6 +21,36 @@ const porPais = iso => S.alertas.filter(a => a.iso === iso);
 const vigentes = () => S.alertas.filter(a => ['publicada', 'curada'].includes(a.estado) && !a.vencida);
 const esperan = () => S.alertas.filter(a => a.vencida);
 const resueltas = () => S.alertas.filter(a => a.estado === 'vencida');
+
+// **LA COMPARACION CONTRA LA REFERENCIA SE CALCULA; NUNCA SE ESCRIBE A MANO.**
+// El 29/12/2026 tres frases de esta pagina afirmaban "hoy es peor que la
+// referencia" con el numero al lado diciendo lo contrario: Brier 0,159 contra
+// una base de 0,204, que en Brier -donde mas bajo es mejor- es MEJOR. Se
+// habian escrito cuando los numeros eran otros y quedaron congeladas. Una
+// afirmacion escrita a mano sobre un dato que se mueve envejece sin avisar.
+//
+// El motor del sitio viejo ya lo resolvia, y ademas traia un resguardo que
+// aca no existia: `comparable`. La frecuencia base se calcula SOBRE LA MISMA
+// MUESTRA que se puntua, de modo que mientras las alertas puntuadas caigan
+// todas del mismo lado la referencia no es un rival: es el mismo dato
+// mirandose al espejo. El 9/10/2026 eso hizo imprimir "peor que la frecuencia
+// base", aritmeticamente cierto y falso como afirmacion.
+//
+// `vale:false` NO esconde el numero -esconderlo seria mentir por omision, que
+// es justo lo que este marcador no hace-: lo publica sin veredicto al lado.
+function brierContra() {
+  const m = S.marcador;
+  if (!m || m.brier == null || m.brier_base == null) return null;
+  if (!m.comparable) {
+    const falta = m.ocurrieron ? 'uno cuyo hecho no ocurra' : 'uno cuyo hecho ocurra';
+    return {vale: false, rel: '', frase: 'todavía sin comparar contra la referencia: '
+            + 'las alertas puntuadas cayeron todas del mismo lado y falta ' + falta};
+  }
+  const d = m.brier - m.brier_base;
+  const rel = Math.abs(d) < 1e-9 ? 'igual que' : d < 0 ? 'mejor que' : 'peor que';
+  return {vale: true, rel, frase: 'hoy es ' + rel + ' la referencia'};
+}
+const brierFrase = () => (brierContra() || {}).frase || 'sin comparación posible';
 const bandera = (iso, cls = '') => `<img class="bandera ${cls}" src="${S.banderas[iso] || ''}" alt="">`;
 
 const ICO = {

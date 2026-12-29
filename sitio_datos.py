@@ -150,8 +150,31 @@ def _alertas(hoy):
             "resultado": r.get("valor") or "", "leyenda": r.get("leyenda") or "",
             "fuente_unica": bool((a.get("senal") or {}).get("fuente_unica")),
             "voces": a.get("disenso") or a.get("voces") or [],
-            "fundamento": j.get("fundamento"),
-            "criterio": j.get("criterio_de_resolucion"),
+            # **LAS MARCAS DE MARKDOWN SE CONVIERTEN ACA, COMO EN LA PAGINA
+            # PUBLICADA.** La Oficina redacta los fundamentos con `**` porque
+            # asi se escribe en el expediente. `tablero.py` los pasa por
+            # `_negritas` en dieciseis lugares; este archivo no los pasaba por
+            # ninguno, y la pagina nueva los imprime con innerHTML: medido el
+            # 29/12/2026, 117 marcas crudas a la vista del lector, todas en
+            # `fundamento` -«**El hecho no depende de la conducta del tribunal**»
+            # encabezando el expediente de Brasil-. Es el defecto del 2/10/2026
+            # otra vez, y esta vez multiplicado por seis.
+            #
+            # **Y EL CONTROL NO LO HABRIA FRENADO.** `control_marcas.py` saca los
+            # `<script>` antes de buscar marcas, para no acusar al codigo de usar
+            # asteriscos. En la pagina publicada eso alcanza porque el texto de
+            # cada alerta vive en su propio HTML; en la pagina nueva TODO el
+            # texto viaja dentro de un `<script>` de datos, de modo que el
+            # control pasaba sin mirar nada. Se arreglo tambien alla: acá se
+            # convierte, y allá se vigila que se haya convertido.
+            #
+            # Se usa la funcion de `tablero.py` y no una copia: el dia que una
+            # de las dos cambie, que cambien las dos juntas. Ninguno de los dos
+            # campos trae etiquetas HTML -comprobado sobre las nueve alertas-,
+            # asi que escapar primero no rompe nada.
+            "fundamento": t._negritas(j["fundamento"]) if j.get("fundamento") else None,
+            "criterio": (t._negritas(j["criterio_de_resolucion"])
+                         if j.get("criterio_de_resolucion") else None),
         })
     return salida
 

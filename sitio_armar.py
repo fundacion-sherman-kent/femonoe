@@ -71,6 +71,12 @@ def armar():
     # `</` dentro del JSON cerraria el <script> antes de tiempo.
     h = h.replace("/*DATOS*/", json.dumps(datos, ensure_ascii=False,
                                           separators=(",", ":")).replace("</", "<\\/"))
+    # La huella del PNG viaja en la direccion: ver el comentario de la cabeza.
+    import tablero as _t
+    h = h.replace("@@tarjeta@@", _t.direccion_de_la_tarjeta())
+    if "@@" in h:
+        sys.exit("Quedo un hueco sin rellenar en la plantilla: " 
+                 + h[h.index("@@"):h.index("@@") + 40])
     SALIDA.write_text(h, encoding="utf-8")
 
     # El control de color de la casa: nada fuera del manual de identidad.
@@ -97,7 +103,33 @@ def armar():
     if datos.get("sin_medicion"):
         n = len(datos["sin_medicion"])
         print(f"  vacios declarados: {n} Estados con algun eje sin medicion")
-    print("  NO PUBLICADO: ninguna corrida copia sitio-nuevo/")
+    # **LA PORTADA QUE VIAJA AL SITIO.** Hasta el 29/12/2026 esta pagina se
+    # armaba y no la copiaba nadie: quedaba para mirar. La direccion ordeno
+    # publicarla ese dia, una vez resueltos los dos puntos que tenia -la
+    # portada abriendo con un cero pelado y el marcador leyendose al reves- y
+    # las 117 marcas de Markdown crudas que aparecieron al revisarla.
+    #
+    # Se escribe DENTRO de `tablero/`, que es lo unico que `publicar.yml`
+    # copia al deposito del sitio. Por eso este paso va DESPUES de
+    # `tablero.py` en los dos flujos que publican -la diaria y la horaria-:
+    # `tablero.py` reescribe `index.html` con la portada vieja, y si corriera
+    # al reves la pagina nueva duraria lo que tarda el paso siguiente.
+    #
+    # **LOS DOS FLUJOS, NO UNO.** La horaria tambien rearma y empuja el sitio,
+    # seis veces al dia. Poner esto solo en la diaria haria que la portada
+    # alternara entre la nueva y la vieja cada cuatro horas, y nadie lo veria
+    # venir: las dos corridas terminan en verde.
+    #
+    # La portada vieja sigue existiendo en `tablero.py` y volver atras es
+    # sacar este bloque. No se borra nada.
+    portada = RAIZ / "tablero" / "index.html"
+    if portada.parent.is_dir():
+        portada.write_text(SALIDA.read_text(encoding="utf-8"), encoding="utf-8")
+        print(f"  publicada como {portada.relative_to(RAIZ).as_posix()}")
+    else:
+        # No se inventa la carpeta: si no esta, es que `tablero.py` no corrio,
+        # y copiar a un arbol a medio armar esconderia ese problema.
+        print("  SIN PUBLICAR: no existe tablero/. Falta correr tablero.py antes.")
     return SALIDA
 
 

@@ -316,6 +316,22 @@ jobs:
       - name: Tablero
         run: python tablero.py
 
+      # **LA PORTADA NUEVA, DESPUES DEL TABLERO Y NUNCA ANTES.** `tablero.py`
+      # escribe `tablero/index.html` con la portada vieja; este paso la
+      # reemplaza por la pagina nueva, que es lo que la direccion ordeno
+      # publicar el 29/12/2026. Invertir el orden dejaria la portada vieja.
+      #
+      # Va en los DOS flujos que empujan el sitio -la diaria y la horaria-:
+      # si estuviera en uno solo, la portada alternaria entre las dos
+      # versiones y las dos corridas seguirian terminando en verde.
+      #
+      # NO lleva `continue-on-error`. Si la pagina no se arma, se para: la
+      # alternativa es empujar en silencio la portada vieja y que nadie lo
+      # note hasta que alguien mire la web.
+      - name: Portada nueva
+        timeout-minutes: 3
+        run: python sitio_armar.py
+
       # EL CONTRATO CON YSYRY. `alertas.json` dejo de ser un archivo nuestro el
       # 4/12/2026: Ysyry lo lee para mostrar las alertas del corredor y dejo el
       # raspado del HTML solo como respaldo. Su regla es que vuelve al respaldo

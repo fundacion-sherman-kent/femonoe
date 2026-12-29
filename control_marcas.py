@@ -23,6 +23,7 @@ buscar a mano en quince páginas.
     python control_marcas.py            revisa tablero/ y frena si hay marcas
     python control_marcas.py <carpeta>  revisa otra carpeta
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -63,6 +64,54 @@ PENDIENTES = [
 ]
 
 
+# **HAY UNA PAGINA CUYO TEXTO NO ESTA EN EL HTML, SINO EN UN JSON.**
+#
+# La portada nueva es una sola pagina que arma todo lo que se lee con
+# JavaScript, a partir de un `<script id="datos" type="application/json">`.
+# `visible()` borra los `<script>` -y tiene que hacerlo, para no acusar al
+# codigo de usar asteriscos-, de modo que sobre esa pagina este control
+# pasaba **sin mirar una sola palabra de las que el lector ve**: 1.270 KB de
+# pagina y un puñado de caracteres revisados.
+#
+# Medido el 29/12/2026, antes de esto: 117 marcas crudas en los fundamentos,
+# y el control diciendo "sin marcas". Un control que pasa porque no mira es
+# peor que no tenerlo, porque ademas tranquiliza.
+#
+# Se lee SOLO el bloque de datos, nunca los programas: ahi no hay codigo, hay
+# texto para una persona. Si el bloque existe pero no se puede leer, **eso es
+# un hallazgo y frena**, porque la alternativa es volver a pasar sin mirar.
+DATOS = re.compile(r'(?is)<script id="datos" type="application/json">(.*?)</script>')
+
+
+def texto_de_los_datos(crudo):
+    """Las cadenas del bloque de datos, que son lo que la pagina va a mostrar.
+
+    Devuelve (texto, falla). `falla` distinto de None quiere decir que habia
+    bloque y no se pudo abrir: el que llama tiene que frenar.
+    """
+    m = DATOS.search(crudo)
+    if not m:
+        return "", None
+    try:
+        datos = json.loads(m.group(1).replace("<\\/", "</"))
+    except ValueError as e:
+        return "", f"el bloque de datos no se pudo leer ({e})"
+    piezas = []
+
+    def juntar(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                juntar(v)
+        elif isinstance(o, list):
+            for v in o:
+                juntar(v)
+        elif isinstance(o, str):
+            piezas.append(o)
+
+    juntar(datos)
+    return "\n".join(piezas), None
+
+
 def visible(html):
     """Lo que de verdad lee una persona."""
     return ETIQUETA.sub(" ", COMENTARIO.sub(" ", SCRIPT.sub(" ", html)))
@@ -84,8 +133,11 @@ def revisar(carpeta):
         # Markdown, que crudas se ven mal venga de donde venga.
         crudo = CITA_LITERAL.sub(" ", crudo)
         texto = visible(crudo)
+        datos, falla = texto_de_los_datos(crudo)
         hallazgos = []
-        for donde, pares in ((texto, MARCAS), (crudo, PENDIENTES)):
+        if falla:
+            hallazgos.append(("datos ilegibles", falla))
+        for donde, pares in ((texto, MARCAS), (datos, MARCAS), (crudo, PENDIENTES)):
             for nombre, patron in pares:
                 for m in patron.finditer(donde):
                     ctx = re.sub(r"\s+", " ",
