@@ -256,7 +256,6 @@ jobs:
         continue-on-error: true
         env:
           GROQ_CLAVE: ${{ secrets.GROQ_CLAVE }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python triage.py
 
       # EL CONTROL DEL REGISTRO. Ninguna alerta termina sin quedar anotada.

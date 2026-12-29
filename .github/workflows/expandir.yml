@@ -70,21 +70,18 @@ jobs:
         run: python expandir.py ${{ inputs.estados }} --instituciones ${{ inputs.incorporar && '--incorporar' || '' }}
         env:
           GROQ_CLAVE: ${{ secrets.GROQ_CLAVE }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 
       - name: Sitios · proponer, descubrir y verificar
         if: inputs.vector == 'sitios' || inputs.vector == 'todo'
         run: python expandir.py ${{ inputs.estados }} ${{ inputs.incorporar && '--incorporar' || '' }}
         env:
           GROQ_CLAVE: ${{ secrets.GROQ_CLAVE }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 
       - name: Canales · YouTube, Telegram público y Mastodon
         if: inputs.vector == 'canales' || inputs.vector == 'todo'
         run: python canales.py ${{ inputs.estados }} ${{ inputs.incorporar && '--incorporar' || '' }}
         env:
           GROQ_CLAVE: ${{ secrets.GROQ_CLAVE }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 
       - name: Guardar
         run: |
