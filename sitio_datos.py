@@ -109,7 +109,7 @@ def _series_y_regional(hasta):
     return series, regional, sin_medicion
 
 
-def _alertas():
+def _alertas(hoy):
     """Cada alerta con lo que la página muestra, incluido el disenso al lado.
 
     `voces` lleva al décimo hombre. La regla de la casa es que el disenso va al
@@ -132,8 +132,21 @@ def _alertas():
             "plazo": j.get("plazo_dias"),
             "prob": j.get("probabilidad"), "conf": j.get("confianza"),
             "hecho": j.get("hecho_anunciado"),
-            "vencida": a.get("estado") == "vencida",
-            "resultado": r.get("valor"), "leyenda": r.get("leyenda"),
+            # **"VENCIDA" QUIERE DECIR QUE EL PLAZO SE CUMPLIO Y ESPERA
+            # VEREDICTO, NO QUE ESTE CERRADA, y confundirlo fue un error de
+            # este archivo que la pagina mostro con toda fidelidad.** En la
+            # casa `estado == "vencida"` significa lo contrario: ya juzgada. Una
+            # alerta cuyo plazo se cumplio y que nadie dictamino sigue en
+            # `publicada`, porque el estado lo cambia el veredicto de la
+            # direccion. Traducir un estado por el otro puso a Venezuela y a
+            # Colombia -cerradas, con su resultado a la vista- en el apartado de
+            # las que esperan, y dejo afuera a Panama y Guatemala, que son las
+            # que de verdad esperan desde el 23/12. Lo resuelve la funcion de la
+            # casa, que ademas es la que alimenta el contrato publico que lee
+            # Ysyry: vigente es una fecha, no un estado.
+            "vencida": t._vencio_el_plazo(a, hoy),
+            # Cadena vacia y no None: la pagina distingue por verdadero o falso.
+            "resultado": r.get("valor") or "", "leyenda": r.get("leyenda") or "",
             "fuente_unica": bool((a.get("senal") or {}).get("fuente_unica")),
             "voces": a.get("disenso") or a.get("voces") or [],
             "fundamento": j.get("fundamento"),
@@ -174,7 +187,7 @@ def armar(hoy=None):
     lecturas = {iso: {sigla: d["ejes"][eje]
                       for eje, _, sigla in t.PULSO if eje in d["ejes"]}
                 for iso, d in horizonte["estados"].items()}
-    alertas = _alertas()
+    alertas = _alertas(hoy)
     return {
         "generado": hoy.isoformat(),
         "desde": (hoy.fromordinal(hoy.toordinal() - DIAS + 1)).isoformat(),
