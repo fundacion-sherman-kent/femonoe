@@ -2,7 +2,14 @@
 
 Plataforma de alerta temprana de la Fundación Sherman Kent para los 33 Estados de
 América Latina y el Caribe, en tres ejes: gobernabilidad, seguridad y entorno
-informativo. **Uso interno hasta la Beta del 20 de octubre de 2026.**
+informativo.
+
+**Este depósito es público desde el 29 de diciembre de 2026**, y el programa es
+libre bajo AGPL-3.0: el pie del tablero remite acá desde siempre y hasta hoy
+devolvía un 404. El archivo de mensajes del buzón **no está acá y no va a
+estar**: guarda lo que personas reenviaron, de modo que vive aparte, en un
+depósito privado, por protección de fuente. Lo demás —colectores, umbrales,
+técnicas y la historia entera— está completo.
 
 Gobierno y decisiones: `ClaudeGral/direccion/ideas/I-08-alerta-temprana.md` y
 `I-08-umbrales.md`. **Este depósito no lee ni escribe nada de SIWA.**
