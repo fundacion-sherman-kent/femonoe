@@ -11275,14 +11275,54 @@
    "flujo": "FEMÓNOE · corrida diaria",
    "deposito": "femonoe",
    "minutos": 12
+  },
+  "52552347887": {
+   "mes": "2026-12",
+   "dia": "2026-12-29",
+   "hora": "15:27",
+   "flujo": "FEMÓNOE · publicar el sitio",
+   "deposito": "femonoe",
+   "minutos": 1
+  },
+  "52551219031": {
+   "mes": "2026-12",
+   "dia": "2026-12-29",
+   "hora": "15:21",
+   "flujo": "FEMÓNOE · corrida diaria",
+   "deposito": "femonoe",
+   "minutos": 7
+  },
+  "52535135810": {
+   "mes": "2026-12",
+   "dia": "2026-12-29",
+   "hora": "13:53",
+   "flujo": "FEMÓNOE · calificar fuentes",
+   "deposito": "femonoe",
+   "minutos": 2
+  },
+  "52534104223": {
+   "mes": "2026-12",
+   "dia": "2026-12-29",
+   "hora": "13:47",
+   "flujo": "FEMÓNOE · calificar fuentes",
+   "deposito": "femonoe",
+   "minutos": 2
+  },
+  "52532545231": {
+   "mes": "2026-12",
+   "dia": "2026-12-29",
+   "hora": "13:38",
+   "flujo": "FEMÓNOE · calificar fuentes",
+   "deposito": "femonoe",
+   "minutos": 2
   }
  },
- "medido": "2026-12-29T09:24:03+00:00",
+ "medido": "2026-12-29T15:41:17+00:00",
  "resumen": {
   "mes": "2026-12",
-  "minutos": 1880,
+  "minutos": 1894,
   "cuota": 2000,
   "sin_contar": 0,
-  "proyeccion": 1974
+  "proyeccion": 1988
  }
 }

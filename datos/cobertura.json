@@ -3,7 +3,7 @@
  "senales_por_ano_por_estado": {
   "CUB": 45.0,
   "COL": 25.6,
-  "VEN": 24.8,
+  "VEN": 25.6,
   "ECU": 13.9,
   "HTI": 13.9,
   "BRA": 11.0,
@@ -611,7 +611,7 @@
   "CHL": 5,
   "PRY": 5,
   "URY": 5,
-  "BOL": 4,
+  "BOL": 5,
   "COL": 5,
   "ECU": 5,
   "PER": 5,
@@ -662,12 +662,11 @@
   "ooni": {
    "ultima_fila": "2026-12-29",
    "atraso_dias": 0,
-   "estados_con_lectura": 18,
+   "estados_con_lectura": 19,
    "estados_sin_lectura": [
     "ATG",
     "BHS",
     "BLZ",
-    "BOL",
     "BRB",
     "DMA",
     "GRD",

@@ -59,7 +59,7 @@
    "ultima_fila": "2026-12-29",
    "ultimo_dato": "2026-12-29",
    "rezago": 0,
-   "no_nulas": 4350,
+   "no_nulas": 4354,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -68,7 +68,7 @@
    "ultima_fila": "2026-12-29",
    "ultimo_dato": "2026-12-29",
    "rezago": 0,
-   "no_nulas": 10686,
+   "no_nulas": 10687,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -145,7 +145,7 @@
    "todo_en_cero": false
   },
   "ooni_panel": {
-   "filas": 4346,
+   "filas": 4347,
    "ultima_fila": "2026-12-29",
    "ultimo_dato": "2026-12-29",
    "rezago": 0,
@@ -176,7 +176,7 @@
    "ultima_fila": "2026-12-29",
    "ultimo_dato": "2026-12-29",
    "rezago": 0,
-   "no_nulas": 2401,
+   "no_nulas": 2410,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -185,7 +185,7 @@
    "ultima_fila": "2026-12-29",
    "ultimo_dato": "2026-12-29",
    "rezago": 0,
-   "no_nulas": 1946,
+   "no_nulas": 1952,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
@@ -194,7 +194,7 @@
    "ultima_fila": "2026-12-29",
    "ultimo_dato": "2026-12-29",
    "rezago": 0,
-   "no_nulas": 2821,
+   "no_nulas": 2827,
    "escribe_y_no_ve": false,
    "todo_en_cero": false
   },
