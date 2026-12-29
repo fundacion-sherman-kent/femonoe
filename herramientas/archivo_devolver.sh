@@ -22,12 +22,12 @@ set -eu
 
 DESTINO="datos/mensajes"
 
-if [ ! -f .archivo-copia ]; then
-  echo "archivo_devolver: no hay .archivo-copia, así que archivo_traer.sh no corrió."
+if [ ! -f "$HOME/.femonoe-archivo-copia" ]; then
+  echo "archivo_devolver: no hay senal de archivo_traer.sh, asi que no corrio."
   echo "  Devolver sin haber traído escribiría un archivo recortado sobre el entero."
   exit 1
 fi
-COPIA="$(cat .archivo-copia)"
+COPIA="$(cat "$HOME/.femonoe-archivo-copia")"
 
 if [ ! -d "$COPIA/$DESTINO" ]; then
   echo "archivo_devolver: la copia de trabajo $COPIA ya no está. Se corta."

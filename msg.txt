@@ -1,0 +1,19 @@
+La sindicacion rota desde octubre, y el archivo de senal fuera del arbol
+
+Dos cosas que salieron de la primera corrida de prueba en este deposito.
+
+1. sindicacion.py venia cayendo desde el 7/10/2026 con AttributeError, en cada
+   corrida diaria y semanal, y los flujos salian verdes porque el paso lleva
+   continue-on-error. redes.json guarda apartados de documentacion y la guarda
+   descartaba nota, un texto suelto, pero no nota_incorporaciones, que es una
+   lista de textos. sindicacion.json no se escribia desde el 6/10. Medido hoy
+   sobre los 92 dias: la plataforma agrupaba con 10 grupos sobre 27 fuentes
+   cuando lo correcto son 20 sobre 71. Reproducido tambien en el privado, asi
+   que no lo trajo la mudanza. Leccion L-15.
+
+2. archivo_traer.sh escribia .archivo-copia en la raiz del deposito y el
+   git add -A del robot lo confirmo en la corrida de prueba. Defecto mio. La
+   senal entre los dos programas pasa a /c/Users/edgar, fuera del arbol, donde ningun
+   git add puede alcanzarla, y el archivo colado se saca.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

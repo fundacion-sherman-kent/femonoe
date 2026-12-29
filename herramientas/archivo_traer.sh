@@ -74,4 +74,4 @@ if [ "$TRAJO" != "$HAY" ]; then
 fi
 
 echo "Archivo traído: $TRAJO días, del $(ls -1 "$DESTINO" | head -1 | sed 's/\.jsonl//') al $(ls -1 "$DESTINO" | tail -1 | sed 's/\.jsonl//')."
-printf '%s\n' "$COPIA" > .archivo-copia
+printf '%s\n' "$COPIA" > "$HOME/.femonoe-archivo-copia"

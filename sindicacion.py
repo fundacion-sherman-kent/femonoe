@@ -73,7 +73,30 @@ def _del_padron():
     d = json.loads(PADRON.read_text(encoding="utf-8"))
     vivas = set()
     for k, v in d.items():
-        if not isinstance(v, list):
+        # **LAS NOTAS DEL PADRÓN NO SON FUENTES, Y ESTO VENÍA ROTO.** `redes.json`
+        # guarda, además de las cinco redes, apartados de documentación:
+        # `nota`, `nota_duplicados` y `nota_incorporaciones`. La guarda de abajo
+        # alcanzaba para `nota`, que es un texto suelto, pero NO para
+        # `nota_incorporaciones`, que es una LISTA de textos — y una lista de
+        # textos pasaba el filtro y entraba al bucle como si fueran fuentes.
+        #
+        # Hallado el 29/12/2026 al correr la primera prueba en el depósito
+        # público: `AttributeError: 'str' object has no attribute 'get'`, y
+        # reproducido igual en el privado, así que no lo trajo la mudanza.
+        # Las dos notas de ese apartado están fechadas el 7/10 y el 17/11, de
+        # modo que **la sindicación venía cayendo desde octubre**, en cada
+        # corrida diaria y semanal, sin que nadie se enterara: el paso lleva
+        # `continue-on-error: true` y el flujo salía verde. Es la lección L-12
+        # en estado puro — que la cadena funcione no dice nada sobre qué está
+        # mirando—, y lo que no se calculaba es un requisito de doctrina:
+        # `doctrina/fuentes.md` §2, tres medios que citan el mismo cable son
+        # una fuente y no tres.
+        #
+        # Se descartan por nombre, no por forma: un apartado de notas se llama
+        # así a propósito. Lo que sigue adentro de una red de verdad tiene que
+        # ser un objeto, y si no lo es ESTO DEBE ROMPER, porque entonces el
+        # padrón está mal cargado y callarlo sería el mismo error otra vez.
+        if k.startswith("nota") or not isinstance(v, list):
             continue
         for x in v:
             ident = (x.get("url_rss") if k == "rss" else
