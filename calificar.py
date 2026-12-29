@@ -72,11 +72,39 @@ def _padron():
     return json.loads(PADRON.read_text(encoding="utf-8"))
 
 
+def _fuentes(d=None):
+    """Cada fuente del padrón, con su plataforma, y NADA MÁS que fuentes.
+
+    **POR QUÉ EXISTE ESTA FUNCIÓN.** `redes.json` guarda, además de las cinco
+    redes, apartados de documentación: `nota`, `nota_duplicados` y
+    `nota_incorporaciones`. Tres lugares de este programa recorrían el padrón
+    con el mismo filtro copiado —`isinstance(v, list)`—, que alcanza para
+    `nota`, un texto suelto, pero **no para `nota_incorporaciones`, que es una
+    lista DE textos**: pasaba el filtro y cada nota entraba como si fuera una
+    fuente, hasta estrellarse contra `x.get(...)`.
+
+    Hallado el 29/12/2026, junto con el mismo defecto en `sindicacion.py`.
+    Las notas de ese apartado están fechadas el 7/10 y el 17/11, así que venía
+    cayendo desde octubre en cada corrida, con los flujos en verde porque los
+    pasos llevan `continue-on-error`. Lección L-15.
+
+    **El filtro vivía copiado en cuatro lugares, y por eso el mismo error
+    apareció cuatro veces.** Ahora vive en uno. Lo que sigue adentro de una red
+    de verdad tiene que ser un objeto, y si no lo es esto debe romper: querría
+    decir que el padrón está mal cargado, y callarlo sería repetir el defecto.
+    """
+    d = d if d is not None else _padron()
+    for k, v in d.items():
+        if k.startswith("nota") or not isinstance(v, list):
+            continue
+        for x in v:
+            yield k, x
+
+
 def sin_calificar(d=None):
     """Las entradas marcadas «sin calificar», con su plataforma."""
     d = d or _padron()
-    return [(k, x) for k, v in d.items() if isinstance(v, list)
-            for x in v if x.get("calidad") == "sin calificar"]
+    return [(k, x) for k, x in _fuentes(d) if x.get("calidad") == "sin calificar"]
 
 
 def nombre(x):
@@ -144,8 +172,7 @@ def independencia(silencio=False):
     # independiente a nadie. Dos organismos del mismo Estado que se
     # reproducen entre sí son **una** familia, y hoy cuentan como dos.
     d = _padron()
-    interesan = {clave(k, x): (k, x) for k, v in d.items() if isinstance(v, list)
-                 for x in v if clave(k, x)}
+    interesan = {clave(k, x): (k, x) for k, x in _fuentes(d) if clave(k, x)}
     huellas = defaultdict(list)
     for m in msgs:
         t = _plano(m.get("texto", ""))
@@ -205,14 +232,11 @@ def duplicados(aplicar=False, confirmadas=None):
     d = _padron()
     confirmadas = confirmadas or {}
     exactos, laxos = defaultdict(list), defaultdict(list)
-    for k, v in d.items():
-        if not isinstance(v, list):
+    for k, x in _fuentes(d):
+        if not clave(k, x):
             continue
-        for x in v:
-            if not clave(k, x):
-                continue
-            exactos[(k, identidad(k, x))].append(x)
-            laxos[(k, identidad(k, x, laxa=True))].append(x)
+        exactos[(k, identidad(k, x))].append(x)
+        laxos[(k, identidad(k, x, laxa=True))].append(x)
 
     def preferida(xs):
         """Se conserva la ya calificada; si ninguna lo está, la primera."""
@@ -253,7 +277,7 @@ def duplicados(aplicar=False, confirmadas=None):
         print(f"  sale  {k:9s} {nombre(x)[:40]:40s} {x.get('iso3')}  "
               f"({motivo[id(x)]})")
     print(f"\n{len(borrar)} entradas duplicadas sobre "
-          f"{sum(len(v) for v in d.values() if isinstance(v, list))}.")
+          f"{sum(1 for _ in _fuentes(d))}.")
     if aplicar and borrar:
         # Por identidad y no por igualdad: dos entradas duplicadas son dos dicts
         # IGUALES, y `x not in fuera` las borraría a las dos. Costó una fuente.
@@ -354,30 +378,27 @@ def por_tabla(aplicar=False):
     número y se pone en cada uso."""
     d = _padron()
     tocadas = []
-    for k, v in d.items():
-        if not isinstance(v, list):
-            continue
-        for x in v:
-            if x.get("calidad") == "sin calificar" and ESTADO.search(dominio(x)):
-                tocadas.append((k, x))
-                if aplicar:
-                    x["calidad"] = "A"
-                    x["calificada"] = {
-                        "fecha": date.today().isoformat(),
-                        "por": "tabla de fiabilidad · dominio de Estado",
-                        "fundamento": (
-                            "Registro oficial en dominio de Estado. "
-                            "`doctrina/fuentes.md` §1: A = documento primario. "
-                            "La letra es de la fuente; el interés del organismo "
-                            "en un dato concreto se resuelve en la credibilidad "
-                            "del dato, no acá."),
-                        "reversible": "poner calidad en «sin calificar» y borrar este bloque",
-                    }
-                    x["nota"] = re.sub(
-                        r"Corrobora, pero no cuenta como familia independiente.*?\.",
-                        "Calificada A el " + date.today().isoformat()
-                        + " por dominio de Estado; cuenta como familia independiente.",
-                        x.get("nota", ""))
+    for k, x in _fuentes(d):
+        if x.get("calidad") == "sin calificar" and ESTADO.search(dominio(x)):
+            tocadas.append((k, x))
+            if aplicar:
+                x["calidad"] = "A"
+                x["calificada"] = {
+                    "fecha": date.today().isoformat(),
+                    "por": "tabla de fiabilidad · dominio de Estado",
+                    "fundamento": (
+                        "Registro oficial en dominio de Estado. "
+                        "`doctrina/fuentes.md` §1: A = documento primario. "
+                        "La letra es de la fuente; el interés del organismo "
+                        "en un dato concreto se resuelve en la credibilidad "
+                        "del dato, no acá."),
+                    "reversible": "poner calidad en «sin calificar» y borrar este bloque",
+                }
+                x["nota"] = re.sub(
+                    r"Corrobora, pero no cuenta como familia independiente.*?\.",
+                    "Calificada A el " + date.today().isoformat()
+                    + " por dominio de Estado; cuenta como familia independiente.",
+                    x.get("nota", ""))
     print("FEMÓNOE · las que la tabla resuelve sin juicio\n")
     for k, x in tocadas:
         print(f"  A   {dominio(x):38s} {x.get('iso3')}  {nombre(x)[:34]}")
