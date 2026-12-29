@@ -109,6 +109,34 @@ def _prensa(iso3, eje, hasta):
     # AHORA EL FALLO ES RUIDOSO. Si el patron no se consigue, el apartado lo
     # dice y no muestra nada. Un apartado vacio y declarado es informacion; uno
     # lleno de ruido rotulado como prensa es desinformacion al propio analista.
+    # TERCER DEFECTO, Y ES EL QUE DEJO EL APARTADO VACIO DURANTE SEMANAS.
+    # `hasta` llega como TEXTO desde los dos unicos lugares que llaman a esta
+    # funcion -expediente.py al armar el expediente de apertura y
+    # expediente_cierre.py al armar el de cierre-, y mas abajo se le resta un
+    # `timedelta`. Eso revienta con TypeError SIEMPRE: en los 33 Estados, en
+    # los tres ejes y en los dos generadores. Y quien llama se tragaba la
+    # excepcion sin decir nada, de modo que el apartado salia vacio y el
+    # expediente parecia completo.
+    #
+    # El costo real: el 23/12/2026 se armaron diez expedientes de apertura y se
+    # le dijo a veinte analistas del panel ciego "no gastes busquedas en lo que
+    # ya esta en el expediente". La prensa no estaba. Tres de ellos informaron
+    # haber tenido que reconstruirla a mano, pagando tokens de mas, y los
+    # expedientes de cierre de Panama y Guatemala salieron igual de mudos el
+    # 28/12.
+    #
+    # La leccion no es la resta: es que **una excepcion que alguien se traga en
+    # silencio no se nota nunca**, porque el apartado vacio se lee igual que un
+    # apartado sin novedades. Por eso aca se normaliza el tipo en vez de
+    # confiar en quien llama, y por eso si la fecha no se puede leer el
+    # apartado lo DICE en vez de quedarse mudo.
+    if isinstance(hasta, str):
+        try:
+            hasta = date.fromisoformat(hasta[:10])
+        except ValueError:
+            return [{"fecha": "", "fuente": "control",
+                     "titular": f"FECHA ILEGIBLE ({hasta!r}): este apartado queda "
+                                f"vacio a proposito y lo dice. No se silencia."}]
     import sys
     if str(RAIZ / "colectores") not in sys.path:
         sys.path.insert(0, str(RAIZ / "colectores"))
