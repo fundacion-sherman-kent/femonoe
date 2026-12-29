@@ -52,13 +52,22 @@ def main():
     if not token:  # hasta que la dirección cree el bot, no hay nada que leer: no es una falla
         print("Buzón: todavía no está cargado el secreto TELEGRAM_BOT_TOKEN")
         return
-    autorizados = set(json.loads(CONF.read_text(encoding="utf-8")).get("remitentes", []))
+    # **ESTO LEIA EL ARCHIVO Y NO EL SECRETO, Y EL BUZON ESTUVO CAIDO.** Arriba
+    # vive remitentes(), que toma BUZON_REMITENTES del entorno y cae al archivo
+    # local solo si el secreto no esta. Esta linea la salteaba y leia CONF
+    # directo; como buzon.json no se versiona, en GitHub no existe, y buzon.py
+    # se estrellaba con FileNotFoundError en cada corrida. El paso lleva
+    # continue-on-error, asi que el flujo salia VERDE y el canal por el que la
+    # direccion le habla a la plataforma no recibia nada. Hallado el 29/12/2026
+    # leyendo el registro de una corrida en verde. Leccion L-15.
+    autorizados = set(remitentes().get("remitentes", []))
     estado = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {"offset": 0}
     datos = pedir_json(f"https://api.telegram.org/bot{token}/getUpdates?timeout=0&offset={estado['offset']}",
                        segundos=60)
     MENSAJES.mkdir(parents=True, exist_ok=True)
     hoy = datetime.now(timezone.utc).date()
     entraron = aparte = 0
+    sin_permiso = set()
     for u in datos.get("result", []):
         estado["offset"] = u["update_id"] + 1
         m = u.get("message") or {}
@@ -78,6 +87,7 @@ def main():
             registro["remitente"] = remitente
             with PENDIENTES.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(registro, ensure_ascii=False) + "\n")
+            sin_permiso.add(remitente)
             aparte += 1
             continue
         _clasificar(registro)
@@ -86,6 +96,13 @@ def main():
         entraron += 1
     ESTADO.write_text(json.dumps(estado), encoding="utf-8")
     print(f"Buzón: {entraron} aportes incorporados, {aparte} de remitentes sin autorizar (quedan aparte)")
+    if sin_permiso:
+        # Se nombran para que la dirección pueda rehacer la lista sin abrir un
+        # archivo: el número que aparece acá es el que va en BUZON_REMITENTES.
+        print("  Escribieron sin estar en la lista: " + ", ".join(str(x) for x in sorted(sin_permiso)))
+    if not autorizados:
+        print("  LA LISTA DE REMITENTES ESTÁ VACÍA: nada de lo que entre se incorpora. "
+              "Se carga BUZON_REMITENTES con los números de arriba.")
 
 
 if __name__ == "__main__":
