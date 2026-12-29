@@ -58,15 +58,103 @@ _No se pudo armar este apartado (TypeError). Un apartado vacío y declarado es i
 
 ## (A) Evidencia de que el hecho ocurrió
 
-_A completar._
+**El hecho OCURRIÓ.** Las dos condiciones del criterio se verifican, y se
+verifican con el dato que el criterio declaró mandante: la fecha de
+publicación en el diario oficial.
+
+**(a) El decreto.** El Organismo Ejecutivo emitió el **Decreto Gubernativo
+9-2026**, firmado el 14 de diciembre de 2026 por el presidente Bernardo
+Arévalo **en Consejo de Ministros**, que prorroga y amplía el estado de sitio.
+La medida **se mantiene en los departamentos de Izabal y Zacapa** y se extiende
+a Escuintla y a los municipios de Ixchiguán y Tajumulco, de San Marcos, por
+treinta días. Es el sucesor directo del Decreto Gubernativo 8-2026, que es
+exactamente el supuesto que la alerta anunció.
+
+**Fecha de publicación: martes 15 de diciembre de 2026**, dentro de la ventana
+del 9 al 23 inclusive. Lo dice el propio diario oficial el mismo día: "el
+Estado de Sitio continuará en Izabal y Zacapa, y se extiende a Ixchiguán y
+Tajumulco, en San Marcos, así como a Escuintla, mediante el Acuerdo
+Gubernativo 9-2026, que cobró vigencia de manera inmediata y el cual se
+publicó hoy en el diario oficial" (Diario de Centro América, 15/12/2026).
+
+Canales del criterio en que aparece, de los cinco que nombra:
+
+| Canal | Qué se leyó |
+|---|---|
+| (1) Diario de Centro América | Cuatro piezas del 15 y el 22 de diciembre que nombran el 9-2026; la del 15 declara la publicación "hoy" |
+| (5) Congreso de la República | Decreto 33-2026 de ratificación, aprobado en el pleno el 17 de diciembre y publicado en el DCA el 22 |
+
+**(b) Dos medios guatemaltecos de emisores distintos**, de los seis del padrón,
+que lo identifican por número y por fecha de publicación:
+
+- **Soy502**: "Este martes 15 de diciembre fue publicado en el Diario de Centro
+  América el Decreto Gubernativo 9-2026, firmado por el presidente Bernardo
+  Arévalo y su Gabinete de Gobierno", que "da continuidad al estado de sitio en
+  Zacapa e Izabal". Aprobado en Consejo de Ministros, treinta días.
+- **Prensa Libre** (17/12/2026): "El Ejecutivo oficializó la medida el 15 de
+  diciembre mediante la publicación del Decreto Gubernativo 9-2026 en el Diario
+  de Centro América"; el Congreso "ratificó este jueves 17 de diciembre la
+  prórroga del estado de sitio en Zacapa e Izabal".
+- **La Hora** (15/12/2026), tercer emisor, de refuerzo: "El nuevo decreto
+  mantiene el estado de sitio en los departamentos de Izabal y Zacapa, e
+  incorpora a Escuintla"; vigencia de treinta días, en vigor desde el 14 de
+  diciembre. Nombra el número pero no el día de publicación, de modo que por sí
+  sola no satisface (b): la condición la cierran Soy502 y Prensa Libre.
+
+Ninguna de las exclusiones del criterio aplica: no se trata de un anuncio sin
+decreto, ni de un despliegue de efectivos, ni de un plan estacional de fin de
+año, ni de un balance de operativos, ni de un decreto de calamidad por causa
+natural, ni de un decreto que alcance sólo a otros departamentos. Zacapa e
+Izabal están nombrados en el propio texto del decreto.
+
+**Lectura propuesta: `ocurrio`.** La alerta anunció el hecho como **probable**
+con confianza media, y el hecho se produjo.
 
 ## (B) Evidencia de que no ocurrió
 
-_A completar. **Con cláusula de silencio, este apartado es el que decide**: sin corroboración activa acá, el cierre es no evaluable._
+**Ninguna.** No se halló nada que sostenga el cierre contrario, y se buscó:
+se revisaron los 759 artículos que el Diario de Centro América publicó entre
+el 9 y el 23 de diciembre de 2026, filtrando por estado de sitio, prevención,
+alarma, excepción, decreto gubernativo, Zacapa, Izabal, toque de queda y
+garantías. Todo lo hallado apunta en el mismo sentido.
+
+**ADVERTENCIA DEL FORMULARIO QUE NO CORRESPONDE A ESTE CRITERIO.** El
+encabezado de este expediente dice que la alerta lleva cláusula de silencio y
+que sin corroboración activa en este apartado el cierre sería "no evaluable".
+**Es falso para Guatemala, y el propio criterio dice lo contrario**: "Si
+ninguno de los cinco organismos publica nada en todo el periodo, el hecho se
+tiene por NO OCURRIDO y no por indeterminado", con su fundamento escrito —la
+prensa opera sin restricción y los seis decretos de excepción de 2026 fueron
+informados con su número el mismo día. El generador pone esa advertencia sin
+leer el criterio. Acá no cambió nada, porque el hecho ocurrió; en un cierre
+negativo habría empujado a un "no evaluable" que el criterio no admite. Queda
+anotado como defecto del motor, no de la alerta.
 
 ## Lo que no se pudo leer
 
-_A completar con lo que la tabla de canales dejó en rojo, y con lo que se intente y falle al recolectar. Es lo que acota la confianza del cierre, y no se tapa._
+- **`www.guatemala.gob.gt`** (canal 2), que la tabla dejó en 403, no se abrió.
+  No hizo falta: el criterio pide que el decreto aparezca en **al menos uno** de
+  los cinco canales, y aparece en el (1) y en el (5).
+- **Los canales (3) AGN y (4) Ministerio de Gobernación** no se leyeron
+  directamente. De la AGN se vio sólo el título de una nota, "Publican Acuerdo
+  9-2026 que prolonga y amplía el estado de sitio", a través de un buscador, y
+  no se abrió la página: no se computa como canal leído.
+- **El texto íntegro del Decreto Gubernativo 9-2026 no se leyó.** Lo que se
+  acredita son las publicaciones del diario oficial que lo anuncian y lo
+  describen, y la prensa que lo identifica. Para el criterio alcanza, porque lo
+  que pide es que el decreto aparezca en un canal y que dos medios lo
+  identifiquen, no la lectura del articulado.
+- **Discrepancia de nomenclatura, declarada y sin resolver.** El Diario de
+  Centro América lo llama "Acuerdo Gubernativo 9-2026" en la nota del 15 de
+  diciembre y "Decreto Gubernativo 9-2026" en la del 22; Soy502, Prensa Libre y
+  La Hora lo llaman Decreto Gubernativo. Un estado de excepción en Guatemala se
+  dicta por decreto gubernativo conforme a la Ley de Orden Público, de modo que
+  "Acuerdo" parece un desliz del diario, pero no se verificó contra el texto
+  original y por eso se consigna.
+- **Fecha de entrada en vigor: dos versiones.** La Hora y el DCA dicen que
+  rige desde el 14 de diciembre; Prensa Libre fecha la oficialización el 15.
+  No altera el cierre: el criterio manda por la fecha de **publicación**, y las
+  tres fuentes coinciden en el 15 de diciembre.
 
 ---
 

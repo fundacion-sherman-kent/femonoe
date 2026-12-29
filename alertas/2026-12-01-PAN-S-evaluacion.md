@@ -60,15 +60,99 @@ _No se pudo armar este apartado (TypeError). Un apartado vacío y declarado es i
 
 ## (A) Evidencia de que el hecho ocurrió
 
-_A completar._
+**Ninguna.** No se halló acto alguno del Órgano Ejecutivo panameño que
+satisfaga ninguno de los cuatro supuestos (i) a (iv).
+
+**El hallazgo que más se le parece, y por qué no cuenta.** Existe un Estado de
+Emergencia Nacional vigente en Panamá, y fue modificado **dentro de la
+ventana**: la **Resolución de Gabinete N.º 144, de 15 de diciembre de 2026**,
+publicada en la Gaceta Oficial 30676 del 18 de diciembre, que modifica la
+Resolución de Gabinete N.º 108 de 10 de octubre de 2026. Se leyó el documento
+completo. Su causa es un desastre natural:
+
+> "Que el día 9 de octubre de 2026 ocurrió un sismo en la República de Panamá,
+> de una magnitud aproximada de 7.5, con epicentro ubicado a 39 km al noroeste
+> del distrito de Tonosí, provincia de Los Santos, a una profundidad de 4
+> kilómetros, acompañado de múltiples réplicas."
+
+Lo que la Resolución 144 hace es elevar a 500 millones de balboas el tope de
+contrataciones especiales y extender el plazo hasta el 30 de junio de 2027,
+"para atender las situaciones de emergencia puntuales a consecuencia de la
+situación sísmica", y recrear la Comisión Interinstitucional de Alto Nivel. No
+suspende garantía constitucional alguna, no declara estado de urgencia, no
+impone toque de queda ni restricción de circulación, y no invoca seguridad
+pública interna.
+
+El criterio lo excluye por escrito: no cuentan "las declaratorias de emergencia
+por desastre natural, por salud, por falla de infraestructura o por materia
+migratoria". La exclusión hizo exactamente el trabajo para el que se escribió.
 
 ## (B) Evidencia de que no ocurrió
 
-_A completar. **Con cláusula de silencio, este apartado es el que decide**: sin corroboración activa acá, el cierre es no evaluable._
+**La Gaceta Oficial respondió y está al día, de modo que la cláusula de fuente
+muda no se activa.** El criterio preveía que si al 28 de diciembre de 2026 las
+ediciones del 2 al 23 no fueran recuperables, la alerta cerraría como no
+resuelta. Se comprobó hoy, 28 de diciembre: el sitio sirve la edición 30680 A
+de la fecha y el archivo completo del período.
+
+**Barrido exhaustivo, no por muestreo.** Se recuperaron los **317 documentos**
+publicados en la Gaceta Oficial entre el 2 y el 28 de diciembre de 2026 —se
+extendió el corte hasta hoy porque el criterio manda por la fecha del acto, no
+la de publicación, y la Gaceta publica con días de retraso: la edición de hoy
+trae resoluciones fechadas el 23—. Sobre los 317 títulos:
+
+| Palabra del criterio | Apariciones |
+|---|---|
+| urgencia | 0 |
+| garantía / garantías | 0 |
+| artículo 55 | 0 |
+| toque de queda | 0 |
+| sesiones extraordinarias | 0 |
+| menores de edad | 0 |
+| circulación | 1, acuerdo municipal (excluido) |
+| orden público | 1, Decreto Alcaldicio 26 de la Alcaldía de Colón (excluido) |
+| emergencia | 6, ninguna del Ejecutivo por seguridad pública interna |
+
+Se revisaron además, uno por uno, **los doce actos del Consejo de Gabinete y
+del Ministerio de Seguridad Pública** del período: contratos de préstamo,
+declaratorias de interés público de obras, reglamentación de tasas, designación
+del director del Servicio Nacional Aeronaval, pago de vacaciones. Ninguno es un
+acto de excepción.
+
+**Los otros canales del criterio.** El Ministerio de Seguridad Pública publicó
+en la ventana donación a la Teletón, graduación de 49 subtenientes, desarticulación
+de una red de tráfico de aletas de tiburón, destrucción de 1.029 armas, entrega
+de ambulancias y una reunión interministerial sobre delincuencia organizada
+transnacional: el oficio cotidiano que el criterio enumera como no computable.
+La Asamblea Nacional no registra convocatoria a sesiones extraordinarias —cero
+menciones en su portada y cero en los 317 documentos de la Gaceta—, y sus
+novedades de diciembre son una entrega de copas y la renovación de la junta del
+PARLATINO.
+
+**Lectura propuesta: `no_ocurrio`.** La alerta anunció el hecho como
+**improbable** con confianza media, y el hecho no se produjo.
 
 ## Lo que no se pudo leer
 
-_A completar con lo que la tabla de canales dejó en rojo, y con lo que se intente y falle al recolectar. Es lo que acota la confianza del cierre, y no se tapa._
+- **El canal (2), la Presidencia de la República (`presidencia.gob.pa`), no se
+  abrió.** El criterio pide que el acto aparezca en al menos uno de los cuatro
+  canales, y el canal de publicación —la Gaceta— se barrió entero, de modo que
+  un acto escrito del Ejecutivo no podría estar sólo en la Presidencia; pero la
+  lectura no se hizo y se declara.
+- **La búsqueda de la Gaceta indexa el título del documento, no su texto.** Un
+  acto cuyo título no nombrara ninguna de las palabras buscadas podría haberse
+  escapado del filtro por palabra. Contra eso se revisaron además, por entidad y
+  por tipo, todos los actos del Consejo de Gabinete y del Ministerio de
+  Seguridad Pública, que son los emisores posibles del hecho anunciado.
+- **No se leyó el texto íntegro de los 317 documentos**, sólo sus títulos, más
+  el texto completo de la Resolución de Gabinete 144.
+- **Las ediciones posteriores al 28 de diciembre no existen todavía.** Un acto
+  fechado entre el 2 y el 23 y publicado en enero no es visible hoy. El criterio
+  no previó ese plazo; se consigna como límite del cierre y no como motivo para
+  no firmarlo.
+- **La corroboración de prensa de la condición (b) no se recolectó**, porque es
+  una condición del cierre positivo: no habiendo acto en ninguno de los canales,
+  (b) no se evalúa.
 
 ---
 
