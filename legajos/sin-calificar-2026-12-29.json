@@ -1,0 +1,32 @@
+[
+ {
+  "nombre": "Paraguay TV",
+  "iso3": "PRY",
+  "plataforma": "youtube",
+  "tipo_declarado": "oficial",
+  "dominio": "",
+  "dominio_de_estado": false,
+  "medido": "2026-12-29",
+  "mensajes_recolectados": 52,
+  "primer_mensaje": "2009-03-26",
+  "ultimo_mensaje": "2009-12-29",
+  "dias_con_publicacion": 3
+ },
+ {
+  "nombre": "The Grenada Informer",
+  "iso3": "GRD",
+  "plataforma": "rss",
+  "tipo_declarado": "prensa",
+  "dominio": "thegrenadainformer.com",
+  "dominio_de_estado": false,
+  "medido": "2026-12-29",
+  "mensajes_recolectados": 92,
+  "primer_mensaje": "2026-06-05",
+  "ultimo_mensaje": "2026-11-06",
+  "dias_con_publicacion": 14,
+  "enlaces_a_dominio_propio": "92/92",
+  "parece_agregador": false,
+  "responsable_a_la_vista": [],
+  "titulo_del_sitio": "home - grenada informer"
+ }
+]
