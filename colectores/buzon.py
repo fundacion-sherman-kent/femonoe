@@ -11,6 +11,7 @@ colector corre cada cuatro horas, en su propio robot (buzon.yml).
 Sólo entra lo que mandan los remitentes autorizados (buzon.json). Lo de un
 remitente desconocido queda aparte, sin clasificar, hasta que la dirección lo
 autorice: así nadie puede llenar FEMÓNOE de basura con sólo encontrar el bot."""
+import hashlib
 import hmac
 import json
 import os
@@ -44,12 +45,40 @@ CONF = RAIZ / "buzon.json"
 # POR QUÉ LOS NÚMEROS DE TELEGRAM SÍ SE VERSIONAN. Son identificadores internos
 # de la aplicación, no teléfonos: no identifican a una persona fuera de
 # Telegram. Los teléfonos de WhatsApp siguen en el secreto, y a mano.
+
+def _huella(valor):
+    """Huella de un identificador que NO puede entrar a un depósito público.
+
+    En Telegram el remitente es un número interno de la aplicación y se guarda
+    tal cual. En WhatsApp **es un teléfono**, así que se guarda su huella y
+    nunca el número.
+
+    Va con sal secreta y no sin ella: un teléfono tiene diez dígitos, de modo
+    que una huella sin sal se revierte probando los diez mil millones en un
+    rato. La sal vive en el secreto BUZON_SAL, que no la carga la dirección: la
+    genera el robot, porque no es credencial de nadie.
+
+    **SI FALTA LA SAL, NO HAY HUELLA Y NO HAY ALTA.** Devolver algo igual para
+    todos abriría el buzón a cualquiera: es la misma trampa del secreto vacío
+    que esta casa pagó tres veces el 29/12/2026. Lección L-15.
+    """
+    sal = os.environ.get("BUZON_SAL", "")
+    if not sal:
+        return None
+    return hmac.new(sal.encode("utf-8"), str(valor).encode("utf-8"),
+                    hashlib.sha256).hexdigest()[:32]
+
 ALTAS = RAIZ / "datos" / "buzon_altas.jsonl"
 ALTA = re.compile(r"^\s*#alta\s+(\S.*?)\s*$", re.IGNORECASE)
 
 
-def _autorizados_por_alta():
-    """Los que se dieron de alta, en orden, con las bajas aplicadas."""
+def _autorizados_por_alta(canal="telegram"):
+    """Los que se dieron de alta en ese canal, en orden, con las bajas aplicadas.
+
+    En Telegram la clave del registro es `id`, el número interno; en WhatsApp es
+    `huella`, porque el identificador es un teléfono y no se guarda.
+    """
+    campo = "id" if canal == "telegram" else "huella"
     vivos = set()
     if not ALTAS.exists():
         return vivos
@@ -61,10 +90,12 @@ def _autorizados_por_alta():
         except ValueError:  # una línea rota no puede tirar abajo el registro entero
             print("  buzon_altas: una línea no es JSON válido; se saltea")
             continue
+        if r.get("canal", "telegram") != canal:
+            continue
         if r.get("accion") == "baja":
-            vivos.discard(r.get("id"))
-        elif r.get("id") is not None:
-            vivos.add(r["id"])
+            vivos.discard(r.get(campo))
+        elif r.get(campo) is not None:
+            vivos.add(r[campo])
     return vivos
 
 
@@ -79,7 +110,7 @@ def _avisar(token, a_quien, texto):
         return False
 
 
-def _dar_alta(token, remitente, dicha):
+def _dar_alta(token, remitente, dicha, canal="telegram"):
     """Devuelve True si la palabra coincide y el remitente queda autorizado.
 
     **EL SECRETO VACÍO SIGNIFICA CERRADO.** Si BUZON_PALABRA no está cargada, el
@@ -95,13 +126,22 @@ def _dar_alta(token, remitente, dicha):
     # tarda, cuántos caracteres acertó quien prueba al azar.
     if not hmac.compare_digest(dicha, esperada):
         return False
+    registro = {"canal": canal,
+                "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "por": "palabra convenida"}
+    if canal == "telegram":
+        registro["id"] = remitente
+    else:
+        registro["huella"] = _huella(remitente)
+        if not registro["huella"]:
+            print("  alguien pidió el alta por WhatsApp y falta BUZON_SAL: NO se autoriza a nadie.")
+            return False
     ALTAS.parent.mkdir(parents=True, exist_ok=True)
     with ALTAS.open("a", encoding="utf-8") as f:
-        f.write(json.dumps({"id": remitente,
-                            "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                            "por": "palabra convenida"}, ensure_ascii=False) + "\n")
-    _avisar(token, remitente, "Queda dado de alta en el buzón de FEMÓNOE. "
-                              "Lo que reenvíe desde ahora entra al archivo con fecha y enlace.")
+        f.write(json.dumps(registro, ensure_ascii=False) + "\n")
+    if canal == "telegram":  # el receptor de WhatsApp sólo recibe: no puede contestar
+        _avisar(token, remitente, "Queda dado de alta en el buzón de FEMÓNOE. "
+                                  "Lo que reenvíe desde ahora entra al archivo con fecha y enlace.")
     return True
 
 def remitentes():

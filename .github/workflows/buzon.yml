@@ -57,6 +57,16 @@ jobs:
         continue-on-error: true
         env:
           PYTHONIOENCODING: utf-8
+          # **BUZON_REMITENTES NO LLEGABA A ESTE PASO.** buzon_whatsapp.py llama a
+          # remitentes(), que lo lee del entorno; sin el secreto cae al archivo
+          # local, que no existe en GitHub, y devuelve una lista VACIA: todo lo
+          # que entrara por WhatsApp quedaba descartado. Latente —nunca llego un
+          # mensaje por ahi— pero real. Hallado el 29/12/2026. Leccion L-15.
+          BUZON_PALABRA: ${{ secrets.BUZON_PALABRA }}
+          BUZON_REMITENTES: ${{ secrets.BUZON_REMITENTES }}
+          # Sal de la huella con que se guarda un alta de WhatsApp sin guardar el
+          # telefono. La genera el robot: no es credencial de nadie.
+          BUZON_SAL: ${{ secrets.BUZON_SAL }}
           WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
       - name: Guardar
         run: |
