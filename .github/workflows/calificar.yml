@@ -47,6 +47,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      # **SIN ARCHIVO NO SE CALIFICA, Y NO ES UNA PÉRDIDA.** Desde el
+      # 29/12/2026 el archivo de mensajes vive en un depósito aparte. Este
+      # flujo sólo LEE: `sindicacion.py` y `calificar.py` recorren los 92 días
+      # enteros con `glob("*.jsonl")`. Con la carpeta vacía no se rompen —
+      # cuentan cero y escriben cero, que es el defecto del 17/11/2026—, así
+      # que el paso corta la corrida en vez de dejarlos correr sobre nada.
+      # Perder una corrida de calificación no cuesta nada: la próxima
+      # recalcula lo mismo sobre el archivo entero.
+      - name: Traer el archivo de mensajes
+        timeout-minutes: 6   # medido: 55 s y 279 MB en 92 dias, desde una conexion domestica
+        env:
+          ARCHIVO_LLAVE: ${{ secrets.ARCHIVO_LLAVE }}
+        run: sh herramientas/archivo_traer.sh
+
       - name: Quiénes son, en los hechos, una sola fuente
         run: python sindicacion.py --escribir
         continue-on-error: true

@@ -7,6 +7,27 @@ buzon.json
 datos/buzon_pendientes.jsonl
 datos/buzon_estado.json
 
+# ── El archivo de mensajes vive afuera desde el 29/12/2026 ───────────────────
+#
+# Son 547.511 mensajes de 1.833 cuentas identificables —Telegram, Mastodon y
+# YouTube—, con su nombre y su texto, 279 MB en 92 días. La casa cuenta sin
+# nombres, y recolectar para analizar no es lo mismo que republicar como
+# conjunto de datos descargable: por eso el archivo no entra acá aunque el
+# depósito sea público.
+#
+# NO SE PERDIÓ NADA. Vive entero, con su historia, en el depósito privado
+# `femonoe-mensajes`. Los tres flujos que lo necesitan —`buzon`, `calificar` y
+# la diaria— lo traen al empezar y devuelven el día nuevo al terminar, con
+# `herramientas/archivo_traer.sh` y `herramientas/archivo_devolver.sh`. Los
+# siete programas que lo leen o lo escriben NO se tocaron: encuentran la
+# carpeta donde siempre estuvo.
+#
+# Y acá está el motivo de fondo: con el archivo adentro, el depósito tenía que
+# ser privado, y un depósito privado paga los minutos de Actions — diciembre
+# proyectaba 1.974 de los 2.000 de la cuota. Afuera el archivo, el depósito
+# entero es público y los minutos no se cobran.
+datos/mensajes/
+
 # ── El sitio generado no se versiona ─────────────────────────────────────────
 #
 # Lo escribe `tablero.py` entero en cada corrida, y por eso chocaba. El 22/10/2026

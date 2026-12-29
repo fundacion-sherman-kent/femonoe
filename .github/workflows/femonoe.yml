@@ -204,6 +204,38 @@ jobs:
         timeout-minutes: 2   # medido: 1 s
         run: git pull --ff-only
 
+      # **EL ARCHIVO DE MENSAJES VIVE AFUERA, Y ACÁ NO PUEDE TUMBAR LA
+      # CORRIDA.** Desde el 29/12/2026 el archivo está en un depósito privado
+      # aparte. De los tres flujos que lo necesitan, éste es el único donde la
+      # falta no debe cortar todo: la diaria también recolecta OONI, IODA,
+      # ACLED y Cloudflare, que no tienen nada que ver con los mensajes, y
+      # perder esas cuatro series por un tropiezo de red sería cambiar un
+      # problema por otro más grande. Es la lección del 11/10/2026 a las
+      # 20:10, cuando un colector colgado se llevó la corrida entera.
+      #
+      # Así que el paso avisa y sigue, y los dos pasos que LEEN el archivo se
+      # saltean solos. Lo que no se hace es dejarlos correr sobre una carpeta
+      # vacía: `sindicacion.py` recorre los 92 días con `glob` y con cero
+      # archivos escribiría cero, plano y sin ruido, que es exactamente el
+      # defecto del 17/11/2026.
+      - name: Traer el archivo de mensajes
+        id: archivo
+        timeout-minutes: 6   # medido: 55 s y 279 MB en 92 dias, desde una conexion domestica
+        continue-on-error: true
+        env:
+          ARCHIVO_LLAVE: ${{ secrets.ARCHIVO_LLAVE }}
+        run: sh herramientas/archivo_traer.sh
+
+      # UN PASO SALTEADO SE VE POCO. Este avisa en voz alta, porque la casa ya
+      # anotó dos veces que las fallas mudas son las caras (L-11 y L-12).
+      - name: Sin archivo no se recolectan redes
+        if: steps.archivo.outcome != 'success'
+        run: |
+          echo "EL ARCHIVO DE MENSAJES NO LLEGÓ."
+          echo "Se saltean redes.py y sindicacion.py: correr sin archivo"
+          echo "escribiría ceros sobre año y medio de serie."
+          echo "El resto de la diaria sigue. Las series de redes quedan como estaban."
+
       - name: OONI · bloqueos
         # Se ensancha solo si la corrida pide la historia larga: `RELLENO=1`
         # lleva este colector de diez días a cuatrocientos.
@@ -251,7 +283,7 @@ jobs:
           ACLED_CLAVE: ${{ secrets.ACLED_CLAVE }}
       - name: Redes y mensajería · Telegram, Mastodon, Bluesky y YouTube
         timeout-minutes: 8   # medido: 137 s · lee 436 fuentes, por eso el tope es más ancho
-        if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'redes'
+        if: (inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'redes') && steps.archivo.outcome == 'success'
         run: python colectores/redes.py
         working-directory: .
         continue-on-error: true
@@ -260,9 +292,21 @@ jobs:
         # Corre DESPUÉS de redes.py, con los mensajes del día ya guardados, y
         # deja los grupos listos para la corrida siguiente. `doctrina/fuentes.md`
         # §2: tres medios que citan el mismo cable son una fuente, no tres.
-        if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'redes'
+        if: (inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'redes') && steps.archivo.outcome == 'success'
         run: python sindicacion.py --escribir
         continue-on-error: true
+
+      # Devuelve el día que `redes.py` acaba de escribir. Va atado al mismo
+      # `steps.archivo`: si el archivo no llegó, `redes.py` no corrió y no hay
+      # nada que devolver — y devolver sin haber traído escribiría una carpeta
+      # recortada sobre el archivo entero, que es la peor falla posible acá.
+      - name: Devolver el archivo de mensajes
+        if: steps.archivo.outcome == 'success'
+        timeout-minutes: 4
+        env:
+          ARCHIVO_LLAVE: ${{ secrets.ARCHIVO_LLAVE }}
+        run: sh herramientas/archivo_devolver.sh
+
       - name: Contexto · desastres naturales
         timeout-minutes: 2   # medido: 2 s
         if: inputs.solo == '' || inputs.solo == 'todas' || inputs.solo == 'contexto'

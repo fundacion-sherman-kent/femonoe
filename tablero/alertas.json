@@ -1,8 +1,8 @@
 {
  "version": 2,
- "generado_utc": "2026-12-29T00:10:40Z",
+ "generado_utc": "2026-12-29T12:10:43Z",
  "vigentes_total": 0,
- "esperan_veredicto": 2,
+ "esperan_veredicto": 0,
  "alertas": [
   {
    "id": "2026-12-02-GTM-S",
@@ -12,15 +12,15 @@
    ],
    "zona": null,
    "eje": "S",
-   "estado": "publicada",
+   "estado": "vencida",
    "nacida": "2026-12-05",
    "vence": "2026-12-23",
    "enunciado": "El Organismo Ejecutivo de Guatemala publicaria en el Diario de Centro America, entre el 9 y el 23 de diciembre de 2026 inclusive, un nuevo decreto gubernativo de estado de excepcion -prorroga del estado de sitio, estado de prevencion, de alarma o de sitio nuevo- que mantenga o restablezca el regimen de excepcion sobre todo o parte de los departamentos de Zacapa o Izabal, al vencer los treinta dias del Decreto Gubernativo 8-2026.",
    "probabilidad": "probable",
    "confianza": "media",
    "fuente_unica": false,
-   "resultado": null,
-   "plazo_vencido": true
+   "resultado": "El hecho anunciado ocurrió: el Organismo Ejecutivo publicó el Decreto Gubernativo 9-2026 el 15 de diciembre de 2026, dentro de la ventana, prorrogando el estado de sitio y manteniéndolo sobre Izabal y Zacapa. El juicio dijo «probable», así que acertó.",
+   "plazo_vencido": false
   },
   {
    "id": "2026-12-01-PAN-S",
@@ -30,15 +30,15 @@
    ],
    "zona": null,
    "eje": "S",
-   "estado": "publicada",
+   "estado": "vencida",
    "nacida": "2026-12-02",
    "vence": "2026-12-23",
    "enunciado": "El Órgano Ejecutivo de Panamá dictaría, entre el 2 y el 23 de diciembre de 2026 inclusive, un acto escrito de excepción en materia de seguridad pública interna, publicado en la Gaceta Oficial: declaratoria de estado de urgencia o suspensión de garantías constitucionales del artículo 55 de la Constitución en todo o en parte del territorio, declaratoria de estado de emergencia por razones de seguridad pública, restricción de circulación o toque de queda sobre una provincia, un distrito o un corregimiento, o convocatoria por decreto a sesiones extraordinarias de la Asamblea Nacional con una pieza de seguridad pública o penal en el temario.",
    "probabilidad": "improbable",
    "confianza": "media",
    "fuente_unica": false,
-   "resultado": null,
-   "plazo_vencido": true
+   "resultado": "El hecho anunciado no ocurrió: en los 317 documentos que la Gaceta Oficial publicó entre el 2 y el 28 de diciembre de 2026 no hay acto del Órgano Ejecutivo que declare estado de urgencia, suspenda garantías, imponga toque de queda o convoque a sesiones extraordinarias con pieza de seguridad. El juicio dijo «improbable», así que acertó.",
+   "plazo_vencido": false
   },
   {
    "id": "2026-11-27-VEN-G",

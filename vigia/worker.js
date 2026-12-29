@@ -389,8 +389,15 @@ function autorizado(request, env) {
 // no existe y esto no hace nada, en silencio y sin ensuciar el barrido. El
 // vigía se despliega igual. Instructivo:
 // `direccion/instructivos/llave-github-para-el-vigia.md`.
+// **EL NOMBRE NO ES EL PROYECTO: ES DONDE CORREN LOS FLUJOS.** El 29/12/2026 el
+// depósito se partió en dos. `femonoe` pasó a ser el público, que lleva el
+// código y la historia; los flujos siguen corriendo en `femonoe-mensajes`,
+// que guarda el archivo de mensajes y las credenciales. El despertador apuntaba
+// por nombre, así que al partirlo quedó pidiéndole a un depósito con Actions
+// apagado: **el pedido daba 403 y la corrida no existía, en silencio.** Si algún
+// flujo se muda al público, esta línea se muda con él.
 const DESPERTAR_A = (flujo) =>
-  "https://api.github.com/repos/fundacion-sherman-kent/femonoe"
+  "https://api.github.com/repos/fundacion-sherman-kent/femonoe-mensajes"
   + "/actions/workflows/" + flujo + "/dispatches";
 
 async function despertar(env, flujo) {
