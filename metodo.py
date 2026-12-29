@@ -67,10 +67,6 @@ NO_HACE = [
     ("No republica lo que lee",
      "Los canales y cuentas públicas se usan como fuente —se cita el canal y "
      "la fecha— y el corpus no se publica. Tampoco se compilan perfiles."),
-    ("No tiene zonas transfronterizas, todavía",
-     "El análisis es por Estado. Un hecho repartido entre tres países produce "
-     "tres señales separadas y más débiles. Está declarado porque es un hueco "
-     "real, no porque esté resuelto."),
     ("No afirma una operación cuando sólo ve una huella",
      "Las señales del entorno informativo se nombran con el marco DISARM y se "
      "declaran **compatibles con** una técnica, nunca confirmadas. Observar "
@@ -409,6 +405,92 @@ def _en_castellano(iso):
     return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
+
+def _zonas_declaradas():
+    """LAS ZONAS DE FRONTERA: QUÉ MIDEN, Y QUÉ NO PRODUJERON TODAVÍA.
+
+    **Por qué cambió este texto.** Hasta el 29/12/2026 esta página decía *«No
+    tiene zonas transfronterizas, todavía. El análisis es por Estado»*. Era
+    cierto cuando se escribió y dejó de serlo el día que `zonas.py` entró: la
+    plataforma mide diez zonas y su propia portada las muestra en una vista
+    llamada Zonas. **Dos páginas del mismo sitio se contradecían**, y lo
+    encontró la dirección al armar la presentación de FEMÓNOE, no un control.
+
+    **Se calcula, no se escribe.** Las cifras salen de contar `senales/` y los
+    expedientes de `alertas/` en cada corrida. Escrita a mano, la frase diría
+    «ninguna zona señaló» el día que una zona señale — que es exactamente el
+    defecto que esta función viene a corregir, cometido de nuevo.
+
+    **Se retira sola.** El día que una zona produzca una alerta, el hueco deja
+    de existir y la entrada desaparece de la lista de vacíos: lo que las zonas
+    hacen se explica en la vista Zonas, no acá.
+    """
+    import glob
+    try:
+        cuantas = len(json.loads(
+            (RAIZ / "zonas.json").read_text(encoding="utf-8"))["zonas"])
+    except (OSError, ValueError, KeyError):
+        return []
+
+    dias = total = 0
+    de_zona = []
+    for ruta in sorted(glob.glob(str(RAIZ / "senales" / "*.json"))):
+        try:
+            d = json.loads(Path(ruta).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        dias += 1
+        lista = d.get("senales", d) if isinstance(d, dict) else d
+        if not isinstance(lista, list):
+            continue
+        for s in lista:
+            if not isinstance(s, dict):
+                continue
+            total += 1
+            if s.get("zona"):
+                de_zona.append((Path(ruta).stem, s.get("pais") or "sin nombre"))
+
+    alertas_de_zona = 0
+    for ruta in sorted(glob.glob(str(RAIZ / "alertas" / "*.json"))):
+        if ruta.endswith(("-contexto.json", "-dictamen.json", "-indicadores.json")):
+            continue
+        try:
+            a = json.loads(Path(ruta).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(a, dict) and a.get("zona"):
+            alertas_de_zona += 1
+
+    if alertas_de_zona or not dias:
+        return []
+
+    if not de_zona:
+        senalo = "**ninguna** fue de zona"
+    elif len(de_zona) == 1:
+        dia, donde = de_zona[0]
+        senalo = f"**una sola** fue de zona —{donde}, el {_dia_criollo(dia)}—"
+    else:
+        senalo = f"**{len(de_zona)}** fueron de zona"
+
+    return [("No produjo todavía una alerta de zona",
+             f"El análisis por Estado parte en tres un hecho repartido entre "
+             f"tres países, y por eso se miden además **{cuantas} zonas "
+             f"transfronterizas**: la serie de la zona es la suma de las de sus "
+             f"Estados, se compara contra su propia línea de base, y la "
+             f"corroboración se cuenta a nivel de zona — una familia de un lado "
+             f"de la frontera y otra del otro son dos, no una. El mecanismo "
+             f"está; lo que falta es la prueba de que rinde. Medido sobre "
+             f"{dias} días de registro: de {total} señales, {senalo}, y "
+             f"**ninguna alerta salió hasta hoy de una zona**. Queda además un "
+             f"hueco por construcción: la frontera norte de México no entra, "
+             f"porque su otro lado no está entre los 33.")]
+
+
+def _dia_criollo(iso):
+    """2026-11-19 → 19/11/2026. Sin inventar nada si viene raro."""
+    partes = iso.split("-")
+    return f"{partes[2]}/{partes[1]}/{partes[0]}" if len(partes) == 3 else iso
+
 def _cobertura_declarada():
     """LOS ESTADOS QUE NO PUEDEN PRODUCIR UNA SEÑAL, DICHOS EN LA PÁGINA.
 
@@ -504,7 +586,7 @@ def construir(salida, fundacion, punto_medio, bandas_orden):
         f'<span class="cuenta">punto medio {punto_medio[b] * 100:.0f} %</span></li>'
         for b in bandas_orden if b in punto_medio)
     no_hace = "".join(f'<li><b>{t}</b><p>{_negrita(x)}</p></li>'
-                      for t, x in NO_HACE + _cobertura_declarada())
+                      for t, x in NO_HACE + _cobertura_declarada() + _zonas_declaradas())
     html = PLANTILLA
     for clave, valor in {"fundacion": fundacion, "ciclo": ciclo, "bandas": bandas,
                          "no_hace": no_hace, "creditos": _creditos(),

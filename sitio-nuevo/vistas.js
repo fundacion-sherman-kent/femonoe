@@ -147,7 +147,7 @@ function respirar(p) {
 
 /* ---------- zonas ---------- */
 function vistaZonas(cod) {
-  return cabecera('Zonas transfronterizas', 'Lo que pasa en la frontera se mide junto', 'Diez zonas que cruzan la frontera de dos o más Estados. Un hecho repartido entre tres países no pasa ningún umbral por separado y sí lo pasa junto, porque es un solo hecho. Para que cuente como zona, ningún Estado puede aportar más de tres cuartos del total.') +
+  return cabecera('Zonas transfronterizas', 'Lo que pasa en la frontera se mide junto', `${S.zonas.length} zonas que cruzan la frontera de dos o más Estados. Un hecho repartido entre tres países no pasa ningún umbral por separado y sí lo pasa junto, porque es un solo hecho. Para que cuente como zona, ningún Estado puede aportar más de tres cuartos del total.`) +
     `<div class="env"><div class="rej r2" style="align-items:start">
       <div class="hero" style="border-radius:18px"><div class="lienzo" style="min-height:560px"><div id="mapa-z" style="position:absolute;inset:8px"></div></div></div>
       <div class="rej">${S.zonas.map(z => `<button type="button" class="celda" data-zona-c="${z.codigo}"><span class="q">${z.estados.map(i => bandera(i)).join('')}<span><b>${esc(z.nombre)}</b><small>${z.estados.map(i => esc(P[i].nombre)).join(' · ')}</small></span></span></button>`).join('')}</div>

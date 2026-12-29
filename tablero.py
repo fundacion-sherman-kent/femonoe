@@ -1076,7 +1076,11 @@ def _zonas_seccion(por_pais):
     celdas = "".join(
         _zona_celda(z, por_pais.get(z["codigo"], []), n)
         for n, z in enumerate(_zonas.zonas()))
-    return ('<p class="referencia">Diez zonas que cruzan la frontera de dos o más '
+    # La cuenta sale de `zonas.json`, no de esta línea: escrita a mano, el día
+    # que entre una zona la página seguiría diciendo diez. Es el defecto que la
+    # dirección encontró el 29/12/2026 en el texto del método, al lado.
+    return (f'<p class="referencia">{len(_zonas.zonas())} zonas que cruzan la '
+            'frontera de dos o más '
             'Estados. Se miden <b>agregadas</b>: un hecho repartido entre tres países '
             'no pasa ningún umbral por separado y sí lo pasa junto, porque es un solo '
             'hecho. Para que cuente como zona, <b>ningún Estado puede aportar más de '
