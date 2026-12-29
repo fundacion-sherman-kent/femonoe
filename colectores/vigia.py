@@ -142,6 +142,26 @@ def estado():
     for m in ub.get("mirados", []):
         detalle = f" · {m.get('detalle')}" if m.get("detalle") else ""
         print(f"  en ese barrido · {m.get('clave')}: {m.get('estado')}{detalle}")
+    # **EL REGISTRO DEL DESPERTADOR, QUE ESTABA Y NADIE IMPRIMÍA.** El vigía
+    # anota cada intento de despertar un flujo —hora, código HTTP y detalle— y
+    # `/estado` lo devuelve desde siempre, pero esta función no lo mostraba.
+    # El 29/12/2026 el depósito se partió, el despertador quedó pidiéndole a uno
+    # con Actions apagado, y la falla —403, sin corrida— estuvo DOS HORAS
+    # invisible aunque el propio vigía la tenía anotada. Es la lección L-15 una
+    # vez más: el dato existía y nadie lo leía.
+    desp = d.get("despertares") or {}
+    if desp:
+        print()
+        for flujo, r in sorted(desp.items()):
+            if not r:
+                print(f"Despertador · {flujo}: nunca intentó")
+                continue
+            codigo = r.get("estado")
+            # 204 es lo que GitHub contesta cuando acepta el pedido.
+            marca = "aceptado" if codigo == 204 else f"RECHAZADO ({codigo})"
+            detalle = f" · {r.get('detalle')}" if r.get("detalle") else ""
+            print(f"Despertador · {flujo}: {r.get('cuando') or '—'} · {marca}{detalle}")
+
     padron = d.get("padron", [])
     print(f"\n{'organismo':<10}{'último visto':<26}{'qué contestó':<36}nombre")
     for p in padron:
