@@ -390,14 +390,20 @@ function autorizado(request, env) {
 // vigía se despliega igual. Instructivo:
 // `direccion/instructivos/llave-github-para-el-vigia.md`.
 // **EL NOMBRE NO ES EL PROYECTO: ES DONDE CORREN LOS FLUJOS.** El 29/12/2026 el
-// depósito se partió en dos. `femonoe` pasó a ser el público, que lleva el
-// código y la historia; los flujos siguen corriendo en `femonoe-mensajes`,
-// que guarda el archivo de mensajes y las credenciales. El despertador apuntaba
-// por nombre, así que al partirlo quedó pidiéndole a un depósito con Actions
-// apagado: **el pedido daba 403 y la corrida no existía, en silencio.** Si algún
-// flujo se muda al público, esta línea se muda con él.
+// depósito se partió en dos y el motor terminó mudándose al público `femonoe`,
+// donde las corridas no se cobran. En `femonoe-mensajes` quedan el archivo de
+// mensajes, el buzón que lo escribe y el despliegue de los Workers.
+//
+// Durante unas horas esta línea apuntó al privado, y el día que se partió quedó
+// pidiéndole a un depósito con Actions apagado: **el pedido daba 403 y la
+// corrida no existía, en silencio.** De ahí la regla: el despertador apunta por
+// nombre, así que **si un flujo se muda, esta línea se muda con él, antes** —
+// nunca después, o queda una ventana donde nadie despierta a nadie.
+//
+// Lo que este despertador llama (horaria.yml, femonoe.yml) vive en el público.
+// El buzón NO se despierta desde acá: tiene reloj propio en el privado.
 const DESPERTAR_A = (flujo) =>
-  "https://api.github.com/repos/fundacion-sherman-kent/femonoe-mensajes"
+  "https://api.github.com/repos/fundacion-sherman-kent/femonoe"
   + "/actions/workflows/" + flujo + "/dispatches";
 
 async function despertar(env, flujo) {
