@@ -60,4 +60,6 @@ export const PADRON = [
   {"clave": "DMA-GOB", "iso3": "DMA", "nombre": "Dominica Government Printery - Gazettes", "sitio": "https://printery.dominica.gov.dm/Gazettes"},
   {"clave": "GRD-GOB", "iso3": "GRD", "nombre": "Gazettes of Grenada", "sitio": "https://gazettes.gov.gd/"},
   {"clave": "ATG-SEG", "iso3": "ATG", "nombre": "Office of National Drug and Money Laundering Control Policy", "sitio": "https://ondcp.gov.ag/"},
+  {"clave": "HTI-GOB", "iso3": "HTI", "nombre": "Primature de la Republique d'Haiti", "sitio": "https://www.primature.gouv.ht/"},
+  {"clave": "HTI-SEG", "iso3": "HTI", "nombre": "Ministere de la Justice et de la Securite Publique", "sitio": "https://www.mjsp.gouv.ht/"},
 ];
