@@ -20,9 +20,11 @@ de la página tiene veinticinco claves y no son todas de la misma especie:
   ventana, alertas, marcador, puntos, escala, lecturas, calendario, senales,
   hechos, zonas, fuentes_vivas, generado.
 
-  OCHO SON PIEZAS DE DISEÑO y NO salen de acá: la geometría del mapa, las
-  banderas en base64, los tres logos, el texto del método, las preguntas
-  frecuentes y la ficha de la fuente de corredores. Viajan con la página
+  SIETE SON PIEZAS DE DISEÑO y NO salen de acá: la geometría del mapa, las
+  banderas en base64, los tres logos, las preguntas frecuentes y la ficha de la
+  fuente de corredores. El texto del método era la octava y dejó de serlo el
+  29/12/2026: no es obra de diseño, es medición de la Oficina, y congelado se
+  desfasaba de la página viva. Viajan con la página
   porque son obra del frente de diseño, no medición de la Oficina. Se las
   toma de `sitio-piezas.json`, que el diseño entrega una vez y que este
   archivo NO pisa nunca.
@@ -40,6 +42,7 @@ from pathlib import Path
 
 import tablero as t
 import prospectiva as p
+import metodo
 import zonas as z
 import calendario_castellano as cast
 import alerta
@@ -246,6 +249,13 @@ def armar(hoy=None):
         "senales": t._senales_recientes(),
         "hechos": _hechos(hoy),
         "zonas": z.zonas(),
+        # **EL METODO SE PIDE, NO SE COPIA.** Hasta el 29/12/2026 esta clave
+        # venia de `piezas.json` como un bloque de HTML congelado, y el motor
+        # no lo recalculaba nunca: el dia que se midio, la copia y la pagina
+        # viva coincidian en el 94,9 % y diferian justo en la fecha de
+        # generacion. Ahora sale de `metodo.py`, que es de donde sale tambien
+        # `metodo.html`: las dos paginas no pueden decir cosas distintas.
+        "metodo": metodo.seccion(t.FUNDACION, t.PUNTO_MEDIO, t.BANDAS),
         "fuentes_vivas": t._estado_fuentes(),
     }
 

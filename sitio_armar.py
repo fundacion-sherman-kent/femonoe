@@ -13,9 +13,15 @@ De donde sale cada cosa, que es todo el porte:
   `zonas.py` y los expedientes de alerta. Diecisiete claves que cambian solas.
 
   LAS PIEZAS DE DISEÑO salen de `sitio-nuevo/piezas.json` -mapa, banderas, los
-  tres logos, el metodo, las preguntas frecuentes y la ficha de la fuente de
-  corredores-. Ocho claves que entrego el frente de diseño y que este programa
-  NO toca ni recalcula.
+  tres logos, las preguntas frecuentes y la ficha de la fuente de corredores-.
+  Siete claves que entrego el frente de diseño y que este programa NO toca ni
+  recalcula.
+
+  EL METODO ERA LA OCTAVA Y DEJO DE SERLO el 29/12/2026. Era un bloque de HTML
+  congelado, y adentro viajaban cifras que `metodo.py` recalcula en cada
+  corrida: medido ese dia, la copia y la pagina viva coincidian en el 94,9 % y
+  diferian en la fecha de generacion. Ahora `sitio_datos.py` se la pide a
+  `metodo.py`, que es de donde sale tambien `metodo.html`.
 
 El prototipo hacia otra cosa: leia las paginas YA ARMADAS para sacar de ahi los
 textos. Eso en produccion haria que la pagina dependiera de su propia salida

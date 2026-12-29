@@ -90,6 +90,47 @@ def datos_del_sistema():
             "hoy": date.today().isoformat()}
 
 
+
+# **LA PORTADA NUEVA NO LLEVA UNA COPIA DE ESTA PÁGINA: LLEVA ESTA PÁGINA.**
+#
+# Hasta el 29/12/2026 la portada recibía el método como un bloque de HTML
+# CONGELADO dentro de `sitio-nuevo/piezas.json`, que el motor no recalculaba
+# nunca. Dos consecuencias, y las dos se midieron ese día:
+#
+#   · El método declaraba «No tiene zonas transfronterizas, todavía» cuando la
+#     plataforma ya medía diez, y hubo que corregirlo EN DOS LUGARES.
+#   · La copia traía además las cifras que SÍ se recalculan en cada corrida.
+#     Coincidían en el 94,9 % del texto, y la primera diferencia era la fecha
+#     de generación: la copia decía 28/12 y la página viva, 29/12 — dentro de
+#     la misma frase que dice que los números escritos a mano envejecen.
+#
+# Ahora la sección se recorta de `PLANTILLA` al importar y la llenan los dos
+# caminos con el mismo diccionario. Si alguien borra o renombra los bordes, el
+# recorte falla **al importar**, en voz alta, y no en silencio seis semanas
+# después.
+#
+# NO se lee `tablero/metodo.html`. `sitio_armar.py` lo prohíbe con razón: una
+# página que se arma leyendo su propia salida anterior copia sus errores de
+# maquetado y nadie puede decir de dónde salió un número.
+_INICIO = '  <a class="volver" href="index.html">'
+_FIN = '</main>'
+
+
+def _seccion_cruda():
+    i = PLANTILLA.find(_INICIO)
+    j = PLANTILLA.find(_FIN, i)
+    if i < 0 or j < 0:
+        raise RuntimeError(
+            "metodo.py: no se hallan los bordes de la sección del método en "
+            f"PLANTILLA ({_INICIO!r} … {_FIN!r}). La portada se arma con esto, "
+            "así que esto no sigue en silencio.")
+    return PLANTILLA[i:j].strip()
+
+
+def seccion(fundacion, punto_medio, bandas):
+    """La misma sección que ve metodo.html, para que la muestre la portada."""
+    return _llenar(_seccion_cruda(), fundacion, punto_medio, bandas)[0]
+
 PLANTILLA = """<!doctype html>
 <html lang="es">
 <head>
@@ -574,7 +615,9 @@ def _creditos():
     return "".join(salida)
 
 
-def construir(salida, fundacion, punto_medio, bandas_orden):
+def _llenar(texto, fundacion, punto_medio, bandas_orden):
+    """Rellena los @@huecos@@ de `texto`. La usan la página entera y la
+    sección que viaja a la portada, para que no puedan diferir."""
     d = datos_del_sistema()
     ciclo = "".join(
         f'<li><b>{titulo}</b> <span class="etapa">{etapa}</span>'
@@ -587,7 +630,7 @@ def construir(salida, fundacion, punto_medio, bandas_orden):
         for b in bandas_orden if b in punto_medio)
     no_hace = "".join(f'<li><b>{t}</b><p>{_negrita(x)}</p></li>'
                       for t, x in NO_HACE + _cobertura_declarada() + _zonas_declaradas())
-    html = PLANTILLA
+    html = texto
     for clave, valor in {"fundacion": fundacion, "ciclo": ciclo, "bandas": bandas,
                          "no_hace": no_hace, "creditos": _creditos(),
                          "version": d["version"],
@@ -605,5 +648,11 @@ def construir(salida, fundacion, punto_medio, bandas_orden):
                          "nav": nav_franja(aqui="metodo.html"),
                          "tarjeta": direccion_de_la_tarjeta()}.items():
         html = html.replace("@@" + clave + "@@", valor)
+    return html, d
+
+
+def construir(salida, fundacion, punto_medio, bandas_orden):
+    """Escribe `metodo.html`. La portada no lee este archivo: pide `seccion()`."""
+    html, d = _llenar(PLANTILLA, fundacion, punto_medio, bandas_orden)
     (salida / "metodo.html").write_text(html, encoding="utf-8")
     return d
