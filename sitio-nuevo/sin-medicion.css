@@ -1,0 +1,57 @@
+/* SIN MEDICION. Un Estado del que no existe una sola fila en la ventana no se
+   dibuja en cero: un cero afirma calma, y lo que hay es ausencia de
+   instrumento. Criterio del frente de diseno, 28/12/2026.
+
+   El gris sale de --suave, que el manual ya fija en #606060 sobre claro y
+   #C6C6C5 sobre oscuro: no se escriben los hex a mano para que un cambio de
+   paleta no deje esto atras. */
+
+.sin-med h4 span,
+.celda .mini em.sm,
+.d-sinmed > summary,
+.base-n { color: var(--suave); }
+
+/* En el mapa, rayado propio y contorno punteado: distinto del relleno liso de
+   "sin lectura" y del rayado grueso de "espera veredicto".
+
+   **LA ESPECIFICIDAD NO ES CAPRICHO.** El tema claro repinta el mapa entero
+   con `html:not([data-tema="oscuro"]) .hero .mapa :is(.p, .punto)`, que pesa
+   mas que `.mapa .p.sinmed`. Con la regla corta, los ocho Estados salian del
+   MISMO gris que un pais cualquiera sin capa: invisibles, que es exactamente
+   lo contrario de lo que se quiso. Por eso cada tema lleva su regla al mismo
+   nivel que las del archivo original. */
+.mapa .ray { stroke: #606060; stroke-width: 1.1; }
+[data-tema="oscuro"] .mapa .ray { stroke: #C6C6C5; }
+
+.mapa :is(.p, .punto).sinmed,
+html:not([data-tema="oscuro"]) .hero .mapa :is(.p, .punto).sinmed,
+[data-tema="oscuro"] .hero .mapa :is(.p, .punto).sinmed {
+  fill: url(#rayado-sm);
+  stroke: #606060;
+  stroke-dasharray: 1.5 2.5;
+  stroke-width: 1.2;
+}
+[data-tema="oscuro"] .mapa :is(.p, .punto).sinmed,
+[data-tema="oscuro"] .hero .mapa :is(.p, .punto).sinmed { stroke: #C6C6C5; }
+
+html:not([data-tema="oscuro"]) .hero .mapa .p.sinmed:is(:hover, :focus-visible),
+.mapa .p.sinmed:is(:hover, :focus-visible) { fill: url(#rayado-sm); stroke-width: 2.2; }
+
+/* La misma marca en la leyenda, para que se reconozca. */
+.leyenda i.i-sinmed {
+  background: repeating-linear-gradient(45deg, transparent 0 2px, var(--suave) 2px 3px);
+  border: 1px dotted var(--suave);
+}
+
+/* En el mosaico de los 33, donde antes quedaba una linea punteada muda. */
+.celda .mini.sinmed em.sm {
+  display: flex; align-items: center; justify-content: center;
+  height: 24px; border-bottom: 0;
+  font-size: 9px; font-style: normal; line-height: 1.1;
+  text-align: center; letter-spacing: 0; text-transform: none;
+}
+
+/* En la ficha de pais. */
+.bloque-serie.sin-med .sin-med-t { color: var(--suave); font-size: 13px; margin: 2px 0 0; }
+
+.base-n { margin-top: 10px; }

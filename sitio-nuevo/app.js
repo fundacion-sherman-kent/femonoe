@@ -68,6 +68,16 @@ const CAPAS = [['sit', 'Alertas y señales'], ['Seg', 'Seguridad'], ['Gob', 'Gob
 const REGIONES = [['todo', 'Toda la región'], ['caribe', 'Caribe'], ['centro', 'México y Centroamérica'], ['sur', 'Sudamérica']];
 const enRegion = (b, r) => r === 'caribe' ? /caribe/i.test(b) : r === 'centro' ? /m[eé]xico|centro/i.test(b) : !/caribe|m[eé]xico|centro/i.test(b);
 const clase90 = l => !l || l.cambio == null ? 'nada' : l.lectura === 'en alza' ? 'alza' : l.lectura === 'en baja' ? 'baja' : 'estable';
+/* SIN MEDICION NO ES CERO, Y NO ES LO MISMO QUE "SIN LECTURA".
+   "Sin lectura" es un Estado medido cuya actividad no llega al minimo para
+   comparar dos periodos: hay numeros, son pocos. "Sin medicion" es un Estado
+   del que no existe UNA SOLA FILA en la ventana: nadie midio. Dibujar los dos
+   igual -y peor, dibujar el segundo como un cero- afirma calma donde lo que
+   hay es ausencia de instrumento. Al 28/12/2026 son ocho Estados caribenos en
+   el eje de entorno informativo. */
+const sinMedicion = (iso, sigla) => ((S.sin_medicion || {})[iso] || []).includes(sigla);
+const VENTANA_SM = () => S.sin_medicion_dias || 90;
+const TXT_SIN_MED = () => `No hay mediciones en los últimos ${VENTANA_SM()} días`;
 const proximas = (iso, dias = 90) => S.calendario.filter(e => e.iso === iso && dia(e.fecha) - HOY <= dias && dia(e.fecha) >= HOY);
 
 function estadoPais(iso, capa) {
@@ -81,12 +91,14 @@ function estadoPais(iso, capa) {
     return '';
   }
   if (capa === 'cal') return proximas(iso).length ? 'marcado' : 'nada';
+  if (sinMedicion(iso, capa)) return 'sinmed';
   return clase90((S.lecturas[iso] || {})[capa]);
 }
 function resumenPais(iso, capa) {
   const n = P[iso].nombre, a = porPais(iso), sen = (S.senales[iso] || []).length;
   if (capa === 'cal') { const f = proximas(iso); return `${n}\n${f.length ? f.length + (f.length === 1 ? ' fecha' : ' fechas') + ' en 90 días · próxima: ' + corta(f[0].fecha) : 'Sin fechas institucionales en 90 días'}`; }
   if (['Gob', 'Seg', 'Info'].includes(capa)) {
+    if (sinMedicion(iso, capa)) return `${n}\n${TXT_SIN_MED()}`;
     const l = (S.lecturas[iso] || {})[capa];
     return `${n}\n${!l ? 'sin historia suficiente' : l.cambio == null ? l.lectura : l.lectura + ': mediana ' + nf(l.antes, l.antes % 1 ? 1 : 0) + ' → ' + nf(l.ahora, l.ahora % 1 ? 1 : 0)}`;
   }
@@ -94,7 +106,7 @@ function resumenPais(iso, capa) {
   return `${n}\n${v ? v + ' alerta vigente' : e ? e + ' alerta esperando veredicto' : 'Sin alerta vigente'}${r ? ' · ' + r + ' resuelta' + (r > 1 ? 's' : '') : ''}${sen ? '\nSeñal sin juzgar en los últimos 14 días' : ''}`;
 }
 function mapa(caja, {capa = 'sit', region = 'todo', zona = null, alElegir} = {}) {
-  caja.innerHTML = `<svg class="mapa" viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="Mapa de los 33 Estados de América Latina y el Caribe"><g class="tierra">${M.paises.map(p => `<path class="p" data-iso="${p.iso}" tabindex="0" role="button" d="${p.d}"/>`).join('')}</g><g class="puntos">${M.paises.filter(p => p.chico).map(p => `<circle class="punto" data-iso="${p.iso}" cx="${M.centros[p.iso][0]}" cy="${M.centros[p.iso][1]}" r="7"/>`).join('')}</g><g class="arriba"></g></svg>`;
+  caja.innerHTML = `<svg class="mapa" viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="Mapa de los 33 Estados de América Latina y el Caribe"><defs><pattern id="rayado-sm" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="ray" d="M0 0V6"/></pattern></defs><g class="tierra">${M.paises.map(p => `<path class="p" data-iso="${p.iso}" tabindex="0" role="button" d="${p.d}"/>`).join('')}</g><g class="puntos">${M.paises.filter(p => p.chico).map(p => `<circle class="punto" data-iso="${p.iso}" cx="${M.centros[p.iso][0]}" cy="${M.centros[p.iso][1]}" r="7"/>`).join('')}</g><g class="arriba"></g></svg>`;
   const svg = $('svg', caja), arriba = $('.arriba', svg);
   let vb = [0, 0, M.w, M.h], esc_ = 1, anim;
   const escala = () => { const r = svg.getBoundingClientRect(); esc_ = Math.min(r.width / vb[2], r.height / vb[3]) || .5; svg.style.setProperty('--t', (11.5 / esc_) + 'px'); svg.style.setProperty('--tb', (3 / esc_) + 'px'); };
@@ -115,7 +127,7 @@ function mapa(caja, {capa = 'sit', region = 'todo', zona = null, alElegir} = {})
       h += S.zonas.map((z, n) => z.estados.filter(en).map(i => `<line class="lazo" x1="${z.x}" y1="${z.y}" x2="${en(i)[0]}" y2="${en(i)[1]}"/>`).join('')).join('');
       h += S.zonas.map((z, n) => `<circle class="nodo" data-zona="${n}" data-tip="${esc(z.nombre + '\n' + z.estados.map(i => P[i].nombre).join(' · '))}" cx="${z.x}" cy="${z.y}" r="${(zona === z ? 9 : 6) * k}"/>${zona === z ? `<text x="${z.x}" y="${z.y - 14 * k}">${esc(z.nombre)}</text>` : ''}`).join('');
     } else {
-      h += S.padron.filter(p => en(p.iso) && estadoPais(p.iso, capa) !== 'nada').map(p => { const c = estadoPais(p.iso, capa); return rotulo(p.iso, (c === 'alza' ? '▲ ' : c === 'baja' ? '▼ ' : '= ') + p.iso, 4); }).join('');
+      h += S.padron.filter(p => en(p.iso) && !['nada', 'sinmed'].includes(estadoPais(p.iso, capa))).map(p => { const c = estadoPais(p.iso, capa); return rotulo(p.iso, (c === 'alza' ? '▲ ' : c === 'baja' ? '▼ ' : '= ') + p.iso, 4); }).join('');
     }
     arriba.innerHTML = h;
   }
@@ -164,7 +176,7 @@ function abrirFicha(iso) {
   $('#f-cue').innerHTML = `<h2>${bandera(iso)}${esc(p.nombre)}</h2><p class="bloque">${esc(p.bloque)} · ${esc(iso)}</p>
     ${enElEcosistema(iso)}
     <h3>Cómo viene · últimos 90 días</h3>
-    ${EJES.map(([s, n, u]) => series[s] ? `<div class="bloque-serie"><h4>${n[0].toUpperCase() + n.slice(1)} <span>${u}</span></h4><p class="plazo">${lecturaTxt(lec[s])}</p>${grafico(series[s].v, series[s].mediana, u)}</div>` : `<div class="bloque-serie"><h4>${n[0].toUpperCase() + n.slice(1)} <span>sin registros en 90 días</span></h4></div>`).join('')}
+    ${EJES.map(([s, n, u]) => series[s] ? `<div class="bloque-serie"><h4>${n[0].toUpperCase() + n.slice(1)} <span>${u}</span></h4><p class="plazo">${lecturaTxt(lec[s])}</p>${grafico(series[s].v, series[s].mediana, u)}</div>` : `<div class="bloque-serie sin-med"><h4>${n[0].toUpperCase() + n.slice(1)} <span>${sinMedicion(iso, s) ? 'sin medición' : 'sin registros en ' + VENTANA_SM() + ' días'}</span></h4><p class="sin-med-t" title="${TXT_SIN_MED()}">${sinMedicion(iso, s) ? TXT_SIN_MED() : 'La serie existe y no registró hechos en la ventana.'}</p></div>`).join('')}
     <h3>Alertas</h3>
     ${al.length ? al.map(a => `<a class="fila-a" href="#/alerta/${a.id}">${estadoBadge(a)} <b style="margin-left:6px">${esc(a.eje)}</b><span class="corto">${esc(a.hecho)}</span></a>`).join('') : '<p class="plazo">No se anunció ningún hecho sobre este Estado. No quiere decir que no pase nada: quiere decir que no hay una alerta.</p>'}
     ${se.length ? `<h3>Señales sin juzgar · 14 días</h3><p class="plazo" style="margin-bottom:8px">Una señal no es una alerta: es materia prima.</p>${se.slice(0, 5).map(x => `<div class="senal"><b>${fecha(x.fecha)} · ${esc(x.eje)}</b>${esc(x.detalle)}</div>`).join('')}` : ''}

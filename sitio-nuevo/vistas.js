@@ -71,7 +71,7 @@ function celda(p) {
   const vivos = [...v, ...e].map(x => SIGLA[x.eje]);
   return `<button type="button" class="celda ${v.length ? 'vig' : e.length ? 'esp' : ''}" data-pais="${p.iso}">
     <span class="q">${bandera(p.iso)}<span><b>${esc(p.nombre)}</b><small>${esc(p.bloque)}</small></span></span>
-    <span class="tres">${EJES.map(([s]) => `<span class="mini ${vivos.includes(s) ? 'on' : ''}"><span>${s}</span>${se[s] ? `<div>${trazoSvg(se[s].v, se[s].mediana)}</div>` : '<em></em>'}</span>`).join('')}</span>
+    <span class="tres">${EJES.map(([s]) => `<span class="mini ${vivos.includes(s) ? 'on' : ''}${sinMedicion(p.iso, s) ? ' sinmed' : ''}"><span>${s}</span>${se[s] ? `<div>${trazoSvg(se[s].v, se[s].mediana)}</div>` : sinMedicion(p.iso, s) ? `<em class="sm" title="${TXT_SIN_MED()}">sin medición</em>` : '<em></em>'}</span>`).join('')}</span>
     <span class="nota-c ${v.length || e.length ? '' : 'gris'}">${v.length ? '● alerta vigente' : e.length ? '⧖ espera veredicto' : sen ? 'señal sin juzgar · ' + corta(sen[0].fecha) : a.length ? a.length + (a.length > 1 ? ' alertas resueltas' : ' alerta resuelta') : 'sin alertas'}</span>
   </button>`;
 }
@@ -85,7 +85,7 @@ const LEYENDAS = {
   sit: '<span><i style="background:#8C00E0"></i>alerta vigente</span><span><i style="background:#460070;border:1px dashed #BA66EC"></i>espera veredicto</span><span><i style="background:#606060"></i>alerta ya resuelta</span><span><i style="border:1.5px solid #667B89;border-radius:50%"></i>señal sin juzgar (14 días)</span><span class="g">Las Islas Malvinas se dibujan como parte de la Argentina, según la posición que sigue la Fundación.</span>',
   cal: '<span><i style="background:#460070"></i>con fechas institucionales en los próximos 90 días (el número dice cuántas)</span>',
   zonas: '<span><i style="background:#8C00E0;border-radius:50%"></i>zona transfronteriza</span><span class="g">El punto está en el centro de los Estados que la zona cruza: no es el lugar exacto.</span>',
-  eje: '<span><i style="background:#FB6500"></i>▲ en alza (empeora)</span><span><i style="background:#8C00E0"></i>▼ en baja</span><span><i style="background:#606060"></i>= estable</span><span><i style="background:#00233B;border:1px solid #606060"></i>sin lectura: poca actividad registrada</span><span class="g">Últimos 90 días contra los 90 anteriores. Describe lo que pasó: no es un pronóstico.</span>'
+  eje: '<span><i style="background:#FB6500"></i>▲ en alza (empeora)</span><span><i style="background:#8C00E0"></i>▼ en baja</span><span><i style="background:#606060"></i>= estable</span><span><i style="background:#00233B;border:1px solid #606060"></i>sin lectura: poca actividad registrada</span><span><i class="i-sinmed"></i>sin medición: no hay una sola medición en la ventana</span><span class="g">Últimos 90 días contra los 90 anteriores. Describe lo que pasó: no es un pronóstico.</span>'
 };
 function armarInicio() {
   let MP;
@@ -174,7 +174,16 @@ function armarZonas(cod) {
 /* ---------- el horizonte ---------- */
 function mancuernas(sigla) {
   const con = S.padron.map(p => [p, (S.lecturas[p.iso] || {})[sigla]]).filter(x => x[1] && x[1].cambio != null).sort((a, b) => b[1].cambio - a[1].cambio);
-  const sin = S.padron.filter(p => !con.some(x => x[0].iso === p.iso));
+  /* TRES GRUPOS, NO DOS. Hasta aca los que no entraban al ranking iban todos
+     a la misma bolsa, "no dan lectura". Pero un Estado medido cuya actividad
+     no alcanza el minimo para comparar dos periodos y un Estado del que no
+     existe una sola medicion no son el mismo caso, y mezclarlos esconde el
+     segundo, que es el que habria que ir a resolver. Ninguno de los dos entra
+     al ranking ni al promedio: por eso el encabezado dice sobre cuantos
+     Estados se calculo. */
+  const fuera = S.padron.filter(p => !con.some(x => x[0].iso === p.iso));
+  const sinMed = fuera.filter(p => sinMedicion(p.iso, sigla));
+  const sin = fuera.filter(p => !sinMedicion(p.iso, sigla));
   const vals = con.flatMap(x => [x[1].cambio, x[1].cambio_contra_largo || 0]);
   const min = Math.min(0, ...vals) * 1.08 - .02, max = Math.max(0, ...vals) * 1.08 + .02, x = v => (v - min) / (max - min) * 100;
   const uno = v => nf(v, v % 1 ? 1 : 0), s = v => (v >= 0 ? '+' : '') + nf(v * 100) + ' %';
@@ -182,7 +191,9 @@ function mancuernas(sigla) {
     return `<button type="button" class="mancuerna" data-pais="${p.iso}"><span class="n">${bandera(p.iso)}${esc(p.nombre)}</span>
       <span class="cambio ${c}" role="img" aria-label="${s(l.cambio)} contra los 90 días previos${l.cambio_contra_largo != null ? ', ' + s(l.cambio_contra_largo) + ' contra todo lo medido' : ''}"><span class="cero" style="left:${a}%"></span><span class="barra ${l.cambio < 0 ? 'neg' : ''}" style="left:${Math.min(a, b)}%;width:${Math.abs(b - a)}%"></span>${l.cambio_contra_largo != null ? `<span class="marca" style="left:${x(l.cambio_contra_largo)}%"></span>` : ''}</span>
       <span class="t"><b class="${c}">${c === 'alza' ? '▲' : c === 'baja' ? '▼' : '='} ${l.lectura} · ${s(l.cambio)}</b><small>mediana ${uno(l.antes)} → ${uno(l.ahora)}${l.cambio_contra_largo != null ? ' · ' + s(l.cambio_contra_largo) + ' contra todo lo medido' : ''}${l.base_extrema ? ' · el período previo era atípico: mirar el largo plazo' : ''}</small></span></button>`; }).join('') : '<div class="vacio">Ningún Estado llega al mínimo para leer este eje.</div>') +
-    `<details style="margin-top:12px"><summary class="sub" style="cursor:pointer">Los otros ${sin.length} Estados no dan lectura en este eje</summary><p class="sub" style="margin-top:8px">${sin.map(p => esc(p.nombre)).join(' · ')}</p></details>`;
+    `<p class="sub base-n">Calculado sobre ${con.length} de ${S.padron.length} Estados. Los demás no entran en el orden ni en los promedios.</p>` +
+    (sin.length ? `<details style="margin-top:12px"><summary class="sub" style="cursor:pointer">${sin.length} Estados medidos que no dan lectura en este eje</summary><p class="sub" style="margin-top:8px">Hay registros, pero la actividad no llega al mínimo para comparar los dos períodos.<br>${sin.map(p => esc(p.nombre)).join(' · ')}</p></details>` : '') +
+    (sinMed.length ? `<details class="d-sinmed" style="margin-top:8px"><summary class="sub" style="cursor:pointer"><b>${sinMed.length} Estados sin medición en este eje</b></summary><p class="sub" style="margin-top:8px">${TXT_SIN_MED()}. No es calma: es ausencia de instrumento, y por eso no se dibujan en cero.<br>${sinMed.map(p => esc(p.nombre)).join(' · ')}</p></details>` : '');
 }
 function vistaHorizonte() {
   return cabecera('El horizonte', 'Lo que viene y cómo viene', 'Qué está por venir en los próximos doce meses, y cómo viene cada eje. <b>Esto no es un pronóstico.</b> Una alerta anuncia un hecho con probabilidad y fecha y se resuelve sola; el horizonte no anuncia nada: describe la trayectoria y nombra el indicador.') +

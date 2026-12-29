@@ -62,7 +62,9 @@ def armar():
 
     h = _leer("plantilla.html")
     h = h.replace("/*FUENTES*/", _leer("fuentes.css"))
-    h = h.replace("/*ESTILO*/", _leer("estilo.css") + _leer("vivo.css"))
+    # `sin-medicion.css` va ultimo a proposito: pinta por encima de lo demas.
+    h = h.replace("/*ESTILO*/", _leer("estilo.css") + _leer("vivo.css")
+                  + _leer("sin-medicion.css"))
     js = [_leer("motor.js"), "const GEO3=" + _leer("geo.json") + ";"]
     js += [_leer(n) for n in GUION]
     h = h.replace("/*APP*/", "\n".join(js))

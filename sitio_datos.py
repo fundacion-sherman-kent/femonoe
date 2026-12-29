@@ -200,6 +200,10 @@ def armar(hoy=None):
         "series": series,
         "regional": regional,
         "sin_medicion": sin_medicion,
+        # La ventana sobre la que se busco la fila, para que el texto que la
+        # pagina muestra -"no hay mediciones en los ultimos N dias"- diga el
+        # numero que de verdad se midio y no uno escrito a mano.
+        "sin_medicion_dias": DIAS,
         "lecturas": lecturas,
         "alertas": alertas,
         "marcador": t._marcador([a for a in t._alertas()]),
