@@ -149,7 +149,7 @@ def estado():
     # con Actions apagado, y la falla —403, sin corrida— estuvo DOS HORAS
     # invisible aunque el propio vigía la tenía anotada. Es la lección L-15 una
     # vez más: el dato existía y nadie lo leía.
-    desp = d.get("despertares") or {}
+    desp = d.get("ultimo_despertar") or {}
     if desp:
         print()
         for flujo, r in sorted(desp.items()):
