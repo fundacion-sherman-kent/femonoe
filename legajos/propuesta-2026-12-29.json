@@ -1,0 +1,20 @@
+[
+ {
+  "fundamento": "el modelo no devolvió JSON (sin clave)",
+  "letra": "?",
+  "seguro": false,
+  "fuente": "Paraguay TV",
+  "iso3": "PRY",
+  "modelo": "sin clave",
+  "legajo": "sin-calificar-2026-10-05.json"
+ },
+ {
+  "fundamento": "el modelo no devolvió JSON (sin clave)",
+  "letra": "?",
+  "seguro": false,
+  "fuente": "The Grenada Informer",
+  "iso3": "GRD",
+  "modelo": "sin clave",
+  "legajo": "sin-calificar-2026-10-05.json"
+ }
+]
