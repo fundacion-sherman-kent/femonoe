@@ -229,6 +229,29 @@ def main():
             f.write(json.dumps(registro, ensure_ascii=False) + "\n")
         entraron += 1
     ESTADO.write_text(json.dumps(estado), encoding="utf-8")
+    # **CONFIRMARLE A TELEGRAM HASTA DONDE SE LEYO, Y NO SOLO ANOTARLO ACA.**
+    # Telegram borra un mensaje pendiente recien cuando se le vuelve a pedir con
+    # un offset mayor. Este colector hacia UNA sola llamada por corrida, de modo
+    # que no confirmaba nada; y `datos/buzon_estado.json` NO se versiona —guarda
+    # la marca de avance y vive solo en la maquina de la corrida—, de modo que
+    # en GitHub cada corrida empieza sin marca. Resultado:
+    # cada corrida volvia a leer la misma ventana de 24 horas y **lo reenviado
+    # se habria guardado hasta seis veces**, una por corrida.
+    #
+    # No habia duplicados porque el buzon nunca llego a incorporar nada: estuvo
+    # caido. Medido el 29/12/2026 sobre el archivo entero: cero aportes de
+    # buzon en 92 dias. Se arregla ahora, antes de que el canal se use.
+    #
+    # La defensa es ESTA y no versionar la marca: el archivo de estado se queda
+    # donde esta. Confirmarle a Telegram alcanza, y no obliga a sacar de los
+    # ignorados un archivo de la carpeta de datos.
+    if datos.get("result"):
+        try:
+            pedir_json(f"https://api.telegram.org/bot{token}/getUpdates"
+                       f"?timeout=0&offset={estado['offset']}&limit=1", segundos=20)
+        except Exception as e:
+            print(f"  no se pudo confirmarle a Telegram hasta donde se leyo: {e}")
+            print("  OJO: si esto se repite, lo que entre se va a guardar repetido.")
     print(f"Buzón: {entraron} aportes incorporados, {aparte} de remitentes sin autorizar (quedan aparte)")
     if altas or intentos:
         print(f"  altas por palabra convenida: {altas} de {intentos} pedidos")
