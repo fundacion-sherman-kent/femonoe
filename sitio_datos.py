@@ -1,0 +1,219 @@
+"""Emite los datos vivos que consume la página rediseñada, sin leer HTML.
+
+**POR QUÉ EXISTE ESTE ARCHIVO.** El prototipo del rediseño —aprobado por la
+dirección el 28/12/2026— se armaba con un programa, `extraer.py`, que leía las
+páginas YA ARMADAS para sacar de ahí los textos de cada alerta. Eso sirve para
+mostrar una maqueta y no sirve en producción: la página pasaría a depender de
+su propia salida anterior, de modo que un error de maquetado se copiaría a sí
+mismo y nadie podría decir de dónde salió un número. El propio frente de diseño
+lo dejó escrito como lo primero a cambiar.
+
+Acá se invierte: los datos salen de donde ya salen hoy —`tablero.py`,
+`prospectiva.py`, `zonas.py` y los expedientes de alerta— y la página los
+recibe servidos.
+
+**EL REPARTO, QUE ES LO QUE HAY QUE ENTENDER ANTES DE TOCAR ESTO.** El contrato
+de la página tiene veinticinco claves y no son todas de la misma especie:
+
+  DIECISIETE SON DATOS VIVOS y las emite este archivo. Cambian solas con cada
+  corrida y nadie las escribe a mano: padron, series, regional, desde, ultimo,
+  ventana, alertas, marcador, puntos, escala, lecturas, calendario, senales,
+  hechos, zonas, fuentes_vivas, generado.
+
+  OCHO SON PIEZAS DE DISEÑO y NO salen de acá: la geometría del mapa, las
+  banderas en base64, los tres logos, el texto del método, las preguntas
+  frecuentes y la ficha de la fuente de corredores. Viajan con la página
+  porque son obra del frente de diseño, no medición de la Oficina. Se las
+  toma de `sitio-piezas.json`, que el diseño entrega una vez y que este
+  archivo NO pisa nunca.
+
+Mezclar las dos especies fue lo que obligó a leer HTML. Separarlas es el porte.
+
+Uso:  python sitio_datos.py        -> escribe tablero/sitio-datos.json
+      python sitio_datos.py --ver  -> lo imprime y no escribe nada
+"""
+import csv
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+import tablero as t
+import prospectiva as p
+import zonas as z
+import alerta
+
+RAIZ = Path(__file__).resolve().parent
+SALIDA = RAIZ / "tablero" / "sitio-datos.json"
+DIAS = 90
+
+
+def _hay_filas(archivo, iso3, hasta, dias=DIAS):
+    """Si la serie tiene alguna fila de ese Estado en la ventana.
+
+    `tablero._serie` rellena los huecos con cero, de modo que por su salida no
+    se distingue un dia medido en calma de un dia que nadie midio. Para saberlo
+    hay que mirar el archivo.
+    """
+    f = RAIZ / "datos" / "series" / f"{archivo}.csv"
+    if not f.exists():
+        return False
+    desde = (hasta.fromordinal(hasta.toordinal() - dias)).isoformat()
+    tope = hasta.isoformat()
+    with f.open(encoding="utf-8") as fh:
+        for fila in csv.DictReader(fh):
+            if fila.get("iso3") == iso3 and desde <= (fila.get("fecha") or "") <= tope:
+                return True
+    return False
+
+
+def _series_y_regional(hasta):
+    """Las series de cada Estado por eje, y la suma regional de los tres.
+
+    La página dibuja noventa días. La mediana viaja al lado de los valores
+    porque es lo que separa «subió» de «es un martes cualquiera», y si la
+    calculara el navegador cada cliente podría obtener una distinta.
+    """
+    series = {e.get("iso3", e.get("iso")): {} for e in t.PADRON}
+    regional, sin_medicion = {}, {}
+    for eje, archivo, sigla in t.PULSO:
+        suma = None
+        for est in t.PADRON:
+            iso = est["iso3"] if "iso3" in est else est["iso"]
+            # `_serie` ya devuelve la lista de valores diarios, con los huecos
+            # en cero: un dia sin dato es un dia sin novedad.
+            valores = t._serie(archivo, iso, hasta, DIAS)
+            if not _hay_filas(archivo, iso, hasta):
+                # **UN CERO MEDIDO Y UN HUECO NO SON LO MISMO**, y es la unica
+                # parte del porte donde la pagina se aparta del prototipo a
+                # proposito: noventa ceros se dibujan igual que noventa dias de
+                # calma acreditada.
+                #
+                # **PERO LA DISTINCION NO ES "VALOR CERO" SINO "SIN FILA", y
+                # confundirlas fue un error de este mismo archivo.** En protesta
+                # y en violencia un cero SI quiere decir medido y sin hechos: el
+                # colector escribe la fila igual. En el panel de OONI un cero
+                # quiere decir que el dia no llego a las treinta mediciones de
+                # panel y la señal se callo a proposito (`MINIMO_DIARIO`), que es
+                # otra cosa. Marcar por valor cero habria declarado "sin medicion"
+                # a Bahamas en seguridad, donde lo que hay es calma acreditada.
+                # Lo que de verdad dice que nadie midio es que no haya fila.
+                sin_medicion.setdefault(iso, []).append(sigla)
+                continue
+            orden = sorted(valores)
+            med = orden[len(orden) // 2] if orden else 0.0
+            series.setdefault(iso, {})[sigla] = {"v": valores, "mediana": med}
+            suma = valores if suma is None else [a + b for a, b in zip(suma, valores)]
+        if suma is not None:
+            regional[sigla] = suma
+    return series, regional, sin_medicion
+
+
+def _alertas():
+    """Cada alerta con lo que la página muestra, incluido el disenso al lado.
+
+    `voces` lleva al décimo hombre. La regla de la casa es que el disenso va al
+    lado del juicio y no escondido en un anexo, de modo que si esta clave
+    viniera vacía la página mostraría una alerta sin su contradictor, que es
+    justo lo que la Fundación no publica.
+    """
+    # ORDEN ESTABLE. `tablero._alertas` ordena solo por fecha de nacimiento, de
+    # modo que dos alertas del mismo dia salen en el orden en que el sistema de
+    # archivos devolvio los expedientes: cambia entre maquinas y entre corridas.
+    # La pagina numera y enlaza por posicion, asi que el identificador desempata.
+    salida = []
+    for a in sorted(t._alertas(), key=lambda x: (x["nace"], x["id"]), reverse=True):
+        j = a.get("juicio") or {}
+        r = a.get("resultado") or {}
+        salida.append({
+            "id": a["id"], "iso": a.get("iso3"), "pais": a.get("pais"),
+            "eje": a.get("eje"), "estado": a.get("estado"),
+            "nace": a.get("nace"), "vence": j.get("vence"),
+            "plazo": j.get("plazo_dias"),
+            "prob": j.get("probabilidad"), "conf": j.get("confianza"),
+            "hecho": j.get("hecho_anunciado"),
+            "vencida": a.get("estado") == "vencida",
+            "resultado": r.get("valor"), "leyenda": r.get("leyenda"),
+            "fuente_unica": bool((a.get("senal") or {}).get("fuente_unica")),
+            "voces": a.get("disenso") or a.get("voces") or [],
+            "fundamento": j.get("fundamento"),
+            "criterio": j.get("criterio_de_resolucion"),
+        })
+    return salida
+
+
+def _hechos(hoy):
+    """Los hechos acreditados de los ultimos siete dias, COMO DATO.
+
+    `tablero._hechos_acreditados` devuelve HTML ya maquetado, que es lo que la
+    portada publicada necesita y lo que una pagina nueva no puede usar: volver
+    a sacarle los campos al HTML seria repetir el vicio que este archivo vino a
+    terminar. Se leen los mismos expedientes de `hechos/`, con la misma ventana
+    de siete dias, y se entregan los campos.
+    """
+    carpeta = RAIZ / "hechos"
+    if not carpeta.exists():
+        return []
+    salida = []
+    for f in sorted(carpeta.glob("*.json"), reverse=True):
+        try:
+            h = json.loads(f.read_text(encoding="utf-8"))
+            if (hoy - date.fromisoformat(h["fecha"])).days <= 7:
+                salida.append({k: h.get(k) for k in
+                               ("fecha", "iso3", "pais", "eje", "clase",
+                                "detalle", "fuente", "familias")})
+        except (OSError, ValueError, KeyError):
+            continue
+    return salida
+
+
+def armar(hoy=None):
+    hoy = hoy or date.today()
+    series, regional, sin_medicion = _series_y_regional(hoy)
+    horizonte = p.horizonte(hoy)
+    lecturas = {iso: {sigla: d["ejes"][eje]
+                      for eje, _, sigla in t.PULSO if eje in d["ejes"]}
+                for iso, d in horizonte["estados"].items()}
+    alertas = _alertas()
+    return {
+        "generado": hoy.isoformat(),
+        "desde": (hoy.fromordinal(hoy.toordinal() - DIAS + 1)).isoformat(),
+        "ultimo": t._ultima_corrida() or hoy.isoformat(),
+        "ventana": p.VENTANA,
+        "padron": [{"iso": e.get("iso3", e.get("iso")), "iso2": e.get("iso2"),
+                    "nombre": e.get("nombre"), "bloque": e.get("bloque")}
+                   for e in t.PADRON],
+        "series": series,
+        "regional": regional,
+        "sin_medicion": sin_medicion,
+        "lecturas": lecturas,
+        "alertas": alertas,
+        "marcador": t._marcador([a for a in t._alertas()]),
+        "escala": list(alerta.BANDAS),
+        "puntos": dict(t.PUNTO_MEDIO),
+        # `tablero._calendario` recorta a doce entradas porque la portada
+        # publicada muestra doce. La pagina rediseñada muestra el ano entero,
+        # asi que se toma la fuente sin recortar.
+        "calendario": p.calendario_por_delante(meses=12, hoy=hoy),
+        "senales": t._senales_recientes(),
+        "hechos": _hechos(hoy),
+        "zonas": z.zonas(),
+        "fuentes_vivas": t._estado_fuentes(),
+    }
+
+
+def main():
+    datos = armar()
+    if "--ver" in sys.argv:
+        for k, v in datos.items():
+            n = len(v) if isinstance(v, (list, dict)) else v
+            print(f"  {k:16} {type(v).__name__:6} {n}")
+        return
+    SALIDA.parent.mkdir(parents=True, exist_ok=True)
+    SALIDA.write_text(json.dumps(datos, ensure_ascii=False,
+                                 separators=(",", ":")), encoding="utf-8")
+    print(f"{SALIDA.relative_to(RAIZ)}  {SALIDA.stat().st_size // 1024} KB")
+
+
+if __name__ == "__main__":
+    main()
