@@ -1,20 +1,20 @@
 [
  {
-  "fundamento": "el modelo no devolvió JSON (sin clave)",
   "letra": "?",
+  "fundamento": "El legajo no brinda información suficiente sobre el historial, registro oficial o desempeño de la fuente para determinar su fiabilidad.",
   "seguro": false,
   "fuente": "Paraguay TV",
   "iso3": "PRY",
-  "modelo": "sin clave",
+  "modelo": "openai/gpt-oss-120b",
   "legajo": "sin-calificar-2026-12-29.json"
  },
  {
-  "fundamento": "el modelo no devolvió JSON (sin clave)",
   "letra": "?",
+  "fundamento": "Falta información sobre historial editorial, estándares de verificación y reputación de la fuente.",
   "seguro": false,
   "fuente": "The Grenada Informer",
   "iso3": "GRD",
-  "modelo": "sin clave",
+  "modelo": "openai/gpt-oss-120b",
   "legajo": "sin-calificar-2026-12-29.json"
  }
 ]
