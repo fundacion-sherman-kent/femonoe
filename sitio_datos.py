@@ -41,6 +41,7 @@ from pathlib import Path
 import tablero as t
 import prospectiva as p
 import zonas as z
+import calendario_castellano as cast
 import alerta
 
 RAIZ = Path(__file__).resolve().parent
@@ -207,7 +208,14 @@ def armar(hoy=None):
         # `tablero._calendario` recorta a doce entradas porque la portada
         # publicada muestra doce. La pagina rediseñada muestra el ano entero,
         # asi que se toma la fuente sin recortar.
-        "calendario": p.calendario_por_delante(meses=12, hoy=hoy),
+        #
+        # Y pasa por `calendario_castellano`, porque lo que entregan Wikidata y
+        # ElectionGuide viene en ingles y sin tildes: sin esto la portada
+        # anuncia "2027 Argentine general election" y cita la "Constitucion
+        # Politica de Colombia, articulo 138". No se corrige el archivo
+        # `calendario.json` en si, que lo lee tambien la portada publicada y
+        # saldria al aire en la proxima corrida sin que nadie lo haya visto.
+        "calendario": cast.arreglar(p.calendario_por_delante(meses=12, hoy=hoy)),
         "senales": t._senales_recientes(),
         "hechos": _hechos(hoy),
         "zonas": z.zonas(),
@@ -217,6 +225,15 @@ def armar(hoy=None):
 
 def main():
     datos = armar()
+    # La fuente externa sigue entregando en ingles: una eleccion cargada el mes
+    # que viene volveria a entrar sin traducir. Se canta, no se tapa.
+    pendientes = cast.revisar(datos["calendario"])
+    if pendientes:
+        print(f"  AVISO: {len(pendientes)} textos del calendario sin traducir "
+              f"o sin tilde. Entraron despues de la tabla y hay que agregarlos "
+              f"a mano en calendario_castellano.py:")
+        for clase, texto in pendientes[:6]:
+            print(f"    [{clase}] {texto[:90]}")
     if "--ver" in sys.argv:
         for k, v in datos.items():
             n = len(v) if isinstance(v, (list, dict)) else v
