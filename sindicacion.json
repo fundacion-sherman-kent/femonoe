@@ -1,58 +1,122 @@
 {
- "generado": "2026-10-06",
+ "generado": "2026-12-29",
  "criterio": {
   "textos_minimos": 4,
   "dias_minimos": 2,
-  "ventana_dias": 14
+  "ventana_dias": 92
  },
  "nota": "Fuentes que repiten texto de forma rutinaria. El colector cuenta grupos y no cuentas al armar redes_coordinado. Agrupa de más antes que de menos: contar una fuente como dos inventa corroboración.",
  "grupos": [
   [
    "elcomerciope",
+   "https://andina.pe/agencia/rss.aspx",
+   "https://confidencial.digital/feed/",
    "https://despacho505.com/feed/",
    "https://elcomercio.pe/arc/outboundfeeds/rss/?outputType=xml",
+   "https://eldeber.com.bo/feed",
    "https://gestion.pe/arc/outboundfeeds/rss/?outputType=xml",
    "https://proceso.hn/feed/",
+   "https://www.elnacional.com/feed/",
+   "https://www.elobservador.com.uy/rss/pages/home.xml",
+   "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
    "https://www.prensa.com/arc/outboundfeeds/rss/?outputType=xml",
    "https://www.prensalibre.com/feed/"
   ],
   [
+   "UCNz2y0qMguce8wyxl0oFXUw",
+   "https://www.abc.com.py/arc/outboundfeeds/rss/?outputType=xml",
+   "https://www.infobae.com/arc/outboundfeeds/rss/?outputType=xml",
+   "https://www.infobae.com/arc/outboundfeeds/rss/category/america/",
+   "https://www.infobae.com/arc/outboundfeeds/rss/category/cuba/",
+   "https://www.infobae.com/arc/outboundfeeds/rss/category/mexico/",
+   "https://www.infobae.com/arc/outboundfeeds/rss/category/venezuela/"
+  ],
+  [
+   "NoticiaUrgenteEcuador",
    "ZonaRojasubof",
+   "colombia24h",
+   "colombiaoscuro",
    "guayaquilnoticiasgy",
    "primiciasec"
   ],
   [
-   "https://dpi.gov.gy/feed/",
-   "https://guyanachronicle.com/feed/",
-   "https://inewsguyana.com/feed/"
+   "france24_es",
+   "https://rpp.pe/feed",
+   "https://www.busqueda.com.uy/rss/pages/home.xml",
+   "https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml"
   ],
   [
-   "colombia24h",
-   "colombiaoscuro"
+   "https://dpi.gov.gy/feed/",
+   "https://guyanachronicle.com/feed/",
+   "https://inewsguyana.com/feed/",
+   "https://www.kaieteurnewsonline.com/feed/"
+  ],
+  [
+   "https://gov.sr/feed/",
+   "https://stvs.sr/feed/",
+   "https://www.dbsuriname.com/feed/",
+   "https://www.politie.sr/feed/"
+  ],
+  [
+   "http://www.granma.cu/feed/",
+   "https://www.acn.cu/?format=feed&type=rss",
+   "https://www.presidencia.gob.cu/es/feed/",
+   "https://www.radiorebelde.cu/feed/"
+  ],
+  [
+   "MIJPVZLA",
+   "vicetl",
+   "vtv_canal8"
+  ],
+  [
+   "UCPhmdFljqjcsh6eeQz7_W6Q",
+   "UCniEQa23gsjzTtFpBLDv3DA",
+   "UCxwP8k3FKfweOg_SbKG3HRQ"
+  ],
+  [
+   "https://nevispages.com/feed/",
+   "https://sknis.gov.kn/feed/",
+   "https://sknpulse.com/feed/"
   ],
   [
    "UCMM3pFsfN2CYHpUa-xMbKQg",
    "UCOblxaqxpfviaLV1oBEX02g"
   ],
   [
-   "france24_es",
-   "https://rpp.pe/feed"
+   "UCL1TMK6T2MpnLUk9mpvMdKQ",
+   "UCehmligXGWQbJGQF12cK9UA"
   ],
   [
-   "https://www.abc.com.py/arc/outboundfeeds/rss/?outputType=xml",
-   "https://www.infobae.com/arc/outboundfeeds/rss/?outputType=xml"
+   "https://www.mingob.gob.pa/feed/",
+   "https://www.sinaproc.gob.pa/feed/"
   ],
   [
-   "MIJPVZLA",
-   "vicetl"
+   "https://diarioelsalvador.com/rss.xml",
+   "https://www.lanacion.com.py/arc/outboundfeeds/rss/?outputType=xml"
   ],
   [
-   "https://stvs.sr/feed/",
-   "https://www.politie.sr/feed/"
+   "https://elheraldo.hn/rss/portada.xml",
+   "https://laprensa.hn/rss/portada.xml"
   ],
   [
-   "http://www.granma.cu/feed/",
-   "https://www.radiorebelde.cu/feed/"
+   "minrexcuba",
+   "presidenciaCuba"
+  ],
+  [
+   "https://abstvradio.com/feed/",
+   "https://www.thestkittsnevisobserver.com/feed/"
+  ],
+  [
+   "cibercuba",
+   "https://www.cibercuba.com/rss.xml"
+  ],
+  [
+   "https://www.nacion.com/arc/outboundfeeds/rss/?outputType=xml",
+   "noticias_cr"
+  ],
+  [
+   "NOTMEX",
+   "https://www.elfinanciero.com.mx/rss"
   ]
  ]
 }
