@@ -42,22 +42,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      # **ACÁ EL ARCHIVO SE TRAE ANTES DE LEER, Y SI NO LLEGA NO SE LEE.**
-      # Desde el 29/12/2026 el archivo de mensajes vive en un depósito aparte.
-      # En este flujo el orden no es cosmético: `buzon.py` lee el buzón y lo
-      # marca como leído. Si se leyera sin poder guardar, esos mensajes no
-      # vuelven a aparecer nunca. Por eso este paso NO lleva
-      # `continue-on-error` — es el único de los tres flujos donde la falta del
-      # archivo tiene que tumbar la corrida entera.
-      - name: Traer el archivo de mensajes
-        timeout-minutes: 6   # medido: 55 s y 279 MB en 92 dias, desde una conexion domestica
-        env:
-          ARCHIVO_LLAVE: ${{ secrets.ARCHIVO_LLAVE }}
-        run: sh herramientas/archivo_traer.sh
       - name: Leer el buzón de Telegram
         run: python colectores/buzon.py
         continue-on-error: true
         env:
+          # La palabra convenida del alta. **Si falta, el alta no funciona para
+          # nadie**: un secreto vacio significa cerrado, nunca abierto.
+          BUZON_PALABRA: ${{ secrets.BUZON_PALABRA }}
           BUZON_REMITENTES: ${{ secrets.BUZON_REMITENTES }}
           PYTHONIOENCODING: utf-8
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -67,14 +58,6 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
           WA_ROBOT_CLAVE: ${{ secrets.WA_ROBOT_CLAVE }}
-      # Devuelve antes de `Guardar`, no después: si el empuje al archivo
-      # fallara, la corrida corta acá y no deja un commit en el depósito
-      # diciendo que el buzón se leyó cuando los mensajes no se guardaron.
-      - name: Devolver el archivo de mensajes
-        timeout-minutes: 4
-        env:
-          ARCHIVO_LLAVE: ${{ secrets.ARCHIVO_LLAVE }}
-        run: sh herramientas/archivo_devolver.sh
       - name: Guardar
         run: |
           # EL DRIVER DE `merge=ours`, SIN EL CUAL LAS MARCAS SON INERTES.
