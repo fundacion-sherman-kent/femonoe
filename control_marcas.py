@@ -64,6 +64,27 @@ PENDIENTES = [
 ]
 
 
+# **UN ROTULO QUE AVISA QUE ALGO ES DE PRUEBA, PUBLICADO, MIENTE AL REVES.**
+#
+# El 29/12/2026 la portada nueva salio a la calle con un cartel rojo al lado
+# del nombre que decia «Copia de prueba», y una linea al pie que decia que la
+# pagina no estaba publicada. Las dos cosas eran ciertas la vispera y falsas
+# ese dia. La corrida termino en verde en todos sus pasos: ningun control
+# miraba esto, y lo encontro un par de ojos en la web.
+#
+# Va contra lo que el lector VE -el HTML visible y los datos-, no contra el
+# archivo entero, para que un comentario del codigo que explique este mismo
+# defecto no dispare el control.
+#
+# La lista es corta y literal a proposito. «No esta publicada» NO entra: es
+# una frase que una alerta puede decir con razon de un documento oficial.
+ROTULOS = [
+    ("rótulo de prueba", re.compile(
+        r"(?i)copia de prueba|sitio de prueba|versi[oó]n de prueba|"
+        r"borrador de dise[nñ]o|copia para mirar")),
+]
+
+
 # **HAY UNA PAGINA CUYO TEXTO NO ESTA EN EL HTML, SINO EN UN JSON.**
 #
 # La portada nueva es una sola pagina que arma todo lo que se lee con
@@ -137,7 +158,8 @@ def revisar(carpeta):
         hallazgos = []
         if falla:
             hallazgos.append(("datos ilegibles", falla))
-        for donde, pares in ((texto, MARCAS), (datos, MARCAS), (crudo, PENDIENTES)):
+        for donde, pares in ((texto, MARCAS + ROTULOS), (datos, MARCAS + ROTULOS),
+                             (crudo, PENDIENTES)):
             for nombre, patron in pares:
                 for m in patron.finditer(donde):
                     ctx = re.sub(r"\s+", " ",
@@ -158,8 +180,10 @@ def revisar(carpeta):
         print("  por `_negritas` en el generador que lo escribe. Si es un marcador")
         print("  de pendiente, hay que pasarlo por `_o_falta` y decir con palabras")
         print("  qué falta: el andamio no sale a la calle.")
+        print("  Si es un rótulo de prueba, se saca: publicado, dice del sitio")
+        print("  algo que dejó de ser cierto el día que se publicó.")
         return 1
-    print(f"  {len(paginas)} páginas revisadas: sin marcas de Markdown crudas\n  y sin marcadores de pendiente, tampoco dentro de los datos de las fichas.")
+    print(f"  {len(paginas)} páginas revisadas: sin marcas de Markdown crudas,\n  sin marcadores de pendiente y sin rótulos de prueba, tampoco dentro de los datos de las fichas.")
     return 0
 
 
