@@ -54,3 +54,8 @@ tablero/robots.txt
 tablero/sitemap.xml
 tablero/guia/guia-femonoe.json
 encargo-*.txt
+
+# Senal entre archivo_traer.sh y archivo_devolver.sh. Vivio en la raiz del
+# deposito hasta que el git add -A del robot la confirmo, el 29/12/2026. Ahora
+# va a $HOME, fuera del arbol; esta linea queda por si una copia vieja la deja.
+.archivo-copia
