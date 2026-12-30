@@ -55,6 +55,101 @@ def _leer(nombre):
     return f.read_text(encoding="utf-8")
 
 
+PIEZAS_SUELTAS = RAIZ / "tablero" / "piezas"
+EXTENSION = {"image/svg+xml": "svg", "image/png": "png",
+             "image/jpeg": "jpg", "image/webp": "webp"}
+
+
+def _piezas_a_archivos(datos):
+    """**LAS IMAGENES TAMPOCO VIAJAN DENTRO DE LA PAGINA.**
+
+    Las 33 banderas y los dos logos venian como `data:` en el bloque de datos:
+    236 KB en el HTML, 146 de ellos comprimidos, en cada visita y sin que el
+    navegador pudiera guardarlos. Medido el 30/12/2026.
+
+    Acá se escriben en `tablero/piezas/` y el `data:` se reemplaza por la ruta.
+    **El programa de la pagina no cambia ni una linea**: donde decia
+    `<img src=${S.banderas[iso]}>` ahora hay una ruta en vez de un `data:`.
+
+    El mapa NO entra: es geometria, no una imagen, y es dato de la medicion.
+    """
+    import base64, hashlib
+    PIEZAS_SUELTAS.mkdir(parents=True, exist_ok=True)
+    cuenta = [0, 0]
+
+    def _una(valor, pista):
+        if not isinstance(valor, str) or not valor.startswith("data:"):
+            return valor
+        cabeza, _, carga = valor.partition("base64,")
+        if not carga:
+            return valor
+        tipo = cabeza[5:].split(";")[0]
+        if tipo not in EXTENSION:
+            return valor
+        crudo = base64.b64decode(carga)
+        # El nombre lleva la huella del contenido: dos piezas iguales comparten
+        # archivo, y una que cambie estrena nombre en vez de quedar servida de
+        # un cache viejo.
+        huella = hashlib.sha256(crudo).hexdigest()[:10]
+        nombre = f"{pista}-{huella}.{EXTENSION[tipo]}"
+        destino = PIEZAS_SUELTAS / nombre
+        if not destino.is_file():
+            destino.write_bytes(crudo)
+        cuenta[0] += 1
+        cuenta[1] += len(valor)
+        return f"piezas/{nombre}"
+
+    for clave in ("fusk_color", "fusk_blanco", "marca"):
+        if clave in datos:
+            datos[clave] = _una(datos[clave], clave.replace("_", "-"))
+    if isinstance(datos.get("banderas"), dict):
+        datos["banderas"] = {k: _una(v, f"bandera-{k.lower()}")
+                             for k, v in datos["banderas"].items()}
+    if cuenta[0]:
+        print(f"  piezas: {cuenta[0]} imagenes a archivos propios · "
+              f"{cuenta[1] / 1024:.0f} KB menos en el HTML")
+    return datos
+
+
+TIPOGRAFIA = RAIZ / "tablero" / "tipografia"
+
+
+def _tipografia_a_archivos(css):
+    """**INTER DEJA DE VIAJAR DENTRO DE CADA PAGINA.**
+
+    Hasta el 30/12/2026 los dos woff2 de Inter venian en base64 dentro de
+    `fuentes.css` y de ahi al <style> de la portada: 282 KB de los 1.272 que
+    pesaba la pagina, el 22 %, en el unico archivo que el navegador NO puede
+    guardar aparte. Y base64 de un woff2 ya comprimido no se comprime: esos
+    282 KB viajaban enteros en cada visita.
+
+    Acá se decodifican a `tablero/tipografia/` y la regla pasa a nombrarlos
+    por ruta relativa. El navegador los pide una vez y los guarda. Se publican
+    solos: `publicar.yml` hace `cp -r tablero/. sitio/` y despues `git add -A`.
+
+    NO se toca `sitio-nuevo/fuentes.css`, que es del frente de diseño. La
+    conversion la hace el motor al armar, cada vez.
+    """
+    import base64
+    TIPOGRAFIA.mkdir(parents=True, exist_ok=True)
+    hallados = []
+
+    def _guardar(m):
+        crudo = base64.b64decode(m.group(2))
+        nombre = f"inter-{len(hallados) + 1}.woff2"
+        (TIPOGRAFIA / nombre).write_bytes(crudo)
+        hallados.append((nombre, len(crudo)))
+        return f"url(tipografia/{nombre})"
+
+    css = re.sub(r"url\(data:(font|application)/[^;]+;base64,([^)]+)\)", _guardar, css)
+    if not hallados:
+        sys.exit("No se hallo ni un woff2 embebido en fuentes.css. Inter tiene "
+                 "que estar: el manual de identidad manda.")
+    for nombre, peso in hallados:
+        print(f"  tipografia: {nombre} · {peso / 1024:.0f} KB, fuera del HTML")
+    return css
+
+
 def armar():
     datos = sitio_datos.armar()
     piezas = json.loads(_leer("piezas.json"))
@@ -65,9 +160,10 @@ def armar():
         sys.exit(f"Estas claves vienen de los datos vivos Y de las piezas de "
                  f"diseño, y no puede ser: {sorted(repetidas)}")
     datos.update(piezas)
+    datos = _piezas_a_archivos(datos)
 
     h = _leer("plantilla.html")
-    h = h.replace("/*FUENTES*/", _leer("fuentes.css"))
+    h = h.replace("/*FUENTES*/", _tipografia_a_archivos(_leer("fuentes.css")))
     # `sin-medicion.css` va ultimo a proposito: pinta por encima de lo demas.
     h = h.replace("/*ESTILO*/", _leer("estilo.css") + _leer("vivo.css")
                   + _leer("sin-medicion.css"))
@@ -99,8 +195,36 @@ def armar():
     # tipografia del navegador y eso el manual no lo permite, asi que se detiene.
     pagina = SALIDA.read_text(encoding="utf-8")
     if "@font-face" not in pagina or "Inter" not in pagina:
-        sys.exit("La pagina quedo sin Inter embebida. El manual de identidad "
-                 "manda y no se publica con la tipografia del navegador.")
+        sys.exit("La pagina quedo sin Inter. El manual de identidad manda y no "
+                 "se publica con la tipografia del navegador.")
+    # **DESDE QUE LA TIPOGRAFIA VIVE AFUERA, MIRAR EL HTML YA NO PRUEBA NADA.**
+    # La regla @font-face sigue ahi aunque el archivo que nombra no exista, y
+    # la pagina saldria con la tipografia del navegador sin que nadie lo note.
+    # Asi que se comprueba cada archivo nombrado: que este y que pese.
+    nombrados = re.findall(r"url\((tipografia/[^)]+)\)", pagina)
+    if not nombrados:
+        sys.exit("La pagina no nombra ni un archivo de tipografia.")
+    for ruta in nombrados:
+        # Contra `TIPOGRAFIA`, no contra la carpeta de `SALIDA`: `SALIDA` es el
+        # intermedio en `sitio-nuevo/`, y la pagina que se publica vive en
+        # `tablero/`. Medido el 30/12/2026, cuando este control freno la corrida
+        # diciendo que faltaba un archivo que estaba.
+        archivo = TIPOGRAFIA / ruta.split("/")[-1]
+        if not archivo.is_file() or archivo.stat().st_size < 10_000:
+            sys.exit(f"Falta o esta vacio {ruta}, que la pagina nombra. No se "
+                     "publica con la tipografia del navegador.")
+    # **Y LO MISMO CON LAS IMAGENES.** Desde que las banderas y los logos son
+    # rutas y no `data:`, una que falte deja un hueco en la pagina sin que nada
+    # falle: el armador termina en verde y el control de marcas no mira
+    # imagenes. Se comprueban todas, una por una.
+    cuadros = set(re.findall(r'"(piezas/[^"]+)"', pagina))
+    faltan = [r for r in sorted(cuadros)
+              if not (SALIDA.parent.parent / "tablero" / r).is_file()]
+    if faltan:
+        sys.exit(f"La pagina nombra {len(faltan)} imagen(es) que no estan: "
+                 + ", ".join(faltan[:4]))
+    print(f"  comprobadas: {len(nombrados)} tipografias y {len(cuadros)} "
+          "imagenes, todas en su sitio")
 
     kb = SALIDA.stat().st_size // 1024
     print(f"{SALIDA.relative_to(RAIZ)}  {kb} KB")

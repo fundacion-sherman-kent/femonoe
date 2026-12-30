@@ -59,3 +59,13 @@ encargo-*.txt
 # deposito hasta que el git add -A del robot la confirmo, el 29/12/2026. Ahora
 # va a $HOME, fuera del arbol; esta linea queda por si una copia vieja la deja.
 .archivo-copia
+
+# **LA TIPOGRAFIA Y LAS IMAGENES DE LA PORTADA SE GENERAN, NO SE GUARDAN.**
+# Desde el 30/12/2026 `sitio_armar.py` saca los dos woff2 de Inter y las 36
+# imagenes (33 banderas y los logos) del HTML a archivos propios: la portada
+# bajo de 1.272 a 560 KB, y de ~600 a 171 KB comprimida, que es lo que viaja.
+# Salen de `sitio-nuevo/fuentes.css` y de `piezas.json` en cada corrida, asi
+# que versionarlos seria guardar dos veces lo mismo. Se publican igual:
+# `publicar.yml` hace `cp -r tablero/. sitio/`, que no mira este archivo.
+tablero/tipografia/
+tablero/piezas/
