@@ -336,6 +336,10 @@ jobs:
         timeout-minutes: 3
         run: python control_tildes.py
 
+      - name: Cuenta · senales que esperan analisis
+        timeout-minutes: 3
+        run: python control_borradores.py
+
       # EL CONTRATO CON YSYRY. `alertas.json` dejo de ser un archivo nuestro el
       # 4/12/2026: Ysyry lo lee para mostrar las alertas del corredor y dejo el
       # raspado del HTML solo como respaldo. Su regla es que vuelve al respaldo
