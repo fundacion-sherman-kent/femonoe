@@ -37,17 +37,17 @@
   },
   {
    "dia": "2026-12-29",
-   "iso3": "VEN",
-   "eje": "gobernabilidad",
-   "veredicto": "YA ABIERTA",
-   "motivo": "existe 2026-12-29-VEN-G"
-  },
-  {
-   "dia": "2026-12-29",
    "iso3": "CUB",
    "eje": "seguridad",
    "veredicto": "YA ABIERTA",
    "motivo": "existe 2026-12-28-CUB-S"
+  },
+  {
+   "dia": "2026-12-29",
+   "iso3": "VEN",
+   "eje": "gobernabilidad",
+   "veredicto": "YA ABIERTA",
+   "motivo": "existe 2026-12-29-VEN-G"
   },
   {
    "dia": "2026-12-29",
