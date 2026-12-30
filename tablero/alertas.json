@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generado_utc": "2026-12-30T20:09:52Z",
+ "generado_utc": "2026-12-30T22:52:37Z",
  "vigentes_total": 0,
  "esperan_veredicto": 0,
  "alertas": [
@@ -15,7 +15,7 @@
    "estado": "vencida",
    "nacida": "2026-12-05",
    "vence": "2026-12-23",
-   "enunciado": "El Organismo Ejecutivo de Guatemala publicaria en el Diario de Centro America, entre el 9 y el 23 de diciembre de 2026 inclusive, un nuevo decreto gubernativo de estado de excepcion -prorroga del estado de sitio, estado de prevencion, de alarma o de sitio nuevo- que mantenga o restablezca el regimen de excepcion sobre todo o parte de los departamentos de Zacapa o Izabal, al vencer los treinta dias del Decreto Gubernativo 8-2026.",
+   "enunciado": "El Organismo Ejecutivo de Guatemala publicaría en el Diario de Centro América, entre el 9 y el 23 de diciembre de 2026 inclusive, un nuevo decreto gubernativo de estado de excepción -prorroga del estado de sitio, estado de prevención, de alarma o de sitio nuevo- que mantenga o restablezca el régimen de excepción sobre todo o parte de los departamentos de Zacapa o Izabal, al vencer los treinta días del Decreto Gubernativo 8-2026.",
    "probabilidad": "probable",
    "confianza": "media",
    "fuente_unica": false,
