@@ -3,8 +3,16 @@
 
 **La pregunta que vino a contestar.** La dirección preguntó el 26/10/2026 cómo
 puede ser que no haya alertas en la mayoría de los Estados ni en las fronteras.
-Medido sobre el registro: **21 de 33 Estados nunca señalaron** en 37 días, y las
-zonas transfronterizas **nunca señalaron ni una vez**.
+Medido ese día sobre el registro: **21 de 33 Estados nunca habían señalado** en
+37 días, y las zonas transfronterizas **no habían señalado ni una vez**.
+
+**Las dos cifras son de ese día y una de ellas ya venció.** El 19/11/2026 la
+Frontera Haití–República Dominicana señaló por primera vez. Hasta el 29/12/2026
+sigue siendo la única: una señal de zona en 98 días de registro, de 74 señales
+en total, y ninguna alerta salió todavía de una zona. La cuenta viva no se
+escribe acá —se cuenta en cada corrida, en `metodo.py`, función
+`_zonas_declaradas()`, y la publican la página del método y la portada—.
+Este encabezado narra la medición de octubre; no es el estado de hoy.
 
 **Qué distingue este programa de mirar el registro.** El registro dice lo que
 pasó en 37 días, que es poco para juzgar un sistema que busca rarezas. Acá se

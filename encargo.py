@@ -18,6 +18,20 @@ los encargos siguientes, que es exactamente lo que fallo.
         (con `decimo`, el encargo se invierte solo si la banda esta en el piso)
     python encargo.py <id-de-alerta>            # los tres, uno abajo del otro
 """
+import sys
+
+# **ESTE PROGRAMA IMPRIME EN CASTELLANO Y LA CONSOLA DE WINDOWS NO.** Sin esto
+# muere con UnicodeEncodeError en la primera raya separadora: la consola abre
+# en cp1252, que no tiene ni la raya ni las tildes. Reventaba al segundo
+# encargo, con el primero ya impreso, de modo que parecia que habia funcionado.
+# Medido el 29/12/2026. Se arregla aca y no pidiendole a quien lo corre que se
+# acuerde de una variable de entorno.
+for _canal in (sys.stdout, sys.stderr):
+    try:
+        _canal.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 import json
 import sys
 from pathlib import Path

@@ -74,9 +74,10 @@ jobs:
         continue-on-error: true
 
       - name: Propuesta de letra · modelo gratuito
+        # Sin `env`: `calificar.py` no nombra Groq en ninguna línea. La llave
+        # estuvo declarada acá hasta el 29/12/2026 sin que nada la leyera, y un
+        # secreto declarado de más hace creer que el paso depende de él.
         run: python calificar.py --proponer
-        env:
-          GROQ_CLAVE: ${{ secrets.GROQ_CLAVE }}
         continue-on-error: true
 
       - name: Guardar
