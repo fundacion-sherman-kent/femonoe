@@ -424,6 +424,10 @@ jobs:
         timeout-minutes: 3
         run: python sitio_armar.py
 
+      - name: Control · que ninguna alerta salga sin sus tildes
+        timeout-minutes: 3
+        run: python control_tildes.py
+
       # CUÁNTO DE LOS 33 ESTADOS CUBRE CADA FAMILIA, calculado por el robot.
       #
       # La dirección fijó el 16/11/2026 que FEMÓNOE debe cubrir el 100 % de los
