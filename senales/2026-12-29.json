@@ -22,7 +22,7 @@
    ],
    "familias_en_puesta_en_marcha": [],
    "fuente_unica": false,
-   "tamano": 108.8,
+   "tamano": 125.2,
    "senales": [
     {
      "iso3": "CUB",
@@ -34,9 +34,9 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 5,
-     "valor": 435.0,
+     "valor": 501.0,
      "mediana": 4.0,
-     "veces": 108.8,
+     "veces": 125.2,
      "sensible": false
     },
     {
@@ -50,9 +50,9 @@
      "z_robusto": 3,
      "piso": 5,
      "abre": false,
-     "valor": 126.0,
+     "valor": 162.0,
      "mediana": 9.0,
-     "veces": 14.0,
+     "veces": 18.0,
      "sensible": false
     }
    ]
@@ -121,9 +121,9 @@
      "z_robusto": 3,
      "piso": 20,
      "nota": "Partes por mil, sobre los dominios que el país YA venía midiendo. Un sitio que aparece por primera vez en la lista de prueba no puede mover la señal.",
-     "valor": 155.0,
+     "valor": 139.0,
      "mediana": 6.5,
-     "veces": 23.8,
+     "veces": 21.4,
      "sensible": false
     },
     {
@@ -137,9 +137,62 @@
      "z_robusto": 3,
      "piso": 5,
      "abre": false,
-     "valor": 17.0,
+     "valor": 22.0,
      "mediana": 3.0,
-     "veces": 5.7,
+     "veces": 7.3,
+     "sensible": false
+    }
+   ]
+  },
+  {
+   "iso3": "CUB",
+   "eje": "seguridad",
+   "pais": "Cuba",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 28.1,
+   "senales": [
+    {
+     "iso3": "CUB",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 703.0,
+     "mediana": 25.0,
+     "veces": 28.1,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "redes_seguridad",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-5r",
+     "familia": "redes",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 495.0,
+     "mediana": 26.5,
+     "veces": 18.7,
      "sensible": false
     }
    ]
@@ -180,60 +233,7 @@
      "sensible": true
     }
    ],
-   "redes_por_presencia": 9
-  },
-  {
-   "iso3": "CUB",
-   "eje": "seguridad",
-   "pais": "Cuba",
-   "zona": false,
-   "estados": null,
-   "hecho_duro": false,
-   "dos_ejes": true,
-   "familias": [
-    "hechos_gdelt",
-    "redes"
-   ],
-   "familias_que_corroboran": [
-    "hechos_gdelt",
-    "redes"
-   ],
-   "familias_en_puesta_en_marcha": [],
-   "fuente_unica": false,
-   "tamano": 25.2,
-   "senales": [
-    {
-     "iso3": "CUB",
-     "senal": "eventos_violencia",
-     "clase": "desvio",
-     "eje": "seguridad",
-     "codigo": "S-1",
-     "familia": "hechos_gdelt",
-     "veces_mediana": 3,
-     "z_robusto": 3,
-     "piso": 8,
-     "valor": 631.0,
-     "mediana": 25.0,
-     "veces": 25.2,
-     "sensible": false
-    },
-    {
-     "iso3": "CUB",
-     "senal": "redes_seguridad",
-     "clase": "desvio",
-     "eje": "seguridad",
-     "codigo": "S-5r",
-     "familia": "redes",
-     "veces_mediana": 3,
-     "z_robusto": 3,
-     "piso": 5,
-     "abre": false,
-     "valor": 352.0,
-     "mediana": 26.5,
-     "veces": 13.3,
-     "sensible": false
-    }
-   ]
+   "redes_por_presencia": 14
   },
   {
    "iso3": "VEN",
@@ -253,7 +253,7 @@
    ],
    "familias_en_puesta_en_marcha": [],
    "fuente_unica": false,
-   "tamano": 4.6,
+   "tamano": 5.1,
    "senales": [
     {
      "iso3": "VEN",
@@ -265,13 +265,13 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 8,
-     "valor": 90.0,
+     "valor": 99.0,
      "mediana": 19.5,
-     "veces": 4.6,
+     "veces": 5.1,
      "sensible": true
     }
    ],
-   "redes_por_presencia": 47
+   "redes_por_presencia": 54
   }
  ]
 }

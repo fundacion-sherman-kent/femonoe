@@ -1,12 +1,12 @@
 {
  "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
  "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
- "traido_el": "2026-12-29T15:41:02+00:00",
+ "traido_el": "2026-12-30T09:24:41+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
   "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
   "licencia": "CC BY 4.0",
-  "medido_en": "2026-12-29T13:56:51+00:00",
+  "medido_en": "2026-12-29T22:51:05+00:00",
   "calificacion": {
    "fiabilidad": "A",
    "credibilidad": 2,
@@ -84,7 +84,7 @@
      "brecha_pct": -91.0,
      "sentido": "el importador declara menos",
      "llama_la_atencion": true,
-     "medido_en": "2026-12-16T08:12:09+00:00"
+     "medido_en": "2026-12-29T18:27:26+00:00"
     }
    ],
    "marcados": 1
@@ -135,7 +135,7 @@
      "brecha_pct": 28.4,
      "sentido": "el importador declara más",
      "llama_la_atencion": true,
-     "medido_en": "2026-12-16T20:26:35+00:00"
+     "medido_en": "2026-12-29T20:00:17+00:00"
     },
     {
      "origen": "BRA",
@@ -161,7 +161,7 @@
      "brecha_pct": 9.7,
      "sentido": "el importador declara más",
      "llama_la_atencion": false,
-     "medido_en": "2026-12-16T01:30:56+00:00"
+     "medido_en": "2026-12-29T16:57:59+00:00"
     },
     {
      "origen": "BRA",
@@ -185,7 +185,21 @@
     "COL",
     "ECU"
    ],
-   "corredores": [],
+   "corredores": [
+    {
+     "origen": "COL",
+     "pais_origen": "Colombia",
+     "destino": "ECU",
+     "pais_destino": "Ecuador",
+     "exportador_declara": 2014886227,
+     "importador_declara": 2288596619,
+     "brecha": 273710392,
+     "brecha_pct": 13.6,
+     "sentido": "el importador declara más",
+     "llama_la_atencion": false,
+     "medido_en": "2026-12-29T16:06:04+00:00"
+    }
+   ],
    "marcados": 0
   },
   "ZTC": {
@@ -482,19 +496,6 @@
    "medido_en": "2026-12-25T22:11:37+00:00"
   },
   {
-   "origen": "PER",
-   "pais_origen": "Perú",
-   "destino": "ECU",
-   "pais_destino": "Ecuador",
-   "exportador_declara": 1158476576,
-   "importador_declara": 1074798203,
-   "brecha": -83678373,
-   "brecha_pct": -7.2,
-   "sentido": "el importador declara menos",
-   "llama_la_atencion": true,
-   "medido_en": "2026-12-17T11:54:23+00:00"
-  },
-  {
    "origen": "BRA",
    "pais_origen": "Brasil",
    "destino": "BOL",
@@ -541,14 +542,13 @@
     "ZCV",
     "ZES",
     "ZHD",
-    "ZCE",
     "ZVB"
    ],
    "por_que": "Esos Estados no declaran a Comtrade. El silencio de la fuente no es ausencia del fenómeno."
   },
   {
    "que": "pares fronterizos medidos sin zona abierta en FEMÓNOE",
-   "cuantos": 19,
+   "cuantos": 18,
    "por_que": "El padrón de zonas se armó por criterio territorial, no por lo que hubiera medido. Estos pares son candidatos a discutir."
   }
  ]
