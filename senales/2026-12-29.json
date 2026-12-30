@@ -1,0 +1,277 @@
+{
+ "fecha": "2026-12-29",
+ "umbrales_version": "1.4",
+ "umbrales_huella": "756646726932",
+ "cantidad": 5,
+ "senales": [
+  {
+   "iso3": "CUB",
+   "eje": "gobernabilidad",
+   "pais": "Cuba",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 108.8,
+   "senales": [
+    {
+     "iso3": "CUB",
+     "senal": "eventos_protesta",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "valor": 435.0,
+     "mediana": 4.0,
+     "veces": 108.8,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "redes_gobernabilidad",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-4r",
+     "familia": "redes",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 126.0,
+     "mediana": 9.0,
+     "veces": 14.0,
+     "sensible": false
+    }
+   ]
+  },
+  {
+   "iso3": "CUB",
+   "eje": "entorno informativo",
+   "pais": "Cuba",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "ooni",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "ooni",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 29.7,
+   "senales": [
+    {
+     "iso3": "CUB",
+     "senal": "ooni_confirmados",
+     "clase": "desvio",
+     "eje": "entorno informativo",
+     "codigo": "I-2b",
+     "familia": "ooni",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 89.0,
+     "mediana": 3.0,
+     "veces": 29.7,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "ooni_tasa",
+     "clase": "desvio",
+     "eje": "entorno informativo",
+     "codigo": "I-2c",
+     "familia": "ooni",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 20,
+     "nota": "En partes por mil: 20 = 2 % de las mediciones del país dieron bloqueo confirmado. Se calcula sólo con 100 mediciones o más.",
+     "abre": false,
+     "valor": 96.0,
+     "mediana": 6.5,
+     "veces": 14.8,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "ooni_panel",
+     "clase": "desvio",
+     "eje": "entorno informativo",
+     "codigo": "I-2d",
+     "familia": "ooni",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 20,
+     "nota": "Partes por mil, sobre los dominios que el país YA venía midiendo. Un sitio que aparece por primera vez en la lista de prueba no puede mover la señal.",
+     "valor": 155.0,
+     "mediana": 6.5,
+     "veces": 23.8,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "redes_informativo",
+     "clase": "desvio",
+     "eje": "entorno informativo",
+     "codigo": "I-6r",
+     "familia": "redes",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 17.0,
+     "mediana": 3.0,
+     "veces": 5.7,
+     "sensible": false
+    }
+   ]
+  },
+  {
+   "iso3": "VEN",
+   "eje": "gobernabilidad",
+   "pais": "Venezuela",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 28.0,
+   "senales": [
+    {
+     "iso3": "VEN",
+     "senal": "eventos_protesta",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "valor": 28.0,
+     "mediana": 1.0,
+     "veces": 28.0,
+     "sensible": true
+    }
+   ],
+   "redes_por_presencia": 9
+  },
+  {
+   "iso3": "CUB",
+   "eje": "seguridad",
+   "pais": "Cuba",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 25.2,
+   "senales": [
+    {
+     "iso3": "CUB",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 631.0,
+     "mediana": 25.0,
+     "veces": 25.2,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "redes_seguridad",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-5r",
+     "familia": "redes",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 352.0,
+     "mediana": 26.5,
+     "veces": 13.3,
+     "sensible": false
+    }
+   ]
+  },
+  {
+   "iso3": "VEN",
+   "eje": "seguridad",
+   "pais": "Venezuela",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 4.6,
+   "senales": [
+    {
+     "iso3": "VEN",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 90.0,
+     "mediana": 19.5,
+     "veces": 4.6,
+     "sensible": true
+    }
+   ],
+   "redes_por_presencia": 47
+  }
+ ]
+}
