@@ -15,9 +15,9 @@ Tasa base de persistencia: la señal cruzó este valor 9 veces en 400 días y vo
 
 ## 3 · Calendario institucional en la ventana
 
-- 2026-11-30 · Cierre del período ordinario de sesiones · Congreso de la Republica (sin confirmar)
-- 2026-12-14 · Se agota la vigencia de treinta dias del Decreto Gubernativo 8-2026, estado de sitio circunscripto a Zacapa e Izabal (sin confirmar)
-- 2027-01-14 · Apertura del período ordinario de sesiones · Congreso de la Republica (sin confirmar)
+- 2026-11-30 · Cierre del período ordinario de sesiones · Congreso de la República (sin confirmar)
+- 2026-12-14 · Se agota la vigencia de treinta días del Decreto Gubernativo 8-2026, estado de sitio circunscripto a Zacapa e Izabal (sin confirmar)
+- 2027-01-14 · Apertura del período ordinario de sesiones · Congreso de la República (sin confirmar)
 
 ## 5 · Mensajes públicos de cuentas del país, 5 días, filtrados por el eje
 
