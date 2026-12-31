@@ -312,3 +312,59 @@ llenada en esta corrida**, no que parezca llena. Es [[F-06]] un piso más arriba
 allá un registro ilegible adentro de un criterio, acá una ruta sin garantía
 adentro de un control. Y es la versión de esta casa de la lección L-12 de la
 Fundación: que la cadena funcione no dice nada sobre qué está mirando.
+## F-08 · Seis lecturas ciegas, cinco defectos y ninguno del análisis
+
+**Qué pasó.** El 31/12/2026 la casa corrió el panel sobre tres borradores a la vez:
+seis puestos, ciegos entre sí, sobre Cuba gobernabilidad, Cuba infraestructura y
+Venezuela gobernabilidad. Los seis entregaron juicio. Y **los cinco defectos que
+encontraron entre todos son del instrumento, no del análisis**. Ninguno discutió
+con el dato: cada uno descubrió que el dato decía otra cosa de la que parecía.
+
+**Los cinco, con lo que los acredita.**
+
+1. **La serie se reescribe hacia atrás.** `ooni_panel` para Cuba el 29/12 valía
+   **155** en el commit de ese día y hoy vale **139**; `redes_informativo` pasó de
+   **17** a **22**. Verificado contra el historial, no tomado del informe. La
+   consecuencia es peor que la prohibición que la dirección ya tenía puesta sobre
+   `datos/series/`: **una alerta nace sobre un número que después cambia**. La que
+   disparó con 155 hoy no podría justificar su propio nacimiento con el archivo en
+   la mano. Lo mismo del otro lado: un expediente nació con 435 eventos de protesta
+   y el archivo del 31 da **501**.
+2. **El filtro de prensa dijo que el país estaba callado y no lo estaba.** El
+   expediente de Venezuela informó «sin titulares del país que crucen el eje»; la
+   lectura en vivo halló cobertura nacional del eje fechada el 28, el 29 y el 30.
+   Lo mudo fue el filtro. En Cuba pasó igual: el órgano oficial publicó al menos
+   cinco piezas del eje en esos tres días.
+3. **El contador no distingue una protesta contra el gobierno de un acto convocado
+   por el gobierno.** `eventos_protesta` es el código raíz 14 de CAMEO, ciego a la
+   dirección política, y —esto es lo que duele— **el propio colector ya lo dice en
+   su encabezado**: «un hecho acá es una nota de prensa codificada, no un hecho
+   verificado en el terreno». El defecto estaba escrito en la recolección y se
+   olvidó en el análisis.
+4. **La puerta oficial de Cuba estuvo ciega el día decisivo.** El 28/12, jornada en
+   que el Estado cubano convocó la movilización, los tres canales oficiales
+   fallaron: Granma y Presidencia sin responder, Cubadebate apagada por 403 desde
+   hacía siete semanas. `oficial_gobernabilidad` escribió cero del 19 al 30 de
+   diciembre. Con los canales caídos, el vocabulario no pudo siquiera intervenir.
+5. **Un expediente no se armó y nadie avisó.** `2026-12-29-CUB-I` no tiene
+   expediente; sus tres hermanas de la misma corrida sí. Los dos puestos de esa
+   alerta reconstruyeron serie, tasa base y antecedentes desde cero, cada uno por su
+   lado, sin saber que el otro hacía lo mismo.
+
+**Lo que hay que sacar de acá, y no es «revisar el instrumento».** Cuando seis
+lectores independientes encuentran, cada uno por su cuenta, que el aparato informa
+algo distinto de lo que parece informar, el problema ya no es de los lectores ni de
+los avisos que se les dan. El panel ciego se montó para producir disenso analítico
+y lo que produjo fue **una auditoría del instrumento**: seis muestras, cinco fallas,
+cero desacuerdos sobre el dato en sí. Esa es la información más valiosa de la tanda
+y no estaba entre los objetivos.
+
+**Mecanizable, y por eso entra como encargo.** Dos controles que no existen:
+**(a)** uno que compare el valor con que una alerta nació contra el valor que la
+serie tiene hoy, y grite cuando difieran —hoy nada lo mira—; y **(b)** uno que
+verifique que cada alerta nacida tenga su expediente antes de que el panel salga a
+trabajar. Y una regla: el apartado de prensa del expediente **no acredita silencio**;
+si dice que no hay titulares, el analista va al canal del actor igual.
+
+Es [[F-07]] multiplicado por seis: allá un control leía una carpeta congelada que
+parecía entera; acá el instrumento entero resultó ser eso.
