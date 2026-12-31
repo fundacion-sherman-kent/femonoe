@@ -630,6 +630,21 @@ def elegir(ident, quien, motivo):
         j["vence_lo_fijo"] = "la Oficina: el analista no escribio fecha de vencimiento"
     j["vence_fijado_el"] = date.today().isoformat()
     fuera = _vence_fuera_de_la_ventana(a.get("criterio_de_resolucion") or "", j["vence"])
+    # **LA ELECCION ANTERIOR NO SE PISA: SE GUARDA AL LADO.** Es el octavo caso del
+    # mismo molde -un campo con dos escritores y uno que reescribe-, y el septimo
+    # fue el campo `dictamen`, cuatro lineas de codigo mas abajo. Hallado el
+    # 30/12/2026 al ir a corregir la eleccion de `2026-12-11-BLZ-S`: la Oficina la
+    # habia resuelto sobre una cuenta mal leida -«cuatro aplicaciones» donde el
+    # documento decia seis- y el decimo hombre la impugno por eso mismo. Rehacerla
+    # habria borrado la eleccion errada, que es **la prueba de la objecion que la
+    # Oficina tiene que responder**. Una correccion que borra lo que corrige deja
+    # el expediente mas pobre que antes, y el libro de curaduria no alcanza: ahi
+    # queda el motivo recortado a 160 caracteres, no la elección entera.
+    previa = a.get("eleccion_de_la_oficina")
+    if previa:
+        a.setdefault("elecciones_previas", []).append(previa)
+        print(f"  la elección anterior queda guardada: ya van "
+              f"{len(a['elecciones_previas']) + 1} sobre esta alerta")
     a["eleccion_de_la_oficina"] = {
         "fecha": date.today().isoformat(),
         "se_adopta": f"la formulación del analista de {quien}",
