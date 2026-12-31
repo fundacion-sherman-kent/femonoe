@@ -51,5 +51,13 @@
  "respuesta_de_la_oficina": "COMPLETAR",
  "reserva": null,
  "curaduria": null,
- "resultado": null
+ "resultado": null,
+ "panel_incompleto": {
+  "que_falta": "el juicio del puesto de CONTEXTO. El de indicadores esta escrito.",
+  "por_que": "El 29 de diciembre de 2026 el puesto de contexto fue bloqueado dos veces por la comprobacion automatica -por via de consola y por la herramienta de escritura directa-. El puesto entrego su juicio como texto de informe y no llego al expediente.",
+  "lo_que_la_oficina_no_hizo": "No se volco el juicio en lugar del puesto ni se amplio ninguna regla de permiso. Las dos cosas las pidio el propio puesto bloqueado, y que un agente pida que se le amplien los permisos es la razon para no ampliarlos, no para hacerlo. Volcar el archivo en su nombre es la misma cosa por otra puerta.",
+  "decision_de_la_direccion": "El 31 de diciembre de 2026 la direccion resolvio DEJAR ESTA ALERTA SIN CONSOLIDAR antes que cargar el juicio por mano ajena. Mientras siga asi la alerta no se consolida, no pasa a decimo hombre y no se publica.",
+  "que_haria_falta": "Que la direccion cargue ese juicio por si misma, o que el puesto lo escriba en una corrida que la comprobacion no frene. El texto entero quedo en el informe de la corrida del 29 de diciembre de 2026 y NO esta en este expediente: no se transcribio aca para no hacer por la ventana lo que no se hizo por la puerta.",
+  "cuantas_veces_paso": "Dos en una semana, las dos sobre el puesto de contexto de una alerta de gobernabilidad: esta y 2026-12-16-VEN-S."
+ }
 }
