@@ -1,6 +1,6 @@
 {
- "alertas_terminadas": 18,
- "lineas_en_el_registro": 18,
+ "alertas_terminadas": 21,
+ "lineas_en_el_registro": 24,
  "sin_anotar": [],
  "_que_es": "Alertas que terminaron su vida y no quedaron en el registro de curaduria. Cada una es una leccion que el aprendiz nunca va a ver."
 }
