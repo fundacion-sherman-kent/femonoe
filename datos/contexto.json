@@ -152,11 +152,11 @@
   "url": "http://www.gdacs.org/report.aspx?eventtype=DR&eventid=1023877"
  },
  {
-  "iso3": "MEX",
+  "iso3": "ARG",
   "fuente": "USGS",
-  "nivel": "M6.8",
-  "titulo": "3 km S of Nueva Palestina, Mexico",
-  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4",
-  "fecha": "2026-11-30"
+  "nivel": "M6",
+  "titulo": "50 km WNW of San Antonio de los Cobres, Argentina",
+  "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2",
+  "fecha": "2026-12-30"
  }
 ]
