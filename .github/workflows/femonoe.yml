@@ -296,6 +296,30 @@ jobs:
         run: python sindicacion.py --escribir
         continue-on-error: true
 
+      # **EL DETECTOR DE SU PROPIA AUSENCIA.** El paso que trae el archivo es
+      # `continue-on-error` a propósito, y esa decisión está bien: perder OONI,
+      # IODA, ACLED y Cloudflare por un tropiezo de red sería cambiar un problema
+      # por otro más grande. Lo que faltaba era alguien que contara los días en
+      # que ese permiso se cobró. El 27 y el 28 de diciembre de 2026 pasaron sin
+      # corrida —los dejó la mudanza del archivo al depósito privado— y el hueco
+      # se descubrió tres semanas después, de casualidad, en un dictamen.
+      #
+      # Distingue lo que la Oficina no distinguió: un día sin archivo cuyas
+      # piezas guardó una corrida posterior NO es un hueco. El 27 y el 28 están
+      # dentro del archivo del 29, porque el nombre es el día de la corrida y no
+      # la fecha de la pieza.
+      #
+      # Va acá, con el archivo todavía en disco y los mensajes del día ya
+      # escritos, y NO corta la corrida: sale 1 y pinta el paso de rojo. Cortar
+      # acá no evitaría la falla que importa —una alerta que resuelve sobre un
+      # día que nadie leyó, y eso pasa al vencer, no al publicar— y dejaría el
+      # sitio sin actualizar, que es la lección L-11.
+      - name: Control del corpus · que ninguna alerta resuelva sobre un dia sin leer
+        timeout-minutes: 4   # medido: 1 s sobre 281 MB y 30 dias; 2 s sobre 60
+        if: steps.archivo.outcome == 'success'
+        run: python control_corpus.py
+        continue-on-error: true
+
       # Devuelve el día que `redes.py` acaba de escribir. Va atado al mismo
       # `steps.archivo`: si el archivo no llegó, `redes.py` no corrió y no hay
       # nada que devolver — y devolver sin haber traído escribiría una carpeta
