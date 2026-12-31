@@ -52,6 +52,26 @@ tener. La tercera hizo que la Oficina asumiera por escrito una obligación que n
 existía. El décimo hombre de Colombia lo anotó como «la tercera cuenta decisiva
 errada de la Oficina en seis semanas».
 
+**LA CUARTA, Y LA PEOR, AÑADIDA EL MISMO DÍA.** Al responder el dictamen de
+`2026-12-12-PRY-I`, horas después de escribir esta lección, apareció una cuarta.
+En el motivo con que la Oficina eligió la formulación de esa alerta escribió que
+el comunicado del regulador del 22/12/2026 «no cita resolución, no nombra
+operadora y no fija plazo». El décimo hombre verificó el comunicado: **sí nombra
+una operadora**. La Oficina había tomado la frase del fundamento del analista en
+vez de leer el documento.
+
+Es la peor de las cuatro por una razón que no es el tamaño del error. Las tres
+primeras erraron **contra** el expediente: contaron de menos y debilitaron la
+posición propia. Ésta erró **en favor de la propia elección**, porque hizo
+parecer el criterio más exigente de lo que era, justo en la frase donde la
+Oficina decía estar reconociendo algo en su contra. Una concesión escrita sobre
+un dato equivocado no es una concesión: es la apariencia de una.
+
+De ahí la regla que esta cuarta agrega: **la cifra o el hecho que la Oficina usa
+para conceder algo se coteja con el mismo rigor que la que usa para afirmarlo.**
+La autocrítica no exime de verificar; al contrario, es donde menos se revisa,
+porque un error que va en contra de uno mismo suena a honestidad.
+
 **Por qué no alcanza con «prestar más atención».** El extractor no mintió:
 imprimió exactamente lo que se le pidió, cuatro frases. El error fue tratar su
 salida como si fuera el documento. Y es un error que se siente igual que acertar,
