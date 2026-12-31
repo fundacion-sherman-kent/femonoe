@@ -126,6 +126,32 @@ def ventanas_vivas(hoy):
     return vivas
 
 
+def sin_leer_en(nace, vence, hoy=None):
+    """Dias de la ventana de UNA alerta que nadie leyo.
+
+    Es lo que `alerta.py` necesita para no cerrar NO OCURRIDO sobre un dia que
+    nadie miro. Solo puede juzgar hasta hoy: un dia de la ventana que todavia no
+    llego no esta sin leer, esta sin ocurrir.
+
+    DEVUELVE DOS COSAS Y LAS DOS IMPORTAN: `(dias, medible)`. Cuando `medible`
+    es False no se pudo mirar el corpus, que NO es lo mismo que que no haya
+    huecos. Quien llama tiene que distinguirlos: tratar «no pude mirar» como
+    «esta todo bien» es exactamente la falla muda que la casa anoto dos veces,
+    en L-11 y en L-12, y la que hace cara una ausencia.
+    """
+    hoy = hoy or datetime.date.today()
+    if vence > hoy:
+        vence = hoy
+    if vence < nace:
+        return [], True          # la ventana todavia no empezo: nada que leer
+    span = (hoy - nace).days + 1
+    c = medir(hoy=hoy, dias=span)
+    if not c.get("medible"):
+        return [], False
+    nace_iso, vence_iso = nace.isoformat(), vence.isoformat()
+    return [h for h in c["huecos"] if nace_iso <= h <= vence_iso], True
+
+
 def medir(hoy=None, dias=DIAS):
     """Devuelve el estado de cada dia. Sin juicio: nombres y numeros."""
     hoy = hoy or datetime.date.today()

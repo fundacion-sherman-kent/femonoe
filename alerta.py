@@ -821,18 +821,61 @@ def revisar(ident):
     return falta
 
 
+def _sin_leer(a):
+    """Dias de la ventana de esta alerta que nadie leyo.
+
+    POR QUE ESTA ACA Y NO SOLO EN EL CONTROL DIARIO. `control_corpus.py` avisa
+    todos los dias, y avisar no es impedir: la falla que importa no ocurre al
+    publicar sino **al resolver**, cuando una alerta cierra NO OCURRIDO sobre un
+    dia que nadie miro. Este es el unico punto por donde eso pasa.
+
+    Devuelve `(dias, medible)`. `medible` en False significa que no se pudo
+    mirar el corpus —no esta la carpeta, o el archivo no llego— y NO significa
+    que este todo bien. Quien llama lo dice en voz alta y sigue: frenar un
+    cierre porque falta el archivo seria cambiar una falla por otra, y el paso
+    que trae el archivo ya avisa de lo suyo.
+    """
+    try:
+        import control_corpus
+    except ImportError:
+        return [], False
+    try:
+        nace = date.fromisoformat(str(a["id"])[:10])
+        vence = date.fromisoformat(str((a.get("juicio") or {}).get("vence"))[:10])
+    except (TypeError, ValueError, KeyError):
+        return [], False
+    try:
+        return control_corpus.sin_leer_en(nace, vence)
+    except Exception:
+        return [], False
+
+
 def curar(ident, motivo=None):
     a = _cargar(ident)
     if _pendientes(a):
         sys.exit("No esta lista para curar:" + chr(10) + "  " +
                  (chr(10) + "  ").join(_pendientes(a)))
+    # EL CORPUS, ANTES DE CURAR. Acá **avisa y no frena**, a diferencia de
+    # `vencer`: la dirección puede curar a sabiendas una alerta que va a cerrar
+    # sin evidencia, y frenarle la decisión sería obligarla a esquivar la
+    # herramienta. Lo que no puede es enterarse después.
+    sin_leer, medible = _sin_leer(a)
     cambios = _registrar(a, "curada", motivo)
     a["curaduria"] = {"por": "direccion", "fecha": date.today().isoformat(),
                       "motivo": motivo, "cambios": cambios}
+    if sin_leer:
+        a["curaduria"]["dias_sin_leer_al_curar"] = sin_leer
     a["estado"] = "curada"
     _guardar(a)
     print(f"{ident}: curada por la direccion. Ya puede publicarse.")
     print("  sin correcciones" if not cambios else f"  corregido: {', '.join(cambios)}")
+    if not medible:
+        print("  OJO: no se pudo mirar el corpus. No quiere decir que esté completo.")
+    elif sin_leer:
+        print(f"  OJO: {len(sin_leer)} día(s) de su ventana no los leyó nadie: "
+              + ", ".join(sin_leer))
+        print("    queda anotado en la curaduría. Al vencer no va a poder cerrar")
+        print("    NO OCURRIDO sobre esos días sin declararlo.")
 
 def descartar(ident, motivo):
     """La alerta no sale, y **se anota por qué**.
@@ -902,18 +945,70 @@ def publicar(ident):
     print(f"{ident}: publicada. Vence el {vence}, como lo fijó el panel.")
 
 
-def vencer(ident, resultado):
+def vencer(ident, resultado, declarado=None):
+    """Cierra la alerta con su resultado.
+
+    **ACÁ ESTÁ EL CORTE DEL CORPUS, Y CORTA UNA SOLA COSA.** Si la ventana tiene
+    días que nadie leyó, no se cierra NO OCURRIDO sin declararlo. Las otras dos
+    salidas pasan, y por motivo y no por descuido:
+
+      ocurrió        el hecho apareció. Que falte un día no lo borra.
+      sin evidencia  es la salida HONESTA cuando faltan días. Frenarla sería
+                     frenar justamente la respuesta correcta.
+      no ocurrió     es la única que afirma algo sobre los días que faltan, y
+                     afirmarlo sobre un día que nadie miró es tomar una ausencia
+                     por un cero. Es lo que mató a 2026-11-11-BLZ-S.
+
+    LA DECLARACIÓN NO ES UNA LLAVE PARA SALTEARSE EL CONTROL: es lo que el propio
+    criterio pide. Los criterios de la casa dicen que el silencio de la prensa no
+    se usa como prueba «salvo que las vías hayan sido efectivamente leídas y la
+    lectura quede fechada en el acta de cierre». `--declarar` escribe esa
+    constancia dentro del resultado, con los días y el motivo, de modo que quien
+    lea el cierre vea sobre qué se apoyó. Sin constancia no hay cierre; con
+    constancia, el cierre queda auditable. No hay tercera forma.
+    """
     if resultado not in RESULTADOS:
         sys.exit("El resultado es ocurrio, no_ocurrio o sin_evidencia")
     a = _cargar(ident)
     if a["estado"] != "publicada":
         sys.exit(f"{ident} está en «{a['estado']}»")
+
+    sin_leer, medible = _sin_leer(a)
+    if not medible:
+        # No frena. El archivo de mensajes vive afuera desde el 29/12/2026 y
+        # puede no estar acá; frenar un cierre por eso sería cambiar una falla
+        # por otra. Pero se dice, porque una ausencia muda es la cara.
+        print("  OJO: no se pudo mirar el corpus para esta ventana.")
+        print("    No quiere decir que esté completo. Quien cierra lo asume.")
+    if sin_leer and resultado == "no_ocurrio" and not declarado:
+        sys.exit(
+            f"{ident} no puede cerrar NO OCURRIDO: {len(sin_leer)} día(s) de su "
+            "ventana no los leyó nadie." + chr(10) +
+            "  sin leer: " + ", ".join(sin_leer) + chr(10) +
+            "  Una ausencia no es un cero. Hay dos caminos y los dos son" + chr(10) +
+            "  trabajo, no un interruptor:" + chr(10) +
+            "    1. cerrar sin_evidencia, que es lo que esos días sostienen; o" + chr(10) +
+            "    2. leer esos días por otra vía y declararlo:" + chr(10) +
+            f"       python alerta.py vencer {ident} no_ocurrio --declarar \"<qué se leyó, dónde y cuándo>\""
+        )
+
     a["resultado"] = {"valor": resultado, "leyenda": RESULTADOS[resultado],
                       "cerrada": date.today().isoformat(),
                       "criterio": a["criterio_de_resolucion"]}
+    if sin_leer:
+        a["resultado"]["dias_sin_leer_en_el_corpus"] = sin_leer
+    if not medible:
+        a["resultado"]["corpus_no_verificado"] = True
+    if declarado:
+        a["resultado"]["lectura_declarada_en_el_acta"] = declarado
     a["estado"] = "vencida"
     _guardar(a)
     print(f"{ident}: {RESULTADOS[resultado]}.")
+    if sin_leer:
+        print(f"  queda anotado: {len(sin_leer)} día(s) sin leer en el corpus · "
+              + ", ".join(sin_leer))
+    if declarado:
+        print(f"  lectura declarada: {declarado[:160]}")
 
 
 def marcador():
@@ -1125,7 +1220,19 @@ def main():
     elif orden == "publicar":
         publicar(resto[0])
     elif orden == "vencer":
-        vencer(resto[0], resto[1])
+        # `--declarar` cierra NO OCURRIDO sobre una ventana con días sin leer,
+        # dejando escrito qué se leyó. Ver la docstring de `vencer`.
+        declarado = None
+        if "--declarar" in resto:
+            i = resto.index("--declarar")
+            declarado = " ".join(resto[i + 1:]).strip() or None
+            if not declarado:
+                sys.exit("--declarar necesita el texto: qué se leyó, dónde y cuándo.")
+            resto = resto[:i]
+        if len(resto) < 2:
+            sys.exit("Hace falta el resultado: python alerta.py vencer <id> "
+                     "<ocurrio|no_ocurrio|sin_evidencia> [--declarar \"...\"]")
+        vencer(resto[0], resto[1], declarado)
     elif orden == "marcador":
         marcador()
     else:
