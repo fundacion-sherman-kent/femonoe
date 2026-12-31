@@ -164,6 +164,42 @@ def medir(hoy=None, dias=DIAS):
     if not archivos:
         return {"medible": False, "motivo": "la carpeta de mensajes esta vacia"}
 
+    # TENER LA CARPETA LLENA NO ES TENER EL ARCHIVO. Desde la mudanza del
+    # 29/12/2026 el archivo de mensajes vive en el deposito privado y lo trae
+    # `herramientas/archivo_traer.sh` al empezar cada flujo que lo necesita. La
+    # copia que queda en disco DESPUES de una corrida no se borra, y al dia
+    # siguiente sigue ahi, completa y vieja.
+    #
+    # EL 31/12/2026 ESO HIZO QUE ESTE CONTROL DIERA ALTO SOBRE CUATRO ALERTAS
+    # VIVAS por un dia que no faltaba. Y no se podia notar de las dos maneras
+    # obvias: la copia congelada tenia los 92 dias completos, de modo que
+    # contarlos no distingue; y mirar la fecha del ultimo dia confunde «no se
+    # trajo» con «se trajo y la recoleccion esta atrasada», que son estados
+    # opuestos -el segundo es un hueco real y hacerlo callar seria apagar
+    # justamente la alarma que este archivo existe para dar-.
+    #
+    # Por eso no se deduce: se exige la constancia que el traer deja.
+    sello = MENSAJES / ".traido"
+    if not sello.is_file():
+        return {"medible": False,
+                "motivo": ("el archivo de mensajes no fue traido en esta corrida: "
+                           "lo que hay en disco es una copia que puede estar "
+                           "congelada, aunque parezca completa")}
+    try:
+        dicho = sello.read_text(encoding="utf-8").strip()
+    except OSError:
+        dicho = ""
+    m = re.search(r"traido=(\d{4}-\d{2}-\d{2})", dicho)
+    if not m:
+        return {"medible": False,
+                "motivo": "la constancia del archivo no dice cuando se trajo"}
+    dia_sello = m.group(1)
+    if dia_sello != hoy.isoformat():
+        return {"medible": False,
+                "motivo": (f"el archivo se trajo el {dia_sello} y hoy es "
+                           f"{hoy.isoformat()}: lo que hay en disco es de "
+                           "aquella corrida, no de esta")}
+
     # Una pieza fechada el dia D solo puede estar en un archivo de D en adelante:
     # no se recolecta antes de que se publique. Por eso alcanza con leer desde el
     # primer dia esperado, y no los noventa y dos.
@@ -248,8 +284,17 @@ def main():
         # trae ya avisa en voz alta cuando no llega. Frenar tambien aca seria
         # avisar dos veces de lo mismo y dejar la corrida sin OONI, IODA, ACLED
         # ni Cloudflare, que no tienen nada que ver con los mensajes.
-        print(f"  no se puede medir el corpus: {c['motivo']}.")
-        print("  quien avisa de esto es el paso que trae el archivo, no este control.")
+        print(f"  NO SE PUEDE MEDIR EL CORPUS: {c['motivo']}.")
+        print()
+        print("  No se informa ningun dia sin leer, y eso NO quiere decir que no")
+        print("  los haya: quiere decir que este control no esta en condiciones de")
+        print("  saberlo. Un archivo que no se trajo se lee como archivo vacio, y")
+        print("  un archivo vacio escribe ceros.")
+        print()
+        print("  Dentro de la diaria avisa antes el paso que trae el archivo. Si se")
+        print("  corrio a mano, se arregla trayendolo:  sh herramientas/archivo_traer.sh")
+        print("  -pide ARCHIVO_LLAVE-. Si despues de traerlo el ultimo dia sigue")
+        print("  atrasado, entonces si la recoleccion esta atrasada de verdad.")
         return 0
 
     print(f"  corpus del {c['desde']} al {c['hasta']}: "

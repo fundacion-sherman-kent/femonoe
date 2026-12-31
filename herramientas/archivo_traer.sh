@@ -74,4 +74,18 @@ if [ "$TRAJO" != "$HAY" ]; then
 fi
 
 echo "Archivo traído: $TRAJO días, del $(ls -1 "$DESTINO" | head -1 | sed 's/\.jsonl//') al $(ls -1 "$DESTINO" | tail -1 | sed 's/\.jsonl//')."
+# LA MARCA QUE DEJA CONSTANCIA DE QUE EL ARCHIVO SE TRAJO, Y POR QUE HACE FALTA.
+#
+# El 31/12/2026 `control_corpus.py` dio ALTO sobre CUATRO alertas vivas -Brasil,
+# Belice, Paraguay y Panama- por un dia sin leer que no faltaba. Leia la copia
+# local de `datos/mensajes`, que desde la mudanza del 29/12 ya no se escribe:
+# quedo congelada ese mediodia. Y no se podia descubrir contandola, porque la
+# copia congelada tiene LOS 92 DIAS COMPLETOS. Por fecha tampoco, porque un
+# archivo traido y una recoleccion atrasada se ven igual desde afuera, y
+# confundirlos haria callar justo la alarma que ese control existe para dar.
+#
+# Por eso la constancia se deja, no se deduce. `.traido` no es `.jsonl`, asi que
+# `archivo_devolver.sh` no la empuja al deposito del archivo, y `datos/mensajes`
+# entero ya esta en `.gitignore`.
+printf '%s\n' "traido=$(date -u +%FT%TZ) dias=$TRAJO" > "$DESTINO/.traido"
 printf '%s\n' "$COPIA" > "$HOME/.femonoe-archivo-copia"

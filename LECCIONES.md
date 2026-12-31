@@ -274,3 +274,41 @@ y no leído, que es lo que se hizo acá.
 **Mecanizable.** El control tiene que correr al nacer, no al cerrar: por cada canal
 que el criterio nombre, exigir una lectura fechada del índice. Si el canal no
 devuelve índice, la alerta no nace con esa rama.
+## F-07 · Una carpeta llena no es un archivo traído
+
+**Qué pasó.** El 31/12/2026 `control_corpus.py` dio **ALTO sobre cuatro alertas
+vivas** —Brasil, Belice, Paraguay y Panamá— por un día sin leer que no faltaba.
+Estaba leyendo la copia local de `datos/mensajes`, que desde la mudanza del
+29/12 ya no se escribe: quedó congelada ese mediodía. El archivo verdadero vive
+en el depósito privado y lo trae `herramientas/archivo_traer.sh` al empezar cada
+flujo que lo necesita; la copia que queda en disco al terminar no se borra.
+
+**Por qué es peor que un hueco.** Este control existe para una sola cosa:
+impedir que una alerta resuelva NO OCURRIDO sobre un día que nadie miró. Una
+alarma que suena todos los días por una razón falsa no se desactiva sola —se
+desactiva en quien la lee—, y el día que avise de un hueco verdadero ya no va a
+ser creída. El falso positivo no le resta valor al control: se lo quita entero.
+
+**Las dos maneras obvias de detectarlo no servían, y conviene dejar escrito por
+qué.** Contar no distingue: la copia congelada tenía **los 92 días completos**,
+igual que el archivo vivo. Y mirar la fecha del último día tampoco, porque
+confunde «no se trajo» con «se trajo y la recolección está atrasada», que son
+estados opuestos: el segundo es un hueco real, y hacerlo callar habría apagado
+justamente la alarma que el archivo existe para dar. Una heurística que para
+evitar un falso positivo produce un falso negativo no es una mejora, es un
+cambio de víctima.
+
+**Cómo se arregló.** La constancia se deja, no se deduce. El traer escribe
+`datos/mensajes/.traido` con la hora UTC y la cantidad de días, y el control la
+exige: sin sello, o con sello de otra corrida, **no informa ningún día sin
+leer** y dice en voz alta que no está en condiciones de saberlo. Con sello
+fresco mide como siempre y la alarma real sigue sonando —se probó en los tres
+estados—. `.traido` no es `.jsonl`, así que `archivo_devolver.sh` no lo empuja
+al depósito del archivo.
+
+**La forma general, que es la que hay que recordar.** Un control que lee una
+carpeta que otro proceso tiene la obligación de llenar debe verificar **que fue
+llenada en esta corrida**, no que parezca llena. Es [[F-06]] un piso más arriba:
+allá un registro ilegible adentro de un criterio, acá una ruta sin garantía
+adentro de un control. Y es la versión de esta casa de la lección L-12 de la
+Fundación: que la cadena funcione no dice nada sobre qué está mirando.
