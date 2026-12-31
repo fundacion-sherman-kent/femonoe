@@ -605,7 +605,7 @@ def elegir(ident, quien, motivo):
                  "lo que el décimo hombre impugna.")
     lec = (a.get("panel") or {}).get(quien)
     if not lec:
-        sys.exit(f"No está la lectura de {quien}. Corré antes: python alerta.py consolidar {ident}")
+        sys.exit(f"No está la lectura de {quien}. Corré antes: python alerta.py panel {ident}")
     j = a.setdefault("juicio", {})
     for campo in ("hecho_anunciado", "probabilidad", "confianza", "plazo_dias", "fundamento"):
         if lec.get(campo) not in (None, ""):
