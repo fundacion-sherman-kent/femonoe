@@ -195,3 +195,48 @@ una prueba de criterio no lo mira ningún control de la casa. Dos dictámenes lo
 encontraron —`2026-12-01-PAN-S` y `2026-12-11-BLZ-S`— y la segunda vez decidió
 una elección (ver [[F-01]]). Doce jornadas solapadas no son doce ensayos: en
 ventanas disjuntas son tres.
+
+---
+
+## F-05 · Medir una jornada no es leerla
+
+**De dónde sale.** 31/12/2026, del tercer dictamen de `2026-12-11-BLZ-S`, y la
+frase es suya. El analista de contexto había declarado tres días sin cobertura
+del eje —19 al 21 de diciembre de 2026— en el tramo que él mismo llamó el más
+sensible de la ventana, y el juicio se fijó igual. El segundo dictamen midió que
+el 19/12 marcaba 11 en la serie de la casa y usó ese número para mostrar que la
+jornada que disparó la alerta era la más baja de diez. **No preguntó qué había
+pasado ese día.** La Oficina leyó ese dictamen, verificó esa cuenta contra el
+archivo y tampoco preguntó.
+
+**Lo que había adentro.** El tercer dictamen abrió el hueco: la detonación de una
+granada en Belama a las 4.58 del 19/12, media hora después de allanamientos que
+incautaron fusiles, munición, droga y otra granada sin detonar, con peritaje
+militar que la atribuye a un modelo que la fuerza de defensa beliceña no usa, más
+tres homicidios encadenados desde el 18/12. **El episodio más escalatorio del
+trimestre, dentro de la ventana, en los días declarados sin cobertura.**
+
+**Lo que costó.** El punto de la banda se fijó en el borde de la franja sobre
+información que excluía el episodio de mayor peso, que es la peor combinación
+posible: el borde es donde menos margen hay para lo que falta. Y el episodio
+estaba disponible el 23/12, antes del corte del panel: no se lo debe a los ocho
+días de ventaja del tercer dictamen. **Estaba y nadie lo buscó.**
+
+**Diferencia con [[F-01]], que es la lección vecina.** En F-01 se lee el índice
+en vez de la fuente: el dato existe en el resumen y se lo toma por el documento.
+Acá el dato es correcto —el 19/12 marca 11, verificado— y aun así no dice lo que
+se le hizo decir. **Un número que mide un día no es el relato de ese día.** La
+serie informa cuánto, nunca qué, y cuando el qué decide, la serie no alcanza.
+Es también la cara analítica de [[F-02]]: allá un archivo con la fecha del día
+de la corrida se tomó por la cobertura de ese día.
+
+**Cómo se aplica.** Un vacío declarado que intersecte la ventana obliga a dos
+cosas, y las dos son trabajo: intentar cerrarlo por otra vía y **dejar constancia
+fechada del intento**; y si no se cierra, ensanchar la franja en vez de fijar el
+punto en un borde. No se adopta la versión que el dictamen propuso —suspender la
+fijación hasta cerrar el hueco— porque la consolidación corre contra un reloj de
+veintiún días que en dos días mató tres piezas: una regla que manda esperar sobre
+un plazo que no espera fabrica el defecto que se acaba de pagar.
+
+**Mecanizable, y por eso entra como encargo.** `control_criterio.py` ya lee los
+vacíos declarados y ya lee la ventana. Le falta cruzarlos.
