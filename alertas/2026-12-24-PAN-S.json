@@ -1,55 +1,87 @@
 {
- "id": "2026-12-24-PAN-S",
- "estado": "borrador",
- "nace": "2026-12-25",
- "firma": "Equipo de Análisis · Fundación Sherman Kent",
- "iso3": "PAN",
- "pais": "Panamá",
- "eje": "seguridad",
- "zona": false,
- "estados": null,
- "reparto": null,
- "tambien_como_pais": null,
- "tambien_como_zona": null,
- "senal": {
-  "fecha": "2026-12-24",
-  "orden": 1,
-  "hecho_duro": false,
-  "familias": [
-   "hechos_gdelt",
-   "redes"
-  ],
-  "fuente_unica": false,
-  "umbrales_version": "1.4",
-  "umbrales_huella": "756646726932",
-  "detalle": [
-   {
-    "codigo": "S-1",
-    "senal": "eventos_violencia",
-    "familia": "hechos_gdelt",
-    "valor": 12.0,
-    "mediana": 2.0,
-    "detalle": null
-   }
-  ]
- },
- "juicio": {
-  "hecho_anunciado": "COMPLETAR",
-  "probabilidad": "COMPLETAR",
-  "confianza": "COMPLETAR",
-  "plazo_dias": "COMPLETAR",
-  "vence": "COMPLETAR",
-  "fundamento": "COMPLETAR"
- },
- "criterio_de_resolucion": "COMPLETAR",
- "panel": {
-  "indicadores": null,
-  "contexto": null,
-  "divergencia": null
- },
- "dictamen": null,
- "respuesta_de_la_oficina": "COMPLETAR",
- "reserva": null,
- "curaduria": null,
- "resultado": null
+  "id": "2026-12-24-PAN-S",
+  "estado": "borrador",
+  "nace": "2026-12-25",
+  "firma": "Equipo de Análisis · Fundación Sherman Kent",
+  "iso3": "PAN",
+  "pais": "Panamá",
+  "eje": "seguridad",
+  "zona": false,
+  "estados": null,
+  "reparto": null,
+  "tambien_como_pais": null,
+  "tambien_como_zona": null,
+  "senal": {
+    "fecha": "2026-12-24",
+    "orden": 1,
+    "hecho_duro": false,
+    "familias": [
+      "hechos_gdelt",
+      "redes"
+    ],
+    "fuente_unica": false,
+    "umbrales_version": "1.4",
+    "umbrales_huella": "756646726932",
+    "detalle": [
+      {
+        "codigo": "S-1",
+        "senal": "eventos_violencia",
+        "familia": "hechos_gdelt",
+        "valor": 12.0,
+        "mediana": 2.0,
+        "detalle": null
+      }
+    ]
+  },
+  "juicio": {
+    "hecho_anunciado": "COMPLETAR",
+    "probabilidad": "COMPLETAR",
+    "confianza": "COMPLETAR",
+    "plazo_dias": "COMPLETAR",
+    "vence": "COMPLETAR",
+    "fundamento": "COMPLETAR"
+  },
+  "criterio_de_resolucion": "COMPLETAR",
+  "panel": {
+    "indicadores": null,
+    "contexto": null,
+    "divergencia": null
+  },
+  "dictamen": null,
+  "respuesta_de_la_oficina": "COMPLETAR",
+  "reserva": null,
+  "curaduria": null,
+  "resultado": null,
+  "verificacion_de_la_oficina_contadores_panamenos": {
+    "hecha_por": "la Oficina, 31/12/2026, lectura en vivo de los canales del Estado panameño",
+    "motivo": "El panel ciego devolvió dos juicios apoyados en DOS CONTADORES DISTINTOS DEL MISMO ESTADO que daban respuestas opuestas, y ninguno de los dos analistas podía verlo porque ninguno leyó al otro. La Oficina fue a los canales a establecer cuál es la cifra de cierre. NO SE REESCRIBE ningún juicio del panel: se asienta lo leído al lado.",
+    "lo_leido": [
+      {
+        "canal": "minseg.gob.pa · rendición de cuentas del ministro Abrego",
+        "fecha_del_documento": "2026-12-30, 14.06",
+        "cita": "El balance de homicidios registró 590 casos en 2026, frente a 591 en 2025.",
+        "nota": "Presentada en el cuartel de la Policía Nacional en Santa Marta, San Miguelito. Es el único cierre anual de 2026 publicado por el Estado al 31/12/2026, y es PRELIMINAR: salió con el año todavía sin terminar."
+      },
+      {
+        "canal": "siec.minseg.gob.pa · Ejecutivo de Homicidios, actualizado al 6/12/2026",
+        "fecha_de_publicacion": "2026-12-11",
+        "cifra": "acumulado comparado: 2025 = 544 · 2026 = 549",
+        "nota": "Al 6 de diciembre, 2026 corría CINCO POR ENCIMA de 2025. Es el último ejecutivo de homicidios que el SIEC publicó: NO HAY CIERRE DE 2026."
+      },
+      {
+        "canal": "siec.minseg.gob.pa · Ejecutivo de Homicidios, actualizado al 31/12/2025",
+        "fecha_de_publicacion": "2026-01-29",
+        "cifra": "año 2024 = 584 · año 2025 = 593 · variación absoluta +9",
+        "nota": "ES EL ORIGEN DEL 593 Y ES REAL. La fecha de publicación importa más que la cifra: el cierre del año anterior se publicó el 29 DE ENERO, catorce días después del límite que esta alerta se fijó."
+      },
+      {
+        "canal": "ministeriopublico.gob.pa",
+        "fecha_de_lectura": "2026-12-31",
+        "resultado": "no publica boletín estadístico legible: su biblioteca sólo exhibe fotografías de casos. El 550 al 30/11 que cita el panel llegó por prensa, no por el canal."
+      }
+    ],
+    "lo_establecido": "1. LAS DOS CIFRAS SON REALES Y SON DEL MISMO MINISTERIO. El SIEC publicó 593 como cierre de 2025; el ministro usó 591 para 2025 el 30/12/2026. Dos por medio, sin que ninguna nota explique la diferencia. La Oficina NO establece cuál rige. 2. EN NINGUNA DE LAS DOS LECTURAS 2026 SUPERA A 2025: 590 contra 591 es uno menos; 590 contra 593 son tres menos. 3. POR LO TANTO EL HECHO QUE ANUNCIA EL PUESTO DE INDICADORES ESTÁ CONTRADICHO POR UN BALANCE PUBLICADO EL DÍA ANTES DE QUE SE ABRA SU VENTANA. No es un juicio optimista: nacería falsificado. 4. LA SALVEDAD, Y SE DICE ENTERA: el 590 es preliminar y salió el 30/12 con el año sin cerrar. Para pasar los 593 harían falta CUATRO más en la última jornada o dos, contra un ritmo de diciembre del orden de 1,6 a 1,8 por día. Es posible y no es probable, que es exactamente lo contrario de la banda que el puesto escribió. 5. Y EL RIESGO DE CANAL ES PEOR QUE EL MEDIDO. El puesto declaró como su vacío más pesado que el balance anual del Ministerio Público llegó a la prensa el 16 y 17 de enero de 2026, uno o dos días tarde. La Oficina midió el otro canal, el que su criterio pone PRIMERO: el cierre del SIEC se publicó el 29 de enero. Sobre ese precedente, el canal que resolvería no habla dentro de la ventana.",
+    "lo_que_la_oficina_no_resuelve": "Cuál de las dos cifras de 2025 rige, y si el 591 es una revisión a la baja del 593 o un conteo de otra fuente. No hay nota del Estado que lo explique y la Oficina no la inventa. No cambia la conclusión -2026 queda por debajo en las dos lecturas-, pero sí es un hallazgo sobre el instrumento: un criterio de la casa que se apoye en una cifra oficial panameña tiene que decir CUÁL contador, porque el Estado publica dos.",
+    "consecuencia_para_la_curaduria": "La elección entre los dos puestos ya no es entre dos bandas ni entre dos hechos igualmente vivos: el hecho del puesto de indicadores está contradicho en los canales. La Oficina lo asienta y NO consolida sola: la decisión queda para la dirección."
+  }
 }
