@@ -1,6 +1,6 @@
 {
  "id": "2026-12-09-PRY-I",
- "estado": "borrador",
+ "estado": "descartada",
  "nace": "2026-12-09",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "PRY",
@@ -51,5 +51,11 @@
  "respuesta_de_la_oficina": "COMPLETAR",
  "reserva": null,
  "curaduria": null,
- "resultado": null
+ "resultado": null,
+ "descarte": {
+  "por": "dirección",
+  "fecha": "2026-12-30",
+  "motivo": "LOS DOS PUESTOS DEL PANEL, SIN VERSE, DICEN LO MISMO: no es publicable como pronostico y corresponde cerrarla vencida al nacer. Nacio el 9 de diciembre de 2026, el panel no corrio, y los veintiun dias que la casa admite se agotaron hoy, 30 de diciembre, que es tambien la fecha de corte de los dos analistas. Escribir un juicio sobre una ventana cuyo desenlace ya se verifico no es pronosticar: es retrodecir con el diario del lunes. POR QUE NO SE CORRE LA VENTANA HACIA ADELANTE, que era la salida a mano: porque despega el criterio del disparador y la casa fija el criterio AL NACER. Con ese motivo exacto la direccion descarto 2026-10-02-HTI-S y la de El Salvador, negandose las dos veces a reescribir el criterio una vez sabido que acto lo satisfacia; hacerlo hoy seria la misma maniobra con otro nombre. Los dos puestos examinaron esa salida y la descartaron por escrito, no por comodidad. LO QUE SI QUEDA ACREDITADO, y es lo unico que sobrevive al descarte: con tres patas independientes y fechadas -el canal propio del regulador leido el 30/12/2026, prensa nacional de cinco emisores entre el 12 y el 29/12/2026, y prensa especializada del sector-, al 30 de diciembre de 2026 NO hay resolucion de Directorio de la CONATEL en la materia y la compensacion a los usuarios se encauzo por acuerdo con las operadoras, anunciado el 22/12 y confirmado el 28 y el 29/12. La via institucional que esta señal apunto consumio todos sus nodos. NO COMPUTA EN LA CALIBRACION: las dos bandas -casi con certeza no, de indicadores; muy improbable, de contexto- son retrodicciones escritas con el resultado a la vista y no sostienen valor anticipatorio alguno. Quedan en el expediente y fuera del marcador por banda. Y EL DEFECTO ES DE LA CASA, NO DE LOS ANALISTAS: la señal estuvo veintiun dias como cascaron con COMPLETAR en la probabilidad, y los dos puestos lo declararon antes de escribir nada. El episodio sigue vigilado por 2026-12-12-PRY-I, que es el mismo temporal y si tiene ventana viva.",
+  "veredicto_del_decimo_hombre": null
+ }
 }
