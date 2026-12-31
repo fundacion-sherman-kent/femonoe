@@ -240,3 +240,37 @@ un plazo que no espera fabrica el defecto que se acaba de pagar.
 
 **Mecanizable, y por eso entra como encargo.** `control_criterio.py` ya lee los
 vacíos declarados y ya lee la ventana. Le falta cruzarlos.
+## F-06 · Una puerta que no resuelve en ninguna dirección
+
+**Qué pasó.** El criterio de `2026-12-24-PAN-S` tenía tres puertas, y la tercera
+exigía el acto publicado **en la Gaceta Oficial de Panamá**. La Gaceta no devuelve
+texto: ni número de edición ni fecha. El panel lo comprobó el 30/12/2026 y lo
+declaró; el décimo hombre lo volvió a comprobar el 31/12 y confirmó la exclusión.
+Las dos lecturas trataron el asunto como un vacío de recolección. No lo era.
+
+**Qué es en realidad.** Si el único canal de acreditación de una puerta es
+ilegible, esa puerta no acredita OCURRIDO —el acto se publicaría donde nadie puede
+leerlo— **y tampoco acredita NO OCURRIDO**, porque la ausencia no se comprueba en
+un registro que no abre. Es una **puerta inerte**. Es peor que la puerta asimétrica
+de [[F-05]] y de la objeción 1 de Belice: aquélla al menos resuelve en una
+dirección, y su defecto es que las dos cuestan distinto. Ésta no resuelve en
+ninguna, y su defecto no se paga en banda: se paga en el **marcador**. La alerta
+puede cerrar NO OCURRIÓ con el hecho ocurrido, y la casa anotarse un acierto que no
+tuvo.
+
+**Dónde estuvo el error de la Oficina, que es el que importa.** No en escribir el
+criterio: en leer el aviso. Las dos lecturas y la propia Oficina vieron «la Gaceta
+no devuelve texto», lo anotaron como vacío y siguieron. Un registro ilegible que
+está *dentro de un criterio* no es un vacío declarado: es una condición de
+nacimiento incumplida. El vacío se declara y se vive; la puerta inerte no debería
+haber nacido.
+
+**Cómo se aplica.** Ninguna rama de un criterio puede apoyarse en un registro cuyo
+índice no se haya leído con fecha. Si una rama no se puede interrogar, **no entra al
+criterio** —y no se arregla después, porque el criterio se fija al nacer—. En la
+pieza ya nacida se declara al lector que un NO OCURRIÓ no excluye el acto publicado
+y no leído, que es lo que se hizo acá.
+
+**Mecanizable.** El control tiene que correr al nacer, no al cerrar: por cada canal
+que el criterio nombre, exigir una lectura fechada del índice. Si el canal no
+devuelve índice, la alerta no nace con esa rama.
