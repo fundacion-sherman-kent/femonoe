@@ -99,6 +99,16 @@
    "motivo": "el filtro está apagado desde el 27/11/2026: toda señal pasa al panel",
    "modelo": "openai/gpt-oss-120b",
    "abierta": "no se pudo abrir (CalledProcessError)"
+  },
+  {
+   "dia": "2026-12-30",
+   "iso3": "MEX",
+   "eje": "gobernabilidad",
+   "n": 6,
+   "veredicto": "PANEL",
+   "motivo": "el filtro está apagado desde el 27/11/2026: toda señal pasa al panel",
+   "modelo": "openai/gpt-oss-120b",
+   "abierta": "no se pudo abrir (CalledProcessError)"
   }
  ]
 }
