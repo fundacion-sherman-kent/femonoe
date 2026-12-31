@@ -57,6 +57,11 @@ curaduría de la dirección: `publicar` se niega si falta cualquiera de los dos.
 Paso a paso para la dirección en
 `ClaudeGral/direccion/instructivos/femonoe-alertas-curaduria.md`.
 
+Lo que falló y por qué se anota en **`LECCIONES.md`**, el registro propio del
+frente. Numera **F-nn** para no confundirse con las **L-nn** de la casa, que
+están en `ClaudeGral/fuentes/lecciones.md` y se escriben en abstracto. Una
+lección del frente sin un cambio concreto al lado no entra.
+
 ## Secretos que necesita (los carga la dirección)
 
 `ACLED_USUARIO` · `ACLED_CLAVE` — la misma cuenta de la Fundación que usa SIWA,

@@ -1,0 +1,177 @@
+# Lecciones de FEMÓNOE — qué falló en el frente, y por qué
+
+Registro propio del frente. Se carga cuando algo de FEMÓNOE falla de un modo que
+va a volver a pasar: una alerta mal resuelta, una cuenta mal leída, un control
+que no vio lo que existía para ver.
+
+**Por qué existe este archivo y no basta el de la casa.** El registro de la
+Fundación —`fuentes/lecciones.md` en el depósito de gobierno, que va por L-16—
+anota las lecciones en abstracto, para que valgan en cualquier línea de
+producción, y no nombra a FEMÓNOE ni una vez. Está bien que sea así. Pero el
+frente produce fallas que solo tienen sentido con el motor a la vista: el nombre
+de un archivo del corpus, la geometría de una ventana, el campo que dos programas
+escriben. Esas se perdían, o se diluían al generalizarlas. Acá quedan con el
+detalle que hace falta para no repetirlas.
+
+**Numeración.** Las de acá son **F-nn**; las de la casa son **L-nn**. Nunca se
+mezclan, de modo que una referencia cruzada no pueda confundirse. Cuando una
+lección del frente es el caso particular de una de la casa, se dice y se enlaza.
+
+**Qué entra.** Lo que costó algo y se puede nombrar. No entra una impresión, ni
+una mejora que se nos ocurrió: entra lo que falló, con la fecha, lo que costó y
+lo que cambió para que no vuelva a pasar. Una lección sin un cambio concreto al
+lado es una anotación de culpa, y la culpa no corrige nada.
+
+---
+
+## F-01 · Mirar el índice no es mirar la fuente
+
+**De dónde sale.** 30/12/2026, tres veces en una jornada, y las tres decidieron
+algo.
+
+Para leer las ocho pruebas de criterio del panel ciego, la Oficina escribió un
+extractor propio que imprimía las primeras cuatro frases coincidentes de cada
+documento, y después **contó lo que el extractor imprimió en vez de leer la
+prueba**. En `2026-12-11-BLZ-S` el motivo de la elección dijo «cuatro
+aplicaciones» donde el documento decía **seis**; en `2026-12-11-COL-S` dijo «tres
+de cuatro» donde el documento decía **3 de 9, y 1 de 6 desde 2010**. El «cuatro»
+de los dos motivos no era un dato: era el límite del corte del extractor.
+
+La tercera vez fue distinta en la forma y la misma en el fondo. El décimo hombre
+de `2026-12-09-BRA-S` objetó que al corpus le faltaban el 27 y el 28 de
+diciembre. La Oficina lo aceptó **mirando el listado de la carpeta**. Al ir a
+reponer esos días descubrió que no faltaba nada: las 4.167 piezas publicadas
+estaban guardadas adentro de otro archivo (ver [[F-02]]).
+
+**Lo que costó.** La primera cambió **cuál formulación gobierna una alerta**: la
+Oficina eligió la prueba más delgada creyendo que elegía la mejor probada, e
+invocó al hacerlo la lección que `2026-11-11-BLZ-S` había pagado. La segunda
+convirtió una comparación de 75 % contra 5,9 % en una de 33 % contra 5,9 %: la
+elección se sostuvo, pero con un margen mucho menor del que la Oficina creyó
+tener. La tercera hizo que la Oficina asumiera por escrito una obligación que no
+existía. El décimo hombre de Colombia lo anotó como «la tercera cuenta decisiva
+errada de la Oficina en seis semanas».
+
+**Por qué no alcanza con «prestar más atención».** El extractor no mintió:
+imprimió exactamente lo que se le pidió, cuatro frases. El error fue tratar su
+salida como si fuera el documento. Y es un error que se siente igual que acertar,
+porque la cifra sale de una herramienta propia y llega con la autoridad de lo
+calculado. Por eso no se corrige con cuidado sino con una regla.
+
+**Cómo se aplica.** Una cifra que decide algo —una elección, una banda, un
+veredicto— se coteja contra la fuente entera antes de escribirla, y no contra el
+resumen, el extracto, el listado o la salida de una herramienta propia. Si el
+documento es largo, se lee el apartado completo del que sale la cifra. Y si una
+herramienta propia trunca, el truncamiento se nombra en el lugar donde su
+resultado se usa, no solo en el código.
+
+**Relación con la casa.** Es el caso particular de [[L-12]] —que la cadena
+funcione no dice nada sobre qué está mirando— aplicado a la lectura y no a la
+máquina: acá el que miraba mal era el analista, con una herramienta que andaba
+bien.
+
+---
+
+## F-02 · El nombre del archivo del corpus es el día de la corrida, no la fecha del dato
+
+**De dónde sale.** 30/12/2026. `datos/mensajes/` no tenía archivo para el 27 ni
+para el 28 de diciembre, y los dos caían dentro de la ventana de una alerta viva.
+Verificado el contenido, el material estaba completo: **513 piezas fechadas el 27
+y 3.654 fechadas el 28**, guardadas adentro de `datos/mensajes/2026-12-29.jsonl`.
+`colectores/redes.py` escribe en el archivo del día en que corre y la corrida del
+29 levantó el atraso que había dejado la mudanza del archivo de mensajes al
+depósito privado.
+
+**Las dos cosas que la carpeta no distingue, y que no son lo mismo:**
+
+| | |
+|---|---|
+| **recuperado** | no corrió el colector ese día, pero una corrida posterior guardó las piezas con esa fecha |
+| **hueco** | no corrió y nadie guardó piezas con esa fecha: el día **no se leyó** |
+
+Confundirlos corta para los dos lados. Tomar un día recuperado por un hueco hace
+asumir deudas que no existen —es lo que pasó—; tomar un hueco por un día normal
+hace cerrar NO OCURRIDO sobre un día que nadie miró, que es lo que mató a
+`2026-11-11-BLZ-S`.
+
+**Lo que costó, y lo que todavía no se sabe qué costó.** El hueco del 27 y el 28
+lo abrió la mudanza del 29/12, y se descubrió **tres semanas después, de
+casualidad, en un dictamen**. Aparte, el mismo dictamen encontró que el ataque a
+un vereador en Barra, Bahía, del 30/11/2026 —que cumple el criterio de la alerta
+en todos sus términos— **no está en el corpus**, y cae dentro del período sobre
+el que el panel midió su tasa base. No se midió cuántos casos más de esa clase
+faltan: el corpus ve lo que publican las cabeceras de alcance nacional, y Brasil
+tiene 5.570 municipios.
+
+**Cómo se aplica.** La cobertura del corpus se mide por la **fecha de la pieza** y
+nunca por el nombre del archivo. Está hecho: `control_corpus.py` clasifica cada
+día en completo, recuperado, hueco o mudo, corre en la diaria y avisa el día que
+el hueco pasa; y `alerta.py` no deja cerrar NO OCURRIDO sobre una ventana con
+días sin leer, salvo declarando por escrito qué se leyó —que es lo que el propio
+criterio pide cuando dice que el silencio no prueba nada «salvo que las vías
+hayan sido efectivamente leídas y la lectura quede fechada en el acta de
+cierre»—.
+
+**Relación con la casa.** Es [[L-15]] aplicada al paso que trae el archivo de
+mensajes, que es `continue-on-error` a propósito y con razón: perder OONI, IODA,
+ACLED y Cloudflare por un tropiezo de red sería peor. Esa decisión no se toca.
+Lo que faltaba era quien contara los días en que ese permiso se cobró.
+
+---
+
+## F-03 · El máximo de una serie no obliga al actor
+
+**De dónde sale.** 30/12/2026, en el dictamen de `2026-12-11-COL-S`. El máximo
+absoluto de la serie colombiana —161, el 22 de agosto de 2025— coincide con la
+decisión **expresa** del Gobierno de no decretar la conmoción interior y de
+instalar en su lugar un Puesto de Mando Unificado. Con la serie cuatro veces más
+alta que el día de la señal, el actor resolvió no usar el instrumento.
+
+**Por qué es una lección y no un dato de contexto.** Es la respuesta a la
+pregunta que la alerta estaba haciendo. Una alerta que se dispara porque una
+serie sube está suponiendo que el nivel de la serie empuja al actor hacia el
+instrumento; el 22/8/2025 muestra que en este Estado no lo empuja. Eso no
+debilita un poco el juicio: lo contradice en su mecanismo.
+
+**Lo que costó.** La Oficina había dejado el hallazgo «en el expediente para el
+décimo hombre», que fue una forma de no decidir. Si la alerta se publicaba, salía
+sin el único dato que explicaba por qué su propia señal no advertía.
+
+**Cómo se aplica.** Cuando una alerta nace de que una serie alcanzó un valor, el
+expediente tiene que decir **qué hizo el actor la vez que la serie estuvo más
+alta**. Si la respuesta es «nada», eso es evidencia contra la alerta y va en el
+cuerpo, no en el anexo. Y el dato sobrevive al expediente: por eso está acá y no
+solo en una alerta archivada.
+
+---
+
+## F-04 · Un umbral absoluto sobre una serie que derivó no define la misma clase dos veces
+
+**De dónde sale.** 30/12/2026, en el dictamen de `2026-12-11-BLZ-S`. La clase de
+comparación del criterio era «toda jornada con recuento de 9 o más». El mismo
+expediente sostenía dos cosas sobre ese contador: que 145 de 492 jornadas —el
+29,5 %— alcanzan ese valor, y que la media mensual **cayó de 16,74 en octubre de
+2025 a entre 3,8 y 5,5 desde agosto de 2026**, mientras los homicidios del país
+subían. En el tramo de prueba solo 12 de 81 jornadas —el 14,8 %— llegaban al
+valor.
+
+Un 9 de octubre de 2025 y un 9 de diciembre de 2026 no son el mismo hecho. El
+umbral no se movió; lo que mide debajo, sí.
+
+**Lo que costó.** No afecta solo a esa alerta: afecta a **cualquier clase de
+comparación definida por un umbral absoluto sobre esa serie, en cualquier
+Estado**, y por lo tanto a las tasas base calculadas sobre ella. El analista que
+lo usó había rotulado la deriva y pedido que la pieza saliera con ese rótulo: el
+mérito es suyo y la falla es del instrumento.
+
+**Cómo se aplica.** Un criterio que define su clase por un valor absoluto de una
+serie declara, al lado, la media del período de prueba y la del período de la
+ventana. Si difieren en más de un orden de magnitud, el umbral se expresa en
+relación a la base del propio período —un múltiplo de la mediana móvil, no un
+número— o el criterio dice por escrito que compara contra una escala que cambió.
+
+**Pendiente que esta lección deja planteado.** El **solapamiento de ventanas** en
+una prueba de criterio no lo mira ningún control de la casa. Dos dictámenes lo
+encontraron —`2026-12-01-PAN-S` y `2026-12-11-BLZ-S`— y la segunda vez decidió
+una elección (ver [[F-01]]). Doce jornadas solapadas no son doce ensayos: en
+ventanas disjuntas son tres.
