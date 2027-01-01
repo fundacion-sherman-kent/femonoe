@@ -340,6 +340,20 @@ jobs:
         timeout-minutes: 3
         run: python control_borradores.py
 
+      # LOS DOS CONTROLES DE F-08. El 31/12/2026 seis lecturas ciegas encontraron
+      # cinco defectos y ninguno del analisis: todos del instrumento. Estos dos
+      # miran los dos que se pueden contar. Ninguno frena la corrida: el dano ya
+      # esta hecho cuando se detecta, y lo unico que corresponde es decirlo.
+      - name: Control · el valor con que cada alerta nacio
+        timeout-minutes: 3
+        run: python control_nacimiento.py
+        continue-on-error: true
+
+      - name: Control · que cada alerta viva tenga su expediente
+        timeout-minutes: 2
+        run: python control_expediente.py
+        continue-on-error: true
+
       # EL CONTRATO CON YSYRY. `alertas.json` dejo de ser un archivo nuestro el
       # 4/12/2026: Ysyry lo lee para mostrar las alertas del corredor y dejo el
       # raspado del HTML solo como respaldo. Su regla es que vuelve al respaldo
