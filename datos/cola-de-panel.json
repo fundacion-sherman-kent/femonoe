@@ -130,9 +130,16 @@
   },
   {
    "dia": "2026-12-31",
+   "iso3": "PAN",
+   "eje": "seguridad",
+   "veredicto": "YA ABIERTA",
+   "motivo": "existe 2026-12-24-PAN-S"
+  },
+  {
+   "dia": "2026-12-31",
    "iso3": "ZES",
    "eje": "gobernabilidad",
-   "n": 5,
+   "n": 6,
    "veredicto": "PANEL",
    "motivo": "el filtro está apagado desde el 27/11/2026: toda señal pasa al panel",
    "modelo": "openai/gpt-oss-120b",
