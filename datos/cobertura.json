@@ -1,19 +1,19 @@
 {
- "medido": "2026-12-31",
+ "medido": "2027-01-01",
  "senales_por_ano_por_estado": {
-  "CUB": 49.3,
-  "VEN": 26.2,
-  "COL": 25.5,
-  "HTI": 13.9,
+  "CUB": 50.7,
+  "VEN": 26.9,
+  "COL": 25.4,
   "ECU": 13.8,
-  "BRA": 11.0,
-  "PAN": 8.7,
+  "HTI": 13.8,
+  "BRA": 10.9,
+  "PAN": 9.5,
+  "MEX": 8.8,
   "ARG": 8.0,
-  "MEX": 8.0,
-  "CHL": 7.3,
+  "CHL": 7.2,
   "BOL": 6.6,
   "TTO": 6.6,
-  "SLV": 6.6,
+  "SLV": 6.5,
   "PER": 4.4,
   "HND": 4.4,
   "CRI": 3.6,
@@ -607,7 +607,7 @@
  "estados_con_una_sola_familia_al_dia": [],
  "familias_por_estado_al_dia": {
   "ARG": 5,
-  "BRA": 4,
+  "BRA": 5,
   "CHL": 5,
   "PRY": 5,
   "URY": 5,
@@ -615,7 +615,7 @@
   "COL": 5,
   "ECU": 5,
   "PER": 5,
-  "VEN": 4,
+  "VEN": 5,
   "GUY": 4,
   "SUR": 5,
   "MEX": 5,
@@ -628,7 +628,7 @@
   "PAN": 5,
   "CUB": 5,
   "DOM": 5,
-  "HTI": 4,
+  "HTI": 5,
   "JAM": 5,
   "TTO": 4,
   "BHS": 4,
@@ -642,7 +642,7 @@
  },
  "familias": {
   "hechos_gdelt": {
-   "ultima_fila": "2026-12-31",
+   "ultima_fila": "2027-01-01",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -661,24 +661,21 @@
   },
   "ooni": {
    "ultima_fila": "2026-12-31",
-   "atraso_dias": 0,
-   "estados_con_lectura": 18,
+   "atraso_dias": 1,
+   "estados_con_lectura": 21,
    "estados_sin_lectura": [
     "ATG",
     "BHS",
     "BLZ",
-    "BRA",
     "BRB",
     "DMA",
     "GRD",
     "GUY",
-    "HTI",
     "KNA",
     "LCA",
     "NIC",
     "TTO",
-    "VCT",
-    "VEN"
+    "VCT"
    ],
    "estados_con_algun_valor": 18,
    "estados_sin_ningun_valor": [
@@ -708,7 +705,7 @@
    ]
   },
   "ioda": {
-   "ultima_fila": "2026-12-31",
+   "ultima_fila": "2027-01-01",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -722,7 +719,7 @@
    ]
   },
   "cloudflare": {
-   "ultima_fila": "2026-12-31",
+   "ultima_fila": "2027-01-01",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],
@@ -755,7 +752,7 @@
    ]
   },
   "redes": {
-   "ultima_fila": "2026-12-31",
+   "ultima_fila": "2027-01-01",
    "atraso_dias": 0,
    "estados_con_lectura": 33,
    "estados_sin_lectura": [],

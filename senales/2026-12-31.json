@@ -2,7 +2,7 @@
  "fecha": "2026-12-31",
  "umbrales_version": "1.4",
  "umbrales_huella": "756646726932",
- "cantidad": 5,
+ "cantidad": 6,
  "senales": [
   {
    "iso3": "CUB",
@@ -22,7 +22,7 @@
    ],
    "familias_en_puesta_en_marcha": [],
    "fuente_unica": false,
-   "tamano": 22.2,
+   "tamano": 25.5,
    "senales": [
     {
      "iso3": "CUB",
@@ -34,13 +34,28 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 5,
-     "valor": 89.0,
+     "valor": 102.0,
      "mediana": 4.0,
-     "veces": 22.2,
+     "veces": 25.5,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "redes_gobernabilidad",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-4r",
+     "familia": "redes",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 39.0,
+     "mediana": 9.5,
+     "veces": 4.1,
      "sensible": false
     }
-   ],
-   "redes_por_presencia": 245
+   ]
   },
   {
    "iso3": "CUB",
@@ -60,7 +75,7 @@
    ],
    "familias_en_puesta_en_marcha": [],
    "fuente_unica": false,
-   "tamano": 9.1,
+   "tamano": 9.8,
    "senales": [
     {
      "iso3": "CUB",
@@ -72,13 +87,28 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 8,
-     "valor": 236.0,
+     "valor": 254.0,
      "mediana": 26.0,
-     "veces": 9.1,
+     "veces": 9.8,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "redes_seguridad",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-5r",
+     "familia": "redes",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 99.0,
+     "mediana": 31.0,
+     "veces": 3.2,
      "sensible": false
     }
-   ],
-   "redes_por_presencia": 729
+   ]
   },
   {
    "iso3": "VEN",
@@ -116,7 +146,7 @@
      "sensible": true
     }
    ],
-   "redes_por_presencia": 12,
+   "redes_por_presencia": 18,
    "tambien_como_zona": [
     "ZES"
    ]
@@ -139,7 +169,7 @@
    ],
    "familias_en_puesta_en_marcha": [],
    "fuente_unica": false,
-   "tamano": 5.0,
+   "tamano": 9.0,
    "senales": [
     {
      "iso3": "MEX",
@@ -151,13 +181,51 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 5,
-     "valor": 5.0,
+     "valor": 9.0,
      "mediana": 1.0,
-     "veces": 5.0,
+     "veces": 9.0,
      "sensible": true
     }
    ],
-   "redes_por_presencia": 55
+   "redes_por_presencia": 64
+  },
+  {
+   "iso3": "PAN",
+   "eje": "seguridad",
+   "pais": "Panamá",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 6.0,
+   "senales": [
+    {
+     "iso3": "PAN",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 12.0,
+     "mediana": 2.0,
+     "veces": 6.0,
+     "sensible": true
+    }
+   ],
+   "redes_por_presencia": 66
   },
   {
    "iso3": "ZES",

@@ -11515,14 +11515,38 @@
    "flujo": "FEMÓNOE · corrida diaria",
    "deposito": "femonoe",
    "minutos": 14
+  },
+  "53110931120": {
+   "mes": "2027-01",
+   "dia": "2027-01-01",
+   "hora": "08:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "53086289194": {
+   "mes": "2027-01",
+   "dia": "2027-01-01",
+   "hora": "04:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
+  },
+  "53059798431": {
+   "mes": "2027-01",
+   "dia": "2027-01-01",
+   "hora": "00:07",
+   "flujo": "FEMÓNOE · corrida horaria",
+   "deposito": "femonoe",
+   "minutos": 4
   }
  },
- "medido": "2026-12-31T09:25:44+00:00",
+ "medido": "2027-01-01T09:26:03+00:00",
  "resumen": {
-  "mes": "2026-12",
-  "minutos": 1996,
+  "mes": "2027-01",
+  "minutos": 561,
   "cuota": 2000,
   "sin_contar": 0,
-  "proyeccion": 1996
+  "proyeccion": 17391
  }
 }
