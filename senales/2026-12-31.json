@@ -1,0 +1,215 @@
+{
+ "fecha": "2026-12-31",
+ "umbrales_version": "1.4",
+ "umbrales_huella": "756646726932",
+ "cantidad": 5,
+ "senales": [
+  {
+   "iso3": "CUB",
+   "eje": "gobernabilidad",
+   "pais": "Cuba",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 22.2,
+   "senales": [
+    {
+     "iso3": "CUB",
+     "senal": "eventos_protesta",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "valor": 89.0,
+     "mediana": 4.0,
+     "veces": 22.2,
+     "sensible": false
+    }
+   ],
+   "redes_por_presencia": 245
+  },
+  {
+   "iso3": "CUB",
+   "eje": "seguridad",
+   "pais": "Cuba",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 9.1,
+   "senales": [
+    {
+     "iso3": "CUB",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 236.0,
+     "mediana": 26.0,
+     "veces": 9.1,
+     "sensible": false
+    }
+   ],
+   "redes_por_presencia": 729
+  },
+  {
+   "iso3": "VEN",
+   "eje": "gobernabilidad",
+   "pais": "Venezuela",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 8.0,
+   "senales": [
+    {
+     "iso3": "VEN",
+     "senal": "eventos_protesta",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "valor": 8.0,
+     "mediana": 1.0,
+     "veces": 8.0,
+     "sensible": true
+    }
+   ],
+   "redes_por_presencia": 12,
+   "tambien_como_zona": [
+    "ZES"
+   ]
+  },
+  {
+   "iso3": "MEX",
+   "eje": "gobernabilidad",
+   "pais": "México",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 5.0,
+   "senales": [
+    {
+     "iso3": "MEX",
+     "senal": "eventos_protesta",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "valor": 5.0,
+     "mediana": 1.0,
+     "veces": 5.0,
+     "sensible": true
+    }
+   ],
+   "redes_por_presencia": 55
+  },
+  {
+   "iso3": "ZES",
+   "eje": "gobernabilidad",
+   "pais": "Esequibo",
+   "zona": true,
+   "estados": [
+    "GUY",
+    "VEN"
+   ],
+   "hecho_duro": false,
+   "dos_ejes": false,
+   "familias": [
+    "hechos_gdelt"
+   ],
+   "familias_que_corroboran": [
+    "hechos_gdelt"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": true,
+   "tamano": 11.0,
+   "senales": [
+    {
+     "iso3": "ZES",
+     "zona": true,
+     "concentracion": 0.73,
+     "nombre_zona": "Esequibo",
+     "estados": [
+      "GUY",
+      "VEN"
+     ],
+     "senal": "eventos_protesta",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "valor": 11.0,
+     "mediana": 1.0,
+     "veces": 11.0,
+     "reparto": {
+      "GUY": 3.0,
+      "VEN": 8.0
+     },
+     "sensible": false
+    }
+   ],
+   "tambien_como_pais": [
+    "VEN"
+   ]
+  }
+ ]
+}
