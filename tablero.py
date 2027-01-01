@@ -2123,7 +2123,19 @@ def _vacios_declarados(a):
     salida = []
     for quien, nombre in PUESTOS:
         d = _lado(a["id"], quien)
-        crudo = d.get("vacios") or d.get("lo_que_no_se_hallo")
+        # TRES NOMBRES, Y EL TERCERO COSTO CUATRO EDICIONES. Los puestos
+        # escribieron «vacios» del 20/9 al 11/11/2026 y «vacios_declarados»
+        # desde el 3/10, que es el que pide el encargo hoy. Esta linea leia
+        # solo los dos primeros, asi que desde el 25/11/2026 **ninguna alerta
+        # publicada mostro un solo vacio**: 55 brechas declaradas por los
+        # analistas en COL-S, VEN-G, PAN-S y GTM-S no llegaron al lector, y
+        # las ediciones anteriores seguian mostrandolos, asi que nada se veia
+        # roto. Es la regla 4 incumplida en la pagina -«un informe sin
+        # brechas declaradas se rechaza»- por un cambio de nombre de clave.
+        # Y es exactamente la regresion que el parrafo de arriba festeja haber
+        # arreglado el 26/10/2026.
+        crudo = (d.get("vacios") or d.get("vacios_declarados")
+                 or d.get("lo_que_no_se_hallo"))
         if not crudo:
             continue
         if isinstance(crudo, str):

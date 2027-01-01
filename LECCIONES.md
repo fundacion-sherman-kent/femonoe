@@ -368,3 +368,47 @@ si dice que no hay titulares, el analista va al canal del actor igual.
 
 Es [[F-07]] multiplicado por seis: allá un control leía una carpeta congelada que
 parecía entera; acá el instrumento entero resultó ser eso.
+
+
+## F-09 · Cambió el nombre de una clave y el lector dejó de ver los vacíos
+
+**Qué pasó.** Al consolidar Venezuela el 1/1/2027 la alerta mostró **cero vacíos**
+y el puesto había declarado doce. La página no los lee del juicio adoptado sino de
+los dos puestos, y ahí buscaba las claves `vacios` y `lo_que_no_se_hallo`. Los
+puestos escriben `vacios_declarados` desde el 3 de octubre, que es la que pide el
+encargo hoy.
+
+**Lo que costó, medido.** Treinta y nueve archivos de panel guardan sus vacíos con
+la clave nueva, y la página no veía ninguno. En lo ya publicado: **las cuatro
+últimas ediciones salieron con cero vacíos a la vista** —Colombia del 25/11,
+Venezuela del 27/11, Panamá del 1/12 y Guatemala del 2/12— con **cincuenta y cinco
+brechas declaradas por los analistas que el lector nunca vio**. Es la regla 4
+incumplida en la página: *un informe sin brechas declaradas se rechaza*, y cuatro
+se publicaron.
+
+**Por qué nadie lo vio, y es lo único que hay que aprender de acá.** Las ediciones
+anteriores **seguían mostrando sus vacíos**, porque fueron escritas con la clave
+vieja. De modo que la función no estaba rota a la vista: estaba rota *hacia
+adelante*. Quien mirara una alerta de octubre la veía completa. El daño empezaba
+en la edición siguiente a la última que alguien había revisado, que es el único
+lugar donde nadie mira.
+
+Y la ironía queda escrita en el propio código: el párrafo que explica por qué esa
+función existe festeja haber arreglado, el 26/10/2026, exactamente esto —que los
+vacíos se quedaban en el expediente y *«el lector veía un juicio sin saber qué no
+se pudo mirar»*—. Se arregló una vez, se volvió a romper por un cambio de nombre,
+y la explicación del arreglo siguió ahí diciendo que estaba resuelto.
+
+**Forma general.** Un lector que busca un campo por su nombre y no lo encuentra
+**no informa nada**: devuelve vacío, que es indistinguible de no haber nada que
+mostrar. Cuando el que escribe y el que lee acuerdan el nombre de un campo sin que
+nada verifique el acuerdo, el día que uno de los dos lo cambie el otro se calla.
+Es [[F-07]] en otra capa —allá una carpeta llena que no se había traído, acá una
+clave que no existe— y la regla es la misma: **donde un cero pueda significar
+«nada que decir» o «no supe leer», hay que distinguirlos en el código, no en la
+cabeza de quien lo lea después.**
+
+**Mecanizable, y va como encargo.** Un control que compare las claves que los
+puestos escriben contra las que los lectores buscan, y grite cuando un campo
+declarado por un analista no tenga quien lo lea. Hoy no existe y este se encontró
+de casualidad, consolidando otra cosa.
