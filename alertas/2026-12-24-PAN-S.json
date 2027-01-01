@@ -1,6 +1,6 @@
 {
  "id": "2026-12-24-PAN-S",
- "estado": "borrador",
+ "estado": "publicada",
  "nace": "2026-12-25",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "PAN",
@@ -212,7 +212,12 @@
   "lo_que_la_oficina_destaca": "CUATRO COSAS, y la primera es la que más pesa.\n\nPRIMERA: escribió en contra de su propia posición cuatro veces sin que nadie se lo exigiera. Consignó que el balance del 30/12 declara continuidad; que la ventana homóloga, con la serie en 47, 27 y 37, no produjo acto de la clase; que la tasa base del hecho no alcanza a medirse; y que esa misma posición -probabilidad_mayor- ya se sostuvo en la alerta panameña hermana, que cerró NO OCURRIÓ hace tres días. Ese último párrafo es el más caro que un décimo hombre puede escribir, y lo escribió.\n\nSEGUNDA: rehízo la verificación de la Oficina sobre los dos contadores panameños y declaró que no halló error, en vez de usar la ocasión para impugnar la elección entre los dos puestos. Un disenso que impugna lo que puede y acredita lo que no puede impugnar es un disenso, no una contra-apuesta.\n\nTERCERA: sus cuentas decisivas dieron exactas contra el archivo, y la Oficina las verificó una por una. Los 912 días del 1/7/2024 al 30/12/2026 dan 57 ventanas de dieciséis justas; la ventana homóloga coincide dígito por dígito -2, 0, 0, 47, 27, 37, 16, 13, 18, 18, 6, 4, 4, 12, 0, 4-; y las ocho jornadas en doce o más confirman que la corrección del puesto de indicadores, de nueve cruces a ocho, era exacta.\n\nCUARTA: ofreció la fecha que lo refuta más rápido, y la Oficina la adopta como nodo de observación. El informe presidencial del 2 de enero de 2027 es la tribuna anual de anuncios de este actor -verificada en 2025 y en 2026-, y el Plan Firmeza se lanzó cuatro días después del primero de ellos. Si esa cobertura no trae plan, operación con nombre, unidad ni cifra de efectivos contra pandillas u homicidios, el dictamen queda desarmado al tercer día de la ventana. Que el fundamento adoptado usara el 2 de enero SÓLO para bajar la banda, sin registrar que es la tribuna de anuncios del actor que su propio criterio nombra, es un quinto defecto que el dictamen señaló de paso y que la Oficina concede junto con los otros."
  },
  "reserva": null,
- "curaduria": null,
+ "curaduria": {
+  "por": "direccion",
+  "fecha": "2027-01-01",
+  "motivo": "Curada por orden de la direccion del 1/1/2027, que reviso las cuatro alertas completas y ordeno publicarlas. El panel, la consolidacion, el dictamen del decimo hombre y la respuesta de la Oficina objecion por objecion estan en el expediente. Sale con catorce dias de ventana. Lleva declarada la PUERTA INERTE: un NO OCURRIO de esta alerta no excluye que el acto se haya publicado en la Gaceta que no se pudo leer.",
+  "cambios": []
+ },
  "resultado": null,
  "verificacion_de_la_oficina_contadores_panamenos": {
   "hecha_por": "la Oficina, 31/12/2026, lectura en vivo de los canales del Estado panameño",
@@ -261,5 +266,6 @@
  },
  "reglas_aplicadas": [],
  "puerta_inerte_declarada": "LA TERCERA PUERTA DE ESTE CRITERIO NO RESUELVE EN NINGUNA DIRECCIÓN, y se declara acá para que el lector no tome el marcador de esta alerta por más de lo que vale. Esa puerta exige la creación de la unidad POR ACTO ESCRITO PUBLICADO EN LA GACETA OFICIAL, y la Gaceta no devuelve texto: ni número de edición ni fecha, comprobado por el panel el 30/12/2026 y por el décimo hombre el 31/12/2026. En consecuencia, si el Órgano Ejecutivo crea la estructura por esa vía dentro de la ventana, la casa puede no enterarse, y esta alerta cerraría NO OCURRIÓ con el hecho ocurrido. Un NO OCURRIÓ en esta pieza NO EXCLUYE un acto publicado en la Gaceta y no leído: excluye lo que los canales legibles permiten excluir, que son las dos primeras puertas. Establecer dónde se lee el índice de la Gaceta panameña con fechas queda como condición de nacimiento para toda alerta futura que dependa de ese registro.",
- "entregada": "2026-12-31"
+ "entregada": "2026-12-31",
+ "publicada": "2027-01-01"
 }

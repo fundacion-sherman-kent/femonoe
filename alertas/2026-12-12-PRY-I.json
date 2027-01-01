@@ -1,6 +1,6 @@
 {
  "id": "2026-12-12-PRY-I",
- "estado": "borrador",
+ "estado": "curada",
  "nace": "2026-12-16",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "PRY",
@@ -245,7 +245,12 @@
   "lo_que_la_oficina_destaca": "TRES COSAS, Y LA PRIMERA CORRIGE A LA OFICINA. El hallazgo del 24/12/2026 es evidencia nueva y de primera mano que ningún analista del panel tuvo: la Cámara de Diputados dio entrada a dos proyectos que obligarían a las telefónicas a respaldo energético en torres con plazo de adecuación de sesenta días, dejando a la CONATEL sólo la graduación de sanciones. La obligación de continuidad —la segunda rama del hecho adoptado— se derivó a otro actor y a otro instrumento DENTRO de la ventana. Y la nota derriba la premisa que el fundamento adoptado declaraba y que la Oficina no examinó al elegir: que con el receso parlamentario quedaba un solo canal institucional vivo. La Cámara dio entrada pese al receso. El disenso no debilitó el juicio: encontró el hecho que lo contradice. SEGUNDO, EL DISENSO JUGÓ CONTRA SU PROPIA TESIS Y LO DIJO. Consignó dos piezas que la debilitan —que el listón está más bajo de lo que la Oficina reconoció, porque la operadora ya está nombrada, y que el actor dictó una medida excepcional en días durante este mismo episodio— y se negó a proponer cuasi certeza por esa razón. Un décimo hombre que rebaja su propia banda porque la evidencia no alcanza está haciendo el trabajo y no el papel. TERCERO, MIDIÓ EN VEZ DE CITAR. Contó la serie él mismo, declaró once vacíos —incluida su ventaja de ocho días sobre el panel y el exceso del techo de palabras—, dijo que la Gaceta no respondió en lugar de omitirlo, y marcó de segunda mano lo que llegó por la ficha de la gemela. La Oficina verificó su cuenta contra el archivo de la casa: seis jornadas paraguayas con tres o más en toda la serie, y son las seis fechas que nombra, con tres marcando exactamente tres y dos de esas tres dentro de esta misma racha. Exacta."
  },
  "reserva": null,
- "curaduria": null,
+ "curaduria": {
+  "por": "direccion",
+  "fecha": "2027-01-01",
+  "motivo": "Curada por orden de la direccion del 1/1/2027, que reviso las cuatro alertas completas y ordeno publicarlas. El panel, la consolidacion, el dictamen del decimo hombre y la respuesta de la Oficina objecion por objecion estan en el expediente. Sale con CINCO dias de ventana de los veintiuno con que nacio: dieciseis dias esperando la curaduria. Queda asentado, porque un lector tiene derecho a saber que la alerta llego tarde por la Oficina y no por el hecho.",
+  "cambios": []
+ },
  "resultado": null,
  "eleccion_de_la_oficina": {
   "fecha": "2026-12-30",

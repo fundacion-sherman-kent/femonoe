@@ -1,6 +1,6 @@
 {
  "id": "2026-12-09-BRA-S",
- "estado": "borrador",
+ "estado": "curada",
  "nace": "2026-12-10",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "BRA",
@@ -245,7 +245,14 @@
   }
  },
  "reserva": null,
- "curaduria": null,
+ "curaduria": {
+  "por": "direccion",
+  "fecha": "2027-01-01",
+  "motivo": "Curada por orden de la direccion del 1/1/2027, que reviso las cuatro alertas completas y ordeno publicarlas. El panel, la consolidacion, el dictamen del decimo hombre y la respuesta de la Oficina objecion por objecion estan en el expediente. Sale con CINCO dias de ventana de los veintisiete con que nacio: estuvo veintidos dias esperando la curaduria, y eso no es defecto del juicio sino de la casa. Queda asentado.",
+  "cambios": [
+   "probabilidad"
+  ]
+ },
  "resultado": null,
  "eleccion_de_la_oficina": {
   "fecha": "2026-12-30",
