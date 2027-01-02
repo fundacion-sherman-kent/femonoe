@@ -148,16 +148,16 @@
   {
    "dia": "2027-01-01",
    "iso3": "CUB",
-   "eje": "seguridad",
+   "eje": "gobernabilidad",
    "veredicto": "YA ABIERTA",
-   "motivo": "existe 2026-12-28-CUB-S"
+   "motivo": "existe 2026-12-29-CUB-G"
   },
   {
    "dia": "2027-01-01",
    "iso3": "CUB",
-   "eje": "gobernabilidad",
+   "eje": "seguridad",
    "veredicto": "YA ABIERTA",
-   "motivo": "existe 2026-12-29-CUB-G"
+   "motivo": "existe 2026-12-28-CUB-S"
   }
  ]
 }
