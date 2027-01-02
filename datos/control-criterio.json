@@ -3,24 +3,6 @@
  "con_red": false,
  "_nota": "Controles mecánicos del criterio de resolución, corridos ANTES del panel. No juzgan el hecho: dicen si el criterio tiene uno de los defectos que la casa ya pagó el 17/11/2026, cuando dos alertas murieron en el disenso y ninguna por el juicio.",
  "revisadas": {
-  "2026-12-09-BRA-S": [
-   {
-    "control": "plazo más corto que el proceso",
-    "que_dice": "**El plazo puede ser más corto que el proceso que se mide.** el expediente nombra 1 fecha(s) POSTERIORES al vencimiento (2027-01-06): 2027-11-21 Y el calendario institucional trae 1 nodo(s) de este Estado dentro de los 45 días POSTERIORES al vencimiento: 2027-02-02 Apertura del período ordinario de sesiones · Congresso Nacio. Si el hecho depende de un proceso con su propio tiempo de maduración, el plazo tiene que abrazarlo: si no, el juicio se resuelve por el calendario y no por el análisis. Es lo que pasó con la alerta de Colombia del 15/10/2026, cuyo fundamento ya advertía que la fecha caería fuera del plazo."
-   }
-  ],
-  "2026-12-11-BLZ-S": [
-   {
-    "control": "plazo más corto que el proceso",
-    "que_dice": "**El plazo puede ser más corto que el proceso que se mide.** el calendario institucional trae 1 nodo(s) de este Estado dentro de los 45 días POSTERIORES al vencimiento: 2027-02-22 Audiencias orales ante la Corte Internacional de Justicia · . Si el hecho depende de un proceso con su propio tiempo de maduración, el plazo tiene que abrazarlo: si no, el juicio se resuelve por el calendario y no por el análisis. Es lo que pasó con la alerta de Colombia del 15/10/2026, cuyo fundamento ya advertía que la fecha caería fuera del plazo."
-   }
-  ],
-  "2026-12-12-PRY-I": [
-   {
-    "control": "plazo más corto que el proceso",
-    "que_dice": "**El plazo puede ser más corto que el proceso que se mide.** el expediente nombra 7 fecha(s) POSTERIORES al vencimiento (2027-01-06): 2027-03-01, 2027-12-10, 2027-12-12, 2027-12-14. Si el hecho depende de un proceso con su propio tiempo de maduración, el plazo tiene que abrazarlo: si no, el juicio se resuelve por el calendario y no por el análisis. Es lo que pasó con la alerta de Colombia del 15/10/2026, cuyo fundamento ya advertía que la fecha caería fuera del plazo."
-   }
-  ],
   "2026-12-16-VEN-S": [
    {
     "control": "sin dirección exacta",
