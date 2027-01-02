@@ -510,10 +510,19 @@ def consolidar(ident):
         j["vence_lo_fijo"] = "la Oficina: el analista no escribio fecha de vencimiento"
         j["plazo_contado_desde"] = date.today().isoformat()
     j["vence_fijado_el"] = date.today().isoformat()
+    # **`elegir` NO ESCRIBIA `plazo_contado_desde` Y `panel` SI.** Las dos
+    # puertas consolidan lo mismo y una se olvidaba del campo, de modo que
+    # `publicar` caia al respaldo -contar desde el dia en que se asento el
+    # panel- y frenaba alertas correctas. Las cuatro del 30 y 31/12/2026
+    # salieron por esta puerta y ninguna traia el campo. Ahora lo pone la
+    # misma funcion en las dos, y sale de la ventana del criterio.
+    corregido = _fijar_plazo_con_la_ventana(a, j)
     fuera = _vence_fuera_de_la_ventana(a.get("criterio_de_resolucion") or "", j["vence"])
     _guardar(a)
     print(f"{ident}: panel consolidado · {j['probabilidad']} · confianza {j['confianza']} "
           f"· {j['plazo_dias']} días · vence {j['vence']}")
+    if corregido:
+        print(f"  corregido: {corregido}")
     for r in a["reglas_aplicadas"]:
         print(f"  regla de curaduría aplicada: {r}")
     print("  " + a["panel"]["divergencia"])
@@ -629,6 +638,13 @@ def elegir(ident, quien, motivo):
         j["vence"] = (date.today() + timedelta(days=int(j["plazo_dias"]))).isoformat()
         j["vence_lo_fijo"] = "la Oficina: el analista no escribio fecha de vencimiento"
     j["vence_fijado_el"] = date.today().isoformat()
+    # **`elegir` NO ESCRIBIA `plazo_contado_desde` Y `panel` SI.** Las dos
+    # puertas consolidan lo mismo y una se olvidaba del campo, de modo que
+    # `publicar` caia al respaldo -contar desde el dia en que se asento el
+    # panel- y frenaba alertas correctas. Las cuatro del 30 y 31/12/2026
+    # salieron por esta puerta y ninguna traia el campo. Ahora lo pone la
+    # misma funcion en las dos, y sale de la ventana del criterio.
+    corregido = _fijar_plazo_con_la_ventana(a, j)
     fuera = _vence_fuera_de_la_ventana(a.get("criterio_de_resolucion") or "", j["vence"])
     # **LA ELECCION ANTERIOR NO SE PISA: SE GUARDA AL LADO.** Es el octavo caso del
     # mismo molde -un campo con dos escritores y uno que reescribe-, y el septimo
@@ -640,6 +656,8 @@ def elegir(ident, quien, motivo):
     # Oficina tiene que responder**. Una correccion que borra lo que corrige deja
     # el expediente mas pobre que antes, y el libro de curaduria no alcanza: ahi
     # queda el motivo recortado a 160 caracteres, no la elección entera.
+    if corregido:
+        print(f"  corregido: {corregido}")
     previa = a.get("eleccion_de_la_oficina")
     if previa:
         a.setdefault("elecciones_previas", []).append(previa)
@@ -671,6 +689,155 @@ def elegir(ident, quien, motivo):
         print(f"  falta: {f}")
 
 
+MESES_DEL_CRITERIO = ("enero", "febrero", "marzo", "abril", "mayo", "junio",
+                      "julio", "agosto", "septiembre", "octubre", "noviembre",
+                      "diciembre")
+
+
+def _cierre_del_criterio(criterio):
+    """Solo el CIERRE de la ventana, y acepta que la apertura no sea una fecha.
+
+    **ESTE ES EL LECTOR VIEJO, Y SE CONSERVA TAL CUAL A PROPOSITO.** El
+    1/1/2027, al escribir `_ventana_del_criterio` -que necesita las dos puntas
+    y por lo tanto exige que las dos sean fechas-, se lo uso tambien para este
+    control y se midio el resultado antes de empujar: SIETE alertas perdieron
+    su cierre, porque sus criterios escriben la apertura sin fecha -«entre la
+    sancion de la norma y el 3 de noviembre de 2026»- y el lector estricto no
+    las ve. Haiti del 2/10, Mexico del 13/10, Colombia del 15/10, Belice del
+    11/11, Venezuela del 27/11, Honduras del 9/12 y Venezuela del 29/12.
+
+    Habria sido apagar un control que funciona para encender otro. Son dos
+    preguntas distintas y cada una necesita lo suyo: para saber si el
+    vencimiento cae donde cierra el acto alcanza con el cierre, y ahi conviene
+    leer todo lo que se pueda; para contar el largo de la ventana hacen falta
+    las dos puntas, y ahi hay que exigirlas.
+    """
+    plano = unicodedata.normalize("NFKD", (criterio or "").lower())
+    plano = "".join(c for c in plano if not unicodedata.combining(c))
+    cierre = None
+    pat = r"(?:entre el|entre|del)\s.{0,60}?\s(?:y el|al|y)\sDIA"
+    for texto, arma in (
+            (pat.replace("DIA", r"(\d{1,2}) de ([a-z]+) de (20\d\d)"),
+             lambda g: date(int(g[2]), MESES_DEL_CRITERIO.index(g[1]) + 1, int(g[0]))
+             if g[1] in MESES_DEL_CRITERIO else None),
+            (pat.replace("DIA", r"(20\d\d)-(\d\d)-(\d\d)"),
+             lambda g: date(int(g[0]), int(g[1]), int(g[2])))):
+        for m in re.finditer(texto, plano):
+            try:
+                f = arma(m.groups())
+            except (ValueError, IndexError):
+                f = None
+            if f and (cierre is None or f > cierre):
+                cierre = f
+    return cierre
+
+
+def _ventana_del_criterio(texto):
+    """Las DOS puntas de la ventana del acto, o None si el criterio no la escribe.
+
+    **Antes devolvia una sola punta, y por eso hubo que escribirla de nuevo.**
+    Hasta el 1/1/2027 esta lectura vivia adentro de `_vence_fuera_de_la_ventana`
+    y sacaba unicamente el CIERRE, que es lo unico que aquel control compara.
+    La apertura estaba en la misma frase y se tiraba. El 1/1/2027 hizo falta:
+    resulto ser el unico dato escrito en el expediente que dice DESDE CUANDO se
+    cuenta el plazo, y sin el `publicar` comparaba el plazo contra el dia en que
+    el panel quedo asentado, que es una fecha de tramite que el lector no ve.
+
+    **Entiende la ventana solo cuando el criterio la escribe como la pide el
+    control c2** -«entre el A y el B», «del A al B»-, igual que antes, y por el
+    mismo motivo: un control que adivina marca en falso, y un control que marca
+    en falso se empieza a ignorar.
+
+    De varias ventanas se queda con la que cierra mas tarde, que es la del acto
+    cuando el criterio nombra tambien la fecha de quien resuelve.
+    """
+    plano = unicodedata.normalize("NFKD", (texto or "").lower())
+    plano = "".join(c for c in plano if not unicodedata.combining(c))
+    LARGA = r"(\d{1,2}) de ([a-z]+) de (20\d\d)"
+    CORTA = r"(20\d\d)-(\d\d)-(\d\d)"
+
+    def _larga(g):
+        return (date(int(g[2]), MESES_DEL_CRITERIO.index(g[1]) + 1, int(g[0]))
+                if g[1] in MESES_DEL_CRITERIO else None)
+
+    def _corta(g):
+        return date(int(g[0]), int(g[1]), int(g[2]))
+
+    pares = []
+    for abre_pat, abre_arma in ((LARGA, _larga), (CORTA, _corta)):
+        for cierra_pat, cierra_arma in ((LARGA, _larga), (CORTA, _corta)):
+            pat = (r"(?:entre el|entre|del)\s+" + abre_pat
+                   + r"\s+(?:y el|al|y)\s+" + cierra_pat)
+            for m in re.finditer(pat, plano):
+                g = m.groups()
+                try:
+                    abre, cierra = abre_arma(g[:3]), cierra_arma(g[3:6])
+                except (ValueError, IndexError):
+                    continue
+                if abre and cierra and abre <= cierra:
+                    pares.append((abre, cierra))
+    return max(pares, key=lambda p: p[1]) if pares else None
+
+
+def _fijar_plazo_con_la_ventana(a, j):
+    """Hace que `plazo_dias` DIGA la ventana del criterio, en vez de opinar sobre ella.
+
+    **EL HALLAZGO DEL 1/1/2027, Y ESTA MEDIDO.** De las siete alertas cuyo
+    enunciado escribe la ventana, el vencimiento coincide con el cierre de esa
+    ventana en SIETE de siete. `plazo_dias` coincide con el largo de la misma
+    ventana en DOS de siete: Brasil del 9/12 (14) y Belice del 11/12 (21)
+    aciertan; Colombia del 11/12 dice 20 sobre una ventana de 10, Paraguay del
+    12/12 dice 21 sobre 15, Panama del 24/12 dice 15 sobre 16, Cuba del 29/12
+    dice 21 sobre 20 y Venezuela del 29/12 dice 21 sobre 22.
+
+    No son errores de los analistas: es que `plazo_dias` NUNCA TUVO DEFINICION
+    EN LA CASA. Cada puesto contaba desde donde le parecia -unos desde el
+    nacimiento de la alerta, otros desde el primer dia de su propia ventana,
+    inclusivo o exclusivo- y la prueba mas limpia esta en Panama del 24/12: los
+    dos analistas escribieron el MISMO vencimiento para la MISMA ventana y uno
+    puso 16 dias y el otro 15.
+
+    **ASI QUE DEJA DE SER UNA AFIRMACION Y PASA A SER UNA CUENTA.** Donde el
+    criterio escribe su ventana, el plazo es el largo de esa ventana contando
+    las dos puntas, que es lo unico que un lector puede verificar: cuenta los
+    dias entre las dos fechas del enunciado y le tienen que dar. Asi no puede
+    contradecir al vencimiento, porque los dos salen del mismo lugar.
+
+    **EL VENCIMIENTO NO SE TOCA NUNCA ACA.** Ese si es el juicio -lo escribio
+    el analista con el criterio y se fija al nacer-. Lo que se corrige es el
+    numero que lo describe, que no aparece ni en el enunciado ni en el criterio
+    de resolucion y que el lector ve al lado de ellos.
+
+    Donde el criterio no escribe la ventana -el estilo anterior al 9/12/2026-
+    no hace nada y rige lo de antes.
+    """
+    fuente = a.get("criterio_de_resolucion") or ""
+    ventana = _ventana_del_criterio(fuente)
+    if ventana is None:
+        ventana = _ventana_del_criterio(j.get("hecho_anunciado") or "")
+        fuente = "el enunciado"
+    else:
+        fuente = "el criterio de resolucion"
+    if ventana is None:
+        return None
+    abre, cierra = ventana
+    largo = (cierra - abre).days + 1
+    antes = j.get("plazo_dias")
+    j["plazo_contado_desde"] = abre.isoformat()
+    j["plazo_origen"] = "ventana del criterio, las dos puntas incluidas"
+    j["plazo_dias"] = largo
+    if str(antes) != str(largo):
+        j["plazo_corregido"] = {
+            "decia": antes, "dice": largo, "fecha": date.today().isoformat(),
+            "por_que": (f"La ventana que {fuente} declara va del {abre.isoformat()} al "
+                        f"{cierra.isoformat()}: son {largo} dias contando las dos puntas. "
+                        f"El numero anterior no surgia de ningun origen declarado. El "
+                        f"vencimiento no se movio.")}
+        return (f"plazo_dias: {antes} a {largo} dias, para que diga la ventana "
+                f"{abre.isoformat()} a {cierra.isoformat()} que declara {fuente}")
+    return None
+
+
 def _vence_fuera_de_la_ventana(criterio, vence):
     """¿El vencimiento de la alerta coincide con el cierre de la ventana del acto?
 
@@ -691,25 +858,7 @@ def _vence_fuera_de_la_ventana(criterio, vence):
     el control c2: «entre el A y el B», o «del A al B». Si no la encuentra,
     calla.
     """
-    MES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
-           "agosto", "septiembre", "octubre", "noviembre", "diciembre")
-    plano = unicodedata.normalize("NFKD", (criterio or "").lower())
-    plano = "".join(c for c in plano if not unicodedata.combining(c))
-    cierre = None
-    pat = r"(?:entre el|entre|del)\s.{0,60}?\s(?:y el|al|y)\sDIA"
-    for texto, arma in (
-            (pat.replace("DIA", r"(\d{1,2}) de ([a-z]+) de (20\d\d)"),
-             lambda g: date(int(g[2]), MES.index(g[1]) + 1, int(g[0]))
-             if g[1] in MES else None),
-            (pat.replace("DIA", r"(20\d\d)-(\d\d)-(\d\d)"),
-             lambda g: date(int(g[0]), int(g[1]), int(g[2])))):
-        for m in re.finditer(texto, plano):
-            try:
-                f = arma(m.groups())
-            except (ValueError, IndexError):
-                f = None
-            if f and (cierre is None or f > cierre):
-                cierre = f
+    cierre = _cierre_del_criterio(criterio)
     if cierre is None:
         return None
     v = date.fromisoformat(vence)
@@ -931,8 +1080,14 @@ def publicar(ident):
     # distincion existiera.
     fijado = a["juicio"].get("plazo_contado_desde") or a["juicio"].get("vence_fijado_el")
     if fijado:
+        # Cuando el plazo sale de la ventana del criterio, cuenta las DOS
+        # puntas -es el largo de un periodo, no un salto de dias-, asi que el
+        # ultimo dia es el primero mas el plazo menos uno. En el modo anterior,
+        # que cuenta dias desde una fecha, sigue siendo la suma a secas.
+        inclusivo = 1 if a["juicio"].get("plazo_origen") else 0
         try:
-            esperado = date.fromisoformat(fijado) + timedelta(days=int(a["juicio"]["plazo_dias"]))
+            esperado = (date.fromisoformat(fijado)
+                        + timedelta(days=int(a["juicio"]["plazo_dias"]) - inclusivo))
         except (TypeError, ValueError):
             esperado = None
         if esperado and esperado != cuando:

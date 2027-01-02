@@ -465,3 +465,65 @@ prosa sirve para un lector. Lo que sí se puede exigir es que el texto exista, y
 eso es lo que quedó montado: el día que alguien descarte una alerta sin
 escribirle la línea pública, la alerta se queda adentro en lugar de salir
 volcando el expediente.
+
+## F-11 · Un campo que nadie definió, y cinco analistas lo llenaron de cinco maneras
+
+**1 de enero de 2027.** Tres alertas curadas por orden de la dirección no se
+podían publicar: `publicar` se negaba porque el plazo declarado y el
+vencimiento no cerraban. Antes de tocar nada se midió, y el resultado es la
+lección.
+
+De las siete alertas cuyo criterio escribe su ventana —*entre el A y el B*—, el
+vencimiento coincide con el cierre de esa ventana en **siete de siete**. El
+`plazo_dias` coincide con el largo de la misma ventana en **dos de siete**.
+
+| Alerta | ventana declarada | días reales | `plazo_dias` |
+|---|---|---|---|
+| Brasil 9/12 | 24/12 → 6/1 | 14 | 14 |
+| Belice 11/12 | 23/12 → 12/1 | 21 | 21 |
+| Colombia 11/12 | 23/12 → 1/1 | 10 | 20 |
+| Paraguay 12/12 | 23/12 → 6/1 | 15 | 21 |
+| Panamá 24/12 | 31/12 → 15/1 | 16 | 15 |
+| Cuba 29/12 | 31/12 → 19/1 | 20 | 21 |
+| Venezuela 29/12 | 29/12 → 19/1 | 22 | 21 |
+
+**No son errores de los analistas.** `plazo_dias` nunca tuvo definición en la
+casa: unos contaban desde el nacimiento de la alerta, otros desde el primer día
+de su propia ventana, unos incluyendo las dos puntas y otros no. La prueba más
+limpia está en Panamá del 24/12, donde los dos puestos escribieron el **mismo
+vencimiento** para la **misma ventana** y uno puso 16 días y el otro 15.
+
+**Y la compuerta pasaba o frenaba por azar.** A falta de origen declarado,
+`publicar` contaba desde el día en que el panel quedó asentado, que es una fecha
+de trámite que el lector no ve. Panamá se publicó el 31/12 porque ese día
+coincidió con el primero de su ventana. Las otras tres se frenaron por no tener
+esa suerte. Un control que acierta por coincidencia no es un control.
+
+**Había además un defecto más chico y más tonto debajo.** Las dos puertas de
+consolidación hacen lo mismo y sólo una escribía el campo que dice desde cuándo
+se cuenta: `panel` sí, `elegir` no. Las cuatro alertas del 30 y 31 de diciembre
+salieron por `elegir`, así que ninguna lo traía.
+
+**Cómo se resolvió.** `plazo_dias` dejó de ser una afirmación y pasó a ser una
+cuenta: donde el criterio escribe su ventana, el plazo es el largo de esa
+ventana contando las dos puntas, que es lo único que un lector puede verificar
+—cuenta los días entre las dos fechas del enunciado y le tienen que dar—. Así no
+puede contradecir al vencimiento, porque los dos salen del mismo lugar. **El
+vencimiento no se tocó en ninguna de las siete:** ése sí es el juicio, lo
+escribió el analista con el criterio y se fija al nacer.
+
+**Forma general.** Un campo con dos o más escritores y ninguna definición escrita
+**no mide nada**, y lo peor es que parece que mide: se muestra al lector, se
+compara en un control y se cita en una discusión. La señal de alarma es barata de
+buscar y estaba a la vista desde el 24 de diciembre: dos analistas ciegos
+llenando el mismo campo con números distintos sobre los mismos hechos. Emparenta
+con [[F-09]] —allá dos partes del sistema no compartían el nombre de una clave,
+acá no compartían el significado de un número— y la salida es la misma:
+**derivarlo de algo que el lector pueda verificar, en vez de pedirle a cada
+escritor que lo afirme.**
+
+**Mecanizable, y va como encargo.** Que el puesto del panel declare la apertura
+de su ventana como campo, y no sólo adentro de la prosa. Hoy hay que leerla del
+criterio con una expresión regular, que funciona desde el 9/12/2026 —cuando la
+casa empezó a escribir la ventana así— y calla en las catorce alertas
+anteriores.
