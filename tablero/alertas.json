@@ -1,9 +1,27 @@
 {
  "version": 2,
- "generado_utc": "2027-01-01T21:37:33Z",
- "vigentes_total": 0,
+ "generado_utc": "2027-01-02T00:10:15Z",
+ "vigentes_total": 1,
  "esperan_veredicto": 0,
  "alertas": [
+  {
+   "id": "2026-12-24-PAN-S",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-12-24-PAN-S.html",
+   "paises": [
+    "PAN"
+   ],
+   "zona": null,
+   "eje": "S",
+   "estado": "publicada",
+   "nacida": "2026-12-25",
+   "vence": "2027-01-15",
+   "enunciado": "El Órgano Ejecutivo de Panamá dictaría o anunciaría, entre el 31 de diciembre de 2026 y el 15 de enero de 2027 inclusive, hora de Panamá, un acto de escalamiento dentro del canal policial ordinario contra la violencia homicida y el pandillerismo, bajo una de estas tres formas: la asignación de trescientos o más efectivos a un distrito o a una provincia nombrados, invocando homicidios o pandillas como motivo; el lanzamiento de un plan o de una operación con denominación propia nueva contra pandillas u homicidios, o de una fase nueva del Plan Firmeza con su propia denominación o su propia cifra de efectivos; o la creación, por acto escrito publicado en la Gaceta Oficial, de una unidad, dirección o estructura de la fuerza pública dedicada a pandillas u homicidios.",
+   "probabilidad": "muy improbable",
+   "confianza": "baja",
+   "fuente_unica": false,
+   "resultado": null,
+   "plazo_vencido": false
+  },
   {
    "id": "2026-12-02-GTM-S",
    "url": "https://femonoe.fundacionkent.org/alerta/2026-12-02-GTM-S.html",
