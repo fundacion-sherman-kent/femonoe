@@ -1,6 +1,6 @@
 {
  "dia": "20270102",
- "ultimo_sello": "20270102001500",
+ "ultimo_sello": "20270102004500",
  "protesta": {
   "VEN": 2,
   "MEX": 1,
@@ -8,12 +8,14 @@
  },
  "violencia": {
   "COL": 8,
-  "CUB": 16,
+  "CUB": 28,
   "VEN": 1,
   "BRA": 4,
   "HTI": 2,
-  "SLV": 1
+  "SLV": 1,
+  "MEX": 6,
+  "BOL": 2
  },
- "porciones_contadas": 2,
- "medido": "2027-01-02T00:07:20+00:00"
+ "porciones_contadas": 4,
+ "medido": "2027-01-02T00:41:44+00:00"
 }

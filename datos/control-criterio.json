@@ -21,62 +21,6 @@
     "que_dice": "**El plazo puede ser más corto que el proceso que se mide.** el expediente nombra 7 fecha(s) POSTERIORES al vencimiento (2027-01-06): 2027-03-01, 2027-12-10, 2027-12-12, 2027-12-14. Si el hecho depende de un proceso con su propio tiempo de maduración, el plazo tiene que abrazarlo: si no, el juicio se resuelve por el calendario y no por el análisis. Es lo que pasó con la alerta de Colombia del 15/10/2026, cuyo fundamento ya advertía que la fecha caería fuera del plazo."
    }
   ],
-  "2026-12-14-BHS-I": [
-   {
-    "control": "sin dirección exacta",
-    "que_dice": "El criterio nombra fuentes pero **ninguna dirección exacta**. Quien resuelve tiene que buscar y elegir, que es lo que el criterio vino a evitar; y sin dirección no se puede comprobar si la fuente responde ni si está al día."
-   },
-   {
-    "control": "sin ventana",
-    "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
-   },
-   {
-    "control": "fuente ciega",
-    "que_dice": "El criterio no nombra ninguna fuente consultable. Sin fuente nombrada, resolver la alerta es una opinión."
-   }
-  ],
-  "2026-12-15-ATG-I": [
-   {
-    "control": "sin dirección exacta",
-    "que_dice": "El criterio nombra fuentes pero **ninguna dirección exacta**. Quien resuelve tiene que buscar y elegir, que es lo que el criterio vino a evitar; y sin dirección no se puede comprobar si la fuente responde ni si está al día."
-   },
-   {
-    "control": "sin ventana",
-    "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
-   },
-   {
-    "control": "fuente ciega",
-    "que_dice": "El criterio no nombra ninguna fuente consultable. Sin fuente nombrada, resolver la alerta es una opinión."
-   }
-  ],
-  "2026-12-15-BHS-I": [
-   {
-    "control": "sin dirección exacta",
-    "que_dice": "El criterio nombra fuentes pero **ninguna dirección exacta**. Quien resuelve tiene que buscar y elegir, que es lo que el criterio vino a evitar; y sin dirección no se puede comprobar si la fuente responde ni si está al día."
-   },
-   {
-    "control": "sin ventana",
-    "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
-   },
-   {
-    "control": "fuente ciega",
-    "que_dice": "El criterio no nombra ninguna fuente consultable. Sin fuente nombrada, resolver la alerta es una opinión."
-   }
-  ],
-  "2026-12-15-GUY-I": [
-   {
-    "control": "sin dirección exacta",
-    "que_dice": "El criterio nombra fuentes pero **ninguna dirección exacta**. Quien resuelve tiene que buscar y elegir, que es lo que el criterio vino a evitar; y sin dirección no se puede comprobar si la fuente responde ni si está al día."
-   },
-   {
-    "control": "sin ventana",
-    "que_dice": "El criterio no acota el acto a la ventana: no trae dos fechas ni una fórmula que excluya lo anterior. Un acto previo al nacimiento de la alerta puede resolverla, y entonces nace falsa."
-   },
-   {
-    "control": "fuente ciega",
-    "que_dice": "El criterio no nombra ninguna fuente consultable. Sin fuente nombrada, resolver la alerta es una opinión."
-   }
-  ],
   "2026-12-16-VEN-S": [
    {
     "control": "sin dirección exacta",
