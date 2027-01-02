@@ -1,8 +1,8 @@
 {
  "version": 2,
- "generado_utc": "2027-01-02T02:08:43Z",
+ "generado_utc": "2027-01-02T04:10:13Z",
  "vigentes_total": 4,
- "esperan_veredicto": 4,
+ "esperan_veredicto": 5,
  "alertas": [
   {
    "id": "2026-12-24-PAN-S",
@@ -128,7 +128,7 @@
    "confianza": "media",
    "fuente_unica": false,
    "resultado": null,
-   "plazo_vencido": false
+   "plazo_vencido": true
   },
   {
    "id": "2026-12-11-BLZ-S",
