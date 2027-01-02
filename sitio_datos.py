@@ -132,10 +132,27 @@ def _alertas(hoy):
         salida.append({
             "id": a["id"], "iso": a.get("iso3"), "pais": a.get("pais"),
             "eje": a.get("eje"), "estado": a.get("estado"),
-            "nace": a.get("nace"), "vence": j.get("vence"),
-            "plazo": j.get("plazo_dias"),
-            "prob": j.get("probabilidad"), "conf": j.get("confianza"),
-            "hecho": j.get("hecho_anunciado"),
+            # **`COMPLETAR` ES ANDAMIO Y NO SALE A LA CALLE.** Estos cinco
+            # campos iban crudos. Mientras la pagina solo mostraba alertas
+            # publicadas y vencidas daba igual, porque ninguna llega ahi con el
+            # marcador puesto. El 1/1/2027 entraron al sitio las dieciseis
+            # descartadas -varias sin juicio escrito, que es justamente lo que
+            # las descarto- y el control de marcas freno la publicacion con la
+            # palabra COMPLETAR a la vista en la portada. Se pasa por la misma
+            # funcion que usa `tablero.py` desde el 13/10/2026.
+            #
+            # Y EL HECHO NO QUEDA VACIO: cuando una descartada no tiene juicio,
+            # la casa tiene una frase para eso -que el panel no propuso, o que
+            # un analista ciego no encontro hecho publicable- y es la que ya
+            # muestran las tarjetas y las fichas. Un vacio ahi dejaria al lector
+            # sin saber que se habia descartado.
+            "nace": a.get("nace"), "vence": t._o_falta(j.get("vence"), ""),
+            "plazo": t._o_falta(j.get("plazo_dias"), ""),
+            "prob": t._o_falta(j.get("probabilidad"), ""),
+            "conf": t._o_falta(j.get("confianza"), ""),
+            "hecho": (t._o_falta(j.get("hecho_anunciado"), "")
+                      or (t._titular_sin_juicio(a)
+                          if a.get("estado") == "descartada" else "")),
             # **"VENCIDA" QUIERE DECIR QUE EL PLAZO SE CUMPLIO Y ESPERA
             # VEREDICTO, NO QUE ESTE CERRADA, y confundirlo fue un error de
             # este archivo que la pagina mostro con toda fidelidad.** En la
@@ -175,9 +192,12 @@ def _alertas(hoy):
             # de las dos cambie, que cambien las dos juntas. Ninguno de los dos
             # campos trae etiquetas HTML -comprobado sobre las nueve alertas-,
             # asi que escapar primero no rompe nada.
-            "fundamento": t._negritas(j["fundamento"]) if j.get("fundamento") else None,
-            "criterio": (t._negritas(j["criterio_de_resolucion"])
-                         if j.get("criterio_de_resolucion") else None),
+            # `_prosa` antes de `_negritas`: los titulos y las reglas de
+            # Markdown son marcas de renglon entero y `_negritas` no las ve.
+            "fundamento": (t._negritas(t._prosa(j["fundamento"]))
+                           if t._o_falta(j.get("fundamento"), "") else None),
+            "criterio": (t._negritas(t._prosa(j["criterio_de_resolucion"]))
+                         if t._o_falta(j.get("criterio_de_resolucion"), "") else None),
         })
     return salida
 

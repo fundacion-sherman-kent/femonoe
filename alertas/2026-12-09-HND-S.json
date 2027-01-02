@@ -122,7 +122,7 @@
    },
    {
     "hecho": "El registro propio de la casa, recontado sobre los archivos y no citado de memoria: al 30 de diciembre de 2026 hay nueve alertas en estado vencida. Cinco cerraron no_ocurrio —2026-09-22-PER-S, 2026-10-15-COL-G, 2026-11-25-COL-S, 2026-11-27-VEN-G y 2026-12-01-PAN-S—, dos cerraron ocurrio —2026-09-25-CUB-I y 2026-12-02-GTM-S— y dos cerraron sin_evidencia —2026-10-13-MEX-I y 2026-10-22-BRA-G—.",
-    "fuentes": "alertas/*.json, campos estado y resultado.valor, extraídos y contados por este puesto el 30/12/2026.",
+    "fuentes": "los expedientes de `alertas/`, campos estado y resultado.valor, extraídos y contados por este puesto el 30/12/2026.",
     "fecha": "2026-12-30",
     "para_que_sirve": "Es la medida del costo concreto de publicar. Más de la mitad del registro de la casa ya cerró no ocurrido. Agregar un décimo caso cuya resolución está determinada antes de salir —porque veintiuna de sus veintidós fechas ya fueron verificadas en sentido negativo por este mismo puesto— no suma un acierto: suma un asiento sin riesgo a una curva que se va a leer como si todos sus puntos hubieran sido pronósticos. Eso no es un defecto de este juicio en particular; es un defecto que este juicio introduce en el registro, y por eso el veredicto apunta a la pieza y no a la banda."
    },

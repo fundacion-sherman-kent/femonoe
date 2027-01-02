@@ -587,6 +587,40 @@ def _negritas(texto):
     return "".join(x if i % 2 == 0 else f"<b>{x}</b>" for i, x in enumerate(partes))
 
 
+def _prosa(texto):
+    """Las marcas de Markdown de BLOQUE, que `_negritas` no toca ni puede tocar.
+
+    `_negritas` trabaja DENTRO de un renglón: negritas, cursivas, comillas
+    invertidas. Un título de Markdown y una regla horizontal son marcas del
+    renglón entero, y le pasan por al lado.
+
+    **Apareció el 1/1/2027, publicando las descartadas.** Los fundamentos de
+    Haití del 10/11 y de Belice del 11/11 traen cada uno un `---` y un
+    `## La elección de la Oficina`, porque la Oficina redacta el expediente en
+    Markdown. Mientras esas dos alertas estuvieron fuera del sitio nadie los
+    vio; el día que entraron, el control de marcas frenó la publicación con
+    cincuenta y dos marcas crudas en la portada. El control tenía razón: lo que
+    faltaba era convertirlas.
+
+    **Devuelve texto, no HTML**, a propósito: un título vuelve como `**título**`
+    y lo convierte `_negritas` después. Así la conversión sigue pasando por un
+    solo lugar y `_prosa` no tiene que saber escapar nada.
+
+    Una regla horizontal se descarta entera. No es texto: es un separador que en
+    una página ya lo dan el espacio y los párrafos.
+    """
+    salida = []
+    for x in str(texto or "").split(chr(10)):
+        y = x.strip()
+        if len(y) >= 3 and set(y) <= set("-*_"):
+            continue                      # regla horizontal: separador, no texto
+        titulo = re.match(r"^#{1,6}\s+(.+?)\s*#*$", y)
+        if titulo:
+            y = "**" + titulo.group(1) + "**"
+        salida.append(y)
+    return chr(10).join(salida)
+
+
 def _chispa(valores, mediana=None, ancho=250, alto=48, vivo=False):
     """La serie dibujada. Si `vivo`, se traza sola al abrir la página.
 
@@ -1948,7 +1982,7 @@ def _pagina_alerta(a):
            f'tramo.</figcaption>') if chispa else ""
     fundamento = "".join(
         f"<p>{_negritas(x.strip())}</p>"
-        for x in str(_o_falta(j.get("fundamento"), "")).split(chr(10)) if x.strip())
+        for x in _prosa(_o_falta(j.get("fundamento"), "")).split(chr(10)) if x.strip())
     if not fundamento:
         fundamento = ('<p class="pendiente">Esta alerta no tiene fundamento publicado '
                       'porque el juicio no se escribió. El motivo está arriba.</p>')
@@ -1970,7 +2004,7 @@ def _pagina_alerta(a):
         "descarte": _aviso_descarte(a),
         "banda": _banda(prob), "resumen": resumen, "fundamento": fundamento,
         "chispa": chispa, "pie": pie, "plazo": _plazo(a),
-        "criterio": (_negritas(a["criterio_de_resolucion"])
+        "criterio": (_negritas(_prosa(a["criterio_de_resolucion"]))
                      if _o_falta(a.get("criterio_de_resolucion"), "")
                      else '<i class="pendiente">No se fijó: el juicio no se escribió, '
                           'así que no hay criterio que publicar.</i>'),
