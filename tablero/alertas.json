@@ -1,8 +1,8 @@
 {
  "version": 2,
- "generado_utc": "2027-01-02T00:10:15Z",
+ "generado_utc": "2027-01-02T00:39:08Z",
  "vigentes_total": 1,
- "esperan_veredicto": 0,
+ "esperan_veredicto": 4,
  "alertas": [
   {
    "id": "2026-12-24-PAN-S",
@@ -18,6 +18,150 @@
    "enunciado": "El Órgano Ejecutivo de Panamá dictaría o anunciaría, entre el 31 de diciembre de 2026 y el 15 de enero de 2027 inclusive, hora de Panamá, un acto de escalamiento dentro del canal policial ordinario contra la violencia homicida y el pandillerismo, bajo una de estas tres formas: la asignación de trescientos o más efectivos a un distrito o a una provincia nombrados, invocando homicidios o pandillas como motivo; el lanzamiento de un plan o de una operación con denominación propia nueva contra pandillas u homicidios, o de una fase nueva del Plan Firmeza con su propia denominación o su propia cifra de efectivos; o la creación, por acto escrito publicado en la Gaceta Oficial, de una unidad, dirección o estructura de la fuerza pública dedicada a pandillas u homicidios.",
    "probabilidad": "muy improbable",
    "confianza": "baja",
+   "fuente_unica": false,
+   "resultado": null,
+   "plazo_vencido": false
+  },
+  {
+   "id": "2026-12-15-GUY-I",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-12-15-GUY-I.html",
+   "paises": [
+    "GUY"
+   ],
+   "zona": null,
+   "eje": "I",
+   "estado": "descartada",
+   "nacida": "2026-12-17",
+   "vence": null,
+   "enunciado": null,
+   "probabilidad": null,
+   "confianza": null,
+   "fuente_unica": true,
+   "resultado": null,
+   "plazo_vencido": false
+  },
+  {
+   "id": "2026-12-15-BHS-I",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-12-15-BHS-I.html",
+   "paises": [
+    "BHS"
+   ],
+   "zona": null,
+   "eje": "I",
+   "estado": "descartada",
+   "nacida": "2026-12-19",
+   "vence": null,
+   "enunciado": null,
+   "probabilidad": null,
+   "confianza": null,
+   "fuente_unica": false,
+   "resultado": null,
+   "plazo_vencido": false
+  },
+  {
+   "id": "2026-12-15-ATG-I",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-12-15-ATG-I.html",
+   "paises": [
+    "ATG"
+   ],
+   "zona": null,
+   "eje": "I",
+   "estado": "descartada",
+   "nacida": "2026-12-19",
+   "vence": null,
+   "enunciado": null,
+   "probabilidad": null,
+   "confianza": null,
+   "fuente_unica": false,
+   "resultado": null,
+   "plazo_vencido": false
+  },
+  {
+   "id": "2026-12-14-BHS-I",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-12-14-BHS-I.html",
+   "paises": [
+    "BHS"
+   ],
+   "zona": null,
+   "eje": "I",
+   "estado": "descartada",
+   "nacida": "2026-12-17",
+   "vence": null,
+   "enunciado": null,
+   "probabilidad": null,
+   "confianza": null,
+   "fuente_unica": true,
+   "resultado": null,
+   "plazo_vencido": false
+  },
+  {
+   "id": "2026-12-11-COL-S",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-12-11-COL-S.html",
+   "paises": [
+    "COL"
+   ],
+   "zona": null,
+   "eje": "S",
+   "estado": "descartada",
+   "nacida": "2026-12-12",
+   "vence": "2027-01-01",
+   "enunciado": "El Presidente de la Republica de Colombia, con la firma de todos los ministros, publicaria en el Diario Oficial, entre el 23 de diciembre de 2026 y el 1 de enero de 2027 inclusive, un decreto legislativo que declare el estado de conmocion interior del articulo 213 de la Constitucion Politica -o el estado de emergencia del articulo 215 invocado por la situacion de orden publico-, sobre todo el territorio nacional o sobre municipios de Norte de Santander, Narino, Cauca, Antioquia o del sur de Bolivar, como reaccion a los ataques con drones cargados de explosivos contra cascos urbanos y al atentado contra el jefe de Estado del 9 de diciembre de 2026.",
+   "probabilidad": "muy improbable",
+   "confianza": "media",
+   "fuente_unica": false,
+   "resultado": null,
+   "plazo_vencido": false
+  },
+  {
+   "id": "2026-12-09-PRY-I",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-12-09-PRY-I.html",
+   "paises": [
+    "PRY"
+   ],
+   "zona": null,
+   "eje": "I",
+   "estado": "descartada",
+   "nacida": "2026-12-09",
+   "vence": null,
+   "enunciado": null,
+   "probabilidad": null,
+   "confianza": null,
+   "fuente_unica": false,
+   "resultado": null,
+   "plazo_vencido": false
+  },
+  {
+   "id": "2026-12-09-HND-S",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-12-09-HND-S.html",
+   "paises": [
+    "HND"
+   ],
+   "zona": null,
+   "eje": "S",
+   "estado": "descartada",
+   "nacida": "2026-12-10",
+   "vence": "2026-12-31",
+   "enunciado": "El Poder Ejecutivo de Honduras emitiría en Consejo de Ministros, con fecha comprendida entre el 10 y el 31 de diciembre de 2026 inclusive, un decreto ejecutivo que restablezca el estado de excepción —la restricción o suspensión de garantías constitucionales— sobre la totalidad o cualquier parte del territorio nacional.",
+   "probabilidad": "muy improbable",
+   "confianza": "media",
+   "fuente_unica": false,
+   "resultado": null,
+   "plazo_vencido": true
+  },
+  {
+   "id": "2026-12-03-CUB-G",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-12-03-CUB-G.html",
+   "paises": [
+    "CUB"
+   ],
+   "zona": null,
+   "eje": "G",
+   "estado": "descartada",
+   "nacida": "2026-12-03",
+   "vence": null,
+   "enunciado": null,
+   "probabilidad": null,
+   "confianza": null,
    "fuente_unica": false,
    "resultado": null,
    "plazo_vencido": false
@@ -59,6 +203,24 @@
    "plazo_vencido": false
   },
   {
+   "id": "2026-11-28-URY-S",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-11-28-URY-S.html",
+   "paises": [
+    "URY"
+   ],
+   "zona": null,
+   "eje": "S",
+   "estado": "descartada",
+   "nacida": "2026-11-29",
+   "vence": null,
+   "enunciado": null,
+   "probabilidad": null,
+   "confianza": null,
+   "fuente_unica": false,
+   "resultado": null,
+   "plazo_vencido": false
+  },
+  {
    "id": "2026-11-27-VEN-G",
    "url": "https://femonoe.fundacionkent.org/alerta/2026-11-27-VEN-G.html",
    "paises": [
@@ -95,6 +257,42 @@
    "plazo_vencido": false
   },
   {
+   "id": "2026-11-11-BLZ-S",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-11-11-BLZ-S.html",
+   "paises": [
+    "BLZ"
+   ],
+   "zona": null,
+   "eje": "S",
+   "estado": "descartada",
+   "nacida": "2026-11-17",
+   "vence": "2026-12-02",
+   "enunciado": "La controversia del Sarstoon entre Belice y Guatemala no pasaría del umbral de la protesta diplomática: entre el 18 de noviembre y el 2 de diciembre de 2026 inclusive no se registraría ninguno de los cuatro actos de escalada tasados en el criterio de resolución.",
+   "probabilidad": "muy probable",
+   "confianza": "media",
+   "fuente_unica": true,
+   "resultado": null,
+   "plazo_vencido": true
+  },
+  {
+   "id": "2026-11-10-HTI-G",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-11-10-HTI-G.html",
+   "paises": [
+    "HTI"
+   ],
+   "zona": null,
+   "eje": "G",
+   "estado": "descartada",
+   "nacida": "2026-11-17",
+   "vence": "2026-12-08",
+   "enunciado": "Ni el Poder Ejecutivo haitiano ni el Gobierno de El Salvador harían público, entre el 18 de noviembre y el 8 de diciembre de 2026 inclusive, el instrumento bilateral que rige el despliegue militar salvadoreño en Haití, ni un acto oficial que enuncie sus términos esenciales.",
+   "probabilidad": "probable",
+   "confianza": "media",
+   "fuente_unica": true,
+   "resultado": null,
+   "plazo_vencido": true
+  },
+  {
    "id": "2026-10-22-BRA-G",
    "url": "https://femonoe.fundacionkent.org/alerta/2026-10-22-BRA-G.html",
    "paises": [
@@ -111,6 +309,24 @@
    "fuente_unica": true,
    "resultado": "Cerrada sin evidencia suficiente: las fuentes que el criterio nombra no se pudieron leer. Queda fuera del puntaje, que es lo que la casa hace con lo que no se resolvió — puntuarla sería inventar un resultado.",
    "plazo_vencido": false
+  },
+  {
+   "id": "2026-10-20-BRA-G",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-10-20-BRA-G.html",
+   "paises": [
+    "BRA"
+   ],
+   "zona": null,
+   "eje": "G",
+   "estado": "descartada",
+   "nacida": "2026-10-21",
+   "vence": "2026-11-02",
+   "enunciado": "El Tribunal Superior Eleitoral de Brasil resolveria expresamente —concediendola o denegandola— al menos una medida cautelar pedida en una accion que reclama la inhabilitacion, la casacion del registro o del diploma, o la declaracion de inelegibilidad de una de las dos formulas presidenciales que compiten en el segundo turno, en decision publicada entre el 22 de octubre y el 2 de noviembre de 2026.",
+   "probabilidad": "probable",
+   "confianza": "media",
+   "fuente_unica": true,
+   "resultado": null,
+   "plazo_vencido": true
   },
   {
    "id": "2026-10-15-COL-G",
@@ -146,6 +362,42 @@
    "confianza": "baja",
    "fuente_unica": true,
    "resultado": "Cerrada sin evidencia suficiente: las fuentes que el criterio nombra no se pudieron leer. Queda fuera del puntaje, que es lo que la casa hace con lo que no se resolvió — puntuarla sería inventar un resultado.",
+   "plazo_vencido": false
+  },
+  {
+   "id": "2026-10-10-MEX-S",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-10-10-MEX-S.html",
+   "paises": [
+    "MEX"
+   ],
+   "zona": null,
+   "eje": "S",
+   "estado": "descartada",
+   "nacida": "2026-10-13",
+   "vence": null,
+   "enunciado": null,
+   "probabilidad": "improbable",
+   "confianza": "baja",
+   "fuente_unica": true,
+   "resultado": null,
+   "plazo_vencido": false
+  },
+  {
+   "id": "2026-10-03-HTI-I",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-10-03-HTI-I.html",
+   "paises": [
+    "HTI"
+   ],
+   "zona": null,
+   "eje": "I",
+   "estado": "descartada",
+   "nacida": "2026-10-05",
+   "vence": null,
+   "enunciado": null,
+   "probabilidad": null,
+   "confianza": null,
+   "fuente_unica": true,
+   "resultado": null,
    "plazo_vencido": false
   },
   {

@@ -189,10 +189,48 @@ ES_ALERTA = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Z]{3}-[GSI]$")
 # SI LA DIRECCIÓN QUIERE LO CONTRARIO —mostrar el taller mientras trabaja— se
 # saca `"borrador"` de esta lista y vuelve a verse. Queda en una sola línea
 # justamente para que la decisión sea fácil de revertir.
-# Lo que NO sale al público. «borrador» desde el 13/10/2026; «descartada»,
-# «en curaduria», «curada» y «detenida» desde el 4/12/2026: ninguna de las
-# cuatro es información para un lector, son estados del taller.
-EN_BORRADOR = ("borrador", "descartada", "en curaduria", "curada", "detenida")
+#
+# Y EL 1/1/2027 LA DIRECCIÓN QUISO LO CONTRARIO PARA LAS **DESCARTADAS**: «mostrá
+# las dieciséis». Vuelven al sitio. Queda escrito que esto revierte la decisión
+# expresa del 4/12/2026, y por qué no es volver atrás sin más.
+#
+# LO QUE CAMBIÓ NO ES LA DECISIÓN DE ESCONDER: ES LA COSA QUE SE MOSTRABA. La
+# objeción del 4/12 era exacta y sigue en pie —la página de una descartada eran
+# unos 2.500 caracteres de motivo interno, escrito para la casa y no para un
+# lector: el taller, no el producto—. Así que no se reabre la puerta a lo mismo.
+# Cada descarte lleva ahora `descarte.para_el_lector`: dos o tres oraciones en
+# el idioma del lector que dicen qué se detectó y por qué no se anunció. Las
+# dieciséis medidas el 1/1/2027 van de 212 a 380 caracteres.
+#
+# Y EL MOTIVO INTERNO NO SE PUBLICA, ni siquiera como respaldo. `_aviso_descarte`
+# muestra `para_el_lector` y nada más; una descartada SIN ese texto no llega al
+# sitio, que es la guarda de fondo: el día que alguien descarte una alerta sin
+# escribirle la línea pública, la alerta se queda adentro en lugar de salir
+# volcando el expediente. La regla de la casa es que el juicio no se automatiza;
+# ésta es su hermana: la prosa para el público tampoco se improvisa sola.
+# Lo que NO sale al público. «borrador» desde el 13/10/2026; «en curaduria»,
+# «curada» y «detenida» desde el 4/12/2026: no son información para un lector,
+# son estados del taller. «descartada» estuvo en esta lista del 4/12/2026 al
+# 1/1/2027 y salió por orden de la dirección: ahora sale al sitio, pero sólo
+# cuando tiene texto escrito para el lector.
+EN_BORRADOR = ("borrador", "en curaduria", "curada", "detenida")
+
+
+def _publicable(a):
+    """Si esta alerta puede llegar al sitio.
+
+    Una descartada es pública **sólo si alguien le escribió la línea para el
+    lector**. No es un detalle de forma: sin ese texto la única prosa disponible
+    es el motivo interno, y publicarlo fue exactamente lo que la dirección
+    rechazó el 4/12/2026. Ante la duda la alerta se queda adentro, que es el
+    lado conservador y el reversible.
+    """
+    estado = a.get("estado")
+    if estado in EN_BORRADOR:
+        return False
+    if estado == "descartada":
+        return bool(str((a.get("descarte") or {}).get("para_el_lector", "")).strip())
+    return True
 
 
 def _alertas(incluir_borradores=False):
@@ -202,7 +240,7 @@ def _alertas(incluir_borradores=False):
     todas = (json.loads(f.read_text(encoding="utf-8"))
              for f in carpeta.glob("*.json") if ES_ALERTA.match(f.stem))
     if not incluir_borradores:
-        todas = (a for a in todas if a.get("estado") not in EN_BORRADOR)
+        todas = (a for a in todas if _publicable(a))
     return sorted(todas, key=lambda a: a["nace"], reverse=True)
 
 
@@ -398,13 +436,36 @@ def _aviso_descarte(a):
     d = a.get("descarte") or {}
     if a.get("estado") != "descartada":
         return ""
+    # «La descartó dirección el 2027-01-01» es lo que salía, y son dos cosas
+    # mal dichas en una línea de once palabras. El expediente guarda `por` como
+    # «dirección» porque ahí es una etiqueta, y la fecha en AAAA-MM-DD porque
+    # ahí ordena; ninguna de las dos formas es castellano para un lector. La
+    # casa ya tiene la regla escrita quince pantallas más abajo: una fecha que
+    # lee una persona va en palabras. Acá además lleva el año, porque los
+    # descartes publicados el 1/1/2027 van de septiembre de 2026 en adelante y
+    # «20 de septiembre» a secas no dice de cuál.
     quien = _escapar(d.get("por", "la dirección"))
-    cuando = _escapar(d.get("fecha", ""))
-    # El motivo del descarte es prosa que narra un hecho, y a veces el hecho
-    # ES que otro archivo quedó con la palabra de andamio. Se marca como
-    # cita, para que el lector la lea como lo que es y el control no la
-    # confunda con un marcador olvidado de esta página.
-    motivo = _citas_literales(_negritas(d.get("motivo", "")))
+    if quien in ("dirección", "direccion"):
+        quien = "la dirección"
+    cuando = d.get("fecha", "")
+    en_palabras = _en_palabras(cuando)
+    if en_palabras != str(cuando):          # se entendió la fecha: lleva el año
+        en_palabras = f"{en_palabras} de {str(cuando)[:4]}"
+    cuando = _escapar(en_palabras)
+    # **ACÁ VA `para_el_lector`, Y NUNCA `motivo`.** Hasta el 4/12/2026 esta
+    # línea mostraba `motivo`: el texto interno entero, unos 2.500 caracteres
+    # escritos para la casa. La dirección lo leyó publicado y sacó las
+    # descartadas del sitio. El 1/1/2027 ordenó mostrarlas de nuevo, y lo que
+    # vuelve no es aquello: vuelven dos o tres oraciones escritas para quien
+    # lee. El motivo interno se queda en el expediente, donde aprende el
+    # aprendiz, y no sale a la página ni como respaldo: si `para_el_lector`
+    # está vacío la alerta ni siquiera llega hasta acá, porque `_publicable`
+    # la dejó adentro.
+    #
+    # Se marca como cita porque es prosa que narra un hecho, y a veces el hecho
+    # ES que otro archivo quedó con la palabra de andamio: así el lector la lee
+    # como lo que es y el control no la confunde con un marcador olvidado.
+    motivo = _citas_literales(_negritas(d.get("para_el_lector", "")))
     return ('<div class="descarte" role="note">'
             '<b>Esta alerta no se publicó: fue descartada antes de salir.</b> '
             f'La descartó <b>{quien}</b>{f" el {cuando}" if cuando else ""}. '

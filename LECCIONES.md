@@ -412,3 +412,56 @@ cabeza de quien lo lea después.**
 puestos escriben contra las que los lectores buscan, y grite cuando un campo
 declarado por un analista no tenga quien lo lea. Hoy no existe y este se encontró
 de casualidad, consolidando otra cosa.
+
+## F-10 · Se decidió esconder algo, y lo que estaba mal era cómo estaba escrito
+
+**1 de enero de 2027.** El 4 de diciembre de 2026 la dirección entró al sitio,
+vio las páginas de las alertas descartadas y las mandó sacar: *no los muestres,
+a los usuarios les interesa la información final*. La orden se cumplió el mismo
+día y el motivo quedó escrito en el código, con honestidad: la página de una
+descartada eran unos 2.500 caracteres de motivo interno, redactado para la casa
+y no para un lector. El taller, no el producto.
+
+Veintiocho días después la dirección ordenó lo contrario: mostrar las dieciséis.
+
+**Ninguna de las dos órdenes estuvo mal.** Las dos miraron la misma pantalla y
+las dos acertaron sobre lo que tenían delante. Lo que nunca se separó son dos
+preguntas distintas que se habían fundido en una sola:
+
+1. ¿Un descarte es información pública?
+2. ¿El texto que hay escrito sirve para que alguien lo lea?
+
+El 4 de diciembre se midió la segunda y se resolvió la primera. Durante
+veintiocho días la casa se condujo como si hubiera decidido que el disenso es
+asunto interno, cuando lo único que había comprobado es que su prosa estaba
+escrita para otro destinatario.
+
+**Lo que costó.** Dieciséis descartes invisibles, y con ellos la única prueba
+pública de que el disenso frena alertas de verdad. Desde afuera la plataforma
+mostraba diez alertas en cuatro meses. Había detectado veintiséis y frenado
+dieciséis, y eso —que es el activo— no se veía en ninguna parte.
+
+**Cómo se arregló, y por qué no fue dar vuelta el interruptor.** Dar vuelta el
+interruptor habría republicado exactamente lo que se rechazó. Cada descarte
+lleva ahora `descarte.para_el_lector`: dos o tres oraciones en el idioma del
+lector, de 212 a 380 caracteres, que dicen qué se detectó y por qué no se
+anunció. El motivo interno no sale a la página ni como respaldo, y una
+descartada sin texto para el lector **no llega al sitio**: `_publicable` la deja
+adentro. La objeción de diciembre no se revirtió; se convirtió en una guarda.
+
+**Forma general.** Cuando algo se baja del público porque está mal escrito, hay
+que anotar cuál de las dos cosas se decidió: que no corresponde mostrarlo, o
+que el texto disponible no sirve. Son decisiones de vida distinta —la primera
+rige hasta que alguien la cambie, la segunda vence en cuanto se escriba el texto
+bueno— y confundirlas deja una orden que se sigue obedeciendo por el motivo
+equivocado. Un registro con el motivo mal puesto es peor que ninguno: el
+registro correcto frena lo que hay que frenar y libera lo que hay que liberar,
+y éste frenaba las dos cosas. Emparenta con [[F-09]]: allá un lector se quedó
+callado porque buscaba una clave con otro nombre; acá el registro se quedó
+callado sobre cuál de dos cosas se había resuelto.
+
+**No es mecanizable, y por eso la guarda es otra.** Ningún control juzga si una
+prosa sirve para un lector. Lo que sí se puede exigir es que el texto exista, y
+eso es lo que quedó montado: el día que alguien descarte una alerta sin
+escribirle la línea pública, la alerta se queda adentro en lugar de salir
+volcando el expediente.
