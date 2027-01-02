@@ -418,6 +418,9 @@ b code, h2 code, h3 code, h4 code { color: inherit; }
 /* --- La alerta, como documento --------------------------------------------- */
 
 .dictamen { max-width: 820px; margin: 0 auto; padding: var(--aire-5) 24px var(--aire-6); }
+/* Las direcciones web largas de las fuentes no tienen espacios: sin esto empujan el texto fuera del teléfono, y como el cuerpo
+   recorta lo que sobra, se leía cortado (10 alertas, auditoría del 2/1/2027). */
+.dictamen { overflow-wrap: anywhere; }
 /* 820 px es el ancho de una COLUMNA DE PROSA, y para un dictamen está bien: lo
    que manda al leer es el largo de la línea. Pero el horizonte no es prosa, es
    una tabla, y heredar ese ancho lo dejaba en una franja angosta en el medio de

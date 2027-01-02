@@ -135,6 +135,12 @@ function resumenPais(iso, capa) {
   const v = a.filter(x => vigentes().includes(x)).length, e = a.filter(x => x.vencida).length, r = a.filter(x => x.estado === 'vencida').length;
   return `${n}\n${v ? v + ' alerta vigente' : e ? e + ' alerta esperando veredicto' : 'Sin alerta vigente'}${r ? ' · ' + r + ' resuelta' + (r > 1 ? 's' : '') : ''}${sen ? '\nSeñal sin juzgar en los últimos 14 días' : ''}`;
 }
+// El punto de cada zona se calcula: es el centro de los Estados que cruza, como dice la leyenda. Los datos no lo traen y el mapa
+// escribía "undefined" en las coordenadas: no se veía ninguna de las zonas (auditoría del 2/1/2027).
+S.zonas.forEach(z => {
+  const c = z.estados.map(i => M.centros[i]).filter(Boolean);
+  if (c.length) { z.x = c.reduce((a, p) => a + p[0], 0) / c.length; z.y = c.reduce((a, p) => a + p[1], 0) / c.length; }
+});
 function mapa(caja, {capa = 'sit', region = 'todo', zona = null, alElegir} = {}) {
   caja.innerHTML = `<svg class="mapa" viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="Mapa de los 33 Estados de América Latina y el Caribe"><defs><pattern id="rayado-sm" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="ray" d="M0 0V6"/></pattern></defs><g class="tierra">${M.paises.map(p => `<path class="p" data-iso="${p.iso}" tabindex="0" role="button" d="${p.d}"/>`).join('')}</g><g class="puntos">${M.paises.filter(p => p.chico).map(p => `<circle class="punto" data-iso="${p.iso}" cx="${M.centros[p.iso][0]}" cy="${M.centros[p.iso][1]}" r="7"/>`).join('')}</g><g class="arriba"></g></svg>`;
   const svg = $('svg', caja), arriba = $('.arriba', svg);
