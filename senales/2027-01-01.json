@@ -6,44 +6,6 @@
  "senales": [
   {
    "iso3": "CUB",
-   "eje": "seguridad",
-   "pais": "Cuba",
-   "zona": false,
-   "estados": null,
-   "hecho_duro": false,
-   "dos_ejes": true,
-   "familias": [
-    "hechos_gdelt",
-    "redes"
-   ],
-   "familias_que_corroboran": [
-    "hechos_gdelt",
-    "redes"
-   ],
-   "familias_en_puesta_en_marcha": [],
-   "fuente_unica": false,
-   "tamano": 7.4,
-   "senales": [
-    {
-     "iso3": "CUB",
-     "senal": "eventos_violencia",
-     "clase": "desvio",
-     "eje": "seguridad",
-     "codigo": "S-1",
-     "familia": "hechos_gdelt",
-     "veces_mediana": 3,
-     "z_robusto": 3,
-     "piso": 8,
-     "valor": 192.0,
-     "mediana": 26.0,
-     "veces": 7.4,
-     "sensible": false
-    }
-   ],
-   "redes_por_presencia": 322
-  },
-  {
-   "iso3": "CUB",
    "eje": "gobernabilidad",
    "pais": "Cuba",
    "zona": false,
@@ -60,7 +22,7 @@
    ],
    "familias_en_puesta_en_marcha": [],
    "fuente_unica": false,
-   "tamano": 7.0,
+   "tamano": 8.2,
    "senales": [
     {
      "iso3": "CUB",
@@ -72,13 +34,81 @@
      "veces_mediana": 3,
      "z_robusto": 3,
      "piso": 5,
-     "valor": 28.0,
+     "valor": 33.0,
      "mediana": 4.0,
-     "veces": 7.0,
+     "veces": 8.2,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "redes_gobernabilidad",
+     "clase": "desvio",
+     "eje": "gobernabilidad",
+     "codigo": "G-4r",
+     "familia": "redes",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 35.0,
+     "mediana": 10.5,
+     "veces": 3.3,
      "sensible": false
     }
+   ]
+  },
+  {
+   "iso3": "CUB",
+   "eje": "seguridad",
+   "pais": "Cuba",
+   "zona": false,
+   "estados": null,
+   "hecho_duro": false,
+   "dos_ejes": true,
+   "familias": [
+    "hechos_gdelt",
+    "redes"
    ],
-   "redes_por_presencia": 116
+   "familias_que_corroboran": [
+    "hechos_gdelt",
+    "redes"
+   ],
+   "familias_en_puesta_en_marcha": [],
+   "fuente_unica": false,
+   "tamano": 7.9,
+   "senales": [
+    {
+     "iso3": "CUB",
+     "senal": "eventos_violencia",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-1",
+     "familia": "hechos_gdelt",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 8,
+     "valor": 205.0,
+     "mediana": 26.0,
+     "veces": 7.9,
+     "sensible": false
+    },
+    {
+     "iso3": "CUB",
+     "senal": "redes_seguridad",
+     "clase": "desvio",
+     "eje": "seguridad",
+     "codigo": "S-5r",
+     "familia": "redes",
+     "veces_mediana": 3,
+     "z_robusto": 3,
+     "piso": 5,
+     "abre": false,
+     "valor": 115.0,
+     "mediana": 32.0,
+     "veces": 3.6,
+     "sensible": false
+    }
+   ]
   }
  ]
 }

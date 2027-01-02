@@ -1,12 +1,12 @@
 {
  "que_es": "Diferencia entre lo que un Estado declara haber exportado a otro y lo que ese otro declara haber importado de él, en el mismo año y sobre el total de mercaderías.",
  "no_abre_alertas": "Comtrade se actualiza por año. Un cambio entre dos corridas sería un artefacto del calendario de la fuente, no un hecho del mundo. Esto es contexto permanente de la zona.",
- "traido_el": "2027-01-01T09:25:43+00:00",
+ "traido_el": "2027-01-02T09:25:12+00:00",
  "fuente": {
   "nombre": "SIWA · Fundación Sherman Kent, sobre Comtrade de Naciones Unidas",
   "url": "https://siwa.fundacionkent.org/datos/publico/comercio.json",
   "licencia": "CC BY 4.0",
-  "medido_en": "2026-12-31T22:51:33+00:00",
+  "medido_en": "2027-01-01T22:53:42+00:00",
   "calificacion": {
    "fiabilidad": "A",
    "credibilidad": 2,
@@ -350,7 +350,7 @@
    "brecha_pct": -53.5,
    "sentido": "el importador declara menos",
    "llama_la_atencion": true,
-   "medido_en": "2026-12-21T13:31:23+00:00"
+   "medido_en": "2027-01-01T22:53:42+00:00"
   },
   {
    "origen": "MEX",
@@ -363,7 +363,7 @@
    "brecha_pct": -39.9,
    "sentido": "el importador declara menos",
    "llama_la_atencion": true,
-   "medido_en": "2026-12-20T20:44:04+00:00"
+   "medido_en": "2027-01-01T19:03:18+00:00"
   },
   {
    "origen": "BRA",
@@ -470,6 +470,19 @@
    "medido_en": "2026-12-25T17:57:16+00:00"
   },
   {
+   "origen": "MEX",
+   "pais_origen": "México",
+   "destino": "GTM",
+   "pais_destino": "Guatemala",
+   "exportador_declara": 2915309267,
+   "importador_declara": 3241209688,
+   "brecha": 325900421,
+   "brecha_pct": 11.2,
+   "sentido": "el importador declara más",
+   "llama_la_atencion": false,
+   "medido_en": "2027-01-01T13:56:43+00:00"
+  },
+  {
    "origen": "ARG",
    "pais_origen": "Argentina",
    "destino": "URY",
@@ -548,7 +561,7 @@
   },
   {
    "que": "pares fronterizos medidos sin zona abierta en FEMÓNOE",
-   "cuantos": 18,
+   "cuantos": 19,
    "por_que": "El padrón de zonas se armó por criterio territorial, no por lo que hubiera medido. Estos pares son candidatos a discutir."
   }
  ]
