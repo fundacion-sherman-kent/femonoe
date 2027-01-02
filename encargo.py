@@ -160,6 +160,31 @@ def armar(ident, puesto):
     ]
     hay = [t for ruta, t in lugares if (RAIZ / ruta).exists()]
     faltan = [ruta for ruta, _ in lugares if not (RAIZ / ruta).exists()]
+
+    # **HASTA DONDE LLEGA EL CORPUS DE PRENSA, DICHO EN EL ENCARGO.** El 29/12/2026
+    # el archivo de mensajes se mudo al deposito privado y `datos/mensajes/` salio
+    # del deposito publico. La copia local dejo de recibir jornadas nuevas y NADA
+    # se lo avisa a quien la lee: el 1/1/2027 terminaba en el 29/12 mientras las
+    # series corrian hasta el 2/1. Dos analistas leyeron ese corpus ese dia; uno lo
+    # detecto y lo declaro como vacio, el otro no podia saberlo, y la afirmacion
+    # central de uno de los dos juicios -que no aparece episodio nuevo en el pais-
+    # descansaba sobre tres dias de agujero en el borde mismo de la ventana.
+    #
+    # UN CORPUS QUE TERMINA ANTES DE HOY Y NO LO DICE CONVIERTE SU PROPIO FINAL EN
+    # SILENCIO DEL PAIS. Es la forma mas barata de hacer que un analista honesto
+    # escriba algo falso: no le falta el dato, le falta saber que le falta.
+    jornadas = sorted(p.stem for p in (RAIZ / "datos" / "mensajes").glob("*.jsonl")) \
+        if (RAIZ / "datos" / "mensajes").is_dir() else []
+    if jornadas:
+        L += [f"**El corpus de prensa y mensajes local llega hasta el {jornadas[-1]} "
+              f"inclusive** (`datos/mensajes/`, {len(jornadas)} jornadas). Lo que venga "
+              f"después de esa fecha NO ESTÁ EN TU COPIA: el archivo vive en el depósito "
+              f"privado desde el 29/12/2026 y la copia local no se actualiza sola. **No "
+              f"leas el final del corpus como silencio del país.** Si tu ventana pasa de "
+              f"esa fecha, decilo como vacío y buscá en vivo lo que te falte.", ""]
+    else:
+        L += ["**No hay corpus de prensa local**: `datos/mensajes/` está vacío o no "
+              "existe. No lo leas como silencio del país; verificá en vivo.", ""]
     L += ["## Tu mirada", "", mirada, "", "## Dónde mirar", ""]
     L += [f"- {t}" for t in hay]
     L += [""]
