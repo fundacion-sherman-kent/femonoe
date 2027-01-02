@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FEMÓNOE · alerta temprana</title>
+<!-- Medición de visitas (Google Analytics 4), decidida por la dirección el 22/10/2026. El rediseño de diciembre la
+     había dejado afuera. Sólo cuenta en la dirección pública: una prueba local o un robot de la casa no es una visita. -->
+<script>
+(function(){
+  if(!/(^|\.)fundacionkent\.org$/.test(location.hostname)) return;
+  window.FEMONOE_GA = "G-L9ZDDH81GB"; window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', window.FEMONOE_GA, { anonymize_ip: true, linker: { domains: ['fundacionkent.org',
+    'siwa.fundacionkent.org', 'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] } });
+  var s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB'; document.head.appendChild(s);
+})();
+</script>
 <meta name="description" content="Alerta temprana sobre los 33 Estados de América Latina y el Caribe. Cada alerta dice qué anuncia, con qué probabilidad y hasta cuándo, y el criterio con que se resuelve se fija al nacer.">
 <!-- **LA CABEZA NO SE HEREDA SOLA.** Esta plantilla nacio como copia de prueba
      y llevaba un titulo que lo decia, sin descripcion ni tarjeta. El dia que
