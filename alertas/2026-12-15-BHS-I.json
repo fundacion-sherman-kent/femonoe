@@ -1,6 +1,6 @@
 {
  "id": "2026-12-15-BHS-I",
- "estado": "borrador",
+ "estado": "descartada",
  "nace": "2026-12-19",
  "firma": "Equipo de Análisis · Fundación Sherman Kent",
  "iso3": "BHS",
@@ -51,5 +51,11 @@
  "respuesta_de_la_oficina": "COMPLETAR",
  "reserva": null,
  "curaduria": null,
- "resultado": null
+ "resultado": null,
+ "descarte": {
+  "por": "dirección",
+  "fecha": "2027-01-01",
+  "motivo": "Orden de la direccion del 1 de enero de 2027. La alerta no se publica porque su ventana de observacion transcurrio en el cajon. FEMONOE existe para avisar antes, y una alerta cuya ventana ya corrio en su mayor parte no avisa a nadie: el tramo vencido nadie lo miro, de modo que aunque el hecho cerrara OCURRIDO la Oficina no podria decir que lo vio venir, y si cerrara NO OCURRIDO el merito seria del calendario y no del juicio. Estirar el plazo para recuperar ventana no es una salida: reescribe el criterio despues del nacimiento, que es lo que la casa nego dos veces esta misma semana -en Belice y en Paraguay- y otra vez el 31 de diciembre al responder el dictamen de Panama. El dato tampoco pide mantenerla viva: el control de nacimiento corrido hoy confirma que el valor de ioda_corte con que nacio sigue siendo el que la fuente da, de modo que no hay senal nueva que justifique revivirla. El descarte se publica con su motivo. El expediente, las lecturas del panel y el archivo quedan donde estan: esto cierra la alerta, no borra el trabajo. Los dos puestos coinciden en banda pero no observan lo mismo: indicadores acota el corte a los dias 13 al 16 de diciembre -un periodo ya cerrado- y contexto abre del 19 de diciembre al 9 de enero. Consolidar obligaria a elegir objeto, y el objeto que quedara tendria ocho dias de ventana util sobre veintiocho.",
+  "veredicto_del_decimo_hombre": null
+ }
 }
