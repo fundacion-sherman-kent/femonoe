@@ -133,13 +133,42 @@ def armar(ident, puesto):
             L += [f"La Oficina adoptó {el.get('se_adopta')}. Motivo: "
                   f"{el.get('motivo_breve')}", ""]
 
-    L += ["## Tu mirada", "", mirada, "",
-          "## Dónde mirar", "",
-          f"- El expediente ya armado: `alertas/{ident}-expediente.md`",
-          "- La serie: `datos/series/<nombre>.csv`, columnas fecha, iso3, valor",
-          "- El calendario: `calendario.json` y `calendario_base.json`",
-          "- Antecedentes: `fuentes/juicios.md`, `fuentes/serie-informes.md`",
-          "- El léxico de probabilidad: `doctrina/lexico.md`", ""]
+    # **EL ENCARGO MANDABA A LEER CUATRO ARCHIVOS QUE NO EXISTEN.** Medido el
+    # 1/1/2027, antes de lanzar el dictamen de Cuba: de los seis lugares que
+    # esta lista nombraba, `doctrina/lexico.md`, `fuentes/juicios.md` y
+    # `fuentes/serie-informes.md` no estan en este deposito -son rutas de la
+    # casa grande, que vive en otro- y el expediente de la alerta faltaba
+    # tambien, que es lo que `control_expediente.py` ya habia encontrado.
+    #
+    # NO ES UN DETALLE DE PROLIJIDAD. A un analista que busca un archivo y no
+    # lo encuentra le quedan dos caminos y los dos son malos: no mirar, o
+    # reconstruir de memoria lo que el nombre promete. Lo segundo es fabricar,
+    # y fabricar esta prohibido. Un encargo que manda a un lugar vacio empuja
+    # justo a eso.
+    #
+    # ASI QUE LA LISTA SE COMPRUEBA CONTRA EL DISCO y lo que falta se dice con
+    # todas las letras, en vez de nombrarse como si estuviera. Un vacio
+    # declarado es trabajo; un vacio callado es una invitacion a inventarlo.
+    lugares = [
+        (f"alertas/{ident}-expediente.md", f"El expediente ya armado: `alertas/{ident}-expediente.md`"),
+        ("datos/series", "La serie: `datos/series/<nombre>.csv`, columnas fecha, iso3, valor"),
+        ("calendario.json", "El calendario: `calendario.json` y `calendario_base.json`"),
+        ("LECCIONES.md", "Lo que la casa ya aprendio y pago: `LECCIONES.md`"),
+        ("curaduria/aprendizaje.md", "Lo que la direccion viene corrigiendo: `curaduria/aprendizaje.md`"),
+        ("alerta.py", "El lexico de probabilidad: `BANDAS` en `alerta.py`, y los puntos "
+                      "medios de cada banda en `PUNTO_MEDIO`, dentro de `tablero.py`"),
+    ]
+    hay = [t for ruta, t in lugares if (RAIZ / ruta).exists()]
+    faltan = [ruta for ruta, _ in lugares if not (RAIZ / ruta).exists()]
+    L += ["## Tu mirada", "", mirada, "", "## Dónde mirar", ""]
+    L += [f"- {t}" for t in hay]
+    L += [""]
+    if faltan:
+        L += ["**Y lo que NO vas a encontrar, porque no está:** "
+              + ", ".join(f"`{x}`" for x in faltan)
+              + ". No lo busques y no lo reconstruyas de memoria: si te falta para "
+                "sostener algo, decí que te falta y seguí. Un vacío declarado es "
+                "trabajo; uno rellenado de memoria es una invención.", ""]
 
     clave = "decimo" if puesto.startswith("decimo") else puesto
     aplican = [t for t in d["trampas"] if clave in t["para"] and _cumple(t.get("cuando"), a)]
